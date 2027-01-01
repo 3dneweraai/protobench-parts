@@ -1,0 +1,11 @@
+name: Green, then yellow, then red
+always: { problems: none }
+steps:
+  - expect: { pin 9: high, D1: { color: green } }
+    within: 1 s
+  - expect: { pin 10: high, D1: { color: yellow } }
+    within: 4 s
+  - expect: { pin 11: high, D1: { color: red } }
+    within: 2 s
+  - expect: { pin 9: high, D1: { color: green } }
+    within: 4 s
