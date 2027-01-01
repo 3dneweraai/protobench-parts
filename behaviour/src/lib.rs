@@ -33,6 +33,22 @@ pub fn package(id: &str) -> &'static Package {
     part.unwrap_or_else(|| panic!("no part is called `{id}`"))
 }
 
+/// The ways of a part that only resist, with these settings: each from which
+/// leg to which, and by how many ohms. Its contacts are not among them.
+#[must_use]
+pub fn resistances(id: &str, settings: &[Setting]) -> Vec<([usize; 2], f64)> {
+    use protobench_library::{Element, How};
+    let package = package(id);
+    let all = package.branches.iter().zip(&package.ends);
+    let all = all.filter_map(|(branch, (from, to))| match &branch.is {
+        Element::Ohms(ohms) if branch.how != How::Contact => {
+            Some(([*from, *to], ohms.with(settings)))
+        }
+        _ => None,
+    });
+    all.collect()
+}
+
 /// A setting of a part, which a test moves while it runs.
 #[derive(Debug, Clone)]
 pub struct Dial(Arc<Mutex<f64>>);
