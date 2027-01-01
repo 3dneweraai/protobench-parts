@@ -1,0 +1,28 @@
+{
+  "value": "SPDT",
+  "fixed": {
+    "legs": [
+      {"leg": "COM", "at": [0, 0], "faces": "board"},
+      {"leg": "A", "at": [6, -2], "faces": "away"},
+      {"leg": "B", "at": [6, 2], "faces": "away"}
+    ],
+    "swaps": [
+      {"legs": ["A", "B"], "when": [{"ground": "A", "supply": "B"}]}
+    ],
+    "room": [[1.6, -2.4], [4.6, 2.4]],
+    "label": 1,
+    "label_over": true,
+    "strokes": [
+      {"lead": {"of": "COM", "by": [[0, 0], [1.6, 0]]}},
+      {"lead": {"of": "A", "by": [[6, -2], [4.4, -2]]}},
+      {"lead": {"of": "B", "by": [[6, 2], [4.4, 2]]}},
+      {"circle": {"at": [1.8, 0], "radius": 0.2, "fill": "page"}},
+      {"circle": {"at": [4.2, -2], "radius": 0.2, "fill": "page"}},
+      {"circle": {"at": [4.2, 2], "radius": 0.2, "fill": "page"}},
+      {"follows": {"leg": "A", "strokes": [{"line": [[1.98, "0.16 * to_b - 0.08"], [4.05, "3.6 * to_b - 1.8"]]}]}}
+    ]
+  },
+  "kicad": [
+    {"library": "Protobench", "name": "slide_switch", "footprint": "Protobench:slide_switch"}
+  ]
+}

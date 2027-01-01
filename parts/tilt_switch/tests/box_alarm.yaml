@@ -1,0 +1,15 @@
+name: It is silent upright, and rings when it is tilted
+always: { dangers: none }
+steps:
+  - expect: { B1: silent, pin 2: low }
+    for: 300 ms
+  - set: S1
+    tilted: yes
+  - expect: { B1: silent }
+    for: 40 ms
+  - expect: { B1: sounding, pin 2: high }
+    within: 100 ms
+  - set: S1
+    tilted: no
+  - expect: { B1: silent, pin 2: low }
+    within: 2 s

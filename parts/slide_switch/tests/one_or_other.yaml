@@ -1,0 +1,13 @@
+name: Only the one the lever is at is lit
+always: { dangers: none }
+steps:
+  - expect: { D1: lit, D2: dark }
+    within: 100 ms
+  - set: S1
+    to_b: yes
+  - expect: { D1: dark, D2: lit }
+    within: 100 ms
+  - set: S1
+    to_b: no
+  - expect: { D1: lit, D2: dark }
+    within: 100 ms

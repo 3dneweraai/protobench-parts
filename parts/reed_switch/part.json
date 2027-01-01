@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "reed_switch",
+  "letter": "S",
+  "shopping": {"name": ["Reed switch of glass, normally open, 14 mm", "Reed switch de vidro, normalmente aberto, 14 mm"]},
+  "alike": true,
+  "unsigned": true,
+  "settings": [
+    {"name": "magnet", "rest": 0, "unit": "yes_or_no", "new": 0, "hand": {"name": ["Magnet", "Ímã"], "ends": [["Far", "Longe"], ["Near", "Perto"]], "when": ["when I bring the magnet", "quando aproximo o ímã"], "by_click": true}}
+  ],
+  "legs": [
+    {},
+    {}
+  ],
+  "branches": [
+    {"between": [1, 2], "how": "contact", "ohms": 0.1, "closed": "magnet", "strong": true}
+  ],
+  "limits": {"amperes": 0.5, "by_heat": true},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", "contact"]},
+    {"does": "lets-through", "needs": ["joined", "closes", {"current": {"least": 1e-05}}]}
+  ],
+  "words": {
+    "untried": ["No magnet got near {part}.", "Nenhum ímã chegou perto de {part}."],
+    "try_it": ["Bring the magnet to it, and look again.", "Aproxime o ímã, e olhe de novo."]
+  },
+  "stands": {"holes": {"pair": 7}, "placed": 2},
+  "assembly": [
+    {"care": ["Its glass cracks easily: hold the lead with pliers, and bend it away from the glass.", "O vidro dele trinca fácil: segure a perna com um alicate, e dobre longe do vidro."]}
+  ]
+}

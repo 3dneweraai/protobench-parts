@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": "A motor stops when its carriage gets to the end",
+  "license": "MIT",
+  "firmware": "end_of_travel.hex",
+  "parts": [
+    {"id": "S1", "kind": "limit_switch", "hit": false, "legs": ["a22", "a23", "a24"]},
+    {"id": "Q1", "kind": "transistor", "legs": ["c9", "c10", "c11"]},
+    {"id": "R1", "kind": "resistor", "ohms": 1000, "legs": ["d10", "d14"]},
+    {"id": "M1", "kind": "motor", "legs": ["e13", "e9"]},
+    {"id": "D1", "kind": "diode", "legs": ["d9", "d13"]}
+  ],
+  "wires": [
+    {"from": "D9", "to": "a14", "color": "#e8752f"},
+    {"from": "a11", "to": "B-11", "color": "#2b2d31"},
+    {"from": "B+13", "to": "a13", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "5V", "to": "B+2", "color": "#d83a34"},
+    {"from": "b22", "to": "B-22", "color": "#2b2d31"},
+    {"from": "D2", "to": "b24", "color": "#3f7fd9"}
+  ]
+}

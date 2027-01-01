@@ -1,0 +1,32 @@
+{
+  "tilts": true,
+  "body": {"half": [4.3, 1.85], "tall": [0, 8]},
+  "paints": {
+    "steel": {"color": "cfd2d5", "rough": 0.28, "metal": true},
+    "base": {"color": "3a2c22", "rough": 0.7},
+    "slot": {"color": "0c0c0d", "rough": 0.9},
+    "lever": {"color": "1f2023", "rough": 0.45},
+    "groove": {"color": "0f1012", "rough": 0.6}
+  },
+  "shapes": [
+    {"pins": 1.1},
+    {"block": {"at": [0, 1.15, 0], "half": [4.1, 0.25, 1.7], "paint": "base"}},
+    {"block": {"at": [0, 2.95, 0], "half": [4.3, 1.55, 1.85], "paint": "steel", "bevel": 0.25}},
+    {"each": {"at": [[-2.9, 1.45, 0], [2.9, 1.45, 0]], "shapes": [
+      {"block": {"at": [0, 0, 1.87], "half": [0.55, 0.45, 0.06], "paint": "steel"}},
+      {"block": {"at": [0, 0, -1.87], "half": [0.55, 0.45, 0.06], "paint": "steel"}}
+    ]}},
+    {"block": {"at": [0, 4.5, 0], "half": [2.1, 0.03, 0.85], "paint": "slot"}},
+    {"block": {"at": ["2 * to_b - 1", 6, 0], "half": [1, 1.55, 0.72], "paint": "lever", "bevel": 0.18}},
+    {"each": {"at": [["2 * to_b - 1.5", 7.56, 0], ["2 * to_b - 1", 7.56, 0], ["2 * to_b - 0.5", 7.56, 0]], "shapes": [
+      {"block": {"at": [0, 0, 0], "half": [0.09, 0.02, 0.6], "paint": "groove"}}
+    ]}}
+  ],
+  "above": {
+    "marks": [
+      {"around": {"by": 1.75, "round": 0.3, "fill": "b9bcc0", "edge": "5c5f64"}},
+      {"box": {"from": [-2.1, -0.85], "to": [2.1, 0.85], "fill": "17181a"}},
+      {"box": {"from": [-2, -0.72], "to": [0, 0.72], "fill": "3a3c41", "round": 0.15, "edge": "85868b"}}
+    ]
+  }
+}

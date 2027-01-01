@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "name": "A slide switch chooses how fast a light blinks",
+  "license": "MIT",
+  "firmware": "two_modes.hex",
+  "parts": [
+    {"id": "S1", "kind": "slide_switch", "to_b": false, "legs": ["c10", "c11", "c12"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "a10", "color": "#2b2d31"},
+    {"from": "D2", "to": "a11", "color": "#e0a526"},
+    {"from": "5V", "to": "a12", "color": "#d83a34"}
+  ]
+}
