@@ -1,0 +1,37 @@
+name: The south pole is counted, and the north pole is not felt
+always: { dangers: none }
+steps:
+  - wait: 50 ms
+  - expect: { pin 18: high }
+  - set: U1
+    field: 40
+  - expect: { pin 18: low, serial: { prints: 1 } }
+    within: 100 ms
+  - set: U1
+    field: -80
+  - expect: { pin 18: high }
+    for: 100 ms
+  - set: U1
+    field: 40
+  - expect: { serial: { prints: 2 } }
+    within: 100 ms
+---
+name: It closes at 20 mT and opens below 15, so that it does not tremble in between
+steps:
+  - wait: 50 ms
+  - set: U1
+    field: 18
+  - expect: { pin 18: high }
+    for: 50 ms
+  - set: U1
+    field: 21
+  - expect: { pin 18: low }
+    within: 10 ms
+  - set: U1
+    field: 18
+  - expect: { pin 18: low }
+    for: 50 ms
+  - set: U1
+    field: 14
+  - expect: { pin 18: high }
+    within: 10 ms

@@ -1,0 +1,40 @@
+name: It says where it is pushed, and comes back to the middle
+always: { dangers: none }
+steps:
+  - expect: { serial: { prints: middle }, pin A0: { voltage: about 2.5 V ± 1% } }
+    within: 1 s
+  - set: J1
+    x: 0
+  - expect: { serial: { prints: left }, pin A0: { voltage: below 0.02 V } }
+    within: 500 ms
+  - set: J1
+    x: 1
+  - expect: { serial: { prints: right }, pin A0: { voltage: above 4.98 V } }
+    within: 500 ms
+  - set: J1
+    x: 0.5
+    y: 0
+  - expect: { serial: { prints: up } }
+    within: 500 ms
+  - set: J1
+    y: 1
+  - expect: { serial: { prints: down } }
+    within: 500 ms
+---
+name: Pressed, it joins SW to GND
+steps:
+  - wait: 200 ms
+  - expect: { pin 2: high }
+    for: 100 ms
+  - press: J1
+    for: 200 ms
+  - expect: { serial: { prints: pressed } }
+---
+name: A servo goes where it is pushed
+steps:
+  - expect: { M1: { angle: about 90° ± 3° } }
+    within: 2 s
+  - set: J1
+    x: 0.9
+  - expect: { M1: { angle: about 154° ± 3° } }
+    within: 2 s

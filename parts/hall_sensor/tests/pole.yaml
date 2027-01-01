@@ -1,0 +1,21 @@
+name: Each pole takes it to its side, as far as it goes
+always: { dangers: none }
+steps:
+  - expect: { serial: { prints: none }, pin A0: { voltage: about 2.5 V ± 1% } }
+    within: 500 ms
+  - set: U1
+    field: 50
+  - expect: { serial: { prints: south }, pin A0: { voltage: about 3.4 V ± 2% } }
+    within: 500 ms
+  - set: U1
+    field: 100
+  - expect: { pin A0: { voltage: about 4.25 V ± 2% } }
+    within: 500 ms
+  - set: U1
+    field: -60
+  - expect: { serial: { prints: north }, pin A0: { voltage: about 1.42 V ± 2% } }
+    within: 500 ms
+  - set: U1
+    field: 0
+  - expect: { serial: { prints: none } }
+    within: 500 ms

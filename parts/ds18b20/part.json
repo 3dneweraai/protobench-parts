@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "ds18b20",
+  "letter": "U",
+  "shopping": {"name": ["Temperature sensor DS18B20", "Sensor de temperatura DS18B20"]},
+  "settings": [
+    {"name": "celsius", "from": -55, "to": 125, "rest": 0, "unit": "celsius", "new": 23.5, "decimals": 1, "hand": {"name": ["Temperature", "Temperatura"], "reach": [-20, 100], "step": 0.5}}
+  ],
+  "choices": [
+    {"name": "number", "of": [{"is": "1", "told": ["No. 1", "Nº 1"]}, {"is": "2", "told": ["No. 2", "Nº 2"]}, {"is": "3", "told": ["No. 3", "Nº 3"]}, {"is": "4", "told": ["No. 4", "Nº 4"]}, {"is": "5", "told": ["No. 5", "Nº 5"]}, {"is": "6", "told": ["No. 6", "Nº 6"]}]}
+  ],
+  "legs": [
+    {"name": "GND"},
+    {"name": "DQ"},
+    {"name": "VDD"}
+  ],
+  "must_join": [
+    {"all": ["GND", "DQ", "VDD"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VDD", "against": "GND", "volts": 2.9}, "shows": "asked", "hears": [
+    {"level": {"leg": "DQ", "volts": [0.8, 2.2]}}
+  ]},
+  "branches": [
+    {"between": ["VDD", "GND"], "how": "supply", "ohms": 5000}
+  ],
+  "limits": {"volts": 6},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2.9}, {"pin": "DQ"}, {"pulled": "DQ"}, {"told": ["DQ", "question"]}, {"answers": "DQ"}, {"read": "DQ"}]}
+  ],
+  "stands": {"holes": "row", "placed": 4, "front": true},
+  "assembly": [
+    {"care": ["With the flat side to you, GND is on the left and VDD on the right. The other way around it burns your finger, and then itself.", "Com o lado reto virado pra você, o GND fica na esquerda e o VDD na direita. Invertido, ele queima o seu dedo e depois queima sozinho."]},
+    {"care": ["The one in a steel tube has three threads and no legs: red is VDD, black is GND and yellow is DQ.", "O que vem num tubo de aço tem três fios e nenhuma perna: vermelho é o VDD, preto é o GND e amarelo é o DQ."]}
+  ]
+}

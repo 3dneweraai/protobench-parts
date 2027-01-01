@@ -277,6 +277,10 @@ legs!(
     Dht { VCC = 0, DATA = 1, NC = 2, GND = 3 }
 );
 legs!(
+    /// A DS18B20.
+    Thermometer { GND = 0, DQ = 1, VDD = 2 }
+);
+legs!(
     /// A 74HC595.
     ShiftRegister {
         GND = 7, Q7S = 8, MR = 9, SHCP = 10, STCP = 11, OE = 12, DS = 13, VCC = 15
@@ -328,7 +332,7 @@ mod made {
     use super::{
         Adapter, BipolarStepper, Buzzer, Clock, Coded, Dht, Dial, GearedStepper, Lcd, Motion, Ohm,
         Oled, Panel, PinId, Pixels, Ranger, Screen, Servo, ShiftRegister, Span, StepDriver, Strip,
-        Tone,
+        Thermometer, Tone,
     };
 
     impl GearedStepper {
@@ -432,6 +436,15 @@ mod made {
         #[must_use]
         pub fn new(id: &str, celsius: Dial, percent: Dial) -> Coded {
             Coded::new(id, &[("celsius", celsius), ("humidity", percent)])
+        }
+    }
+
+    impl Thermometer {
+        /// The `which`th of them, from 0, where it is so warm.
+        #[must_use]
+        pub fn new(celsius: Dial, which: u8) -> Coded {
+            let number = Dial::new(f64::from(which));
+            Coded::new("ds18b20", &[("celsius", celsius), ("number", number)])
         }
     }
 

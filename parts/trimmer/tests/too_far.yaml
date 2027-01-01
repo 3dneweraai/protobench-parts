@@ -1,0 +1,12 @@
+name: With a thousand ohms the LED is dim and nothing is hurt
+always: { dangers: none }
+steps:
+  - expect: { D1: { current: about 3 mA ± 20% } }
+    within: 200 ms
+---
+name: Turned to the end it leaves nothing in line, and the LED burns
+steps:
+  - set: R1
+    turn: 0
+  - expect: { D1: burning }
+    within: 2 s

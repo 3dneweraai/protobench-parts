@@ -1,0 +1,26 @@
+name: With nothing on it there is no voltage to speak of
+always: { problems: none }
+steps:
+  - expect: { pin A0: { voltage: below 0.01 V }, BZ1: silent }
+    within: 300 ms
+---
+name: A newton is a light touch, and eight are a hard one
+always: { dangers: none }
+steps:
+  - wait: 200 ms
+  - set: R1
+    newtons: 1
+  - expect: { pin A0: { voltage: about 3.1 V } }
+    within: 200 ms
+  - set: R1
+    newtons: 0
+  - expect: { serial: { prints: light } }
+    within: 300 ms
+  - set: R1
+    newtons: 8
+  - expect: { pin A0: { voltage: about 4.5 V } }
+    within: 200 ms
+  - set: R1
+    newtons: 0
+  - expect: { serial: { prints: hard } }
+    within: 300 ms

@@ -154,6 +154,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "ds18b20"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "ds3231"
 version = "0.1.0"
 dependencies = [
@@ -212,6 +219,13 @@ checksum = "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
 dependencies = [
  "typenum",
  "version_check",
+]
+
+[[package]]
+name = "hall_switch"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
 ]
 
 [[package]]
@@ -358,7 +372,7 @@ dependencies = [
 [[package]]
 name = "protobench-air"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=ebc4369596914a44d006abf113772bbde3f0ed81#ebc4369596914a44d006abf113772bbde3f0ed81"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 dependencies = [
  "protobench-contracts",
 ]
@@ -366,7 +380,7 @@ dependencies = [
 [[package]]
 name = "protobench-conformance"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=ebc4369596914a44d006abf113772bbde3f0ed81#ebc4369596914a44d006abf113772bbde3f0ed81"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 dependencies = [
  "protobench-contracts",
 ]
@@ -374,12 +388,12 @@ dependencies = [
 [[package]]
 name = "protobench-contracts"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=ebc4369596914a44d006abf113772bbde3f0ed81#ebc4369596914a44d006abf113772bbde3f0ed81"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 
 [[package]]
 name = "protobench-core"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=ebc4369596914a44d006abf113772bbde3f0ed81#ebc4369596914a44d006abf113772bbde3f0ed81"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 dependencies = [
  "libm",
  "protobench-contracts",
@@ -388,7 +402,7 @@ dependencies = [
 [[package]]
 name = "protobench-engine-avr"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=ebc4369596914a44d006abf113772bbde3f0ed81#ebc4369596914a44d006abf113772bbde3f0ed81"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 dependencies = [
  "protobench-contracts",
 ]
@@ -396,7 +410,7 @@ dependencies = [
 [[package]]
 name = "protobench-engine-esp"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=ebc4369596914a44d006abf113772bbde3f0ed81#ebc4369596914a44d006abf113772bbde3f0ed81"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 dependencies = [
  "protobench-air",
  "protobench-contracts",
@@ -405,7 +419,7 @@ dependencies = [
 [[package]]
 name = "protobench-instruments"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=ebc4369596914a44d006abf113772bbde3f0ed81#ebc4369596914a44d006abf113772bbde3f0ed81"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 dependencies = [
  "libm",
  "protobench-contracts",
@@ -416,7 +430,7 @@ dependencies = [
 [[package]]
 name = "protobench-library"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=ebc4369596914a44d006abf113772bbde3f0ed81#ebc4369596914a44d006abf113772bbde3f0ed81"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 dependencies = [
  "libm",
  "serde",
@@ -431,7 +445,7 @@ version = "0.1.0"
 [[package]]
 name = "protobench-parts"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=ebc4369596914a44d006abf113772bbde3f0ed81#ebc4369596914a44d006abf113772bbde3f0ed81"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 dependencies = [
  "libm",
  "protobench-contracts",
@@ -442,7 +456,7 @@ dependencies = [
 [[package]]
 name = "protobench-project"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=ebc4369596914a44d006abf113772bbde3f0ed81#ebc4369596914a44d006abf113772bbde3f0ed81"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 dependencies = [
  "libm",
  "protobench-contracts",
@@ -459,13 +473,12 @@ dependencies = [
 [[package]]
 name = "protobench-scenario"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=ebc4369596914a44d006abf113772bbde3f0ed81#ebc4369596914a44d006abf113772bbde3f0ed81"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 dependencies = [
  "protobench-contracts",
  "protobench-core",
  "protobench-instruments",
  "protobench-library",
- "protobench-parts",
  "protobench-project",
  "saphyr-parser",
  "serde_json",
