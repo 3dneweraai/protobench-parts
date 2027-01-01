@@ -1,0 +1,11 @@
+[package]
+name = "checked"
+description = "The byte that Sensirion, Aosong and others send after two, to tell whether they came whole"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

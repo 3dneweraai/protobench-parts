@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "bh1750",
+  "letter": "U",
+  "shopping": {"name": ["Light sensor BH1750 (GY-302)", "Sensor de luz BH1750 (GY-302)"]},
+  "settings": [
+    {"name": "lux", "from": 0, "to": 100000, "rest": 300, "new": 300, "decimals": 1, "hand": {"name": ["Light, in lux", "Luz, em lux"], "step": 10, "reach": [0, 2000]}}
+  ],
+  "legs": [{"name": "VCC"}, {"name": "GND"}, {"name": "SCL"}, {"name": "SDA"}, {"name": "ADDR"}],
+  "must_join": [{"all": ["VCC", "GND", "SCL", "SDA"]}],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VCC", "against": "GND", "volts": 2.5},
+    "shows": "asked",
+    "hears": [{"i2c": {}}]
+  },
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 20000},
+    {"between": ["VCC", "SCL"], "how": "resists", "ohms": 4700},
+    {"between": ["VCC", "SDA"], "how": "resists", "ohms": 4700},
+    {"between": ["ADDR", "GND"], "how": "resists", "ohms": 10000}
+  ],
+  "limits": {"volts": 6},
+  "i2c": {"address": "0x23", "sda": "SDA", "scl": "SCL"},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2.5}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x23: see that the program uses it, starts it with begin() and reads it.", "O endereço dele é 0x23: veja se o programa usa esse, liga o sensor com begin() e faz a leitura."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["The names may be only on the other side of the board: with the sensor up and the pins behind, VCC is on the left.", "Os nomes podem estar só do outro lado da placa: com o sensor pra cima e os pinos atrás, o VCC fica à esquerda."]}
+  ]
+}
