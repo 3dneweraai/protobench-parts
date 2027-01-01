@@ -19,9 +19,9 @@ fn desk(celsius: f64, humidity: f64) -> Desk {
 }
 
 /// The degrees and the percent in seven bytes, by the sums of its datasheet.
-fn air([_, a, b, c, d, e, _]: [u8; 7]) -> [f64; 2] {
-    let damp = u32::from_be_bytes([0, a, b, c]) >> 4;
-    let warm = u32::from_be_bytes([0, c & 0x0f, d, e]);
+fn air(said: [u8; 7]) -> [f64; 2] {
+    let damp = u32::from_be_bytes([0, said[1], said[2], said[3]]) >> 4;
+    let warm = u32::from_be_bytes([0, said[3] & 0x0f, said[4], said[5]]);
     let share = |read| f64::from(read) / 1_048_576.0;
     [share(warm) * 200.0 - 50.0, share(damp) * 100.0]
 }

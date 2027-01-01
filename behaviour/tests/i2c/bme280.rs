@@ -24,7 +24,12 @@ fn desk(held: [f64; 3]) -> Desk {
 
 /// The degrees, the hectopascals and the percent, out of the registers alone,
 /// in whole numbers as its libraries have them.
-#[allow(clippy::cast_precision_loss, clippy::similar_names)]
+#[allow(
+    clippy::cast_precision_loss,
+    clippy::many_single_char_names,
+    clippy::precedence,
+    clippy::similar_names
+)]
 pub(crate) fn air(desk: &mut Desk, is_damp: bool) -> [f64; 3] {
     let own: [u8; 24] = desk.from(0x88);
     let word = |n: usize| i64::from(u16::from_le_bytes([own[2 * n], own[2 * n + 1]]));
