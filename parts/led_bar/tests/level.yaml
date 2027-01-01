@@ -5,7 +5,7 @@ steps:
     within: 100 ms
   - set: R20
     turn: 35%
-  - expect: { D1: lit, pin 2: high, pin 4: high, pin 5: low, pin 11: low, D1: { current: about 26 mA } }
+  - expect: { pin 2: high, pin 4: high, pin 5: low, pin 11: low, D1: { current: about 26 mA } }
     within: 300 ms
   - set: R20
     turn: 100%

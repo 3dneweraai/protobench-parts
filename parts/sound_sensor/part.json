@@ -16,8 +16,8 @@
   "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2.7}},
   "branches": [
     {"between": ["VCC", "GND"], "how": "supply", "ohms": 5000},
-    {"between": ["VCC", "GND"], "how": "light", "junction": {"volts": 1.9, "ohms": 1000}},
-    {"between": ["VCC", "OUT"], "how": "light", "junction": {"volts": 1.9, "ohms": 1000}},
+    {"between": ["VCC", "GND"], "how": "light", "junction": {"saturation": 2.2e-18, "emission": 2, "ohms": 1000}},
+    {"between": ["VCC", "OUT"], "how": "light", "junction": {"saturation": 2.2e-18, "emission": 2, "ohms": 1000}},
     {"between": ["VCC", "OUT"], "how": "resists", "ohms": 10000},
     {"between": ["OUT", "GND"], "how": "pushes"}
   ],

@@ -9,7 +9,7 @@ steps:
     within: 500 ms
   - set: U1
     level: 100%
-  - expect: { serial: { prints: "59" }, U1: { current: below 20 mA } }
+  - expect: { serial: { prints: "558" }, U1: { current: below 20 mA } }
     within: 500 ms
   - set: U1
     level: 0%

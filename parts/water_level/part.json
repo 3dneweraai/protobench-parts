@@ -18,7 +18,7 @@
   ],
   "limits": {"volts": 5.5},
   "deeds": [
-    {"does": "is-heard", "needs": ["joined", {"power": 3}, {"divides": "S"}]}
+    {"does": "is-heard", "needs": ["joined", {"power": 3}, {"pin": "S"}, {"read": "S"}]}
   ],
   "words": {
     "untried": ["No water came to {part}.", "Nenhuma água chegou em {part}."],

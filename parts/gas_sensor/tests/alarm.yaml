@@ -4,7 +4,7 @@ steps:
   - expect: { pin A0: { voltage: about 0.46 V ± 3% }, pin 2: high, D1: dark, U1: { current: about 155 mA ± 5% } }
     within: 300 ms
   - set: U1
-    gas: 300
+    gas: 150
   - expect: { D1: dark, pin 2: high }
     for: 300 ms
   - set: U1

@@ -28,8 +28,8 @@
   },
   "branches": [
     {"between": ["VCC", "GND"], "how": "supply", "ohms": 5000},
-    {"between": ["VCC", "GND"], "how": "light", "junction": {"volts": 1.9, "ohms": 1000}},
-    {"between": ["VCC", "DO"], "how": "light", "junction": {"volts": 1.9, "ohms": 1000}},
+    {"between": ["VCC", "GND"], "how": "light", "junction": {"saturation": 2.2e-18, "emission": 2, "ohms": 1000}},
+    {"between": ["VCC", "DO"], "how": "light", "junction": {"saturation": 2.2e-18, "emission": 2, "ohms": 1000}},
     {"between": ["VCC", "DO"], "how": "resists", "ohms": 10000},
     {"between": ["VCC", "AO"], "how": "resists", "ohms": 10000},
     {"between": ["AO", "GND"], "how": "resists", "ohms": "3700 * pow(max(water, 0.005), -1.34)"},

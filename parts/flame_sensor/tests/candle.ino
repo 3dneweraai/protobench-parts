@@ -13,10 +13,11 @@ void setup() {
 
 void loop() {
   bool isFire = digitalRead(FLAME_PIN) == LOW;
+  int level = analogRead(LEVEL_PIN);
   if (isFire && !wasFire) {
     tone(BUZZER_PIN, 2000);
     Serial.print("fire, level ");
-    Serial.println(analogRead(LEVEL_PIN));
+    Serial.println(level);
   } else if (!isFire && wasFire) {
     noTone(BUZZER_PIN);
     Serial.println("out");

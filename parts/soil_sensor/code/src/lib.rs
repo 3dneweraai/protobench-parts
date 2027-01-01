@@ -16,8 +16,8 @@ impl Part for Soil {
         self.0.looks(bench);
     }
 
-    fn fed(&mut self, bench: &mut Bench, _: Time, is_fed: bool) {
-        self.0.fed(bench, is_fed);
+    fn fed(&mut self, bench: &mut Bench, at: Time, is_fed: bool) {
+        self.0.fed(bench, at, is_fed);
     }
 
     fn wake(&mut self, bench: &mut Bench, _: Time) {

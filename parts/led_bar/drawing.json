@@ -16,7 +16,7 @@
     "side": {
       "size": [14, 1.8],
       "ground": "e4e4de",
-      "marks": [{"text": {"text": "B10  1+          10+", "at": [7, 0.9], "tall": 1.1, "color": "4a4b50"}}]
+      "marks": [{"text": {"text": "1+", "at": [1.5, 0.9], "tall": 1, "color": "4a4b50"}}, {"text": {"text": "B10", "at": [7, 0.9], "tall": 1, "color": "4a4b50"}}, {"text": {"text": "10+", "at": [12.3, 0.9], "tall": 1, "color": "4a4b50"}}]
     }
   },
   "shapes": [

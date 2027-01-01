@@ -1,8 +1,8 @@
-// Says how much gas there is, and turns a fan on, by a relay, over a limit.
+// Turns a fan on, by a relay, when there is more gas than the trimmer says, and
+// off only when the air is well clean.
 const int GAS_PIN = A0;
 const int ALARM_PIN = 2;
 const int FAN_PIN = 7;
-const int TOO_MUCH = 400;
 const int FINE = 300;
 
 bool isOn = false;
@@ -15,7 +15,7 @@ void setup() {
 
 void loop() {
   int gas = analogRead(GAS_PIN);
-  if (!isOn && gas > TOO_MUCH) {
+  if (!isOn && digitalRead(ALARM_PIN) == LOW) {
     isOn = true;
     Serial.println("gas!");
   } else if (isOn && gas < FINE) {

@@ -6,9 +6,8 @@
 //! it hears `AO` and `VCC` leave, in this order too. The second of its settings
 //! is its trimmer.
 
-use protobench_part::{Bench, Leg};
+use protobench_part::{Bench, Leg, Time};
 
-const VCC: Leg = Leg(0);
 const GND: Leg = Leg(1);
 const DO: Leg = Leg(2);
 
@@ -46,9 +45,10 @@ impl Comparator {
     }
 
     /// Power came, or went.
-    pub fn fed(&mut self, bench: &mut Bench, is_fed: bool) {
+    pub fn fed(&mut self, bench: &mut Bench, at: Time, is_fed: bool) {
         (self.is_fed, self.is_low) = (is_fed, false);
-        self.looks(bench);
+        // It looks at once, but with all that changed with its power.
+        bench.wake_at(at);
     }
 
     /// Looks at the sensor again, and says what it would be told of next.
@@ -60,7 +60,7 @@ impl Comparator {
             bench.let_go(DO);
             return;
         }
-        let (at, fed) = (bench.stands_at(0), bench.volts(VCC));
+        let (at, fed) = (bench.stands_at(0), bench.stands_at(1));
         let trimmer = bench.setting(1) * fed;
         let back = if self.is_low { HAIR } else { 0.0 };
         if self.is_low_over {
