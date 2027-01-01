@@ -259,6 +259,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "hx711"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "ina219"
 version = "0.1.0"
 dependencies = [
