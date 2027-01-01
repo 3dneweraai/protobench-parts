@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "gas_sensor",
+  "letter": "U",
+  "shopping": {"name": ["Gas and smoke sensor module MQ-2", "Módulo sensor de gás e fumaça MQ-2"]},
+  "shows": ["light"],
+  "settings": [
+    {"name": "gas", "from": 0, "to": 10000, "rest": 0, "new": 0, "hand": {"name": ["Gas in the air, in parts per million", "Gás no ar, em partes por milhão"], "step": 100, "when": ["when there is gas in the air", "quando há gás no ar"]}},
+    {"name": "trimmer", "from": 0, "to": 1, "rest": 0, "unit": "share", "new": 0.4, "hand": {"name": ["Trimmer on the board", "Trimpot da plaquinha"], "step": 0.01}}
+  ],
+  "legs": [
+    {"name": "VCC"},
+    {"name": "GND"},
+    {"name": "DO", "pushes": true},
+    {"name": "AO"}
+  ],
+  "must_join": [
+    {"all": ["VCC", "GND"]},
+    {"any": ["DO", "AO"]}
+  ],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VCC", "against": "GND", "volts": 2.7},
+    "hears": [
+      {"leaves": {"leg": "AO"}},
+      {"leaves": {"leg": "VCC"}}
+    ]
+  },
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 33},
+    {"between": ["VCC", "GND"], "how": "light", "junction": {"volts": 1.9, "ohms": 1000}},
+    {"between": ["VCC", "DO"], "how": "light", "junction": {"volts": 1.9, "ohms": 1000}},
+    {"between": ["VCC", "DO"], "how": "resists", "ohms": 10000},
+    {"between": ["VCC", "AO"], "how": "resists", "ohms": "1000 * min(9.83, pow(max(gas, 1) / 574, -0.45))"},
+    {"between": ["AO", "GND"], "how": "resists", "ohms": 1000},
+    {"between": ["DO", "GND"], "how": "pushes"}
+  ],
+  "limits": {"volts": 5.5},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 3}]}
+  ],
+  "words": {
+    "untried": ["No gas came near {part}.", "Nenhum gás chegou perto de {part}."],
+    "try_it": ["Let some gas out near it, and look again.", "Solte um pouco de gás perto dele, e olhe de novo."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket"},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]},
+    {"care": ["Its can gets hot: 60 °C and more. Do not touch it, nor shut it in.", "A cápsula dele esquenta: 60 °C ou mais. Não encoste, nem feche ele num lugar sem ar."]}
+  ]
+}

@@ -1,0 +1,28 @@
+//! A soil moisture sensor, with its fork.
+
+use comparator::Comparator;
+use protobench_part::{Bench, Part, Time, part};
+
+/// The board. What the sensor itself is, `part.json` says.
+#[derive(Debug)]
+pub struct Soil(Comparator);
+
+impl Part for Soil {
+    fn new(_: &mut Bench) -> Self {
+        Self(Comparator::low_under())
+    }
+
+    fn set(&mut self, bench: &mut Bench) {
+        self.0.looks(bench);
+    }
+
+    fn fed(&mut self, bench: &mut Bench, _: Time, is_fed: bool) {
+        self.0.fed(bench, is_fed);
+    }
+
+    fn wake(&mut self, bench: &mut Bench, _: Time) {
+        self.0.looks(bench);
+    }
+}
+
+part!(Soil);

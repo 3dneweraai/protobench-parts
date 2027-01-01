@@ -1,0 +1,17 @@
+name: It waters from dry to wet, and the pin that feeds the sensor stands it
+always: { dangers: none }
+steps:
+  - expect: { D1: dark }
+    for: 500 ms
+  - set: U1
+    moisture: 5%
+  - expect: { D1: lit }
+    within: 500 ms
+  - set: U1
+    moisture: 25%
+  - expect: { D1: lit }
+    for: 500 ms
+  - set: U1
+    moisture: 60%
+  - expect: { D1: dark }
+    within: 500 ms

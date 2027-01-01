@@ -106,6 +106,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "comparator"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "cpufeatures"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -201,6 +208,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "flame_sensor"
+version = "0.1.0"
+dependencies = [
+ "comparator",
+ "protobench-part",
+]
+
+[[package]]
 name = "foldhash"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -228,6 +243,14 @@ dependencies = [
  "futures-task",
  "pin-project-lite",
  "slab",
+]
+
+[[package]]
+name = "gas_sensor"
+version = "0.1.0"
+dependencies = [
+ "comparator",
+ "protobench-part",
 ]
 
 [[package]]
@@ -515,6 +538,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "rain_sensor"
+version = "0.1.0"
+dependencies = [
+ "comparator",
+ "protobench-part",
+]
+
+[[package]]
 name = "relay"
 version = "0.1.0"
 dependencies = [
@@ -620,7 +651,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
+name = "soil_sensor"
+version = "0.1.0"
+dependencies = [
+ "comparator",
+ "protobench-part",
+]
+
+[[package]]
 name = "solenoid"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "sound_sensor"
 version = "0.1.0"
 dependencies = [
  "protobench-part",

@@ -1,0 +1,60 @@
+{
+  "name": {
+    "names": {
+      "red": ["Red LED bar", "Barra de LEDs vermelha"],
+      "green": ["Green LED bar", "Barra de LEDs verde"],
+      "yellow": ["Yellow LED bar", "Barra de LEDs amarela"],
+      "blue": ["Blue LED bar", "Barra de LEDs azul"]
+    }
+  },
+  "title": ["LED bar graph", "Barra de LEDs"],
+  "short": ["LED bar", "Barra de LEDs"],
+  "tag": ["LED bar", "barra"],
+  "tag_by_leg": true,
+  "search": "led bar graph bargraph barra de leds vu meter nivel level medidor 10 ten dez segments segmentos b10 display",
+  "shelf": "shows",
+  "drawn": ["10 segments", "10 segmentos"],
+  "hint": ["Ten lights in a row, to show how much", "Dez luzes em fila, pra mostrar quanto"],
+  "what": [
+    "Ten LEDs side by side in one block. Light more of them the more there is: how loud a sound is, how full a tank, how much charge a battery has. It is read at a glance, from afar.",
+    "Dez LEDs lado a lado num bloco só. Acenda mais deles quanto mais houver: a altura de um som, o nível de uma caixa d'água, a carga de uma bateria. Dá pra ler num olhar, de longe."
+  ],
+  "how": [
+    "Each segment is an LED by itself, with its own two legs, one right across from the other: + on the side of the print, − on the other. So each needs its own resistor of 220 Ω, and takes up to 30 mA. Ten of them at 15 mA are 150 mA: under the 200 mA that an Uno gives through all its pins, and with little left for anything else.",
+    "Cada segmento é um LED por si, com suas duas pernas, uma bem de frente pra outra: + do lado da escrita, − do outro. Por isso cada um precisa do seu resistor de 220 Ω, e aguenta até 30 mA. Dez deles a 15 mA são 150 mA: abaixo dos 200 mA que um Uno dá por todos os pinos, e sobrando pouco pra outras coisas."
+  ],
+  "note": "ten separate LEDs over the gap, as a chip of 20 legs: `1+` to `10+` on the side of the print and `1-` to `10-` right across. A resistor of 220 Ω for each one, 30 mA at most. All ten lit from the pins of a board are near what the chip can give: use 330 Ω or more, or shift registers",
+  "facts": [
+    ["10 LEDs", "10 LEDs"],
+    ["4 colors", "4 cores"],
+    ["30 mA at most each", "Até 30 mA em cada"],
+    ["20 legs", "20 pernas"]
+  ],
+  "needs": [
+    ["A resistor of 220 Ω for each segment", "Um resistor de 220 Ω em cada segmento"],
+    ["A pin for each segment", "Um pino pra cada segmento"]
+  ],
+  "practice": ["Fills up with what the knob on A0 says.", "Enche conforme o potenciômetro no A0."],
+  "wiring": {
+    "rows": [
+      {"pin": "2", "through": ["220 Ω"], "legs": ["1+"]},
+      {"pin": "3", "through": ["220 Ω"], "legs": ["2+"]},
+      {"pin": "4", "through": ["220 Ω"], "legs": ["3+"]},
+      {"pin": "5", "through": ["220 Ω"], "legs": ["4+"]},
+      {"pin": "6", "through": ["220 Ω"], "legs": ["5+"]},
+      {"pin": "7", "through": ["220 Ω"], "legs": ["6+"]},
+      {"pin": "8", "through": ["220 Ω"], "legs": ["7+"]},
+      {"pin": "9", "through": ["220 Ω"], "legs": ["8+"]},
+      {"pin": "10", "through": ["220 Ω"], "legs": ["9+"]},
+      {"pin": "11", "through": ["220 Ω"], "legs": ["10+"]},
+      {"pin": "GND", "legs": ["1-", "2-", "3-", "4-", "5-", "6-", "7-", "8-", "9-", "10-"]}
+    ],
+    "note": ["A knob on A0 says how many are lit.", "Um potenciômetro no A0 diz quantos acendem."]
+  },
+  "goes_with": [
+    {"part": "resistor", "tie": "needs", "why": ["One for each segment", "Um pra cada segmento"]},
+    {"part": "shift_register", "tie": "with", "why": ["Lights eight of them with 3 pins", "Acende oito deles com 3 pinos"]},
+    {"part": "potentiometer", "tie": "with", "why": ["Says how many are lit", "Diz quantos acendem"]},
+    {"part": "ws2812", "tie": "instead", "why": ["Lights of any color, with one pin", "Luzes de qualquer cor, com um pino só"]}
+  ]
+}

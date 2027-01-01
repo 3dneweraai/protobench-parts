@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "sound_sensor",
+  "letter": "U",
+  "shopping": {"name": ["Sound sensor module with LM393, 3 pins", "Módulo sensor de som com LM393, 3 pinos"]},
+  "shows": ["light"],
+  "settings": [
+    {"name": "loudness", "from": 30, "to": 120, "rest": 40, "new": 40, "hand": {"name": ["Sound, in decibels", "Som, em decibéis"], "step": 1, "ends": [["A quiet room", "Um quarto quieto"], ["A clap by its side", "Uma palma ao lado"]], "when": ["when I clap", "quando bato palma"]}},
+    {"name": "trimmer", "from": 50, "to": 110, "rest": 50, "new": 80, "hand": {"name": ["Trimmer: the decibels it hears from", "Trimpot: os decibéis a partir dos quais ouve"], "step": 1}}
+  ],
+  "legs": [
+    {"name": "VCC"},
+    {"name": "GND"},
+    {"name": "OUT", "pushes": true}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2.7}},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 5000},
+    {"between": ["VCC", "GND"], "how": "light", "junction": {"volts": 1.9, "ohms": 1000}},
+    {"between": ["VCC", "OUT"], "how": "light", "junction": {"volts": 1.9, "ohms": 1000}},
+    {"between": ["VCC", "OUT"], "how": "resists", "ohms": 10000},
+    {"between": ["OUT", "GND"], "how": "pushes"}
+  ],
+  "limits": {"volts": 5.5},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 3}, {"pin": "OUT"}, {"read": "OUT"}, {"answers": "OUT"}]}
+  ],
+  "words": {
+    "untried": ["{part} heard nothing.", "{part} não ouviu nada."],
+    "try_it": ["Clap near it, and look again.", "Bata palma perto, e olhe de novo."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket"},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]},
+    {"note": ["In silence, turn its trimmer until the second light just goes off.", "No silêncio, gire o trimpot até a segunda luz apagar por pouco."]}
+  ]
+}

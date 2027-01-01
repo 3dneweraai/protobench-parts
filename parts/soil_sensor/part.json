@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "soil_sensor",
+  "letter": "U",
+  "shopping": {
+    "name": [
+      "Soil moisture sensor, resistive, with its fork (LM393, YL-69)",
+      "Sensor de umidade do solo, resistivo, com a forquilha (LM393, YL-69)"
+    ]
+  },
+  "shows": ["light"],
+  "settings": [
+    {"name": "moisture", "from": 0, "to": 1, "rest": 0, "unit": "share", "new": 0.1, "hand": {"name": ["Water in the soil", "Água na terra"], "step": 0.01, "when": ["when I water the plant", "quando rego a planta"]}},
+    {"name": "trimmer", "from": 0, "to": 1, "rest": 0, "unit": "share", "new": 0.6, "hand": {"name": ["Trimmer on the board", "Trimpot da plaquinha"], "step": 0.01}}
+  ],
+  "legs": [
+    {"name": "VCC"},
+    {"name": "GND"},
+    {"name": "DO", "pushes": true},
+    {"name": "AO"}
+  ],
+  "must_join": [
+    {"all": ["VCC", "GND"]},
+    {"any": ["DO", "AO"]}
+  ],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VCC", "against": "GND", "volts": 2.7},
+    "hears": [
+      {"leaves": {"leg": "AO"}},
+      {"leaves": {"leg": "VCC"}}
+    ]
+  },
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 5000},
+    {"between": ["VCC", "GND"], "how": "light", "junction": {"volts": 1.9, "ohms": 1000}},
+    {"between": ["VCC", "DO"], "how": "light", "junction": {"volts": 1.9, "ohms": 1000}},
+    {"between": ["VCC", "DO"], "how": "resists", "ohms": 10000},
+    {"between": ["VCC", "AO"], "how": "resists", "ohms": 10000},
+    {"between": ["AO", "GND"], "how": "resists", "ohms": "3700 * pow(max(moisture, 0.005), -1.34)"},
+    {"between": ["DO", "GND"], "how": "pushes"}
+  ],
+  "limits": {"volts": 5.5},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 3}]}
+  ],
+  "words": {
+    "untried": ["Nobody watered {part}.", "Ninguém molhou {part}."],
+    "try_it": ["Water the soil around it, and look again.", "Molhe a terra em volta, e olhe de novo."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket"},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]},
+    {"care": ["Only the fork goes in the soil, up to the top of its teeth. The board stays dry.", "Só a forquilha vai na terra, até o começo dos dentes. A placa fica no seco."]}
+  ]
+}
