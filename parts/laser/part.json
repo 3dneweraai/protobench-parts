@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "laser",
+  "letter": "D",
+  "shopping": {"name": ["Laser module KY-008, red, 650 nm", "Módulo laser KY-008, vermelho, 650 nm"]},
+  "shows": ["light"],
+  "legs": [
+    {"name": "S", "wants": "+"},
+    {"name": "5V", "told": ["the one in the middle, which has no name on it", "a do meio, que não tem nome impresso"]},
+    {"name": "-"}
+  ],
+  "must_join": [
+    {"all": ["S", "-"]}
+  ],
+  "branches": [
+    {"between": ["S", "-"], "how": "light", "junction": {"volts": 2.1, "ohms": 82}, "strong": true},
+    {"between": ["5V", "S"], "how": "resists", "ohms": 10000}
+  ],
+  "reversed": "dark",
+  "limits": {"amperes": 0.045},
+  "words": {"turn_it": ["Take its S to a pin, and its - to GND.", "Leve o S dele num pino, e o - no GND."]},
+  "deeds": [
+    {"does": "lights", "needs": ["joined", {"current": {"least": 0.005, "onwards": true}}]},
+    {"does": "blinks", "needs": ["joined", {"current": {"least": 0.005, "onwards": true}}, "does"]}
+  ],
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket"},
+  "assembly": [
+    {"care": ["Never look into it, nor point it at anyone or at a mirror: it hurts the eye before the eye closes.", "Nunca olhe direto pra ele, nem aponte pra alguém ou pra um espelho: ele machuca o olho antes do olho fechar."]},
+    {"note": ["The pin in the middle is left with no wire.", "O pino do meio fica sem fio."]}
+  ]
+}

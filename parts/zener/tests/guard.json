@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "name": "A pin that is safe from 12 V",
+  "license": "MIT",
+  "firmware": "guard.hex",
+  "parts": [
+    {"id": "PS1", "kind": "supply", "volts": 12, "legs": ["a3", "a4"]},
+    {"id": "R1", "kind": "resistor", "ohms": 1000, "legs": ["c3", "c7"]},
+    {"id": "D1", "kind": "zener", "legs": ["e10", "e7"]},
+    {"id": "R2", "kind": "resistor", "ohms": 10000, "legs": ["d7", "d12"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "b4", "color": "#2b2d31"},
+    {"from": "D2", "to": "a7", "color": "#e0a526"},
+    {"from": "GND", "to": "a10", "color": "#2b2d31"},
+    {"from": "GND", "to": "a12", "color": "#2b2d31"}
+  ]
+}

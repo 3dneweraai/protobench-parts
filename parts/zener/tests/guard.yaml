@@ -1,0 +1,9 @@
+name: 12 V come in, and the pin sees 5
+always: { dangers: none }
+steps:
+  - expect: { pin 2: { voltage: about 5.05 V ± 2% }, D1: { current: about 6.5 mA ± 10% }, serial: { prints: machine on } }
+    within: 500 ms
+  - set: PS1
+    volts: 3
+  - expect: { pin 2: { voltage: about 2.73 V ± 2% }, D1: { current: below 0.05 mA } }
+    within: 2 s

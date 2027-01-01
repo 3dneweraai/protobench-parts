@@ -1,0 +1,11 @@
+name: It sends its command once a second, and the pin stands it
+always: { dangers: none }
+steps:
+  - expect: { D1: lit }
+    within: 100 ms
+  - expect: { serial: { prints: sent } }
+    within: 1 s
+  - expect: { D1: dark }
+    for: 500 ms
+  - expect: { D1: lit }
+    within: 1 s
