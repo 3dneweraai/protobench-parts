@@ -1,0 +1,9 @@
+name: The one the right way round feeds the circuit, and the other lets nothing by
+always: { dangers: none }
+steps:
+  - expect:
+      pin A0: { voltage: about 4.25 V ± 2% }
+      pin A1: { voltage: below 0.01 V }
+      D1: { current: about 19 mA ± 5% }
+      D2: { current: below 0.1 mA }
+    within: 1 s
