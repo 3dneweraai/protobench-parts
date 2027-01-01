@@ -21,6 +21,7 @@ isso está sendo feito.
 | `guide.json` | Tudo o que se conta dela, em inglês e em português |
 | `practice.ino` | O sketch que a mostra funcionando |
 | `code/` | O que ela faz no tempo, em Rust, para a que tem memória ou relógio. A maioria não tem. |
+| `tests/` | Circuitos com a peça, cada um com um sketch de verdade e os [cenários](https://github.com/3dneweraai/protobench/blob/main/docs/scenarios.md) que dizem o que tem que acontecer |
 
 [Peças como pacotes](https://github.com/3dneweraai/protobench/blob/main/docs/part-packages.pt-BR.md)
 diz por que é assim, e
@@ -44,6 +45,11 @@ Os testes rodam nos próprios módulos, pela bancada do Protobench:
 ```bash
 cargo test
 ```
+
+Cada circuito no `tests` de uma peça são quatro arquivos de mesmo nome: o
+projeto, `.json`, o sketch, `.ino`, o programa feito dele, `.hex`, e os cenários,
+`.yaml`. O `./sketches.sh` compila os sketches que mudaram, e precisa do
+`arduino-cli`.
 
 O código de uma peça não consegue abrir um arquivo, alcançar a rede nem rodar sem
 fim: não existe chamada para isso. Veja

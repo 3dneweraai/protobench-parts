@@ -21,6 +21,7 @@ that is being made.
 | `guide.json` | All that is told of it, in English and Portuguese |
 | `practice.ino` | The sketch that shows it at work |
 | `code/` | What it does in time, in Rust, for one that has a memory or a clock. Most have none. |
+| `tests/` | Circuits with the part, each with a real sketch and the [scenarios](https://github.com/3dneweraai/protobench/blob/main/docs/scenarios.md) that say what has to happen |
 
 [Parts as packages](https://github.com/3dneweraai/protobench/blob/main/docs/part-packages.md)
 says why it is so, and
@@ -44,6 +45,11 @@ The tests are run on the modules themselves, by the bench of Protobench:
 ```bash
 cargo test
 ```
+
+Each circuit in the `tests` of a part is four files of the same name: the
+project, `.json`, its sketch, `.ino`, the program made of it, `.hex`, and the
+scenarios, `.yaml`. `./sketches.sh` compiles the sketches that changed, and
+takes `arduino-cli`.
 
 The code of a part cannot open a file, reach the network or run on without end:
 there is no call for that. See [trust](https://github.com/3dneweraai/protobench/blob/main/docs/part-packages.md#trust).
