@@ -2,6 +2,6 @@
   "value": "RGB LED",
   "reads": ["R", "G", "B", "-"],
   "kicad": [
-    {"library": "Device", "name": "LED_RKGB", "footprint": "LED_THT:LED_D5.0mm-4_RGB", "backwards": true}
+    {"library": "Device", "name": "LED_RKGB", "footprint": "LED_THT:LED_D5.0mm-4_RGB_Wide_Pins", "backwards": true}
   ]
 }

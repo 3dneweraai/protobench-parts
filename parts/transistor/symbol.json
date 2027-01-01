@@ -18,6 +18,6 @@
     ]
   },
   "kicad": [
-    {"library": "Transistor_BJT", "name": "PN2222A", "footprint": "Package_TO_SOT_THT:TO-92_Inline", "pins": [["3"], ["2"], ["1"]]}
+    {"library": "Transistor_BJT", "name": "PN2222A", "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide", "pins": [["3"], ["2"], ["1"]]}
   ]
 }
