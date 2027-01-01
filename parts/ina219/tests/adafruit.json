@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": "The library of Adafruit reads how much a load takes",
+  "license": "MIT",
+  "firmware": "adafruit.hex",
+  "parts": [
+    {"id": "U1", "kind": "ina219", "legs": ["c8", "c9", "c10", "c11", "c12", "c13"]},
+    {"id": "PS1", "kind": "supply", "volts": 12, "legs": ["c30", "c31"]},
+    {"id": "R1", "kind": "resistor", "ohms": 1000, "legs": ["c20", "c24"]}
+  ],
+  "wires": [
+    {"from": "A4", "to": "a10", "color": "#3f7fd9"},
+    {"from": "A5", "to": "a11", "color": "#3aa861"},
+    {"from": "a12", "to": "B-12", "color": "#2b2d31"},
+    {"from": "a13", "to": "B+13", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "5V", "to": "B+2", "color": "#d83a34"},
+    {"from": "a30", "to": "a8", "color": "#d83a34"},
+    {"from": "a31", "to": "B-31", "color": "#2b2d31"},
+    {"from": "a9", "to": "a20", "color": "#e0a526"},
+    {"from": "a24", "to": "B-24", "color": "#2b2d31"}
+  ]
+}

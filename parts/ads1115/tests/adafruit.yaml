@@ -1,0 +1,11 @@
+name: It says the volts of a knob, alone and less another input
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - expect: { serial: { prints: "<2.48 to 2.52> V, <2.48 to 2.52> V apart" } }
+    within: 1 s
+  - set: R1
+    turn: 20%
+  - expect: { serial: { prints: "<0.98 to 1.02> V, <0.98 to 1.02> V apart" } }
+    within: 1 s

@@ -1,0 +1,9 @@
+name: It keeps one voltage and gives another
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - expect: { serial: { prints: "kept in <23 to 27>" } }
+    within: 1 s
+  - expect: { serial: { prints: "<1637 to 1639> now, 819 kept" }, pin A0: { voltage: 2 V } }
+    within: 1 s
