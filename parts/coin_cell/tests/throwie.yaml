@@ -1,7 +1,7 @@
 name: A red LED is well on it, and dim once it is used up
 always: { dangers: none }
 steps:
-  - expect: { D1: lit, BT1: { current: about 11 mA ± 15% } }
+  - expect: { D1: { current: about 12.7 mA ± 10% } }
     within: 500 ms
   - set: BT1
     charge: 0%

@@ -15,6 +15,7 @@
   "branches": [
     {"between": ["VCC", "GND"], "how": "supply", "ohms": 500, "strong": true}
   ],
+  "limits": {"volts": 6.5},
   "deeds": [
     {"does": "turns", "needs": ["joined", {"power": 4}, {"told": ["SIG", "place"]}, "does"]}
   ],

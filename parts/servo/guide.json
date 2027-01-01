@@ -19,7 +19,7 @@
   "note": "SG90: a pulse every 20 ms on SIG sets its angle, from 0.5 ms for 0° to 2.5 ms for 180°, 1.5 ms for the middle. In a sketch: Servo, with attach(9, 500, 2500), or it goes from 4° to 171° only",
   "facts": [
     "0–180°",
-    "5 V",
+    ["5 to 6 V", "5 a 6 V"],
     ["60° in 0.12 s", "60° em 0,12 s"],
     ["180 mA moving", "180 mA em movimento"],
     ["1 digital pin", "1 pino digital"]
