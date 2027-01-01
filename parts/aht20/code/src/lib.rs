@@ -48,10 +48,12 @@ impl Aht20 {
     fn sentence(&self) -> [u8; 7] {
         let [damp, warm] = self.measured;
         let both = (u64::from(damp) << 20) | u64::from(warm);
-        let [_, _, _, a, b, c, d, e] = both.to_be_bytes();
         let how = if self.busy.is_some() { BUSY } else { 0 } | READY;
-        let check = crc(0xff, &[how, a, b, c, d, e]);
-        [how, a, b, c, d, e, check]
+        let mut said = [0; 7];
+        said[0] = how;
+        said[1..6].copy_from_slice(&both.to_be_bytes()[3..]);
+        said[6] = crc(0xff, &said[..6]);
+        said
     }
 }
 
