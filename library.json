@@ -57,7 +57,6 @@
     "buzzer",
     "passive_buzzer",
     "servo",
-    "pca9685",
     "stepper",
     "nema17",
     "a4988",

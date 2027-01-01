@@ -1,7 +1,0 @@
-name: Its registers are enough, at 400 kHz too
-always: { problems: none }
-steps:
-  - expect: { M1: { angle: 45° ± 4 }, D1: lit }
-    within: 1400 ms
-  - expect: { M1: { angle: 135° ± 4 } }
-    within: 1500 ms
