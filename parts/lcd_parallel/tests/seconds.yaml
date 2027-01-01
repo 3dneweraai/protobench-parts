@@ -5,12 +5,12 @@ steps:
   - wait: 200 ms
   - expect: { LCD1: { shows: ["", ""] } }
   - expect: { LCD1: lit }
-  - turn: P1
-    to: 10%
+  - set: P1
+    turn: 10%
   - expect: { LCD1: { shows: "2 s" } }
     within: 3 s
   - expect: { LCD1: { shows: "Protobench" } }
-  - turn: P1
-    to: 60%
+  - set: P1
+    turn: 60%
   - expect: { LCD1: { shows: ["", ""] } }
     within: 100 ms
