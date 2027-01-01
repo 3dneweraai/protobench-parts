@@ -105,6 +105,8 @@ pub struct Coded {
     drives: Vec<Drive>,
     /// What its first branch was last said to be, in ohms.
     resists: Option<f64>,
+    /// The key that is down as it begins, each time it does.
+    begins: Option<usize>,
 }
 
 impl Coded {
@@ -124,6 +126,7 @@ impl Coded {
         Self {
             drives: vec![Drive::HighZ; engine.descriptor().pins.len()],
             resists: None,
+            begins: None,
             engine,
             works,
             dials: dials.to_vec(),
@@ -176,6 +179,27 @@ impl Coded {
         self.works.moves().angle
     }
 
+    /// Holds down the key with this printed on it, or lets go of it.
+    ///
+    /// # Panics
+    ///
+    /// When it has none, or stops the run.
+    pub fn press(&mut self, id: &str, key: &str, is_down: bool) {
+        let key = package(id).keys.named(key);
+        let key = key.unwrap_or_else(|| panic!("`{id}` has no such key"));
+        let now = self.engine.now();
+        self.works.press(now, key, is_down).unwrap();
+    }
+
+    /// The same part with this key down from the start, and again from the start
+    /// when it is reset.
+    #[must_use]
+    pub fn holding(mut self, id: &str, key: &str) -> Self {
+        self.press(id, key, true);
+        self.begins = package(id).keys.named(key);
+        self
+    }
+
     /// Tells it of a dial that moved.
     #[allow(clippy::float_cmp)]
     fn hand(&mut self) -> Result<(), EngineError> {
@@ -223,6 +247,10 @@ impl Engine for Coded {
     fn reset(&mut self) {
         self.drives.fill(Drive::HighZ);
         self.engine.reset();
+        if let Some(key) = self.begins {
+            // What it says of it is heard by the next that is asked of it.
+            let _ = self.works.press(Time::ZERO, key, true);
+        }
     }
 
     fn snapshot(&self, to: &mut Vec<u8>) -> Result<(), EngineError> {

@@ -181,6 +181,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "infrared"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "itoa"
 version = "1.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -266,7 +273,7 @@ dependencies = [
 [[package]]
 name = "protobench-conformance"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
+source = "git+https://github.com/3dneweraai/protobench?rev=5fecfcfe7911f4574e48e5ac520823effbaef957#5fecfcfe7911f4574e48e5ac520823effbaef957"
 dependencies = [
  "protobench-contracts",
 ]
@@ -274,12 +281,12 @@ dependencies = [
 [[package]]
 name = "protobench-contracts"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
+source = "git+https://github.com/3dneweraai/protobench?rev=5fecfcfe7911f4574e48e5ac520823effbaef957#5fecfcfe7911f4574e48e5ac520823effbaef957"
 
 [[package]]
 name = "protobench-core"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
+source = "git+https://github.com/3dneweraai/protobench?rev=5fecfcfe7911f4574e48e5ac520823effbaef957#5fecfcfe7911f4574e48e5ac520823effbaef957"
 dependencies = [
  "libm",
  "protobench-contracts",
@@ -288,7 +295,7 @@ dependencies = [
 [[package]]
 name = "protobench-library"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
+source = "git+https://github.com/3dneweraai/protobench?rev=5fecfcfe7911f4574e48e5ac520823effbaef957#5fecfcfe7911f4574e48e5ac520823effbaef957"
 dependencies = [
  "libm",
  "serde",
@@ -303,7 +310,7 @@ version = "0.1.0"
 [[package]]
 name = "protobench-parts"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
+source = "git+https://github.com/3dneweraai/protobench?rev=5fecfcfe7911f4574e48e5ac520823effbaef957#5fecfcfe7911f4574e48e5ac520823effbaef957"
 dependencies = [
  "libm",
  "protobench-contracts",

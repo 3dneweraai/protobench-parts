@@ -398,3 +398,19 @@ fn mpu6050() {
     let make = || Box::new(Coded::new("mpu6050", &[("roll", Dial::new(30.0))])) as Box<_>;
     check(make, &scenario).unwrap();
 }
+
+#[test]
+fn infrared() {
+    let [gnd, vcc] = [1, 2].map(PinId);
+    let scenario = Scenario {
+        length: Span::from_ms(400),
+        inputs: vec![
+            volts(gnd, at_ms(0), 0.0),
+            volts(vcc, at_ms(1), 5.0),
+            volts(vcc, at_ms(150), 0.0),
+            volts(vcc, at_ms(160), 5.0),
+        ],
+    };
+    let make = || Box::new(Coded::new("infrared", &[]).holding("infrared", "5")) as Box<_>;
+    check(make, &scenario).unwrap();
+}

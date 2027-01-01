@@ -17,6 +17,7 @@
     "switch",
     "encoder",
     "keypad",
+    "infrared",
     "light_sensor",
     "temperature_sensor",
     "distance_sensor",
