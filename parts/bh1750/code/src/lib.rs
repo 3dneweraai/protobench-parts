@@ -93,8 +93,8 @@ impl Part for Bh1750 {
             // It forgets only while it is on.
             0x07 if self.is_on => self.measured = 0,
             // Three bits of the window, and then the other five.
-            0x40..=0x47 => self.window = self.window & 0x1f | byte << 5,
-            0x60..=0x7f => self.window = self.window & 0xe0 | byte & 0x1f,
+            0x40..=0x47 => self.window = (self.window & 0x1f) | (byte << 5),
+            0x60..=0x7f => self.window = (self.window & 0xe0) | (byte & 0x1f),
             0x10 | 0x11 | 0x13 | 0x20 | 0x21 | 0x23 => {
                 let how = match byte & 3 {
                     0 => How::Fine,

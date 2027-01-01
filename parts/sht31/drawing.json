@@ -7,15 +7,15 @@
   },
   "body": {"at": [0, 0, -4.25], "half": [5.2, 10.8], "tall": [0, 5.2]},
   "paints": {
-    "board": {"color": "5c2468", "rough": 0.4},
+    "board": {"color": "45184f", "rough": 0.4},
     "black": {"color": "1d1e20", "rough": 0.55},
     "steel": {"color": "c9cbcd", "rough": 0.35, "metal": true},
     "gold": {"color": "d2a94a", "rough": 0.4, "metal": true},
     "hole": {"color": "17171a", "rough": 0.9}
   },
   "labels": {
-    "names": {"size": [10.16, 1.3], "ground": "5c2468", "marks": [{"text": {"text": "SDA", "at": [1.27, 0.65], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "SCL", "at": [3.81, 0.65], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "GND", "at": [6.35, 0.65], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "VIN", "at": [8.89, 0.65], "tall": 0.95, "color": "f1efe9"}}]},
-    "model": {"size": [7, 1.5], "ground": "5c2468", "marks": [{"text": {"text": "SHT3X", "at": [3.5, 0.75], "tall": 1.25, "color": "f1efe9"}}]}
+    "names": {"size": [10.16, 1.3], "ground": "45184f", "marks": [{"text": {"text": "SDA", "at": [1.27, 0.65], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "SCL", "at": [3.81, 0.65], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "GND", "at": [6.35, 0.65], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "VIN", "at": [8.89, 0.65], "tall": 0.95, "color": "f1efe9"}}]},
+    "model": {"size": [7, 1.5], "ground": "45184f", "marks": [{"text": {"text": "SHT3X", "at": [3.5, 0.75], "tall": 1.25, "color": "f1efe9"}}]}
   },
   "shapes": [
     {"block": {"at": [0, 1.8, 0], "half": [5.2, 0.8, 6.55], "paint": "board", "bevel": 0.1}},

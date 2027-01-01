@@ -8,7 +8,7 @@ pub fn crc(start: u8, bytes: &[u8]) -> u8 {
     bytes.iter().fold(start, |sum, byte| {
         (0..8).fold(sum ^ byte, |sum, _| {
             let is_out = sum & 0x80 != 0;
-            sum << 1 ^ if is_out { 0x31 } else { 0 }
+            (sum << 1) ^ if is_out { 0x31 } else { 0 }
         })
     })
 }

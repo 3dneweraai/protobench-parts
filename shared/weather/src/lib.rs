@@ -208,9 +208,9 @@ impl Weather {
 
     /// One byte of the numbers the sums go by.
     fn own(&self, register: u8) -> u8 {
-        let [h1, h2, h3, h4, h5, h6] = DAMP.map(|number| number.to_le_bytes());
+        let [h1, h2, h3, h4, h5, h6] = DAMP.map(i32::to_le_bytes);
         match register {
-            CALIBRATION..0xa0 => {
+            CALIBRATION..=0x9f => {
                 let n = usize::from(register - CALIBRATION);
                 OWN[n / 2].to_le_bytes()[n % 2]
             }
@@ -221,9 +221,9 @@ impl Weather {
                     h2[0],
                     h2[1],
                     h3[0],
-                    h4[0] >> 4 | h4[1] << 4,
-                    h4[0] & 0x0f | h5[0] << 4,
-                    h5[0] >> 4 | h5[1] << 4,
+                    (h4[0] >> 4) | (h4[1] << 4),
+                    (h4[0] & 0x0f) | (h5[0] << 4),
+                    (h5[0] >> 4) | (h5[1] << 4),
                     h6[0],
                 ][usize::from(register - DAMP_REST)]
             }
@@ -234,7 +234,7 @@ impl Weather {
     fn status(&self, at: Time) -> u8 {
         let measures = self.measures.is_some_and(|(from, _)| at >= from);
         let copies = at < self.copies;
-        u8::from(measures) * MEASURES | u8::from(copies) * COPIES
+        (u8::from(measures) * MEASURES) | (u8::from(copies) * COPIES)
     }
 
     fn read(&self, at: Time, register: u8) -> u8 {

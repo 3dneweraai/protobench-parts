@@ -47,7 +47,7 @@ impl Aht20 {
     /// What it says: how it is, the two numbers of 20 bits, and a check.
     fn sentence(&self) -> [u8; 7] {
         let [damp, warm] = self.measured;
-        let both = u64::from(damp) << 20 | u64::from(warm);
+        let both = (u64::from(damp) << 20) | u64::from(warm);
         let [_, _, _, a, b, c, d, e] = both.to_be_bytes();
         let how = if self.busy.is_some() { BUSY } else { 0 } | READY;
         let check = crc(0xff, &[how, a, b, c, d, e]);

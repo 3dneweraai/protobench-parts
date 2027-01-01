@@ -7,7 +7,7 @@
   },
   "body": {"at": [0, 0, -4.25], "half": [5.4, 10.85], "tall": [0, 5.2]},
   "paints": {
-    "board": {"color": "5c2468", "rough": 0.4},
+    "board": {"color": "45184f", "rough": 0.4},
     "black": {"color": "1d1e20", "rough": 0.55},
     "steel": {"color": "c9cbcd", "rough": 0.35, "metal": true},
     "gold": {"color": "d2a94a", "rough": 0.4, "metal": true},
@@ -15,8 +15,8 @@
     "white": {"color": "ece9e2", "rough": 0.5}
   },
   "labels": {
-    "names": {"size": [10.16, 1.3], "ground": "5c2468", "marks": [{"text": {"text": "SDA", "at": [1.27, 0.65], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "SCL", "at": [3.81, 0.65], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "GND", "at": [6.35, 0.65], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "VIN", "at": [8.89, 0.65], "tall": 0.95, "color": "f1efe9"}}]},
-    "model": {"size": [9.4, 1.4], "ground": "5c2468", "marks": [{"text": {"text": "BME/BMP280", "at": [4.7, 0.7], "tall": 1.15, "color": "f1efe9"}}]}
+    "names": {"size": [10.16, 1.3], "ground": "45184f", "marks": [{"text": {"text": "SDA", "at": [1.27, 0.65], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "SCL", "at": [3.81, 0.65], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "GND", "at": [6.35, 0.65], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "VIN", "at": [8.89, 0.65], "tall": 0.95, "color": "f1efe9"}}]},
+    "model": {"size": [9.4, 1.4], "ground": "45184f", "marks": [{"text": {"text": "BME/BMP280", "at": [4.7, 0.7], "tall": 1.15, "color": "f1efe9"}}]}
   },
   "shapes": [
     {"block": {"at": [0, 1.8, 0], "half": [5.4, 0.8, 6.6], "paint": "board", "bevel": 0.1}},
@@ -26,10 +26,10 @@
     {"label": {"at": [-5.08, 2.63, -4.1], "size": [10.16, 1.3], "print": "names", "rough": 0.4}},
     {"label": {"at": [-4.7, 2.63, -1.9], "size": [9.4, 1.4], "print": "model", "rough": 0.4}},
     {"each": {"at": [[2.7, 2.6, 3.5]], "shapes": [{"post": {"at": [0, 0, 0], "radius": 2.2, "height": 0.04, "paint": "gold"}}, {"post": {"at": [0, 0, 0], "radius": 1.55, "height": 0.06, "paint": "hole"}}]}},
-    {"each": {"at": [[-1.4, 2.6, 0.35], [-0.1, 2.6, 0.35]], "shapes": [{"block": {"at": [0, 0.02, 0], "half": [0.35, 0.02, 0.35], "paint": "white"}}]}},
+    {"each": {"at": [[-1, 2.6, 0.4], [0.3, 2.6, 0.4]], "shapes": [{"block": {"at": [0, 0.02, 0], "half": [0.35, 0.02, 0.35], "paint": "white"}}]}},
     {"block": {"at": [-2.6, 3.07, 3.2], "half": [1.25, 0.47, 1.25], "paint": "steel", "bevel": 0.12}},
     {"post": {"at": [-3.2, 3.53, 2.6], "radius": 0.2, "height": 0.03, "paint": "hole"}},
-    {"each": {"at": [[-4.2, 2.6, 0.4], [-3.2, 2.6, 0.4], [-2.2, 2.6, 0.4]], "shapes": [{"block": {"at": [0, 0.02, 0], "half": [0.3, 0.02, 0.5], "paint": "gold"}}]}}
+    {"each": {"at": [[-4.6, 2.6, 0.5], [-3.7, 2.6, 0.5], [-2.8, 2.6, 0.5]], "shapes": [{"block": {"at": [0, 0.02, 0], "half": [0.3, 0.02, 0.5], "paint": "gold"}}]}}
   ],
   "above": {"case": {"fill": "4b1d57", "ink": "ffffff", "name": "BME280"}}
 }
