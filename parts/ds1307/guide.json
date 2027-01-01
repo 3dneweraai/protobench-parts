@@ -15,14 +15,14 @@
     "Informa a data e a hora, e continua contando com a placa desligada, com uma bateria própria. É o que vem em muitos kits. Não tem alarme."
   ],
   "how": [
-    "It is connected by I²C, a bus of two wires: SDA on A4 and SCL on A5. Its address is 0x68, and the RTClib library sets it and reads it. It needs 5 V: with 3.3 V it does not answer. Without its battery it forgets the time when the board is turned off, and stands still until the program sets it. A real one may be off by minutes in a month.",
-    "É ligado por I²C, um barramento de dois fios: SDA no A4 e SCL no A5. O endereço é 0x68, e a biblioteca RTClib acerta e lê a hora. Precisa de 5 V: com 3,3 V não responde. Sem a bateria, esquece a hora quando a placa é desligada, e fica parado até o programa acertar. Um de verdade pode errar minutos em um mês."
+    "It is connected by I²C, a bus of two wires: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x68, and the RTClib library sets it and reads it. It needs 5 V: with 3.3 V it does not answer. Without its battery it forgets the time when the board is turned off, and stands still until the program sets it. A real one may be off by minutes in a month.",
+    "É ligado por I²C, um barramento de dois fios: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x68, e a biblioteca RTClib acerta e lê a hora. Precisa de 5 V: com 3,3 V não responde. Sem a bateria, esquece a hora quando a placa é desligada, e fica parado até o programa acertar. Um de verdade pode errar minutos em um mês."
   ],
   "here": [
     "Here, type the date and the time above, and take its battery out. It never gains or loses a second.",
     "Aqui, digite a data e a hora ali em cima, e tire a bateria. Ele nunca adianta nem atrasa."
   ],
-  "note": "a DS1307 on I2C at 0x68: SDA to A4, SCL to A5; the module pulls SDA and SCL up itself, with 3.3 kΩ, and not SQW, which wants INPUT_PULLUP. It works from 4.5 to 5.5 V. Registers 0x00 to 0x06 are seconds, minutes, hours, day of the week, day, month and year, two decimal digits in each; bit 7 of 0x00 stops it; 0x07 is the control, for a square wave on SQW; 0x08 to 0x3F are memory that the battery keeps. It has no alarm and does not tell how warm it is. With `battery` false it wakes at 2000-01-01 and stands still, which isrunning() of RTClib tells. `time` is what it is set to as the run starts, or when it is set, as 2027-01-01T08:30:00, and never comes from the computer. Not simulated: the memory some modules have at 0x50, and how much a real one gains or loses. In a sketch, from RTClib.h: RTC_DS1307 rtc, rtc.begin(), rtc.now()",
+  "note": "a DS1307 on I2C at 0x68: SDA to A4, SCL to A5 (on a Mega, D20 and D21); the module pulls SDA and SCL up itself, with 3.3 kΩ, and not SQW, which wants INPUT_PULLUP. It works from 4.5 to 5.5 V. Registers 0x00 to 0x06 are seconds, minutes, hours, day of the week, day, month and year, two decimal digits in each; bit 7 of 0x00 stops it; 0x07 is the control, for a square wave on SQW; 0x08 to 0x3F are memory that the battery keeps. It has no alarm and does not tell how warm it is. With `battery` false it wakes at 2000-01-01 and stands still, which isrunning() of RTClib tells. `time` is what it is set to as the run starts, or when it is set, as 2027-01-01T08:30:00, and never comes from the computer. Not simulated: the memory some modules have at 0x50, and how much a real one gains or loses. In a sketch, from RTClib.h: RTC_DS1307 rtc, rtc.begin(), rtc.now()",
   "facts": [
     ["Date and time", "Data e hora"],
     "I²C 0x68",
@@ -32,7 +32,7 @@
   ],
   "needs": [
     ["5 V on VCC, and GND", "5 V no VCC, e GND"],
-    ["SDA on A4 and SCL on A5, the pins of I²C", "SDA no A4 e SCL no A5, os pinos do I²C"]
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
   ],
   "reading": {
     "says": "{time}"

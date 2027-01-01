@@ -13,14 +13,14 @@
     "Informa a data e a hora, e continua contando com a placa desligada, com uma bateria própria. Use num despertador, numa rotina com horário ou num registro de leituras."
   ],
   "how": [
-    "It is connected by I²C, a bus of two wires: SDA on A4 and SCL on A5. Its address is 0x68, and the RTClib library sets it and reads it. SQW goes low when one of its two alarms goes off. It also knows how warm it is, in quarters of a degree. Without its battery it forgets the time when the board is turned off.",
-    "É ligado por I²C, um barramento de dois fios: SDA no A4 e SCL no A5. O endereço é 0x68, e a biblioteca RTClib acerta e lê a hora. O SQW vai pra nível baixo quando um dos dois alarmes toca. Ele também mede a temperatura, de quarto em quarto de grau. Sem a bateria, esquece a hora quando a placa é desligada."
+    "It is connected by I²C, a bus of two wires: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x68, and the RTClib library sets it and reads it. SQW goes low when one of its two alarms goes off. It also knows how warm it is, in quarters of a degree. Without its battery it forgets the time when the board is turned off.",
+    "É ligado por I²C, um barramento de dois fios: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x68, e a biblioteca RTClib acerta e lê a hora. O SQW vai pra nível baixo quando um dos dois alarmes toca. Ele também mede a temperatura, de quarto em quarto de grau. Sem a bateria, esquece a hora quando a placa é desligada."
   ],
   "here": [
     "Here, type the date and the time above, and take its battery out. The 32K pin gives nothing.",
     "Aqui, digite a data e a hora ali em cima, e tire a bateria. O pino 32K não entrega nada."
   ],
-  "note": "a DS3231 on I2C at 0x68: SDA to A4, SCL to A5; the module pulls SDA, SCL, SQW and 32K up itself, with 4.7 kΩ. Registers 0x00 to 0x06 are seconds, minutes, hours, day of the week, day, month and year, two decimal digits in each; 0x07 to 0x0D two alarms, 0x0E the control, 0x0F the status, 0x11 and 0x12 the temperature, in quarters of a degree. SQW goes low at an alarm while bits INTCN and A1IE or A2IE of 0x0E are set, until the program clears the flag in 0x0F. With `battery` false it wakes at 2000-01-01 with bit 7 of 0x0F set, which is lostPower() of RTClib. `time` is what it is set to as the run starts, or when it is set, as 2027-01-01T08:30:00, and never comes from the computer. Not simulated: the wave on 32K, the memory of 4 KB the module has at 0x57, and how much a real one gains or loses. In a sketch, from RTClib.h: RTC_DS3231 rtc, rtc.begin(), rtc.now()",
+  "note": "a DS3231 on I2C at 0x68: SDA to A4, SCL to A5 (on a Mega, D20 and D21); the module pulls SDA, SCL, SQW and 32K up itself, with 4.7 kΩ. Registers 0x00 to 0x06 are seconds, minutes, hours, day of the week, day, month and year, two decimal digits in each; 0x07 to 0x0D two alarms, 0x0E the control, 0x0F the status, 0x11 and 0x12 the temperature, in quarters of a degree. SQW goes low at an alarm while bits INTCN and A1IE or A2IE of 0x0E are set, until the program clears the flag in 0x0F. With `battery` false it wakes at 2000-01-01 with bit 7 of 0x0F set, which is lostPower() of RTClib. `time` is what it is set to as the run starts, or when it is set, as 2027-01-01T08:30:00, and never comes from the computer. Not simulated: the wave on 32K, the memory of 4 KB the module has at 0x57, and how much a real one gains or loses. In a sketch, from RTClib.h: RTC_DS3231 rtc, rtc.begin(), rtc.now()",
   "facts": [
     ["Date and time", "Data e hora"],
     "I²C 0x68",
@@ -30,7 +30,7 @@
   ],
   "needs": [
     ["5 V on VCC, and GND", "5 V no VCC, e GND"],
-    ["SDA on A4 and SCL on A5, the pins of I²C", "SDA no A4 e SCL no A5, os pinos do I²C"]
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
   ],
   "reading": {"says": "{time}"},
   "now": ["time"],

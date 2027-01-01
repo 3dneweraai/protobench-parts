@@ -13,10 +13,10 @@
     "Uma tela que mostra duas linhas de 16 caracteres cada. Use pra menus, mensagens e leituras como a temperatura."
   ],
   "how": [
-    "It is connected by I²C, a bus of two wires that several devices can share: SDA on A4 and SCL on A5. Its address is 0x27. The LiquidCrystal I2C library writes the text, with print(). It has a backlight and room for eight characters you draw yourself.",
-    "É ligada por I²C, um barramento de dois fios que vários aparelhos podem dividir: SDA no A4 e SCL no A5. O endereço é 0x27. A biblioteca LiquidCrystal I2C escreve o texto, com print(). Tem luz de fundo e espaço pra oito caracteres desenhados por você."
+    "It is connected by I²C, a bus of two wires that several devices can share: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x27. The LiquidCrystal I2C library writes the text, with print(). It has a backlight and room for eight characters you draw yourself.",
+    "É ligada por I²C, um barramento de dois fios que vários aparelhos podem dividir: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x27. A biblioteca LiquidCrystal I2C escreve o texto, com print(). Tem luz de fundo e espaço pra oito caracteres desenhados por você."
   ],
-  "note": "16 x 2 characters (HD44780) behind a PCF8574 at I2C address 0x27: SDA to A4, SCL to A5; it pulls both up itself. A byte written to it is the pins of the display: bit 0 RS, 1 RW, 2 E, 3 the backlight, 4 to 7 its data D4 to D7, four bits at a time. In a sketch: LiquidCrystal_I2C lcd(0x27, 16, 2), with lcd.init() and lcd.backlight(). `run` tells what it shows",
+  "note": "16 x 2 characters (HD44780) behind a PCF8574 at I2C address 0x27: SDA to A4, SCL to A5 (on a Mega, D20 and D21); it pulls both up itself. A byte written to it is the pins of the display: bit 0 RS, 1 RW, 2 E, 3 the backlight, 4 to 7 its data D4 to D7, four bits at a time. In a sketch: LiquidCrystal_I2C lcd(0x27, 16, 2), with lcd.init() and lcd.backlight(). `run` tells what it shows",
   "facts": [
     "16 × 2",
     "I²C 0x27",
@@ -25,7 +25,7 @@
   ],
   "needs": [
     ["5 V on VCC, and GND", "5 V no VCC, e GND"],
-    ["SDA on A4 and SCL on A5, the pins of I²C", "SDA no A4 e SCL no A5, os pinos do I²C"]
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
   ],
   "now": ["lines"],
   "practice": ["Writes a word on the first line.", "Escreve uma palavra na primeira linha."],

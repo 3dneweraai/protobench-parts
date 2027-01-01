@@ -259,7 +259,7 @@ dependencies = [
 [[package]]
 name = "protobench-conformance"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=342577bb9559f5e6ead0aa1b08d1e1fb90319607#342577bb9559f5e6ead0aa1b08d1e1fb90319607"
+source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
 dependencies = [
  "protobench-contracts",
 ]
@@ -267,12 +267,12 @@ dependencies = [
 [[package]]
 name = "protobench-contracts"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=342577bb9559f5e6ead0aa1b08d1e1fb90319607#342577bb9559f5e6ead0aa1b08d1e1fb90319607"
+source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
 
 [[package]]
 name = "protobench-core"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=342577bb9559f5e6ead0aa1b08d1e1fb90319607#342577bb9559f5e6ead0aa1b08d1e1fb90319607"
+source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
 dependencies = [
  "libm",
  "protobench-contracts",
@@ -281,7 +281,7 @@ dependencies = [
 [[package]]
 name = "protobench-library"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=342577bb9559f5e6ead0aa1b08d1e1fb90319607#342577bb9559f5e6ead0aa1b08d1e1fb90319607"
+source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
 dependencies = [
  "libm",
  "serde",
@@ -296,7 +296,7 @@ version = "0.1.0"
 [[package]]
 name = "protobench-parts"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=342577bb9559f5e6ead0aa1b08d1e1fb90319607#342577bb9559f5e6ead0aa1b08d1e1fb90319607"
+source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
 dependencies = [
  "libm",
  "protobench-contracts",
