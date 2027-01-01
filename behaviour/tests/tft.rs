@@ -130,7 +130,10 @@ fn its_light_shines_by_itself_and_all_of_it_while_nothing_woke_it() {
 
 #[test]
 fn what_it_does_not_do_stops_the_bench_and_says_what() {
-    for (command, data, said) in [(0x12, None, "a part of its glass"), (0x37, Some(1), "scroll")] {
+    for (command, data, said) in [
+        (0x12, None, "a part of its glass"),
+        (0x37, Some(1), "scroll"),
+    ] {
         let mut wires = Wires::fed();
         let went = wires.try_send(false, command);
         let went = match data {

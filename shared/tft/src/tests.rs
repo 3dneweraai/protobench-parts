@@ -142,7 +142,11 @@ fn a_color_has_as_many_bits_as_it_is_told() {
     for (depth, sent, told) in [
         (0x05, &[0xfc, 0x10, 0x04, 0x1f][..], [0xfc10, 0x041f]),
         (0x03, &[0xf8, 0x80, 0x8f], [0xfc51, 0x045f]),
-        (0x06, &[0xff, 0x82, 0x83, 0x03, 0x82, 0xfc], [0xfc10, 0x041f]),
+        (
+            0x06,
+            &[0xff, 0x82, 0x83, 0x03, 0x82, 0xfc],
+            [0xfc10, 0x041f],
+        ),
     ] {
         let mut table = Table::awake();
         table.send(0x3a, &[depth]);
@@ -162,11 +166,32 @@ fn colors_are_turned_over_and_swapped_without_being_sent_again() {
     };
     assert_eq!(table.tft.looks, on);
     for (command, data, told) in [
-        (0x36, &[0xc8][..], Looks { is_swapped: true, ..on }),
+        (
+            0x36,
+            &[0xc8][..],
+            Looks {
+                is_swapped: true,
+                ..on
+            },
+        ),
         (0x36, &[0xc0], on),
-        (0x21, &[], Looks { is_opposite: true, ..on }),
+        (
+            0x21,
+            &[],
+            Looks {
+                is_opposite: true,
+                ..on
+            },
+        ),
         (0x20, &[], on),
-        (0x39, &[], Looks { is_coarse: true, ..on }),
+        (
+            0x39,
+            &[],
+            Looks {
+                is_coarse: true,
+                ..on
+            },
+        ),
         (0x38, &[], on),
     ] {
         table.send(command, data);
