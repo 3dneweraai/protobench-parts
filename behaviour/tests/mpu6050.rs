@@ -338,6 +338,29 @@ fn with_no_filter_it_says_the_same_as_with_one() {
 }
 
 #[test]
+fn asleep_but_for_a_moment_it_measures_only_then() {
+    for (rate, every) in [(0x00, 800), (0x40, 200), (0x80, 50), (0xc0, 25)] {
+        let mut desk = Desk::awake(&[]);
+        desk.until(ms(10)).unwrap();
+        desk.write(&[0x6c, rate]).unwrap();
+        desk.write(&[0x6b, 0x20]).unwrap();
+        let asleep = desk.at;
+        desk.hand("push_x", 1.0);
+        let pushed = |desk: &mut Desk| desk.read::<2>(SAMPLES) != [0, 0];
+        desk.until(asleep + Span::from_ms(every - 2)).unwrap();
+        assert!(!pushed(&mut desk), "{rate:#x}: before it wakes");
+        desk.until(asleep + Span::from_ms(every + 2)).unwrap();
+        assert!(pushed(&mut desk), "{rate:#x}: once it woke");
+        // And each time again.
+        desk.hand("push_x", 0.0);
+        desk.until(asleep + Span::from_ms(2 * every - 2)).unwrap();
+        assert!(pushed(&mut desk), "{rate:#x}: what it measured stays");
+        desk.until(asleep + Span::from_ms(2 * every + 2)).unwrap();
+        assert!(!pushed(&mut desk), "{rate:#x}: the second time");
+    }
+}
+
+#[test]
 fn what_it_does_not_do_stops_the_bench_and_says_what() {
     for (told, what) in [
         ([0x6d, 0x10], "motion processor"),
@@ -345,7 +368,6 @@ fn what_it_does_not_do_stops_the_bench_and_says_what() {
         ([0x6a, 0x40], "queue"),
         ([0x1b, 0xe0], "test itself"),
         ([0x25, 0x1e], "master of a bus"),
-        ([0x6b, 0x20], "sleep and wake by itself"),
     ] {
         let refused = Desk::awake(&[]).write(&told);
         let why = format!("{refused:?}");
