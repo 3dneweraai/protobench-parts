@@ -55,6 +55,7 @@
     "buzzer",
     "passive_buzzer",
     "servo",
+    "pca9685",
     "stepper",
     "nema17",
     "a4988",
@@ -62,6 +63,8 @@
     "motor",
     "relay",
     "shift_register",
+    "pcf8574",
+    "mcp23017",
     "mcp4725",
     "led"
   ]

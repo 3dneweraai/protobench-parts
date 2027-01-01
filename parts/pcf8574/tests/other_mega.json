@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "name": "On a Mega, a PCF8574 tells by a leg that a button moved",
+  "license": "MIT",
+  "board": "mega",
+  "firmware": "other_mega.hex",
+  "parts": [
+    {"id": "U1", "kind": "pcf8574", "legs": ["e10", "e11", "e12", "e13", "e14", "e15", "e16", "e17", "f17", "f16", "f15", "f14", "f13", "f12", "f11", "f10"]},
+    {"id": "R1", "kind": "resistor", "ohms": 4700, "legs": ["h12", "h20"]},
+    {"id": "R2", "kind": "resistor", "ohms": 4700, "legs": ["g11", "g21"]},
+    {"id": "R3", "kind": "resistor", "ohms": 470, "legs": ["c24", "c28"]},
+    {"id": "D1", "kind": "led", "color": "red", "legs": ["d28", "d29"]},
+    {"id": "S1", "kind": "button", "legs": ["e32", "f34"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "5V", "to": "B+2", "color": "#d83a34"},
+    {"from": "a10", "to": "B-10", "color": "#2b2d31"},
+    {"from": "a11", "to": "B-11", "color": "#2b2d31"},
+    {"from": "a12", "to": "B-12", "color": "#2b2d31"},
+    {"from": "a17", "to": "B-17", "color": "#2b2d31"},
+    {"from": "j10", "to": "B+40", "color": "#d83a34"},
+    {"from": "D21", "to": "j12", "color": "#3aa861"},
+    {"from": "D20", "to": "j11", "color": "#3f7fd9"},
+    {"from": "D2", "to": "j13", "color": "#e0a526"},
+    {"from": "a29", "to": "a13", "color": "#e0a526"},
+    {"from": "i20", "to": "B+50", "color": "#d83a34"},
+    {"from": "i21", "to": "B+51", "color": "#d83a34"},
+    {"from": "a24", "to": "B+24", "color": "#d83a34"},
+    {"from": "a32", "to": "j14", "color": "#e0a526"},
+    {"from": "j34", "to": "B-54", "color": "#2b2d31"}
+  ]
+}

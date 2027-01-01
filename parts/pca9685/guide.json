@@ -1,0 +1,46 @@
+{
+  "name": {"name": ["16-servo board", "Placa pra 16 servos"]},
+  "short": "PCA9685",
+  "tag": "PCA9685",
+  "search": "pca9685 servo driver pwm 16 channel channels canais robot robo arm braco led dimmer pulse pulso i2c shield placa controladora",
+  "shelf": "outputs",
+  "hint": ["Moves up to 16 servos on two pins, by itself", "Move até 16 servos com dois pinos, sozinha"],
+  "what": [
+    "Moves up to sixteen servos, or dims as many LEDs, and takes only the two pins of I²C. Once told, it goes on by itself, and the program is free. Use it for a robot arm or a walking robot.",
+    "Move até dezesseis servos, ou controla o brilho de tantos LEDs, e ocupa só os dois pinos do I²C. Depois do comando ela segue sozinha, e o programa fica livre. Use num braço robótico ou num robô que anda."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x40. VCC, 5 V, is for the chip. V+ is for the servos, and comes from a supply of 5 to 6 V with a GND shared with the board: each servo may take 1 A as it starts. All outputs have one frequency, 24 to 1,526 Hz, and each its own width, in 4,096 steps.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x40. VCC, 5 V, é do chip. V+ é dos servos, e vem de uma fonte de 5 a 6 V com o GND junto ao da placa: cada servo pode puxar 1 A ao arrancar. Todas as saídas têm a mesma frequência, de 24 a 1.526 Hz, e cada uma a sua largura, em 4.096 passos."
+  ],
+  "here": [
+    "Here only the 16 signals have a wire of their own: the red and the brown of each servo go to V+ and GND on the breadboard.",
+    "Aqui só os 16 sinais têm fio próprio: o vermelho e o marrom de cada servo vão no V+ e no GND, na protoboard."
+  ],
+  "note": "a PCA9685 servo board on I2C at 0x40 (the 61 others, by solder on the board, are not simulated, nor is a clock from outside). SDA to A4, SCL to A5 (on a Mega, D20 and D21); the board pulls both up. VCC to 5 V is for the chip, V+ for the servos, from a supply, with GND shared. Legs 0 to 15 are the signals. Each has 220 ohm in line with it: an LED may go straight from one to GND. Registers: 0 and 1 how it works, and from 6 on, four bytes for each output: where in a round of 4096 it goes up, and where down, low byte first; 0xFA to 0xFD are all of them at once; 0xFE how slow the clock is, set only while it rests: 25000000 / 4096 / Hz - 1, and 121 is 50 Hz. It wakes at rest, with all low. OE high turns them all off. In a sketch: Adafruit_PWMServoDriver servos; servos.begin(); servos.setPWMFreq(50); servos.writeMicroseconds(0, 1500)",
+  "facts": [
+    ["16 outputs", "16 saídas"],
+    ["4,096 steps", "4.096 passos"],
+    ["24 to 1,526 Hz", "24 a 1.526 Hz"],
+    "I²C 0x40",
+    "3–5.5 V"
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"],
+    ["A supply of 5 to 6 V on V+, for the servos", "Uma fonte de 5 a 6 V no V+, pros servos"]
+  ],
+  "practice": [
+    "Turns the servo on output 0 from one side to the other.",
+    "Gira o servo da saída 0 de um lado pro outro."
+  ],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}, {"other": ["The + of the supply of the servos", "O + da fonte dos servos"], "legs": ["V+"]}, {"other": ["Signal of the servo", "Sinal do servo"], "legs": ["0"]}],
+    "note": ["No resistors: the board has its own. OE may stay loose.", "Sem resistores: a placa já tem os dela. OE pode ficar solto."]
+  },
+  "goes_with": [
+    {"part": "servo", "tie": "needs", "why": ["What it moves, up to 16", "O que ela move, até 16"]},
+    {"part": "supply", "tie": "needs", "why": ["On V+, for the servos", "No V+, pros servos"]},
+    {"part": "led", "tie": "with", "why": ["Dims 16 of them, smoothly", "Controla o brilho de 16, com suavidade"]}
+  ]
+}
