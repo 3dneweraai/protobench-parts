@@ -1,0 +1,45 @@
+{
+  "name": {"name": ["4 AA cells", "4 pilhas AA"]},
+  "short": "4×AA",
+  "tag": "4×AA",
+  "search": "aa battery pilha pilhas bateria 4xaa 4aa holder suporte 6 v 6v alkaline alcalina lr6 1.5v power alimentacao case caixa",
+  "shelf": "power",
+  "hint": ["Feeds motors and servos, away from the wall", "Alimenta motores e servos, longe da tomada"],
+  "what": [
+    "Four AA cells in a holder, one after the other: 6 V, and enough current for a couple of servos or small motors. It is what most small robots run on.",
+    "Quatro pilhas AA num suporte, uma depois da outra: 6 V, e corrente que dá pra uns dois servos ou motores pequenos. É o que move quase todo robô pequeno."
+  ],
+  "how": [
+    "New, they give 6.4 V with nothing on them, and under 4.6 when they are done. Each resists some 0.15 Ω, and five times that when tired: a motor that starts with 1 A takes 0.6 V away from new ones, and 3 V from old ones. That is why a robot goes mad when its cells are low. Rechargeable ones give 1.2 V each, 4.8 in all, and hold it better.",
+    "Novas, elas dão 6,4 V sem nada ligado, e menos de 4,6 quando estão no fim. Cada uma resiste uns 0,15 Ω, e cinco vezes isso quando cansada: um motor que arranca com 1 A tira 0,6 V das novas, e 3 V das velhas. É por isso que um robô enlouquece com pilha fraca. As recarregáveis dão 1,2 V cada, 4,8 no total, e seguram melhor."
+  ],
+  "here": [
+    "Here the board always runs on its USB cable, and a battery feeds what is around it.",
+    "Aqui a placa sempre funciona pelo cabo USB, e a bateria alimenta o que está em volta."
+  ],
+  "note": "4 alkaline AA cells in line: 6.4 V new and 3.6 V used up, by `charge` from 1 to 0, behind 0.6 Ω when new and five times that when used up. The - goes to a GND of the board; the + never to a pin, nor to 5V. It cannot feed the board here",
+  "facts": [["6.4 V new", "6,4 V novas"], ["Some 2,500 mAh", "Uns 2.500 mAh"], ["4 cells in line", "4 pilhas em série"]],
+  "needs": [
+    ["Its − on a GND of the board", "O − dela num GND da placa"],
+    ["Its + only on what takes 6 V", "O + dela só no que aguenta 6 V"]
+  ],
+  "practice": [
+    "Sweeps a servo that is fed by the cells, and not by the board.",
+    "Leva e traz um servo alimentado pelas pilhas, e não pela placa."
+  ],
+  "wiring": {
+    "rows": [
+      {"pin": "GND", "legs": ["-"]},
+      {"other": ["VCC of the servo", "VCC do servo"], "legs": ["+"]}
+    ],
+    "note": [
+      "The servo has its GND on the same GND, and its SIG on ~9.",
+      "O servo fica com o GND no mesmo GND, e o SIG no ~9."
+    ]
+  },
+  "goes_with": [
+    {"part": "servo", "tie": "with", "why": ["More than one takes more than the board gives", "Mais de um puxa mais do que a placa dá"]},
+    {"part": "motor", "tie": "with", "why": ["Starts without pulling the board down", "Arranca sem derrubar a tensão da placa"]},
+    {"part": "supply", "tie": "instead", "why": ["Never gets tired, next to a socket", "Nunca cansa, perto de uma tomada"]}
+  ]
+}

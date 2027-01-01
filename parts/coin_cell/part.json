@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "coin_cell",
+  "letter": "BT",
+  "shopping": {"name": ["Coin cell CR2032, with a holder with wires", "Bateria de moeda CR2032, com suporte com fios"]},
+  "settings": [
+    {"name": "charge", "from": 0, "to": 1, "rest": 0, "unit": "share", "new": 1, "hand": {"name": ["Charge left", "Carga que resta"], "reach": [0, 1], "step": 0.05}}
+  ],
+  "legs": [
+    {"name": "+", "pushes": true, "told": ["red wire", "fio vermelho"]},
+    {"name": "-", "told": ["black wire", "fio preto"]}
+  ],
+  "code": {"interface": 1, "hair": 0.001, "hears": [{"held": {"leg": "-"}}, {"leaves": {"leg": "-"}}]},
+  "branches": [
+    {"between": ["+", "-"], "how": "supply", "ohms": 1000000},
+    {"between": ["-", "+"], "how": "pushes"}
+  ],
+  "takes_by": 2,
+  "limits": {"amperes": 0.2, "by_heat": true},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"high": "+"}]}
+  ],
+  "words": {"does_it": ["{part} feeds what is on its +.", "{part} alimenta o que está no + dela."]},
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "pin"},
+  "assembly": [
+    {"care": ["Keep it out of reach of children: swallowed, it burns from the inside within two hours.", "Deixe longe de crianças: engolida, ela queima por dentro em menos de duas horas."]},
+    {"note": ["Its - goes to a GND of the board, or the two do not understand each other.", "O - dela vai num GND da placa, senão as duas não se entendem."]}
+  ]
+}
