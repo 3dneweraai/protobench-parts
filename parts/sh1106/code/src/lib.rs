@@ -125,7 +125,7 @@ impl Sh1106 {
             // and its last row at the top.
             let rows = shines::rows(|page, group| {
                 let at = FIRST + group * 8;
-                let of = |eight: &[u8]| eight.try_into().map_or([0; 8], |eight: [u8; 8]| eight);
+                let of = |eight: &[u8]| eight.try_into().unwrap_or([0; 8]);
                 let page = &self.memory[page];
                 if self.remapped {
                     u64::from_le_bytes(of(&page[at..at + 8]))
@@ -134,7 +134,7 @@ impl Sh1106 {
                     u64::from_be_bytes(of(&page[end - 8..end]))
                 }
             });
-            for (y, shown) in lit.chunks_exact_mut(4).enumerate() {
+            for (y, shown) in lit.as_chunks_mut::<4>().0.iter_mut().enumerate() {
                 let line = if self.backwards { y } else { 63 - y };
                 let row = rows[(line + usize::from(self.first)) % 64];
                 for (shown, word) in shown.iter_mut().zip(row) {
