@@ -13,11 +13,11 @@ publish = false
 [workspace.dependencies]
 protobench-part = { path = "sdk" }
 air = { path = "shared/air" }
-protobench-conformance = { git = "https://github.com/3dneweraai/protobench", rev = "3b3ea612250edd0c2e00b8f8e6f0fbc4a883b3bc" }
-protobench-contracts = { git = "https://github.com/3dneweraai/protobench", rev = "3b3ea612250edd0c2e00b8f8e6f0fbc4a883b3bc" }
-protobench-core = { git = "https://github.com/3dneweraai/protobench", rev = "3b3ea612250edd0c2e00b8f8e6f0fbc4a883b3bc" }
-protobench-library = { git = "https://github.com/3dneweraai/protobench", rev = "3b3ea612250edd0c2e00b8f8e6f0fbc4a883b3bc" }
-protobench-parts = { git = "https://github.com/3dneweraai/protobench", rev = "3b3ea612250edd0c2e00b8f8e6f0fbc4a883b3bc" }
+protobench-conformance = { git = "https://github.com/3dneweraai/protobench", rev = "7b157568e768473eaa396a63e1d970f21e76b258" }
+protobench-contracts = { git = "https://github.com/3dneweraai/protobench", rev = "7b157568e768473eaa396a63e1d970f21e76b258" }
+protobench-core = { git = "https://github.com/3dneweraai/protobench", rev = "7b157568e768473eaa396a63e1d970f21e76b258" }
+protobench-library = { git = "https://github.com/3dneweraai/protobench", rev = "7b157568e768473eaa396a63e1d970f21e76b258" }
+protobench-parts = { git = "https://github.com/3dneweraai/protobench", rev = "7b157568e768473eaa396a63e1d970f21e76b258" }
 
 [workspace.lints.rust]
 missing_docs = "warn"
