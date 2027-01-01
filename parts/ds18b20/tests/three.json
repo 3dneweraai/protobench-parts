@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "name": "Three thermometers on one wire",
+  "license": "MIT",
+  "firmware": "three.hex",
+  "parts": [
+    {"id": "U1", "kind": "ds18b20", "celsius": 21.5, "number": "1", "legs": ["e10", "e11", "e12"]},
+    {"id": "U2", "kind": "ds18b20", "celsius": -7.25, "number": "2", "legs": ["e16", "e17", "e18"]},
+    {"id": "U3", "kind": "ds18b20", "celsius": 99.9, "number": "3", "legs": ["e22", "e23", "e24"]},
+    {"id": "R1", "kind": "resistor", "ohms": 4700, "legs": ["d23", "d27"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "B+1", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "D2", "to": "a11", "color": "#8a5fc4"},
+    {"from": "b11", "to": "a17", "color": "#3aa861"},
+    {"from": "b17", "to": "a23", "color": "#e0a526"},
+    {"from": "a27", "to": "B+27", "color": "#d83a34"},
+    {"from": "a10", "to": "B-10", "color": "#2b2d31"},
+    {"from": "a12", "to": "B+12", "color": "#d83a34"},
+    {"from": "a16", "to": "B-16", "color": "#2b2d31"},
+    {"from": "a18", "to": "B+18", "color": "#d83a34"},
+    {"from": "a22", "to": "B-22", "color": "#2b2d31"},
+    {"from": "a24", "to": "B+24", "color": "#d83a34"}
+  ]
+}
