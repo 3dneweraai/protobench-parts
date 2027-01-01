@@ -1,0 +1,49 @@
+{
+  "name": {"name": ["SHT31 sensor", "Sensor SHT31"]},
+  "short": "SHT31",
+  "tag": "SHT31",
+  "search": "sht31 sht30 sht35 sht3x gy-sht31-d sensirion temperature temperatura humidity umidade weather clima ar air i2c",
+  "shelf": "inputs",
+  "hint": [
+    "Temperature and humidity as exactly as a hobby asks",
+    "Temperatura e umidade com a precisão que um projeto pede"
+  ],
+  "what": [
+    "Measures how warm and how damp the air is, to two tenths of a degree. Use it where the number matters: an incubator, a store of food or paper, a check of another sensor.",
+    "Mede a temperatura e a umidade do ar, com erro de dois décimos de grau. Use onde o número importa: uma chocadeira, um depósito de comida ou papel, a conferência de outro sensor."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x44. It measures when it is told to, in 15 ms, or by itself up to ten times a second. Each number comes with a check, by which the library finds a bad wire.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x44. Ele mede quando o programa manda, em 15 ms, ou sozinho, até dez vezes por segundo. Cada número vem com uma conferência, com que a biblioteca percebe um fio ruim."
+  ],
+  "here": [
+    "Here, change the temperature and the humidity above. Its heater turns on and heats nothing.",
+    "Aqui, mude a temperatura e a umidade ali em cima. O aquecedor dele liga, mas não esquenta nada."
+  ],
+  "note": "an SHT31 on a GY-SHT31-D, on I2C at 0x44 (0x45 is not simulated). SDA to A4, SCL to A5 (on a Mega, D20 and D21); the board pulls both up. It is told with two bytes: 0x24 0x00 measures once, in 12.5 ms; 0x20 to 0x27 over and over, and then 0xE0 0x00 fetches the last; 0x30 0x93 stops; 0x30 0xA2 begins again; 0xF3 0x2D reads how it is. Six bytes come: temperature (x 175 / 65535 - 45 °C) and humidity (x 100 / 65535 %), each followed by a check. Read before it is done, or twice, it gives 0xFF; a real one does not answer its address then. 0x2C does not hold the clock. The run stops at the limits of its AL leg. `celsius` -40 to 125, `humidity` 0 to 100. In a sketch: Adafruit_SHT31 sht; sht.begin(0x44); sht.readTemperature(), sht.readHumidity()",
+  "facts": [
+    ["-40 to 125 °C", "-40 a 125 °C"],
+    ["0–100% humidity", "0–100% de umidade"],
+    ["Out by 0.2 °C", "Erro de 0,2 °C"],
+    "I²C 0x44",
+    "3–5 V"
+  ],
+  "needs": [
+    ["5 V on VIN, and GND", "5 V no VIN, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
+  ],
+  "reading": {"says": "{celsius} · {humidity}"},
+  "practice": [
+    "Writes the temperature and the humidity once a second.",
+    "Escreve a temperatura e a umidade uma vez por segundo."
+  ],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VIN"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}],
+    "note": ["No resistors: the board has its own.", "Sem resistores: a placa já tem os dela."]
+  },
+  "goes_with": [
+    {"part": "oled", "tie": "with", "why": ["Draws both on the same two wires", "Desenha os dois nos mesmos dois fios"]},
+    {"part": "relay", "tie": "with", "why": ["Keeps something warm, or dry", "Mantém algo aquecido, ou seco"]},
+    {"part": "aht20", "tie": "instead", "why": ["Cheaper, and a little less exact", "Mais barato, e um pouco menos exato"]}
+  ]
+}

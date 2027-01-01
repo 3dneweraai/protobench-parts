@@ -1,0 +1,11 @@
+name: It says how much light there is, as it changes
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - expect: { serial: { prints: "<295 to 305>" } }
+    within: 1 s
+  - set: U1
+    lux: 100000
+  - expect: { serial: { prints: "<99000 to 101000>" } }
+    within: 2 s
