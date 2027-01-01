@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "name": "The usual library reads a BH1750",
+  "license": "MIT",
+  "firmware": "usual.hex",
+  "parts": [
+    {"id": "U1", "kind": "bh1750", "lux": 300, "legs": ["c8", "c9", "c10", "c11", "c12"]}
+  ],
+  "wires": [
+    {"from": "a8", "to": "B+8", "color": "#d83a34"},
+    {"from": "a9", "to": "B-9", "color": "#2b2d31"},
+    {"from": "A5", "to": "a10", "color": "#3aa861"},
+    {"from": "A4", "to": "a11", "color": "#3f7fd9"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "5V", "to": "B+2", "color": "#d83a34"}
+  ]
+}

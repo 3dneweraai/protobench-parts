@@ -1,0 +1,17 @@
+[package]
+name = "lm75a"
+description = "How warm it is, and a leg that tells of too much, on an I²C bus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+
+[lints]
+workspace = true

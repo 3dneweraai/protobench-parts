@@ -1,0 +1,13 @@
+name: The LED follows the slider
+always: { dangers: none }
+steps:
+  - expect: { D1: dark, pin A0: { voltage: below 0.02 V } }
+    within: 200 ms
+  - set: R1
+    slide: 0.5
+  - expect: { pin A0: { voltage: about 2.5 V ± 1% }, pin 9: { duty: about 50% ± 2% } }
+    within: 500 ms
+  - set: R1
+    slide: 1
+  - expect: { D1: lit, pin 9: { duty: above 98% } }
+    within: 500 ms

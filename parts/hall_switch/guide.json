@@ -1,0 +1,44 @@
+{
+  "name": {"name": ["Hall sensor, digital", "Sensor Hall digital"]},
+  "short": "Hall A3144",
+  "tag": "Hall",
+  "tag_by_leg": true,
+  "search": "hall a3144 3144 44e oh3144 ky-003 ky003 us1881 magnet ima magnetic magnetico switch chave rpm rotacao turns voltas polo pole entrada input",
+  "shelf": "inputs",
+  "hint": ["Feels a magnet go by, with nothing to wear out", "Sente um ímã passar, sem nada que se gaste"],
+  "what": [
+    "A switch with nothing that moves, closed by a magnet. It counts the turns of a wheel, a fan or a motor with a magnet on it, thousands a second, and never bounces or wears out.",
+    "Uma chave sem nada que se mova, fechada por um ímã. Conta as voltas de uma roda, de um cooler ou de um motor com um ímã preso, milhares por segundo, sem trepidar nem se gastar."
+  ],
+  "how": [
+    "With the south pole of a magnet in front of its print, OUT goes to GND: it closes at 20 mT and opens again below 15. It only pulls down, and never up, so the pin needs INPUT_PULLUP: LOW is magnet, HIGH is none. It takes from 4.5 V, so it does not work at 3.3 V, and its OUT stands 25 mA.",
+    "Com o polo sul de um ímã na frente da escrita, o OUT vai pro GND: fecha com 20 mT e abre de novo abaixo de 15. Ele só puxa pra baixo, e nunca pra cima, então o pino precisa de INPUT_PULLUP: LOW é com ímã, HIGH é sem. Funciona a partir de 4,5 V, então não serve em 3,3 V, e o OUT aguenta 25 mA."
+  ],
+  "here": [
+    "Here, bring the south pole of a magnet with the slider above.",
+    "Aqui, aproxime o polo sul de um ímã com o controle ali em cima."
+  ],
+  "note": "an A3144. `field` is the magnet in front of its print, in millitesla: above 0 the south pole, which it feels, below 0 the north, which it does not. OUT is joined to GND from 20 mT up, until the field is below 15, and is let go otherwise: it needs a pull-up. From 4.5 to 24 V, 25 mA on OUT at most",
+  "facts": [
+    "A3144",
+    ["Magnet: LOW", "Com ímã: LOW"],
+    ["From 4.5 V", "A partir de 4,5 V"],
+    ["1 digital pin", "1 pino digital"]
+  ],
+  "needs": [["5 V on VCC, and GND", "5 V no VCC, e GND"], ["The pull-up of its pin", "O pull-up do próprio pino"]],
+  "reading": {"says": "{field} mT"},
+  "practice": ["Counts how many times the magnet went by.", "Conta quantas vezes o ímã passou."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"pin": "2", "legs": ["OUT"]}
+    ],
+    "note": ["Set the pin as INPUT_PULLUP.", "Configure o pino como INPUT_PULLUP."]
+  },
+  "goes_with": [
+    {"part": "hall_sensor", "tie": "instead", "why": ["Says how near the magnet is", "Diz o quanto o ímã está perto"]},
+    {"part": "reed_switch", "tie": "instead", "why": ["A contact, with no supply", "Um contato, sem alimentação"]},
+    {"part": "motor", "tie": "with", "why": ["A magnet on its shaft counts the turns", "Um ímã no eixo conta as voltas"]}
+  ]
+}

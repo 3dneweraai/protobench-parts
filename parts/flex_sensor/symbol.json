@@ -1,0 +1,14 @@
+{
+  "value": "flex",
+  "lies": {
+    "leads": [1.3, 4.7],
+    "girth": [1.7, 1.3],
+    "strokes": [
+      {"box": {"between": [[1.3, 0.75], [4.7, -0.75]], "fill": "body"}},
+      {"line": [[1.5, 1.5], [2.4, 1.15], [3.6, 1.15], [4.5, 1.5]]}
+    ]
+  },
+  "kicad": [
+    {"library": "Device", "name": "R_Variable", "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"}
+  ]
+}

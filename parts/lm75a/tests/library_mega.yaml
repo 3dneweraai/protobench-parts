@@ -1,0 +1,20 @@
+name: It is too much from one limit until the other
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: ["found", "25.00 C"] } }
+    within: 1 s
+  - set: U1
+    celsius: 45
+  - expect: { serial: { prints: "45.00 C, too much" } }
+    within: 1 s
+  - set: U1
+    celsius: 37
+  - wait: 300 ms
+  - expect: { serial: { prints: "37.00 C, too much" } }
+    within: 1 s
+  - set: U1
+    celsius: 30
+  - wait: 300 ms
+  - expect: { serial: { prints: "30.00 C" } }
+    within: 1 s
+  - expect: { pin 2: high }

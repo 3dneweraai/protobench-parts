@@ -1,0 +1,7 @@
+{
+  "value": "A3144",
+  "reads": ["OUT", "VCC", "GND"],
+  "kicad": [
+    {"library": "Protobench", "name": "hall_switch", "footprint": "Package_TO_SOT_THT:TO-92Flat"}
+  ]
+}

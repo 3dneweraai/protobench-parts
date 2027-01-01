@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "lm75a",
+  "letter": "U",
+  "shopping": {"name": ["Temperature sensor LM75A (CJMCU-75)", "Sensor de temperatura LM75A (CJMCU-75)"]},
+  "settings": [
+    {"name": "celsius", "from": -55, "to": 125, "rest": 25, "unit": "celsius", "new": 25, "decimals": 3, "hand": {"name": ["Temperature", "Temperatura"], "step": 0.5}}
+  ],
+  "legs": [{"name": "OS"}, {"name": "SCL"}, {"name": "SDA"}, {"name": "GND"}, {"name": "VCC"}],
+  "must_join": [{"all": ["SCL", "SDA", "GND", "VCC"]}],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VCC", "against": "GND", "volts": 2.8},
+    "shows": "asked",
+    "hears": [{"i2c": {}}]
+  },
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 15000},
+    {"between": ["VCC", "SCL"], "how": "resists", "ohms": 10000},
+    {"between": ["VCC", "SDA"], "how": "resists", "ohms": 10000},
+    {"between": ["VCC", "OS"], "how": "resists", "ohms": 10000}
+  ],
+  "limits": {"volts": 6},
+  "i2c": {"address": "0x48", "sda": "SDA", "scl": "SCL"},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2.8}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x48: see that the program uses it, and reads the two bytes of its register 0.", "O endereço dele é 0x48: veja se o programa usa esse e lê os dois bytes do registrador 0."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]}
+  ]
+}
