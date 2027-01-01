@@ -44,7 +44,7 @@ impl Chip for Counter {
         } else if !bench.is_high(LOAD) {
             self.count = number(bench, &INPUTS);
         } else if went_up && !went_down {
-            self.count = self.count + 1 & 0xf;
+            self.count = (self.count + 1) & 0xf;
         } else if went_down && !went_up {
             self.count = self.count.wrapping_sub(1) & 0xf;
         }
