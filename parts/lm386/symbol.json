@@ -2,6 +2,6 @@
   "value": "LM386",
   "reads": ["+IN", "-IN", "GAIN1", "GAIN8", "OUT", "BYP", "GND", "VS"],
   "kicad": [
-    {"library": "Protobench", "name": "lm386", "footprint": "Package_DIP:DIP-8_W7.62mm"}
+    {"library": "Protobench", "name": "lm386", "footprint": "Protobench:lm386"}
   ]
 }

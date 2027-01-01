@@ -2,6 +2,6 @@
   "value": "LM358",
   "reads": ["IN1+", "IN1-", "IN2+", "IN2-", "OUT1", "OUT2", "GND", "VCC"],
   "kicad": [
-    {"library": "Protobench", "name": "lm358", "footprint": "Package_DIP:DIP-8_W7.62mm"}
+    {"library": "Protobench", "name": "lm358", "footprint": "Protobench:lm358"}
   ]
 }

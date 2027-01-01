@@ -2,6 +2,6 @@
   "value": "NE555",
   "reads": ["DIS", "THR", "TRIG", "CTRL", "RESET", "OUT", "GND", "VCC"],
   "kicad": [
-    {"library": "Protobench", "name": "ne555", "footprint": "Package_DIP:DIP-8_W7.62mm"}
+    {"library": "Protobench", "name": "ne555", "footprint": "Protobench:ne555"}
   ]
 }
