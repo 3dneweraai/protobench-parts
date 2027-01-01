@@ -1,0 +1,17 @@
+[package]
+name = "ds18b20"
+description = "A DS18B20: how warm it is, on a wire that many share"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+
+[lints]
+workspace = true

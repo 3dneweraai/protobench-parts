@@ -1,0 +1,59 @@
+{
+  "name": {"name": ["Joystick", "Joystick"]},
+  "short": "Joystick",
+  "tag": "joystick",
+  "tag_by_leg": true,
+  "search": "joystick ky-023 ky023 thumb stick thumbstick analog analogico controle alavanca manche polegar ps2 game jogo entrada input xy eixos axes",
+  "shelf": "inputs",
+  "hint": [
+    "A stick for the thumb, with two directions and a button",
+    "Uma alavanca pro polegar, com duas direções e um botão"
+  ],
+  "what": [
+    "The stick of a game controller: it tells how far it is pushed sideways, and how far up or down, and it clicks when pressed. Let go, it comes back to the middle. Use it to drive a car, to aim something or to move through a menu.",
+    "A alavanca de um controle de videogame: diz quanto foi empurrada pros lados, e quanto pra cima ou pra baixo, e dá um clique quando apertada. Solta, ela volta pro meio. Use pra dirigir um carrinho, mirar alguma coisa ou andar num menu."
+  ],
+  "how": [
+    "Inside there are two potentiometers of 10 kΩ, one for each direction. VRx and VRy each give a voltage from 0 to 5 V that an analog pin reads from 0 to 1023: near 512 at rest, 0 to the left or up, and 1023 to the right or down, with the pins of the module to the left. A real one rests a little off 512, so leave a gap around the middle where nothing happens. SW goes to GND while it is pressed, and needs INPUT_PULLUP.",
+    "Por dentro são dois potenciômetros de 10 kΩ, um pra cada direção. VRx e VRy dão cada um uma tensão de 0 a 5 V, que um pino analógico lê de 0 a 1023: perto de 512 em repouso, 0 pra esquerda ou pra cima, e 1023 pra direita ou pra baixo, com os pinos do módulo pra esquerda. O de verdade descansa um pouco fora do 512, então deixe uma folga em volta do meio em que nada acontece. O SW vai pro GND enquanto ele está apertado, e precisa de INPUT_PULLUP."
+  ],
+  "here": [
+    "Here, push it with the two sliders above, and hold the stick down to press it.",
+    "Aqui, empurre com os dois controles ali em cima, e segure na alavanca pra apertar."
+  ],
+  "note": "a KY-023: two potentiometers of 10 kΩ and a button. `x` is from 0, all to the left, to 1, all to the right, and `y` from 0, up, to 1, down; both rest at 0.5. analogRead of VRx is near 1023 * x, and of VRy 1023 * y. `press` and `release` hold its button, which joins SW to GND: read it with the pin's pull-up, for the module has none. +5V is its supply, and on a board of 3.3 V goes to 3.3 V",
+  "facts": [
+    "KY-023",
+    ["Reads 0–1023 each way", "Lê de 0 a 1023 em cada direção"],
+    ["At rest: near 512", "Em repouso: perto de 512"],
+    ["With a button", "Com botão"],
+    ["2 analog pins and 1 digital", "2 pinos analógicos e 1 digital"]
+  ],
+  "needs": [
+    ["5 V on +5V, and GND", "5 V no +5V, e GND"],
+    ["VRx and VRy on analog pins, A0 to A5", "VRx e VRy em pinos analógicos, A0 a A5"],
+    ["The pull-up of the pin that SW is on", "O pull-up do pino em que está o SW"]
+  ],
+  "reading": {"says": "{x} · {y}"},
+  "now": ["pressed"],
+  "practice": ["Says on the serial monitor where it is pushed, and when it is pressed.", "Diz no monitor serial pra onde ele está empurrado, e quando é apertado."],
+  "wiring": {
+    "rows": [
+      {"pin": "GND", "legs": ["GND"]},
+      {"pin": "5V", "legs": ["+5V"]},
+      {"pin": "A0", "legs": ["VRx"]},
+      {"pin": "A1", "legs": ["VRy"]},
+      {"pin": "2", "legs": ["SW"]}
+    ],
+    "note": [
+      "SW is the button: set its pin as INPUT_PULLUP.",
+      "O SW é o botão: configure o pino dele como INPUT_PULLUP."
+    ]
+  },
+  "goes_with": [
+    {"part": "potentiometer", "tie": "instead", "why": ["One direction only, and stays where it is left", "Uma direção só, e fica onde você deixar"]},
+    {"part": "encoder", "tie": "instead", "why": ["Turns without end, in clicks", "Gira sem fim, em cliques"]},
+    {"part": "servo", "tie": "with", "why": ["Two of them aim where the stick points", "Dois deles miram pra onde a alavanca aponta"]},
+    {"part": "oled", "tie": "with", "why": ["Shows what the stick moves", "Mostra o que a alavanca move"]}
+  ]
+}

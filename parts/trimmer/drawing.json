@@ -1,0 +1,38 @@
+{
+  "tilts": true,
+  "body": {"half": [4.77, 2.42], "tall": [0, 11.6]},
+  "current": 2,
+  "paints": {
+    "blue": {"color": "1f5fb4", "rough": 0.38},
+    "dark": {"color": "1a4f97", "rough": 0.5},
+    "brass": {"color": "e2b755", "rough": 0.28, "metal": true},
+    "slot": {"color": "3a2c12", "rough": 0.8}
+  },
+  "labels": {
+    "side": {"size": [8.6, 6.4], "ground": "1f5fb4", "marks": [
+      {"text": {"text": "3296W", "at": [4.3, 2.1], "tall": 1.5, "color": "dfe7f2"}},
+      {"text": {"text": "1", "at": [1.76, 5.4], "tall": 1, "color": "dfe7f2"}},
+      {"text": {"text": "2", "at": [4.3, 5.4], "tall": 1, "color": "dfe7f2"}},
+      {"text": {"text": "3", "at": [6.84, 5.4], "tall": 1, "color": "dfe7f2"}}
+    ]}
+  },
+  "shapes": [
+    {"pins": 1},
+    {"each": {"at": [[-4.1, 0.55, 0], [4.1, 0.55, 0]], "shapes": [
+      {"block": {"at": [0, 0, 0], "half": [0.5, 0.45, 2.3], "paint": "dark"}}
+    ]}},
+    {"block": {"at": [0, 5.9, 0], "half": [4.77, 5, 2.42], "paint": "blue", "bevel": 0.15}},
+    {"label": {"at": [-4.3, 9.4, 2.432], "size": [8.6, 6.4], "stands": true, "print": "side", "rough": 0.4}},
+    {"turns": {"at": [-3.3, 10.9, 0.9], "by": "-9000 * turn", "shapes": [
+      {"post": {"at": [0, 0, 0], "radius": 1.15, "height": 0.9, "paint": "brass", "bevel": 0.12}},
+      {"block": {"at": [0, 0.9, 0], "half": [1.1, 0.03, 0.2], "paint": "slot"}}
+    ]}}
+  ],
+  "above": {
+    "marks": [
+      {"box": {"from": [-4.77, -2.42], "to": [4.77, 2.42], "fill": "2f63b8", "round": 0.3, "edge": "1d4585"}},
+      {"disc": {"at": [-3.3, 0.9], "radius": 1.15, "fill": "e2b755", "edge": "8a6a22"}},
+      {"line": {"path": [[-4.2, 0.9], [-2.4, 0.9]], "width": 0.4, "ink": "5c4515"}}
+    ]
+  }
+}

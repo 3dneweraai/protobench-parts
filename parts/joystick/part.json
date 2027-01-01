@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "joystick",
+  "letter": "JS",
+  "shopping": {"name": ["Joystick module KY-023, two axes and a button", "Módulo joystick KY-023, dois eixos e botão"]},
+  "settings": [
+    {"name": "x", "from": 0, "to": 1, "rest": 0.5, "unit": "share", "new": 0.5, "hand": {"name": ["Sideways", "Pros lados"], "ends": [["Left", "Esquerda"], ["Right", "Direita"]], "when": ["when I push it sideways", "quando empurro pros lados"]}},
+    {"name": "y", "from": 0, "to": 1, "rest": 0.5, "unit": "share", "new": 0.5, "hand": {"name": ["Up and down", "Pra cima e pra baixo"], "ends": [["Up", "Cima"], ["Down", "Baixo"]], "when": ["when I push it up or down", "quando empurro pra cima ou pra baixo"]}}
+  ],
+  "presses": 5,
+  "legs": [
+    {"name": "GND"},
+    {"name": "+5V", "wants": "+"},
+    {"name": "VRx"},
+    {"name": "VRy"},
+    {"name": "SW"}
+  ],
+  "must_join": [
+    {"any": ["VRx", "VRy", "SW"]},
+    {"all": ["GND"]},
+    {"when": ["VRx", "VRy"], "all": ["+5V"]}
+  ],
+  "branches": [
+    {"between": ["+5V", "VRx"], "how": "resists", "ohms": "max(10000 * (1 - x), 20)", "strong": true},
+    {"between": ["+5V", "VRy"], "how": "resists", "ohms": "max(10000 * (1 - y), 20)", "strong": true},
+    {"between": ["VRx", "GND"], "how": "resists", "ohms": "max(10000 * x, 20)", "strong": true},
+    {"between": ["VRy", "GND"], "how": "resists", "ohms": "max(10000 * y, 20)", "strong": true},
+    {"between": ["SW", "GND"], "how": "contact", "strong": true}
+  ],
+  "takes_by": 2,
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"divides": "VRx"}]}
+  ],
+  "words": {
+    "untried": ["Nobody moved {part}.", "Ninguém mexeu em {part}."],
+    "try_it": ["Push it to one side, and look again.", "Empurre ele pra um lado, e olhe de novo."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket"},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]},
+    {"note": ["Its sides are right with the pins to the left.", "Os lados dele estão certos com os pinos pra esquerda."]}
+  ]
+}

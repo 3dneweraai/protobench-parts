@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "name": "Which pole of a magnet is near",
+  "license": "MIT",
+  "firmware": "pole.hex",
+  "parts": [
+    {"id": "U1", "kind": "hall_sensor", "field": 0, "legs": ["b5", "b6", "b7"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "a5", "color": "#d83a34"},
+    {"from": "GND", "to": "a6", "color": "#2b2d31"},
+    {"from": "A0", "to": "a7", "color": "#e0a526"}
+  ]
+}

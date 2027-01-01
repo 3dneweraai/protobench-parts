@@ -1,0 +1,9 @@
+name: Over the limit the light is on, and the screw moves the limit
+always: { dangers: none }
+steps:
+  - expect: { pin A0: { voltage: about 2.5 V ± 1% }, L: lit }
+    within: 500 ms
+  - set: R1
+    turn: 0.8
+  - expect: { pin A0: { voltage: about 4 V ± 1% }, L: dark }
+    within: 500 ms

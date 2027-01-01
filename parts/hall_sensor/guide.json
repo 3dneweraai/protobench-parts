@@ -1,0 +1,42 @@
+{
+  "name": {"name": ["Hall sensor, analog", "Sensor Hall analógico"]},
+  "short": "Hall 49E",
+  "tag": "Hall",
+  "tag_by_leg": true,
+  "search": "hall 49e ss49e ky-035 ky035 magnet ima magnetic magnetico campo field analog analogico linear polo pole entrada input",
+  "shelf": "inputs",
+  "hint": ["Measures how strong a magnet is, and which pole", "Mede a força de um ímã, e qual polo"],
+  "what": [
+    "Feels a magnet without touching it, and says how near it is and which pole faces it. Use it to follow something that moves a few millimeters, such as a pedal or a joystick that never wears out.",
+    "Sente um ímã sem encostar, e diz o quanto ele está perto e qual polo está virado pra ele. Use pra acompanhar algo que se move poucos milímetros, como um pedal ou um joystick que nunca se gasta."
+  ],
+  "how": [
+    "With no magnet, OUT is at half the supply: 2.5 V at 5 V, near 512 on an analog pin. The south pole in front of the print takes it up, and the north pole down, 18 mV for each millitesla, until it stops at about 0.9 V or 4.2 V. A small magnet gives some 100 mT when it touches it, and almost nothing at 3 cm.",
+    "Sem ímã, o OUT fica na metade da alimentação: 2,5 V em 5 V, perto de 512 num pino analógico. O polo sul na frente da escrita faz subir, e o polo norte faz descer, 18 mV por militesla, até parar em uns 0,9 V ou 4,2 V. Um ímã pequeno dá uns 100 mT encostado nele, e quase nada a 3 cm."
+  ],
+  "here": [
+    "Here, bring either pole of a magnet with the slider above.",
+    "Aqui, aproxime qualquer polo de um ímã com o controle ali em cima."
+  ],
+  "note": "a linear 49E. `field` is the magnet in front of its print, in millitesla: above 0 the south pole, below 0 the north. OUT is half of VCC with no magnet, and moves 0.36 % of VCC for each millitesla: 18 mV at 5 V, from 0.9 V to 4.2 V. From 2.7 to 6.5 V, 10 mA",
+  "facts": [
+    "49E",
+    ["No magnet: 2.5 V", "Sem ímã: 2,5 V"],
+    ["18 mV per mT", "18 mV por mT"],
+    ["1 analog pin", "1 pino analógico"]
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["OUT on an analog pin, A0 to A5", "OUT num pino analógico, A0 a A5"]
+  ],
+  "reading": {"says": "{field} mT"},
+  "practice": [
+    "Says on the serial monitor which pole is near, and how strong it is.",
+    "Diz no monitor serial qual polo está perto, e com que força."
+  ],
+  "wiring": {"rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "A0", "legs": ["OUT"]}]},
+  "goes_with": [
+    {"part": "hall_switch", "tie": "instead", "why": ["Only says that a magnet is there", "Só diz que tem um ímã ali"]},
+    {"part": "reed_switch", "tie": "instead", "why": ["A contact, with no supply", "Um contato, sem alimentação"]}
+  ]
+}
