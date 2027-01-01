@@ -14,6 +14,7 @@ publish = false
 protobench-part = { path = "sdk" }
 air = { path = "shared/air" }
 hours = { path = "shared/hours" }
+relays = { path = "shared/relays" }
 rotor = { path = "shared/rotor" }
 libm = "0.2.16"
 protobench-conformance = { git = "https://github.com/3dneweraai/protobench", rev = "d7698d45fc3bdbd1083b7970aea757efa337f686" }

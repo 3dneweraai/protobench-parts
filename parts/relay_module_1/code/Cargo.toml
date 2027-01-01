@@ -1,0 +1,18 @@
+[package]
+name = "relay_module_1"
+description = "A module of one relay"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+relays.workspace = true
+
+[lints]
+workspace = true

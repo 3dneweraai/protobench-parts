@@ -1,0 +1,7 @@
+{
+  "value": "TRAFFIC LIGHT",
+  "reads": ["R", "Y", "G", "GND"],
+  "kicad": [
+    {"library": "Protobench", "name": "traffic_light", "footprint": "Protobench:traffic_light"}
+  ]
+}

@@ -468,6 +468,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "relay_module_1"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "relays",
+]
+
+[[package]]
+name = "relay_module_2"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "relays",
+]
+
+[[package]]
+name = "relay_module_4"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "relays",
+]
+
+[[package]]
+name = "relays"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "rotor"
 version = "0.1.0"
 dependencies = [

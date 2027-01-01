@@ -41,6 +41,7 @@
     "ds3231",
     "mpu6050",
     "rgb_led",
+    "traffic_light",
     "seven_segment",
     "lcd",
     "oled",
@@ -54,6 +55,9 @@
     "supply",
     "motor",
     "relay",
+    "relay_module_1",
+    "relay_module_2",
+    "relay_module_4",
     "shift_register",
     "led"
   ]

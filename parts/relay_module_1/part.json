@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "relay_module_1",
+  "letter": "K",
+  "shopping": {"name": ["Relay module, 5 V", "Módulo relé, 5 V"]},
+  "shows": ["pull"],
+  "legs": [
+    {"name": "GND"},
+    {"name": "IN"},
+    {"name": "VCC"},
+    {"name": "NO", "heavy": true, "told": ["the screw of NO", "o borne do NO"]},
+    {"name": "COM", "heavy": true, "told": ["the screw of COM", "o borne do COM"]},
+    {"name": "NC", "heavy": true, "told": ["the screw of NC", "o borne do NC"]}
+  ],
+  "must_join": [
+    {"all": ["VCC", "GND"]},
+    {"any": ["IN"]},
+    {"when": ["COM"], "any": ["NO", "NC"]},
+    {"when": ["NO", "NC"], "all": ["COM", "IN"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 3.5}, "passes": true, "hears": [
+    {"level": {"leg": "IN", "share": [0.24, 0.3]}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 20000, "strong": true},
+    {"between": ["VCC", "IN"], "how": "light", "junction": {"volts": 3.0, "ohms": 1000}},
+    {"between": ["COM", "NC"], "how": "contact", "closed": 1, "strong": true},
+    {"between": ["COM", "NO"], "how": "contact", "strong": true}
+  ],
+  "limits": {"volts": 6},
+  "deeds": [
+    {"does": "pulls", "needs": ["joined", {"power": 4.5}, "does"]}
+  ],
+  "words": {
+    "feed_it": ["Take its VCC to 5V and its GND to GND.", "Leve o VCC dele no 5V e o GND no GND."],
+    "does_it": ["{part} pulls a relay when its IN is LOW.", "{part} puxa um relé quando o IN dele está em LOW."],
+    "write_it": ["Write LOW to pull a relay, and HIGH to let it go: it is the other way around of an LED.", "Escreva LOW pra puxar um relé, e HIGH pra soltar: é o contrário de um LED."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "pin", "read": true},
+  "assembly": [
+    {"care": ["Keep this to 30 V or less on the screws. Mains kills: leave that to a closed relay made for it, and to an electrician.", "Fique em 30 V ou menos nos bornes. A rede elétrica mata: deixe isso pra um relé fechado, feito pra ela, e pra quem é eletricista."]}
+  ]
+}
