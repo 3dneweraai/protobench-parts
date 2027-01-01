@@ -4,7 +4,7 @@
   "license": "MIT",
   "firmware": "by_hand.hex",
   "parts": [
-    {"id": "PS1", "kind": "supply", "volts": 9, "legs": ["+t1", "-t2"]},
+    {"id": "PS1", "kind": "supply", "volts": 9, "legs": ["T+1", "T-2"]},
     {"id": "U1", "kind": "lm317", "legs": ["f10", "f11", "f12"]},
     {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["g10", "g11"]},
     {"id": "R2", "kind": "resistor", "ohms": 10000, "legs": ["h11", "h20"]},
@@ -12,12 +12,12 @@
     {"id": "R3", "kind": "resistor", "ohms": 10000, "legs": ["i20", "i30"]}
   ],
   "wires": [
-    {"from": "GND", "to": "-t5", "color": "#2b2d31"},
-    {"from": "+t12", "to": "j12", "color": "#d83a34"},
+    {"from": "GND", "to": "T-5", "color": "#2b2d31"},
+    {"from": "T+12", "to": "j12", "color": "#d83a34"},
     {"from": "i10", "to": "i25", "color": "#e0a526"},
     {"from": "h25", "to": "h26", "color": "#e0a526"},
-    {"from": "-t27", "to": "i27", "color": "#2b2d31"},
-    {"from": "-t30", "to": "j30", "color": "#2b2d31"},
+    {"from": "T-27", "to": "i27", "color": "#2b2d31"},
+    {"from": "T-30", "to": "j30", "color": "#2b2d31"},
     {"from": "A0", "to": "g20", "color": "#e0a526"}
   ]
 }

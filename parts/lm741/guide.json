@@ -34,13 +34,13 @@
     "rows": [
       {"other": ["+ of a 12 V supply", "+ de uma fonte de 12 V"], "legs": ["V+"]},
       {"pin": "GND", "legs": ["V-"]},
-      {"pin": "3V3", "legs": ["IN+"]},
+      {"other": ["Two 10 kΩ in a row from 5V to GND: their middle", "Dois 10 kΩ em série do 5V ao GND: o meio deles"], "legs": ["IN+"]},
       {"pin": "A0", "legs": ["OUT"]},
       {"other": ["OUT", "OUT"], "legs": ["IN-"]}
     ],
     "note": [
-      "Its output can go up to 11 V, and a pin burns above 5.5 V: here it follows 3.3 V and stays there.",
-      "A saída pode chegar a 11 V, e um pino queima acima de 5,5 V: aqui ela segue 3,3 V e fica ali."
+      "Its output can go up to 11 V, and a pin burns above 5.5 V: here it follows 2.5 V and stays there.",
+      "A saída pode chegar a 11 V, e um pino queima acima de 5,5 V: aqui ela segue 2,5 V e fica ali."
     ]
   },
   "goes_with": [

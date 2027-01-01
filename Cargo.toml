@@ -18,14 +18,14 @@ hours = { path = "shared/hours" }
 rotor = { path = "shared/rotor" }
 weather = { path = "shared/weather" }
 libm = "0.2.16"
-protobench-conformance = { git = "https://github.com/3dneweraai/protobench", rev = "97bea6b875f3bc4034ba7fd3e7dbf4effa5b5374" }
-protobench-contracts = { git = "https://github.com/3dneweraai/protobench", rev = "97bea6b875f3bc4034ba7fd3e7dbf4effa5b5374" }
-protobench-core = { git = "https://github.com/3dneweraai/protobench", rev = "97bea6b875f3bc4034ba7fd3e7dbf4effa5b5374" }
-protobench-engine-avr = { git = "https://github.com/3dneweraai/protobench", rev = "97bea6b875f3bc4034ba7fd3e7dbf4effa5b5374" }
-protobench-library = { git = "https://github.com/3dneweraai/protobench", rev = "97bea6b875f3bc4034ba7fd3e7dbf4effa5b5374" }
-protobench-parts = { git = "https://github.com/3dneweraai/protobench", rev = "97bea6b875f3bc4034ba7fd3e7dbf4effa5b5374" }
-protobench-project = { git = "https://github.com/3dneweraai/protobench", rev = "97bea6b875f3bc4034ba7fd3e7dbf4effa5b5374" }
-protobench-scenario = { git = "https://github.com/3dneweraai/protobench", rev = "97bea6b875f3bc4034ba7fd3e7dbf4effa5b5374" }
+protobench-conformance = { git = "https://github.com/3dneweraai/protobench", rev = "b462a46b1906ea06eaaa3533f556f3304b207610" }
+protobench-contracts = { git = "https://github.com/3dneweraai/protobench", rev = "b462a46b1906ea06eaaa3533f556f3304b207610" }
+protobench-core = { git = "https://github.com/3dneweraai/protobench", rev = "b462a46b1906ea06eaaa3533f556f3304b207610" }
+protobench-engine-avr = { git = "https://github.com/3dneweraai/protobench", rev = "b462a46b1906ea06eaaa3533f556f3304b207610" }
+protobench-library = { git = "https://github.com/3dneweraai/protobench", rev = "b462a46b1906ea06eaaa3533f556f3304b207610" }
+protobench-parts = { git = "https://github.com/3dneweraai/protobench", rev = "b462a46b1906ea06eaaa3533f556f3304b207610" }
+protobench-project = { git = "https://github.com/3dneweraai/protobench", rev = "b462a46b1906ea06eaaa3533f556f3304b207610" }
+protobench-scenario = { git = "https://github.com/3dneweraai/protobench", rev = "b462a46b1906ea06eaaa3533f556f3304b207610" }
 serde_json = "1"
 
 [workspace.lints.rust]
