@@ -78,7 +78,8 @@ impl Hx711 {
     }
 
     fn feeds(bench: &mut Bench) {
-        let volts = FED.min(bench.volts(VCC) - DROP).max(0.0);
+        let fed = bench.volts(VCC) - bench.volts(GND);
+        let volts = FED.min(fed - DROP).max(0.0);
         bench.pull_above(FEEDS, GND, volts, FEED);
     }
 
@@ -101,7 +102,7 @@ impl Hx711 {
             Input::A64 => (A, 64.0),
         };
         let across = bench.volts(legs[0]) - bench.volts(legs[1]);
-        let most = 0.5 * bench.volts(FEEDS) / gain;
+        let most = 0.5 * (bench.volts(FEEDS) - bench.volts(GND)) / gain;
         if most <= 0.0 {
             return 0;
         }
