@@ -81,7 +81,7 @@ impl Part for Pcf8574 {
         bench.let_go(INT);
     }
 
-    fn heard(&mut self, bench: &mut Bench, _: Time, _: u64) {
+    fn heard(&mut self, bench: &mut Bench, _: Time) {
         self.ring(bench);
     }
 

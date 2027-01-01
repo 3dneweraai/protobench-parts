@@ -210,7 +210,7 @@ impl Part for Mcp23017 {
         }
     }
 
-    fn heard(&mut self, bench: &mut Bench, _: Time, _: u64) {
+    fn heard(&mut self, bench: &mut Bench, _: Time) {
         if Self::is_held(bench) {
             self.restart(bench);
         } else {

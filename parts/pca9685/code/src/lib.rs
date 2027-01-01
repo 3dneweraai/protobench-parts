@@ -247,7 +247,7 @@ impl Part for Pca9685 {
         self.drive(bench);
     }
 
-    fn heard(&mut self, bench: &mut Bench, _: Time, _: u64) {
+    fn heard(&mut self, bench: &mut Bench, _: Time) {
         self.drive(bench);
     }
 
