@@ -1,0 +1,15 @@
+{
+  "value": "reed",
+  "lies": {
+    "leads": [0.9, 5.1],
+    "girth": [1, 0.9],
+    "strokes": [
+      {"shape": {"by": [[1.5, 0.7], [4.5, 0.7], [4.9, 0.5], [5.1, 0], [4.9, -0.5], [4.5, -0.7], [1.5, -0.7], [1.1, -0.5], [0.9, 0], [1.1, 0.5]], "fill": "body"}},
+      {"line": [[0.9, 0], [1.6, 0], [3.5, "0.42 * (1 - magnet) + 0.06"]]},
+      {"line": [[5.1, 0], [2.8, 0]]}
+    ]
+  },
+  "kicad": [
+    {"library": "Protobench", "name": "reed_switch", "footprint": "Protobench:reed_switch", "upright": true}
+  ]
+}

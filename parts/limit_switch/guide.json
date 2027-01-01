@@ -1,0 +1,51 @@
+{
+  "name": {"name": ["Limit switch", "Chave fim de curso"]},
+  "short": ["Limit switch", "Fim de curso"],
+  "tag": ["limit switch", "fim de curso"],
+  "tag_by_leg": true,
+  "search": "limit switch endstop microswitch micro switch kw12-3 kw12 kw11 chave fim de curso microchave roldana roller lever alavanca entrada input cnc 3d printer impressora",
+  "shelf": "inputs",
+  "hint": [
+    "Clicks when something that moves gets to it",
+    "Dá um clique quando algo que se move chega nela"
+  ],
+  "what": [
+    "A switch that a machine presses, and not a finger: a light push on the lever flips it. Use it to know that a door closed, or that a carriage got to the end of its rail.",
+    "Uma chave apertada por uma máquina, e não por um dedo: um empurrão leve na alavanca já muda ela. Use pra saber que uma porta fechou, ou que um carrinho chegou no fim do trilho."
+  ],
+  "how": [
+    "COM goes from one contact to the other. With the lever free it is joined to NC, and pushed, to NO. With COM on GND and NO on a pin set as INPUT_PULLUP, the pin reads LOW when something arrives. On a machine, use NC in the place of NO: free reads LOW, and both a push and a broken wire read HIGH, so a loose wire stops it. Real contacts bounce for some milliseconds.",
+    "O COM passa de um contato pro outro. Com a alavanca solta ele está ligado ao NC, e empurrada, ao NO. Com o COM no GND e o NO num pino em INPUT_PULLUP, o pino lê LOW quando algo chega. Numa máquina, use o NC no lugar do NO: solta lê LOW, e tanto um empurrão quanto um fio partido leem HIGH, então um fio solto faz ela parar. Contatos de verdade tremem por alguns milissegundos."
+  ],
+  "here": [
+    "Here, click it to push the lever, and again to let it go.",
+    "Aqui, clique nela pra empurrar a alavanca, e de novo pra soltar."
+  ],
+  "note": "a KW12-3 microswitch, one pole and two ways. `hit` no: COM is joined to NC. `hit` yes: COM is joined to NO. It stands beside the breadboard with a wire soldered to each leg, and takes 5 A. Its contacts do not bounce here, as real ones do",
+  "facts": [
+    ["COM, NO and NC", "COM, NO e NC"],
+    ["5 A at most", "5 A no máximo"],
+    ["No polarity", "Sem polaridade"],
+    ["1 digital pin", "1 pino digital"]
+  ],
+  "needs": [
+    ["COM on GND, and NO or NC on a pin", "COM no GND, e NO ou NC num pino"],
+    ["The pin's own pull-up", "O pull-up do próprio pino"]
+  ],
+  "now": ["set"],
+  "practice": ["Says on the serial monitor when something gets to the lever, and when it leaves.", "Avisa no monitor serial quando algo chega na alavanca, e quando sai."],
+  "wiring": {
+    "rows": [
+      {"pin": "GND", "legs": ["COM"]},
+      {"pin": "2", "legs": ["NO"]}
+    ],
+    "note": [
+      "NC stays with nothing here.",
+      "O NC fica sem nada aqui."
+    ]
+  },
+  "goes_with": [
+    {"part": "button", "tie": "instead", "why": ["Is for a finger, on the breadboard", "É pra um dedo, na protoboard"]},
+    {"part": "stepper", "tie": "with", "why": ["Finds where its travel begins", "Acha onde começa o percurso dele"]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": "The open contact of a limit switch turns a light on",
+  "license": "MIT",
+  "firmware": "open_contact.hex",
+  "parts": [
+    {"id": "S1", "kind": "limit_switch", "hit": false, "legs": ["a22", "a23", "a24"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "b22", "color": "#2b2d31"},
+    {"from": "D3", "to": "b23", "color": "#e0a526"}
+  ]
+}
