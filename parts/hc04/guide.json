@@ -1,0 +1,45 @@
+{
+  "name": {"name": ["Inverter", "Inversor"]},
+  "short": "74HC04",
+  "tag": "74HC04",
+  "tag_by_leg": true,
+  "search": "74hc04 7404 74ls04 inverter inversor not nao porta gate logica chip ci",
+  "shelf": "chips",
+  "hint": [
+    "Turns high into low, six times over",
+    "Troca alto por baixo, seis vezes"
+  ],
+  "what": [
+    "Six gates that say the opposite of what they are told. Use one when a part wants low for on and the program gives high.",
+    "Seis portas que dizem o contrário do que ouvem. Use uma quando uma peça quer baixo pra ligar e o programa dá alto."
+  ],
+  "how": [
+    "Each has one input, A, and one output, Y: with A high Y is low, and with A low Y is high. Two in a row give back what came in, with more strength. An output gives enough for an LED with its resistor.",
+    "Cada uma tem uma entrada, A, e uma saída, Y: com A em alto o Y fica em baixo, e com A em baixo o Y fica em alto. Duas seguidas devolvem o que entrou, com mais força. Uma saída dá conta de um LED com o resistor dele."
+  ],
+  "note": "a 74HC04, six inverters 1A 1Y to 6A 6Y: Y is the opposite of A. VCC to 5V, GND to GND; tie the inputs that are not used to GND. 25 mA an output at most",
+  "facts": [
+    "74HC04",
+    ["6 inverters", "6 inversores"],
+    ["25 mA each at most", "Até 25 mA em cada"],
+    ["2 to 6 V", "2 a 6 V"]
+  ],
+  "needs": [
+    ["5 V on VCC and GND on GND", "5 V no VCC e GND no GND"],
+    ["Something on the input of each in use", "Algo na entrada de cada um usado"]
+  ],
+  "practice": ["Takes its input up and down, and writes what comes out.", "Sobe e desce a entrada, e escreve o que sai."],
+  "wiring": {
+    "rows": [
+      {"pin": "2", "legs": ["1A"]},
+      {"pin": "4", "legs": ["1Y"]},
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]}
+    ]
+  },
+  "goes_with": [
+    {"part": "hc14", "tie": "instead", "why": ["For a signal that goes up slowly", "Pra um sinal que sobe devagar"]},
+    {"part": "led", "tie": "with", "why": ["Shows what an output says", "Mostra o que uma saída diz"]},
+    {"part": "capacitor", "tie": "with", "why": ["Next to VCC, cleans its supply", "Perto do VCC, limpa a alimentação"]}
+  ]
+}

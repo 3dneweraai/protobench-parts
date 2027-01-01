@@ -1,0 +1,7 @@
+{
+  "value": "74HC74",
+  "reads": ["1CLR", "1D", "1CLK", "1PRE", "2PRE", "2CLK", "2D", "2CLR", "1Q", "1/Q", "2Q", "2/Q", "VCC", "GND"],
+  "kicad": [
+    {"library": "Protobench", "name": "hc74", "footprint": "Protobench:hc74"}
+  ]
+}

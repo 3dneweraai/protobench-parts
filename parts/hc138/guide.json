@@ -1,0 +1,53 @@
+{
+  "name": {"name": ["3-to-8 decoder", "Decodificador 3 para 8"]},
+  "short": "74HC138",
+  "tag": "74HC138",
+  "tag_by_leg": true,
+  "search": "74hc138 74138 74ls138 decoder decodificador demultiplexer demux 3 para 8 select chip ci",
+  "shelf": "chips",
+  "hint": [
+    "Picks one of 8 outputs by a number",
+    "Escolhe uma de 8 saídas por um número"
+  ],
+  "what": [
+    "Three pins say a number from 0 to 7, and the output of that number goes low. Use it to pick one of eight things: a digit of a display, or a chip among many.",
+    "Três pinos dizem um número de 0 a 7, e a saída desse número vai pra baixo. Use pra escolher uma de oito coisas: um dígito de um display, ou um chip entre vários."
+  ],
+  "how": [
+    "A0 counts 1, A1 counts 2 and A2 counts 4. The output chosen goes low, and the others stay high, so an LED goes from 5 V to the output. It works only with /E1 and /E2 low and E3 high: with no use for them, wire them so.",
+    "A0 vale 1, A1 vale 2 e A2 vale 4. A saída escolhida vai pra baixo, e as outras ficam em alto, então um LED vai do 5 V até a saída. Ele só funciona com /E1 e /E2 em baixo e E3 em alto: se não for usar, ligue assim."
+  ],
+  "note": "a 74HC138: the output whose number is on A0 A1 A2 goes LOW, the others stay HIGH. /E1 and /E2 to GND and E3 to 5V, or all outputs are high. VCC to 5V, GND to GND. LEDs go from 5V, through a resistor, to the output. 25 mA an output at most",
+  "facts": [
+    "74HC138",
+    ["3 inputs, 8 outputs", "3 entradas, 8 saídas"],
+    ["The chosen one is low", "A escolhida fica em baixo"],
+    ["2 to 6 V", "2 a 6 V"]
+  ],
+  "needs": [
+    ["5 V on VCC and GND on GND", "5 V no VCC e GND no GND"],
+    ["/E1 and /E2 on GND, E3 on 5 V", "/E1 e /E2 no GND, E3 no 5 V"],
+    ["Three pins, for A0, A1 and A2", "Três pinos, pro A0, A1 e A2"]
+  ],
+  "practice": ["Picks the eight outputs, one after the other.", "Escolhe as oito saídas, uma depois da outra."],
+  "wiring": {
+    "rows": [
+      {"pin": "2", "legs": ["A0"]},
+      {"pin": "3", "legs": ["A1"]},
+      {"pin": "4", "legs": ["A2"]},
+      {"pin": "5V", "legs": ["VCC", "E3"]},
+      {"pin": "GND", "legs": ["GND", "/E1", "/E2"]},
+      {"pin": "5V", "through": ["470 Ω", "led"], "legs": ["Y0", "Y1", "Y2", "Y3", "Y4", "Y5", "Y6", "Y7"]}
+    ],
+    "note": [
+      "The last wire is eight: each output has an LED and a resistor of its own, from 5 V.",
+      "O último fio são oito: cada saída tem o seu LED e o seu resistor, vindo do 5 V."
+    ]
+  },
+  "goes_with": [
+    {"part": "shift_register", "tie": "instead", "why": ["8 outputs that go each its own way", "8 saídas, cada uma do seu jeito"]},
+    {"part": "resistor", "tie": "needs", "why": ["One for each LED on its outputs", "Um pra cada LED nas saídas"]},
+    {"part": "led", "tie": "with", "why": ["Shows what an output says", "Mostra o que uma saída diz"]},
+    {"part": "capacitor", "tie": "with", "why": ["Next to VCC, cleans its supply", "Perto do VCC, limpa a alimentação"]}
+  ]
+}

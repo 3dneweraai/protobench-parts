@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": "One of eight outputs at a time",
+  "license": "MIT",
+  "firmware": "one_of_eight.hex",
+  "parts": [
+    {"id": "U1", "kind": "hc138", "legs": ["e8", "e9", "e10", "e11", "e12", "e13", "e14", "e15", "f15", "f14", "f13", "f12", "f11", "f10", "f9", "f8"]},
+    {"id": "D1", "kind": "led", "color": "red", "legs": ["f24", "f23"]},
+    {"id": "R1", "kind": "resistor", "ohms": 470, "legs": ["g20", "g16"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "B+1", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "B+2", "to": "T+2", "color": "#d83a34"},
+    {"from": "B-2", "to": "T-2", "color": "#2b2d31"},
+    {"from": "j8", "to": "T+8", "color": "#d83a34"},
+    {"from": "a13", "to": "B+13", "color": "#d83a34"},
+    {"from": "a15", "to": "B-15", "color": "#2b2d31"},
+    {"from": "a11", "to": "B-11", "color": "#2b2d31"},
+    {"from": "a12", "to": "B-12", "color": "#2b2d31"},
+    {"from": "D2", "to": "b8", "color": "#8a5fc4"},
+    {"from": "D3", "to": "b9", "color": "#f0883a"},
+    {"from": "D4", "to": "b10", "color": "#3f7fd9"},
+    {"from": "i9", "to": "i16", "color": "#e0a526"},
+    {"from": "h20", "to": "h23", "color": "#e0a526"},
+    {"from": "j24", "to": "T+24", "color": "#d83a34"}
+  ]
+}

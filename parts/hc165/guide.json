@@ -1,0 +1,53 @@
+{
+  "name": {"name": ["Input shift register", "Registrador de entradas"]},
+  "short": "74HC165",
+  "tag": "74HC165",
+  "tag_by_leg": true,
+  "search": "74hc165 74165 74ls165 shift register registrador deslocamento inputs entradas botoes buttons spi shiftin chip ci",
+  "shelf": "chips",
+  "hint": [
+    "Reads 8 inputs using only 3 pins",
+    "Lê 8 entradas usando só 3 pinos"
+  ],
+  "what": [
+    "The other way around of a 74HC595: eight inputs that the Arduino reads by 3 pins. Use it for many buttons or switches, and chain two for sixteen.",
+    "O contrário de um 74HC595: oito entradas que o Arduino lê por 3 pinos. Use pra muitos botões ou chaves, e encadeie dois pra dezesseis."
+  ],
+  "how": [
+    "A short low on PL takes the eight inputs at once. D7 is on Q7 right away, and each rise of CP brings the next: D6, D5, down to D0. So read first, and pulse CP after. CE goes to GND. Each button needs a resistor: an input with nothing on it says anything.",
+    "Um instante em baixo no PL pega as oito entradas de uma vez. O D7 já está no Q7, e cada subida do CP traz o próximo: D6, D5, até o D0. Então leia primeiro, e dê o pulso no CP depois. O CE vai no GND. Cada botão precisa de um resistor: uma entrada com nada nela diz qualquer coisa."
+  ],
+  "note": "a 74HC165, eight inputs by three pins: PL low for a moment takes D0 to D7, then Q7 is D7, and each rise of CP brings the next lower. Read before each pulse: shiftIn() loses the first bit unless CP is high before it starts. CE to GND, VCC to 5V, GND to GND; each input needs a resistor to 5V or GND. DS takes the Q7 of another in a chain, and goes to GND on the last",
+  "facts": [
+    "74HC165",
+    ["8 inputs", "8 entradas"],
+    ["3 digital pins", "3 pinos digitais"],
+    ["2 to 6 V", "2 a 6 V"]
+  ],
+  "needs": [
+    ["5 V on VCC and GND on GND", "5 V no VCC e GND no GND"],
+    ["Three pins, for PL, CP and Q7", "Três pinos, pro PL, CP e Q7"],
+    ["A resistor for each button", "Um resistor pra cada botão"]
+  ],
+  "practice": ["Reads the eight inputs twice a second, and writes them.", "Lê as oito entradas duas vezes por segundo, e escreve."],
+  "wiring": {
+    "rows": [
+      {"pin": "8", "legs": ["PL"]},
+      {"pin": "7", "legs": ["CP"]},
+      {"pin": "12", "legs": ["Q7"]},
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND", "CE", "DS"]},
+      {"other": ["a button and a 10 kΩ resistor for each", "um botão e um resistor de 10 kΩ pra cada"], "legs": ["D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7"]}
+    ],
+    "note": [
+      "Each input goes to 5 V by its button, and to GND by its resistor.",
+      "Cada entrada vai no 5 V pelo botão dela, e no GND pelo resistor."
+    ]
+  },
+  "goes_with": [
+    {"part": "button", "tie": "with", "why": ["Eight of them by 3 pins", "Oito deles com 3 pinos"]},
+    {"part": "resistor", "tie": "needs", "why": ["One for each input, to 5 V or GND", "Um pra cada entrada, pro 5 V ou GND"]},
+    {"part": "shift_register", "tie": "with", "why": ["The same for outputs", "O mesmo, pra saídas"]},
+    {"part": "capacitor", "tie": "with", "why": ["Next to VCC, cleans its supply", "Perto do VCC, limpa a alimentação"]}
+  ]
+}

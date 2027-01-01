@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "hc04",
+  "letter": "U",
+  "shopping": {"name": ["Inverter 74HC04", "Inversor 74HC04"]},
+  "shows": ["outputs"],
+  "bits": ["1Y", "2Y", "3Y", "4Y", "5Y", "6Y"],
+  "legs": [
+    {"name": "1A", "told": ["pin 1", "pino 1"]},
+    {"name": "1Y", "pushes": true, "told": ["pin 2", "pino 2"]},
+    {"name": "2A", "told": ["pin 3", "pino 3"]},
+    {"name": "2Y", "pushes": true, "told": ["pin 4", "pino 4"]},
+    {"name": "3A", "told": ["pin 5", "pino 5"]},
+    {"name": "3Y", "pushes": true, "told": ["pin 6", "pino 6"]},
+    {"name": "GND", "told": ["pin 7", "pino 7"]},
+    {"name": "4Y", "pushes": true, "told": ["pin 8", "pino 8"]},
+    {"name": "4A", "told": ["pin 9", "pino 9"]},
+    {"name": "5Y", "pushes": true, "told": ["pin 10", "pino 10"]},
+    {"name": "5A", "told": ["pin 11", "pino 11"]},
+    {"name": "6Y", "pushes": true, "told": ["pin 12", "pino 12"]},
+    {"name": "6A", "told": ["pin 13", "pino 13"]},
+    {"name": "VCC", "told": ["pin 14", "pino 14"]}
+  ],
+  "must_join": [
+    {"all": ["VCC", "GND"]},
+    {"when": ["1Y"], "all": ["1A"]},
+    {"when": ["2Y"], "all": ["2A"]},
+    {"when": ["3Y"], "all": ["3A"]},
+    {"when": ["4Y"], "all": ["4A"]},
+    {"when": ["5Y"], "all": ["5A"]},
+    {"when": ["6Y"], "all": ["6A"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2}, "after": 1e-08, "hears": [
+    {"level": {"leg": "1A", "share": 0.5}},
+    {"level": {"leg": "2A", "share": 0.5}},
+    {"level": {"leg": "3A", "share": 0.5}},
+    {"level": {"leg": "4A", "share": 0.5}},
+    {"level": {"leg": "5A", "share": 0.5}},
+    {"level": {"leg": "6A", "share": 0.5}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 100000},
+    {"between": ["VCC", "1Y"], "how": "pushes"},
+    {"between": ["VCC", "2Y"], "how": "pushes"},
+    {"between": ["VCC", "3Y"], "how": "pushes"},
+    {"between": ["VCC", "4Y"], "how": "pushes"},
+    {"between": ["VCC", "5Y"], "how": "pushes"},
+    {"between": ["VCC", "6Y"], "how": "pushes"},
+    {"between": ["1Y", "GND"], "how": "pushes"},
+    {"between": ["2Y", "GND"], "how": "pushes"},
+    {"between": ["3Y", "GND"], "how": "pushes"},
+    {"between": ["4Y", "GND"], "how": "pushes"},
+    {"between": ["5Y", "GND"], "how": "pushes"},
+    {"between": ["6Y", "GND"], "how": "pushes"}
+  ],
+  "takes_by": 7,
+  "limits": {"amperes": 0.025, "volts": 7},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 2}, "does"]}
+  ],
+  "stands": {"holes": "chip", "placed": 0, "front": true},
+  "assembly": [
+    "notch",
+    {"note": ["Inputs of what is not used go to GND: a real one that is left loose goes up and down by itself.", "Entradas do que não for usado vão no GND: uma de verdade, solta, sobe e desce sozinha."]}
+  ]
+}

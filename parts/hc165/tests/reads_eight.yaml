@@ -1,0 +1,5 @@
+name: It hands over the eight inputs, the last first
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: ["10100110", "10100110"] } }
+    within: 2 s

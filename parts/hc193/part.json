@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "hc193",
+  "letter": "U",
+  "shopping": {"name": ["Counter 74HC193", "Contador 74HC193"]},
+  "shows": ["outputs"],
+  "bits": ["Q0", "Q1", "Q2", "Q3", "/CO", "/BO"],
+  "remembers": true,
+  "legs": [
+    {"name": "D1", "told": ["pin 1", "pino 1"]},
+    {"name": "Q1", "pushes": true, "told": ["pin 2", "pino 2"]},
+    {"name": "Q0", "pushes": true, "told": ["pin 3", "pino 3"]},
+    {"name": "DOWN", "told": ["pin 4", "pino 4"]},
+    {"name": "UP", "told": ["pin 5", "pino 5"]},
+    {"name": "Q2", "pushes": true, "told": ["pin 6", "pino 6"]},
+    {"name": "Q3", "pushes": true, "told": ["pin 7", "pino 7"]},
+    {"name": "GND", "told": ["pin 8", "pino 8"]},
+    {"name": "D3", "told": ["pin 9", "pino 9"]},
+    {"name": "D2", "told": ["pin 10", "pino 10"]},
+    {"name": "/LOAD", "told": ["pin 11", "pino 11"]},
+    {"name": "/CO", "pushes": true, "told": ["pin 12", "pino 12"]},
+    {"name": "/BO", "pushes": true, "told": ["pin 13", "pino 13"]},
+    {"name": "CLR", "told": ["pin 14", "pino 14"]},
+    {"name": "D0", "told": ["pin 15", "pino 15"]},
+    {"name": "VCC", "told": ["pin 16", "pino 16"]}
+  ],
+  "must_join": [
+    {"all": ["VCC", "GND"]},
+    {"all": ["DOWN", "UP", "/LOAD", "CLR"]},
+    {"when": ["Q0", "Q1", "Q2", "Q3"], "all": ["D0", "D1", "D2", "D3"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2}, "after": 2e-08, "hears": [
+    {"level": {"leg": "D1", "share": 0.5}},
+    {"level": {"leg": "DOWN", "share": 0.5}},
+    {"level": {"leg": "UP", "share": 0.5}},
+    {"level": {"leg": "D3", "share": 0.5}},
+    {"level": {"leg": "D2", "share": 0.5}},
+    {"level": {"leg": "/LOAD", "share": 0.5}},
+    {"level": {"leg": "CLR", "share": 0.5}},
+    {"level": {"leg": "D0", "share": 0.5}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 100000},
+    {"between": ["VCC", "Q0"], "how": "pushes"},
+    {"between": ["VCC", "Q1"], "how": "pushes"},
+    {"between": ["VCC", "Q2"], "how": "pushes"},
+    {"between": ["VCC", "Q3"], "how": "pushes"},
+    {"between": ["VCC", "/CO"], "how": "pushes"},
+    {"between": ["VCC", "/BO"], "how": "pushes"},
+    {"between": ["Q0", "GND"], "how": "pushes"},
+    {"between": ["Q1", "GND"], "how": "pushes"},
+    {"between": ["Q2", "GND"], "how": "pushes"},
+    {"between": ["Q3", "GND"], "how": "pushes"},
+    {"between": ["/CO", "GND"], "how": "pushes"},
+    {"between": ["/BO", "GND"], "how": "pushes"}
+  ],
+  "takes_by": 7,
+  "limits": {"amperes": 0.025, "volts": 7},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 2}, {"low": "CLR"}, {"high": "/LOAD"}, "does"]}
+  ],
+  "stands": {"holes": "chip", "placed": 0, "front": true},
+  "assembly": [
+    "notch"
+  ]
+}

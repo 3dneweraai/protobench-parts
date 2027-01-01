@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "cd4511",
+  "letter": "U",
+  "shopping": {"name": ["Seven-segment driver CD4511", "Decodificador de sete segmentos CD4511"]},
+  "shows": ["outputs"],
+  "bits": ["a", "b", "c", "d", "e", "f", "g"],
+  "remembers": true,
+  "legs": [
+    {"name": "B", "told": ["pin 1", "pino 1"]},
+    {"name": "C", "told": ["pin 2", "pino 2"]},
+    {"name": "/LT", "told": ["pin 3", "pino 3"]},
+    {"name": "/BL", "told": ["pin 4", "pino 4"]},
+    {"name": "LE", "told": ["pin 5", "pino 5"]},
+    {"name": "D", "told": ["pin 6", "pino 6"]},
+    {"name": "A", "told": ["pin 7", "pino 7"]},
+    {"name": "GND", "told": ["pin 8", "pino 8"]},
+    {"name": "e", "pushes": true, "told": ["pin 9", "pino 9"]},
+    {"name": "d", "pushes": true, "told": ["pin 10", "pino 10"]},
+    {"name": "c", "pushes": true, "told": ["pin 11", "pino 11"]},
+    {"name": "b", "pushes": true, "told": ["pin 12", "pino 12"]},
+    {"name": "a", "pushes": true, "told": ["pin 13", "pino 13"]},
+    {"name": "g", "pushes": true, "told": ["pin 14", "pino 14"]},
+    {"name": "f", "pushes": true, "told": ["pin 15", "pino 15"]},
+    {"name": "VCC", "told": ["pin 16", "pino 16"]}
+  ],
+  "must_join": [
+    {"all": ["VCC", "GND"]},
+    {"all": ["A", "B", "C", "D", "/LT", "/BL", "LE"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 3}, "after": 5e-07, "hears": [
+    {"level": {"leg": "B", "share": 0.5}},
+    {"level": {"leg": "C", "share": 0.5}},
+    {"level": {"leg": "/LT", "share": 0.5}},
+    {"level": {"leg": "/BL", "share": 0.5}},
+    {"level": {"leg": "LE", "share": 0.5}},
+    {"level": {"leg": "D", "share": 0.5}},
+    {"level": {"leg": "A", "share": 0.5}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 100000},
+    {"between": ["VCC", "a"], "how": "pushes"},
+    {"between": ["VCC", "b"], "how": "pushes"},
+    {"between": ["VCC", "c"], "how": "pushes"},
+    {"between": ["VCC", "d"], "how": "pushes"},
+    {"between": ["VCC", "e"], "how": "pushes"},
+    {"between": ["VCC", "f"], "how": "pushes"},
+    {"between": ["VCC", "g"], "how": "pushes"},
+    {"between": ["a", "GND"], "how": "pushes"},
+    {"between": ["b", "GND"], "how": "pushes"},
+    {"between": ["c", "GND"], "how": "pushes"},
+    {"between": ["d", "GND"], "how": "pushes"},
+    {"between": ["e", "GND"], "how": "pushes"},
+    {"between": ["f", "GND"], "how": "pushes"},
+    {"between": ["g", "GND"], "how": "pushes"}
+  ],
+  "takes_by": 8,
+  "limits": {"amperes": 0.025, "volts": 18},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 3}, {"high": "/LT"}, {"high": "/BL"}, "does"]}
+  ],
+  "stands": {"holes": "chip", "placed": 0, "front": true},
+  "assembly": [
+    "notch"
+  ]
+}

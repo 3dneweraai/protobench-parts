@@ -1,0 +1,7 @@
+{
+  "value": "74HC165",
+  "reads": ["PL", "CP", "D4", "D5", "D6", "D7", "DS", "D0", "D1", "D2", "D3", "CE", "Q7", "/Q7", "VCC", "GND"],
+  "kicad": [
+    {"library": "Protobench", "name": "hc165", "footprint": "Package_DIP:DIP-16_W7.62mm"}
+  ]
+}

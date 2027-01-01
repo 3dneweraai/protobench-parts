@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "id": "hc74",
+  "letter": "U",
+  "shopping": {"name": ["Flip-flop 74HC74", "Flip-flop 74HC74"]},
+  "shows": ["outputs"],
+  "bits": ["1Q", "1/Q", "2Q", "2/Q"],
+  "remembers": true,
+  "legs": [
+    {"name": "1CLR", "told": ["pin 1", "pino 1"]},
+    {"name": "1D", "told": ["pin 2", "pino 2"]},
+    {"name": "1CLK", "told": ["pin 3", "pino 3"]},
+    {"name": "1PRE", "told": ["pin 4", "pino 4"]},
+    {"name": "1Q", "pushes": true, "told": ["pin 5", "pino 5"]},
+    {"name": "1/Q", "pushes": true, "told": ["pin 6", "pino 6"]},
+    {"name": "GND", "told": ["pin 7", "pino 7"]},
+    {"name": "2/Q", "pushes": true, "told": ["pin 8", "pino 8"]},
+    {"name": "2Q", "pushes": true, "told": ["pin 9", "pino 9"]},
+    {"name": "2PRE", "told": ["pin 10", "pino 10"]},
+    {"name": "2CLK", "told": ["pin 11", "pino 11"]},
+    {"name": "2D", "told": ["pin 12", "pino 12"]},
+    {"name": "2CLR", "told": ["pin 13", "pino 13"]},
+    {"name": "VCC", "told": ["pin 14", "pino 14"]}
+  ],
+  "must_join": [
+    {"all": ["VCC", "GND"]},
+    {"when": ["1Q", "1/Q"], "all": ["1CLR", "1D", "1CLK", "1PRE"]},
+    {"when": ["2Q", "2/Q"], "all": ["2CLR", "2D", "2CLK", "2PRE"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2}, "after": 1.4e-08, "hears": [
+    {"level": {"leg": "1CLR", "share": 0.5}},
+    {"level": {"leg": "1D", "share": 0.5}},
+    {"level": {"leg": "1CLK", "share": 0.5}},
+    {"level": {"leg": "1PRE", "share": 0.5}},
+    {"level": {"leg": "2PRE", "share": 0.5}},
+    {"level": {"leg": "2CLK", "share": 0.5}},
+    {"level": {"leg": "2D", "share": 0.5}},
+    {"level": {"leg": "2CLR", "share": 0.5}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 100000},
+    {"between": ["VCC", "1Q"], "how": "pushes"},
+    {"between": ["VCC", "1/Q"], "how": "pushes"},
+    {"between": ["VCC", "2Q"], "how": "pushes"},
+    {"between": ["VCC", "2/Q"], "how": "pushes"},
+    {"between": ["1Q", "GND"], "how": "pushes"},
+    {"between": ["1/Q", "GND"], "how": "pushes"},
+    {"between": ["2Q", "GND"], "how": "pushes"},
+    {"between": ["2/Q", "GND"], "how": "pushes"}
+  ],
+  "takes_by": 5,
+  "limits": {"amperes": 0.025, "volts": 7},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 2}, "does"]}
+  ],
+  "stands": {"holes": "chip", "placed": 0, "front": true},
+  "assembly": [
+    "notch",
+    {"note": ["Inputs of what is not used go to GND: a real one that is left loose goes up and down by itself.", "Entradas do que não for usado vão no GND: uma de verdade, solta, sobe e desce sozinha."]}
+  ]
+}

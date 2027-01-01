@@ -1,0 +1,31 @@
+{
+  "along": [1, 7],
+  "middle": [1, 8],
+  "body": {"half": [9.4, 4], "tall": [0, 3.9]},
+  "paints": {
+    "black": {"color": "2a2b2e", "rough": 0.62},
+    "lead": {"color": "c9cbcd", "rough": 0.32, "metal": true}
+  },
+  "labels": {
+    "name": {"size": [18.2, 6], "ground": "2a2b2e", "marks": [{"disc": {"at": [0, 3], "radius": 1, "color": "161719"}}, {"disc": {"at": [1.7, 5], "radius": 0.4, "color": "18191b"}}, {"text": {"text": "74HC32", "at": [9.75, 2.1], "tall": 1.6, "color": "9c9ea2"}}, {"text": {"text": "QUAD 2-INPUT OR", "at": [9.75, 4.4], "tall": 0.85, "color": "9c9ea2"}}]}
+  },
+  "shapes": [
+    {"block": {"at": [0, 2.85, 0], "half": [9.4, 1.05, 3.3], "paint": "black", "bevel": 0.3}},
+    {"block": {"at": [0, 1.3, 0], "half": [9.4, 0.8, 3.3], "paint": "black", "bevel": 0.3}},
+    {"block": {"at": [0, 2, 0], "half": [9.52, 0.3, 3.42], "paint": "black", "bevel": 0.05}},
+    {"label": {"at": [-9.1, 3.912, -3], "size": [18.2, 6], "print": "name", "rough": 0.6}},
+    {"legs": {"of": [1, 2, 3, 4, 5, 6, 7], "shapes": [
+      {"block": {"at": [0, 2, -0.3], "half": [0.7, 0.13, 0.42], "paint": "lead", "bevel": 0.05}},
+      {"block": {"at": [0, 1, 0], "half": [0.7, 1, 0.13], "paint": "lead", "bevel": 0.05}},
+      {"block": {"at": [0, -1.2, 0], "half": [0.24, 1.3, 0.12], "paint": "lead", "bevel": 0.03}}
+    ]}},
+    {"legs": {"of": [8, 9, 10, 11, 12, 13, 14], "shapes": [
+      {"block": {"at": [0, 2, 0.3], "half": [0.7, 0.13, 0.42], "paint": "lead", "bevel": 0.05}},
+      {"block": {"at": [0, 1, 0], "half": [0.7, 1, 0.13], "paint": "lead", "bevel": 0.05}},
+      {"block": {"at": [0, -1.2, 0], "half": [0.24, 1.3, 0.12], "paint": "lead", "bevel": 0.03}}
+    ]}}
+  ],
+  "above": {
+    "case": {"fill": "25262b", "ink": "ffffff", "name": "74HC32", "grown": 0.4, "notch": true}
+  }
+}
