@@ -1,0 +1,9 @@
+name: Each of three on a wire says how warm it is, and when it gets warmer
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: [found 3, "-7.25 99.87 21.50"] } }
+    within: 3 s
+  - set: U1
+    celsius: 30
+  - expect: { serial: { prints: "-7.25 99.87 30.00" } }
+    within: 3 s

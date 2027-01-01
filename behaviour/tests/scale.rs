@@ -27,8 +27,12 @@ impl Desk {
     fn new(grams: f64, script: &Script) -> Self {
         let mut bench = Bench::new();
         let scale = bench.add(Coded::new("hx711", &[]));
-        let names = ["GND", "DT", "SCK", "5V", "E+", "E-", "A-", "A+", "A-", "A+"];
-        let nets = names.map(|name| bench.net(name));
+        let names = ["GND", "DT", "SCK", "5V", "E+", "E-", "A-", "A+"];
+        let [ground, data, clock, supply, feed, back, minus, plus] =
+            names.map(|name| bench.net(name));
+        let nets = [
+            ground, data, clock, supply, feed, back, minus, plus, minus, plus,
+        ];
         for (pin, net) in (0..).map(PinId).zip(nets) {
             bench.connect(net, scale, pin).unwrap();
         }
