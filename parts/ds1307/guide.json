@@ -1,0 +1,61 @@
+{
+  "name": {
+    "name": ["Simple clock", "Relógio simples"]
+  },
+  "short": "DS1307",
+  "tag": "DS1307",
+  "search": "ds1307 rtc clock relogio hora time date data calendar calendario tiny rtc i2c battery bateria",
+  "shelf": "inputs",
+  "hint": [
+    "The older clock of many kits, for 5 V",
+    "O relógio mais antigo, comum em kits, de 5 V"
+  ],
+  "what": [
+    "Tells the date and the time, and goes on counting with the board off, on a battery of its own. It is the one that comes in many kits. It has no alarm.",
+    "Informa a data e a hora, e continua contando com a placa desligada, com uma bateria própria. É o que vem em muitos kits. Não tem alarme."
+  ],
+  "how": [
+    "It is connected by I²C, a bus of two wires: SDA on A4 and SCL on A5. Its address is 0x68, and the RTClib library sets it and reads it. It needs 5 V: with 3.3 V it does not answer. Without its battery it forgets the time when the board is turned off, and stands still until the program sets it. A real one may be off by minutes in a month.",
+    "É ligado por I²C, um barramento de dois fios: SDA no A4 e SCL no A5. O endereço é 0x68, e a biblioteca RTClib acerta e lê a hora. Precisa de 5 V: com 3,3 V não responde. Sem a bateria, esquece a hora quando a placa é desligada, e fica parado até o programa acertar. Um de verdade pode errar minutos em um mês."
+  ],
+  "here": [
+    "Here, type the date and the time above, and take its battery out. It never gains or loses a second.",
+    "Aqui, digite a data e a hora ali em cima, e tire a bateria. Ele nunca adianta nem atrasa."
+  ],
+  "note": "a DS1307 on I2C at 0x68: SDA to A4, SCL to A5; the module pulls SDA and SCL up itself, with 3.3 kΩ, and not SQW, which wants INPUT_PULLUP. It works from 4.5 to 5.5 V. Registers 0x00 to 0x06 are seconds, minutes, hours, day of the week, day, month and year, two decimal digits in each; bit 7 of 0x00 stops it; 0x07 is the control, for a square wave on SQW; 0x08 to 0x3F are memory that the battery keeps. It has no alarm and does not tell how warm it is. With `battery` false it wakes at 2000-01-01 and stands still, which isrunning() of RTClib tells. `time` is what it is set to as the run starts, or when it is set, as 2027-01-01T08:30:00, and never comes from the computer. Not simulated: the memory some modules have at 0x50, and how much a real one gains or loses. In a sketch, from RTClib.h: RTC_DS1307 rtc, rtc.begin(), rtc.now()",
+  "facts": [
+    ["Date and time", "Data e hora"],
+    "I²C 0x68",
+    ["No alarm", "Sem alarme"],
+    ["Goes on by battery", "Continua com a bateria"],
+    "4.5–5.5 V"
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["SDA on A4 and SCL on A5, the pins of I²C", "SDA no A4 e SCL no A5, os pinos do I²C"]
+  ],
+  "reading": {
+    "says": "{time}"
+  },
+  "now": ["time"],
+  "practice": [
+    "Shows the time once a second.",
+    "Mostra a hora uma vez por segundo."
+  ],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"pin": "SDA", "legs": ["SDA"]},
+      {"pin": "SCL", "legs": ["SCL"]}
+    ],
+    "note": [
+      "No resistors: the module has its own on SDA and SCL. SQW may stay loose.",
+      "Sem resistores: o módulo já tem os de SDA e SCL. O SQW pode ficar solto."
+    ]
+  },
+  "goes_with": [
+    {"part": "lcd", "tie": "with", "why": ["Shows the time on the same two wires", "Mostra a hora nos mesmos dois fios"]},
+    {"part": "ds3231", "tie": "instead", "why": ["Keeps better time, and has alarms", "Erra menos, e tem alarmes"]}
+  ]
+}

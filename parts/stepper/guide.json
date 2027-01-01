@@ -1,0 +1,54 @@
+{
+  "name": {"name": ["Stepper motor", "Motor de passo"]},
+  "short": ["Stepper", "Passo"],
+  "tag": ["stepper", "motor de passo"],
+  "search": "stepper motor passo 28byj-48 28byj48 uln2003 driver steps passos accelstepper",
+  "shelf": "power",
+  "hint": [
+    "Turns by small, equal steps",
+    "Gira em passos pequenos e iguais"
+  ],
+  "what": [
+    "Turns a little at a time, by steps the program counts, as far as you ask and either way. Use it to move something to an exact place: a hand of a clock, a curtain, a turntable.",
+    "Gira um pouquinho por vez, em passos que o programa conta, o quanto você pedir e pros dois lados. Use pra levar algo a um lugar exato: um ponteiro, uma cortina, uma mesa giratória."
+  ],
+  "how": [
+    "Four coils pull a magnet around, one after the other, and gears slow it 64 times: some 2,048 steps make a turn. The green board switches the coils, one for each of IN1 to IN4. It takes about 160 mA from 5 V, also while it stands still with a coil on. It does not tell where it is: past 15 turns a minute it hums and loses steps.",
+    "Quatro bobinas puxam um ímã em volta, uma depois da outra, e engrenagens reduzem 64 vezes: uns 2048 passos dão uma volta. A placa verde liga as bobinas, uma pra cada IN1 a IN4. Puxa uns 160 mA do 5 V, até parado com a bobina ligada. Ele não diz onde está: acima de 15 voltas por minuto ele zumbe e perde passos."
+  ],
+  "note": "28BYJ-48 with its ULN2003 board. In a sketch: Stepper, as Stepper(2048, IN1, IN3, IN2, IN4), the two in the middle swapped, or it hums and stays; setSpeed(15) at most, and step() waits until it is done. AccelStepper(AccelStepper::FULL4WIRE, IN1, IN3, IN2, IN4) speeds up little by little and does not wait. A real turn is 2,038 steps",
+  "facts": [
+    ["2,048 steps a turn", "2048 passos por volta"],
+    "5 V",
+    ["160 mA while it turns", "160 mA enquanto gira"],
+    ["15 turns a minute at most", "Até 15 voltas por minuto"],
+    ["4 digital pins", "4 pinos digitais"]
+  ],
+  "needs": [
+    ["5 V on the + of its board, and GND on the -", "5 V no + da placa dele, e GND no -"],
+    ["Four pins, for IN1 to IN4", "Quatro pinos, pro IN1 a IN4"]
+  ],
+  "now": ["angle"],
+  "practice": ["Goes a quarter of a turn, waits, and comes back.", "Dá um quarto de volta, espera, e volta."],
+  "example": "Turntable",
+  "wiring": {
+    "rows": [
+      {"pin": "8", "legs": ["IN1"]},
+      {"pin": "9", "legs": ["IN2"]},
+      {"pin": "10", "legs": ["IN3"]},
+      {"pin": "11", "legs": ["IN4"]},
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]}
+    ],
+    "note": [
+      "The pins go in order, and the sketch says 8, 10, 9, 11: the library wants the coils that face each other side by side.",
+      "Os pinos vão em ordem, e o sketch diz 8, 10, 9, 11: a biblioteca quer lado a lado as bobinas que ficam de frente."
+    ]
+  },
+  "goes_with": [
+    {"part": "servo", "tie": "instead", "why": ["Goes to an angle by itself, up to 180°", "Vai sozinho a um ângulo, até 180°"]},
+    {"part": "motor", "tie": "instead", "why": ["Spins fast, and counts nothing", "Gira rápido, e não conta nada"]},
+    {"part": "electrolytic", "tie": "with", "why": ["Holds the voltage while the coils switch", "Segura a tensão enquanto as bobinas trocam"]},
+    {"part": "button", "tie": "with", "why": ["Tells it where its start is", "Avisa onde é o começo"]}
+  ]
+}

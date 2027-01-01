@@ -9,7 +9,7 @@ use std::{
 };
 
 use protobench_contracts::{
-    Descriptor, Engine, EngineError, Input, Ohm, Output, PinId, Span, Stop, Time,
+    Descriptor, Drive, Engine, EngineError, Input, Ohm, Output, PinId, Span, Stop, Time, Value,
 };
 use protobench_library::{Library, Package, pack_folder};
 use protobench_parts::{Setting, Works};
@@ -101,6 +101,10 @@ pub struct Coded {
     engine: Box<dyn Engine>,
     dials: Vec<(&'static str, Dial)>,
     were: Vec<f64>,
+    /// What each leg does, as the bench was told.
+    drives: Vec<Drive>,
+    /// What its first branch was last said to be, in ohms.
+    resists: Option<f64>,
 }
 
 impl Coded {
@@ -116,8 +120,11 @@ impl Coded {
         let works = works.unwrap_or_else(|wrong| panic!("{wrong}"));
         let works = works.unwrap_or_else(|| panic!("`{id}` has no code"));
         let engine = works.engine();
+        let engine = engine.unwrap_or_else(|| panic!("`{id}` drives no legs"));
         Self {
-            engine: engine.unwrap_or_else(|| panic!("`{id}` drives no legs")),
+            drives: vec![Drive::HighZ; engine.descriptor().pins.len()],
+            resists: None,
+            engine,
             works,
             dials: dials.to_vec(),
             were: settings.iter().map(|(_, at)| *at).collect(),
@@ -128,6 +135,33 @@ impl Coded {
     #[must_use]
     pub fn works(&self) -> &dyn Works {
         &*self.works
+    }
+
+    /// What it shows and how it moves, for a hand to set it.
+    pub fn works_mut(&mut self) -> &mut dyn Works {
+        &mut *self.works
+    }
+
+    /// What it does with one of its legs.
+    #[must_use]
+    pub fn drives(&self, leg: PinId) -> Drive {
+        self.drives[usize::from(leg.0)]
+    }
+
+    /// What its first branch is, in ohms, with so many volts across it. None
+    /// until it says so.
+    ///
+    /// # Panics
+    ///
+    /// When it stops the run.
+    pub fn resists(&mut self, volts: f64) -> Option<f64> {
+        let mut now = Vec::new();
+        let went = self.works.pass(Span::from_ms(1), volts, &mut now);
+        went.unwrap();
+        for (_, ohms) in now.into_iter().filter(|(branch, _)| *branch == 0) {
+            self.resists = Some(ohms);
+        }
+        self.resists
     }
 
     /// Where what moves in it ends when it has a second to get there, in
@@ -171,7 +205,14 @@ impl Engine for Coded {
 
     fn advance(&mut self, deadline: Time, out: &mut Vec<Output>) -> Result<Stop, EngineError> {
         self.hand()?;
-        self.engine.advance(deadline, out)
+        let first = out.len();
+        let stop = self.engine.advance(deadline, out)?;
+        for output in &out[first..] {
+            if let Output::Drive { pin, drive } = output {
+                self.drives[usize::from(pin.0)] = *drive;
+            }
+        }
+        Ok(stop)
     }
 
     fn apply(&mut self, at: Time, input: Input) -> Result<(), EngineError> {
@@ -180,15 +221,18 @@ impl Engine for Coded {
     }
 
     fn reset(&mut self) {
+        self.drives.fill(Drive::HighZ);
         self.engine.reset();
     }
 
     fn snapshot(&self, to: &mut Vec<u8>) -> Result<(), EngineError> {
+        self.drives.to_state(to);
         self.works.save(to);
         self.engine.snapshot(to)
     }
 
     fn rewind(&mut self, from: &mut &[u8]) -> Result<(), EngineError> {
+        self.drives = Value::from_state(from)?;
         self.works.restore(from)?;
         self.engine.rewind(from)
     }
@@ -254,14 +298,110 @@ legs!(
     /// A display of 128 by 64 dots.
     Oled { GND = 0, VCC = 1, SCL = 2, SDA = 3 }
 );
+legs!(
+    /// A 28BYJ-48 on its ULN2003, with its four inputs.
+    GearedStepper { GND = 4, VCC = 5 }
+);
+legs!(
+    /// A NEMA 17, by the two ends of each coil.
+    BipolarStepper { A_PLUS = 0, A_MINUS = 1, B_PLUS = 2, B_MINUS = 3 }
+);
+legs!(
+    /// An A4988 on its board.
+    StepDriver {
+        ENABLE = 0, MS1 = 1, MS2 = 2, MS3 = 3, RESET = 4, SLEEP = 5, STEP = 6, DIR = 7,
+        GND = 8, VDD = 9, OUT_1B = 10, OUT_1A = 11, OUT_2A = 12, OUT_2B = 13, VMOT = 15
+    }
+);
+legs!(
+    /// A supply that goes in the wall.
+    Adapter { PLUS = 0, MINUS = 1 }
+);
+legs!(
+    /// A DS1307 or a DS3231.
+    Clock { GND = 0, VCC = 1, SDA = 2, SCL = 3, SQW = 4 }
+);
 
 // Each makes the part it is named by, and not itself.
 #[allow(clippy::new_ret_no_self)]
 mod made {
     use super::{
-        Buzzer, Coded, Dht, Dial, Lcd, Motion, Ohm, Oled, Panel, PinId, Pixels, Ranger, Screen,
-        Servo, ShiftRegister, Span, Strip, Tone,
+        Adapter, BipolarStepper, Buzzer, Clock, Coded, Dht, Dial, GearedStepper, Lcd, Motion, Ohm,
+        Oled, Panel, PinId, Pixels, Ranger, Screen, Servo, ShiftRegister, Span, StepDriver, Strip,
+        Tone,
     };
+
+    impl GearedStepper {
+        /// The input of each coil, in the order they are printed.
+        pub const IN: [PinId; 4] = [PinId(0), PinId(1), PinId(2), PinId(3)];
+        /// Steps in a turn of its shaft: 32 to one of the motor, and 63.68 of
+        /// those to one of the shaft.
+        pub const STEPS: f64 = 32.0 * 25_792.0 / 405.0;
+
+        /// One at rest.
+        #[must_use]
+        pub fn new() -> Coded {
+            Coded::new("stepper", &[])
+        }
+    }
+
+    impl BipolarStepper {
+        /// The two ends of the first coil.
+        pub const A: [PinId; 2] = [Self::A_PLUS, Self::A_MINUS];
+        /// The same of the second.
+        pub const B: [PinId; 2] = [Self::B_PLUS, Self::B_MINUS];
+        /// What each coil is, in ohms.
+        pub const COIL: f64 = 1.5;
+        /// Steps in a turn.
+        pub const STEPS: f64 = 200.0;
+
+        /// One at rest.
+        #[must_use]
+        pub fn new() -> Coded {
+            Coded::new("nema17", &[])
+        }
+    }
+
+    impl StepDriver {
+        /// How small its steps are.
+        pub const MS: [PinId; 3] = [Self::MS1, Self::MS2, Self::MS3];
+        /// Where the first coil goes, from which to which its current is
+        /// counted.
+        pub const COIL_1: [PinId; 2] = [Self::OUT_1A, Self::OUT_1B];
+        /// The same of the second.
+        pub const COIL_2: [PinId; 2] = [Self::OUT_2A, Self::OUT_2B];
+
+        /// One with its screw at so many amperes.
+        #[must_use]
+        pub fn new(limit: Dial) -> Coded {
+            Coded::new("a4988", &[("limit", limit)])
+        }
+    }
+
+    impl Adapter {
+        /// One of so many volts.
+        #[must_use]
+        pub fn new(volts: f64) -> Coded {
+            Coded::new("supply", &[("volts", Dial::new(volts))])
+        }
+    }
+
+    impl Clock {
+        /// The address of both on the bus.
+        pub const ADDRESS: u8 = 0x68;
+
+        /// The `ds1307` or the `ds3231`, set to so many seconds since 2000,
+        /// with its battery in or out.
+        #[must_use]
+        pub fn new(id: &str, time: f64, battery: bool) -> Coded {
+            let battery = Dial::new(f64::from(u8::from(battery)));
+            let mut dials = vec![("time", Dial::new(time)), ("battery", battery)];
+            if id == "ds3231" {
+                dials.push(("celsius", Dial::new(25.0)));
+            }
+            Coded::new(id, &dials)
+        }
+    }
 
     impl Ranger {
         /// One with something so many centimeters away.

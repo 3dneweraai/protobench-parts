@@ -13,6 +13,9 @@ publish = false
 [workspace.dependencies]
 protobench-part = { path = "sdk" }
 air = { path = "shared/air" }
+hours = { path = "shared/hours" }
+rotor = { path = "shared/rotor" }
+libm = "0.2.16"
 protobench-conformance = { git = "https://github.com/3dneweraai/protobench", rev = "342577bb9559f5e6ead0aa1b08d1e1fb90319607" }
 protobench-contracts = { git = "https://github.com/3dneweraai/protobench", rev = "342577bb9559f5e6ead0aa1b08d1e1fb90319607" }
 protobench-core = { git = "https://github.com/3dneweraai/protobench", rev = "342577bb9559f5e6ead0aa1b08d1e1fb90319607" }

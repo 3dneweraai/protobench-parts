@@ -1,0 +1,49 @@
+{
+  "name": {"name": ["Power supply {volts}", "Fonte {volts}"]},
+  "title": ["Power supply", "Fonte externa"],
+  "short": "{volts}",
+  "tag": ["supply", "fonte"],
+  "search": "power supply adapter wall wart external battery dc fonte externa alimentacao tomada bateria carregador 5v 6v 9v 12v 24v",
+  "shelf": "power",
+  "hint": [
+    "Feeds what the board cannot",
+    "Alimenta o que a placa não dá conta"
+  ],
+  "what": [
+    "Gives up to 2 A at the voltage you choose, from the wall and not from the board. Use it for what takes more than 5 V, or more current than a USB port gives.",
+    "Dá até 2 A na tensão que você escolher, da tomada e não da placa. Use pra alimentar o que pede mais que 5 V, ou mais corrente do que uma porta USB dá."
+  ],
+  "how": [
+    "It holds its + so many volts above its −, and nothing else: its − has to be joined to a GND of the board, or a signal from a pin has nothing to be measured from. Its + goes only to what takes that voltage: above 5.5 V it burns a pin and most modules, and joined to the 5V of the board it feeds the computer backwards. Past 2 A it turns itself off for a while.",
+    "Ela mantém o + tantos volts acima do −, e só isso: o − tem que estar ligado num GND da placa, senão o sinal de um pino não tem de onde ser medido. O + vai só no que aguenta essa tensão: acima de 5,5 V ele queima um pino e quase todo módulo e, junto com o 5V da placa, alimenta o computador ao contrário. Passando de 2 A, ela se desliga por um tempo."
+  ],
+  "note": "`volts` is 5, 6, 9, 12 or 24, and it gives 2 A. Its - always goes to a GND of the board; its + never to a pin, nor to 5V",
+  "facts": [
+    ["{volts}", "{volts}"],
+    ["2 A at most", "Até 2 A"],
+    ["2 legs, + and −", "2 terminais, + e −"]
+  ],
+  "needs": [
+    ["Its − on a GND of the board", "O − dela num GND da placa"],
+    ["Its + only on what takes that voltage", "O + dela só no que aguenta essa tensão"]
+  ],
+  "practice": ["Sweeps a servo that is fed by the supply, set to 5 V, and not by the board.", "Leva e traz um servo alimentado pela fonte, em 5 V, e não pela placa."],
+  "example": "Conveyor belt",
+  "wiring": {
+    "rows": [
+      {"pin": "GND", "legs": ["-"]},
+      {"other": ["VCC of the servo", "VCC do servo"], "legs": ["+"]}
+    ],
+    "note": [
+      "The servo has its GND on the same GND, and its SIG on ~9.",
+      "O servo fica com o GND no mesmo GND, e o SIG no ~9."
+    ]
+  },
+  "goes_with": [
+    {"part": "a4988", "tie": "with", "why": ["Feeds the motor it drives, by VMOT", "Alimenta o motor que ele comanda, pelo VMOT"]},
+    {"part": "electrolytic", "tie": "with", "why": ["Holds the voltage while the load changes", "Segura a tensão enquanto o consumo muda"]},
+    {"part": "servo", "tie": "with", "why": ["More than one takes more than the board gives", "Mais de um puxa mais do que a placa dá"]},
+    {"part": "relay", "tie": "with", "why": ["Turns on and off what it feeds", "Liga e desliga o que ela alimenta"]},
+    {"part": "motor", "tie": "with", "why": ["Starts without pulling the board down", "Arranca sem derrubar a tensão da placa"]}
+  ]
+}

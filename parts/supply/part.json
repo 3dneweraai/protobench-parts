@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "supply",
+  "letter": "PS",
+  "shopping": {"name": ["Wall supply {volts}, 2 A, with a screw terminal plug", "Fonte de parede {volts}, 2 A, com plugue de borne"]},
+  "settings": [
+    {"name": "volts", "from": 3, "to": 24, "unit": "volt", "new": 12, "values": [5, 6, 9, 12, 24]}
+  ],
+  "legs": [
+    {"name": "+", "pushes": true, "told": ["the + of its screw terminal", "o + do borne dela"]},
+    {"name": "-", "told": ["the - of its screw terminal", "o - do borne dela"]}
+  ],
+  "code": {"interface": 1, "told_as": "adapter", "hair": 0.001, "hears": [
+    {"held": {"leg": "-"}},
+    {"leaves": {"pull": "+"}},
+    {"leaves": {"leg": "-"}}
+  ]},
+  "branches": [
+    {"between": ["+", "-"], "how": "supply", "ohms": 100000},
+    {"between": ["-", "+"], "how": "pushes"}
+  ],
+  "takes_by": 2,
+  "limits": {"amperes": 2},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"high": "+"}]}
+  ],
+  "words": {
+    "does_it": ["{part} feeds what is on its +.", "{part} alimenta o que está no + dela."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "pin"},
+  "assembly": [
+    {"care": ["Plug it in the wall last, with everything else in its place, and never join its + to the 5V of the board.", "Ligue na tomada por último, com todo o resto no lugar, e nunca junte o + dela com o 5V da placa."]},
+    {"note": ["Its - goes to a GND of the board, or the two do not understand each other.", "O - dela vai num GND da placa, senão as duas não se entendem."]}
+  ]
+}

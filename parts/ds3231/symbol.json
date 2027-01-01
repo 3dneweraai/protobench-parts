@@ -1,0 +1,6 @@
+{
+  "value": "DS3231",
+  "kicad": [
+    {"library": "Protobench", "name": "DS3231_Board", "footprint": "Protobench:DS3231_Board"}
+  ]
+}

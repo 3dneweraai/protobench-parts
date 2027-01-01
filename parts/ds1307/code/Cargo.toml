@@ -1,0 +1,18 @@
+[package]
+name = "ds1307"
+description = "A DS1307: a clock with a battery of its own"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+hours.workspace = true
+
+[lints]
+workspace = true

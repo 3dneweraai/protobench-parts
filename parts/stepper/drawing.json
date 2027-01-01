@@ -1,0 +1,37 @@
+{
+  "cable": {"colors": ["e0a526", "3f9d5a", "3f7fd9", "b45bd0", "2b2d31", "d83a34"], "reach": 21, "room": [33, 32, 23]},
+  "body": {"half": [32, 21.5], "tall": [0, 31]},
+  "paints": {
+    "steel": {"color": "c9ccd0", "rough": 0.3, "metal": true},
+    "brass": {"color": "c9a13b", "rough": 0.3, "metal": true},
+    "blue": {"color": "2d62b8", "rough": 0.4},
+    "board": {"color": "1f7a45", "rough": 0.45},
+    "black": {"color": "1d1e20", "rough": 0.55},
+    "white": {"color": "efeee9", "rough": 0.45},
+    "red": {"color": "e04036", "rough": 0.35}
+  },
+  "labels": {
+    "name": {"size": [14, 3], "ground": "1f7a45", "marks": [{"text": {"text": "ULN2003", "at": [7, 1.5], "tall": 2, "color": "eef2ee"}}]}
+  },
+  "shapes": [
+    {"post": {"at": [-17.5, 0, 0], "radius": 14, "height": 19, "paint": "steel", "bevel": 0.6}},
+    {"block": {"at": [-17.5, 18.4, 0], "half": [3.5, 0.4, 21], "paint": "steel", "bevel": 0.1}},
+    {"block": {"at": [-17.5, 8, -14.5], "half": [7.3, 8, 2.5], "paint": "blue", "bevel": 0.4}},
+    {"post": {"at": [-17.5, 19, 8], "radius": 4.5, "height": 1.5, "paint": "steel", "bevel": 0.2}},
+    {"turns": {"at": [-17.5, 20.5, 8], "shapes": [
+      {"post": {"at": [0, 0, 0], "radius": 2.5, "height": 8.5, "paint": "brass", "bevel": 0.3}},
+      {"block": {"at": [5, 7.4, 0], "half": [8, 0.7, 1.5], "paint": "white", "bevel": 0.4}},
+      {"post": {"at": [11.4, 8.1, 0], "radius": 1.1, "height": 0.3, "paint": "red", "bevel": 0.05}}
+    ]}},
+    {"block": {"at": [15.5, 3, 0], "half": [16, 0.8, 17.5], "paint": "board", "bevel": 0.1}},
+    {"block": {"at": [15.5, 5.6, -2], "half": [10, 1.8, 3.2], "paint": "black", "bevel": 0.3}},
+    {"block": {"at": [4, 6.8, 9], "half": [3, 3, 6.5], "paint": "white", "bevel": 0.3}},
+    {"each": {"at": [[13, 3.8, 9], [17, 3.8, 9], [21, 3.8, 9], [25, 3.8, 9]], "shapes": [
+      {"post": {"at": [0, 0, 0], "radius": 1.5, "height": 3.6, "paint": "red", "bevel": 0.8}}
+    ]}},
+    {"label": {"at": [12, 3.83, 12.6], "size": [14, 3], "print": "name", "rough": 0.45}}
+  ],
+  "above": {
+    "case": {"fill": "1f7a45", "ink": "ffffff", "name": "28BYJ-48"}
+  }
+}

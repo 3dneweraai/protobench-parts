@@ -1,0 +1,62 @@
+{
+  "name": {"name": ["Stepper driver", "Driver de motor de passo"]},
+  "short": "A4988",
+  "tag": "A4988",
+  "tag_by_leg": true,
+  "search": "a4988 stepper driver motor passo pololu stepstick nema17 microstep micropasso cnc impressora 3d accelstepper",
+  "shelf": "power",
+  "hint": [
+    "Drives a four-wire stepper with 2 pins",
+    "Comanda um motor de quatro fios com 2 pinos"
+  ],
+  "what": [
+    "Gives the coils of a large stepper the current they take, and asks only two pins of the board: one says go a step, the other which way. Use it for what a 3D printer or a plotter moves.",
+    "Dá às bobinas grandes, das que andam passo a passo, a corrente que elas pedem, usando só dois pinos da placa: um manda dar um passo, o outro diz pra que lado. Use pra mover o que uma impressora 3D ou uma plotter move."
+  ],
+  "how": [
+    "Each rise of STEP is a step, and DIR is the way. MS1, MS2 and MS3 cut each step in 2, 4, 8 or 16. VMOT takes 8 to 35 V from a supply of its own and VDD the 5 V of the board. A small screw sets the current of the coils, which the driver holds by itself: too little and the motor loses steps, too much and both get hot. Above 1 A it needs its heat sink.",
+    "Cada subida do STEP é um passo, e o DIR é o lado. MS1, MS2 e MS3 dividem cada passo em 2, 4, 8 ou 16. O VMOT recebe de 8 a 35 V de uma fonte só dele, e o VDD os 5 V da placa. Um parafusinho ajusta a corrente das bobinas, que o driver segura sozinho: pouca, e o motor perde passos; muita, e os dois esquentam. Acima de 1 A ele precisa do dissipador."
+  ],
+  "here": [
+    "The bench gives each coil the voltage its current comes to on average: the current is right, and the whistle of the real one is not there. It does not get hot here either.",
+    "A bancada dá a cada bobina a tensão média que faz a corrente: a corrente está certa, e o assobio do de verdade não aparece. Aqui ele também não esquenta."
+  ],
+  "note": "an A4988 board. `limit` is the current its screw is set to, in amperes, 0.1 to 2. Wire RESET to SLEEP, VDD to 5V, GND to GND, VMOT and the other GND to a `supply` of 12 V with a 100 µF `electrolytic` across them, 1A 1B to the ends of one coil of a `nema17` and 2A 2B to those of the other, STEP and DIR to pins. ENABLE low or unwired is on. In a sketch: AccelStepper(AccelStepper::DRIVER, STEP, DIR), or a pulse on STEP of 1 µs or more",
+  "facts": [
+    ["8 to 35 V for the motor", "8 a 35 V pro motor"],
+    ["2 A a coil at most", "Até 2 A por bobina"],
+    ["Whole steps down to 1/16", "Do passo inteiro a 1/16"],
+    ["2 digital pins", "2 pinos digitais"]
+  ],
+  "needs": [
+    ["A supply of 8 to 35 V on VMOT, with its - on GND", "Uma fonte de 8 a 35 V no VMOT, com o - no GND"],
+    ["RESET and SLEEP joined by a wire", "RESET e SLEEP juntos por um fio"],
+    ["5 V on VDD", "5 V no VDD"],
+    ["Two pins, for STEP and DIR", "Dois pinos, pro STEP e DIR"]
+  ],
+  "practice": ["A turn one way, a wait, and a turn back.", "Uma volta pra um lado, espera, e uma volta pro outro."],
+  "example": "Conveyor belt",
+  "wiring": {
+    "rows": [
+      {"pin": "3", "legs": ["STEP"]},
+      {"pin": "4", "legs": ["DIR"]},
+      {"pin": "5V", "legs": ["VDD"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"other": ["+ of a 12 V supply", "+ da fonte de 12 V"], "legs": ["VMOT"]},
+      {"other": ["the SLEEP beside it", "o SLEEP, ao lado"], "legs": ["RESET"]},
+      {"other": ["the RESET beside it", "o RESET, ao lado"], "legs": ["SLEEP"]},
+      {"other": ["one coil of the motor", "uma bobina do motor"], "legs": ["1A", "1B"]},
+      {"other": ["its other coil", "a outra bobina"], "legs": ["2A", "2B"]}
+    ],
+    "note": [
+      "The - of the supply goes to the other GND, with a 100 µF capacitor from there to VMOT. ENABLE and MS1 to MS3 may stay loose.",
+      "O - da fonte vai no outro GND, com um capacitor de 100 µF dali até o VMOT. ENABLE e MS1 a MS3 podem ficar soltos."
+    ]
+  },
+  "goes_with": [
+    {"part": "nema17", "tie": "needs", "why": ["What it is there to turn", "É ele que o driver gira"]},
+    {"part": "supply", "tie": "needs", "why": ["Feeds the motor, which the board cannot", "Alimenta o motor, o que a placa não consegue"]},
+    {"part": "electrolytic", "tie": "needs", "why": ["100 µF by VMOT, or a spike burns it", "100 µF junto do VMOT, senão um pico queima"]},
+    {"part": "stepper", "tie": "instead", "why": ["Small, 5 V, with a driver of its own", "Pequeno, de 5 V, já com o driver dele"]}
+  ]
+}

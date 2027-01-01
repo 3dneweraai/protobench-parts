@@ -1,0 +1,15 @@
+[package]
+name = "rotor"
+description = "What the stepper motors and their drivers do alike"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+protobench-part.workspace = true
+libm.workspace = true
+
+[lints]
+workspace = true

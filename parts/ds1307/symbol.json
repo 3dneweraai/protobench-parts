@@ -1,0 +1,6 @@
+{
+  "value": "DS1307",
+  "kicad": [
+    {"library": "Protobench", "name": "DS1307_Board", "footprint": "Protobench:DS1307_Board"}
+  ]
+}
