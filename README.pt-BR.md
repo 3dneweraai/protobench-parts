@@ -8,8 +8,8 @@ uma é uma pasta em [`parts`](parts/), e o Protobench carrega todas de um arquiv
 só, [`protobench.library`](protobench.library).
 
 É uma biblioteca como outra qualquer: quem quer as próprias peças faz um
-repositório como este. O Protobench ainda não abre uma pelo nome do repositório:
-isso está sendo feito.
+repositório como este, e o Protobench abre a biblioteca pelo nome dele. Veja
+[uma peça sua](https://github.com/3dneweraai/protobench/blob/main/docs/your-own-parts.pt-BR.md).
 
 ## Uma peça
 
@@ -37,8 +37,10 @@ por você.
 
 compila o código das peças, confere cada pasta e escreve o `protobench.library`.
 Precisa do Rust com o alvo `wasm32-unknown-unknown`, e pega o empacotador do
-Protobench. O que foi empacotado vai no mesmo commit: a CI recusa um arquivo que
-não seja o que as pastas empacotam.
+Protobench. Deixe o `protobench.library` fora do commit
+(`git restore protobench.library`): ele é escrito uma vez a cada versão, para que
+duas mudanças não se encontrem nele. Pelo mesmo motivo, uma peça nova entra no
+`library.json` ao lado das parecidas com ela, e não no fim.
 
 Os testes rodam nos próprios módulos, pela bancada do Protobench:
 
@@ -57,7 +59,9 @@ fim: não existe chamada para isso. Veja
 
 ## Uma versão
 
-Uma tag, `v1.2.0`, é uma versão. O Protobench guarda uma cópia de uma delas, pelo
+Uma tag, `v1.2.0`, é uma versão. O commit dela tem o que o `./pack.sh` escreveu, e
+a CI recusa uma tag cujo arquivo não seja o que as pastas empacotam. Entre duas
+versões, o arquivo que está lá é o da última. O Protobench guarda uma cópia de uma delas, pelo
 hash, e uma nova chega lá por um pull request que troca essa cópia, com todos os
 testes da bancada rodando sobre ela.
 
