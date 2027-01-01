@@ -1,0 +1,20 @@
+name: Each time the magnet goes by is a turn
+always: { problems: none }
+steps:
+  - wait: 100 ms
+  - expect: { pin 2: high, serial: { does not print: turns } }
+    for: 100 ms
+  - set: S1
+    magnet: yes
+  - expect: { pin 2: low, serial: { prints: "turns: 1" } }
+    within: 100 ms
+  - wait: 50 ms
+  - set: S1
+    magnet: no
+  - expect: { pin 2: high }
+    within: 20 ms
+  - wait: 50 ms
+  - set: S1
+    magnet: yes
+  - expect: { serial: { prints: "turns: 2" } }
+    within: 100 ms

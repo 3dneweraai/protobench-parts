@@ -1,0 +1,51 @@
+{
+  "name": {"name": ["Slide switch, three legs", "Chave deslizante de três pernas"]},
+  "short": ["Slide switch", "Chave deslizante"],
+  "tag": ["slide switch", "chave deslizante"],
+  "tag_by_leg": true,
+  "search": "slide switch spdt ss12d00 chave deslizante seletora selector two way duas posicoes three legs tres pernas entrada input",
+  "shelf": "inputs",
+  "hint": [
+    "Joins the middle leg to one end or to the other",
+    "Liga a perna do meio a uma ponta ou à outra"
+  ],
+  "what": [
+    "Its middle leg is always joined to one of the two at the ends, the one its lever is at. Use it to choose between two things: two batteries, two lights, or HIGH and LOW for a pin.",
+    "A perna do meio está sempre ligada a uma das duas das pontas, a do lado em que está a alavanca. Use pra escolher entre duas coisas: duas baterias, duas luzes, ou HIGH e LOW pra um pino."
+  ],
+  "how": [
+    "With an end at 5 V, the other at GND and the middle one on a pin, the pin is always held by one of the two, and needs no pull-up. Wire only the middle and one end, and it turns a circuit on and off. For an instant, halfway, the middle is joined to neither. It takes up to 0.5 A.",
+    "Com uma ponta no 5 V, a outra no GND e a do meio num pino, o pino está sempre preso por uma das duas, e não precisa de pull-up. Ligue só a do meio e uma ponta, e ela liga e desliga um circuito. Por um instante, no meio do caminho, a do meio não está ligada a nenhuma. Aguenta até 0,5 A."
+  ],
+  "here": [
+    "Here, click it to slide it.",
+    "Aqui, clique nela pra deslizar."
+  ],
+  "note": "an SS12D00, one pole and two ways. `to_b` no: COM is joined to A. `to_b` yes: COM is joined to B. COM is the leg in the middle. Nothing is printed by its legs: A and B are what this calls its ends, and the lever is at the one that is joined",
+  "facts": [
+    ["Two positions", "Duas posições"],
+    ["0.5 A at most", "0,5 A no máximo"],
+    ["No polarity", "Sem polaridade"],
+    ["1 digital pin", "1 pino digital"]
+  ],
+  "needs": [
+    ["The middle leg, and one of the ends at least", "A perna do meio, e pelo menos uma das pontas"]
+  ],
+  "now": ["set"],
+  "practice": ["The light of the board is on with the lever at one end, and off at the other.", "A luz da placa acende com a alavanca numa ponta, e apaga na outra."],
+  "wiring": {
+    "rows": [
+      {"pin": "GND", "legs": ["A"]},
+      {"pin": "2", "legs": ["COM"]},
+      {"pin": "5V", "legs": ["B"]}
+    ],
+    "note": [
+      "Never join the 5 V and the GND to legs that touch: here they are at the two ends.",
+      "Nunca ponha o 5 V e o GND em pernas que se encostam: aqui eles ficam nas duas pontas."
+    ]
+  },
+  "goes_with": [
+    {"part": "switch", "tie": "instead", "why": ["Only turns on and off, with two legs", "Só liga e desliga, com duas pernas"]},
+    {"part": "button", "tie": "instead", "why": ["Is on only while pressed", "Liga só enquanto está apertado"]}
+  ]
+}

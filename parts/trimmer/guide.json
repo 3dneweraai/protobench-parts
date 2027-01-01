@@ -1,0 +1,45 @@
+{
+  "name": {"name": ["Trimmer {ohms}", "Trimpot {ohms}"]},
+  "title": ["Trimmer", "Trimpot"],
+  "short": ["Trimmer", "Trimpot"],
+  "tag": ["trimmer", "trimpot"],
+  "search": "trimmer trimpot trim pot potentiometer potenciometro multiturn multivoltas 3296 3296w ajuste parafuso screw calibration calibracao",
+  "comes_in_ohms": 10000,
+  "shelf": "basics",
+  "hint": [
+    "A fine adjustment, made once with a screwdriver",
+    "Um ajuste fino, feito uma vez com chave de fenda"
+  ],
+  "what": [
+    "A tiny potentiometer set with a screwdriver: 25 turns of its screw go from one end to the other, so each turn changes very little. Use it for what is adjusted once and left alone, such as the contrast of a display or the point at which an alarm goes off.",
+    "Um potenciômetro pequeno, ajustado com chave de fenda: são 25 voltas do parafuso de uma ponta à outra, então cada volta muda bem pouco. Use pro que se ajusta uma vez e não se mexe mais, como o contraste de um display ou o ponto em que um alarme dispara."
+  ],
+  "how": [
+    "With leg 1 on GND and leg 3 on 5 V, the one in the middle, OUT, gives a voltage between the two, which an analog pin reads from 0 to 1023. Wire only the middle and one end, and it is a resistor whose value is set. Near an end little resistance is left, and too much current burns it: it takes 0.1 A at most, and half a watt in all.",
+    "Com a perna 1 no GND e a 3 no 5 V, a do meio, OUT, dá uma tensão entre as duas, que um pino analógico lê de 0 a 1023. Ligue só a do meio e uma ponta, e ele vira um resistor de valor ajustável. Perto de uma ponta sobra pouca resistência, e corrente demais queima ele: aguenta 0,1 A no máximo, e meio watt no total."
+  ],
+  "note": "a 3296W: 1 and 3 are its ends, and OUT, the leg in the middle, slides from 1 (`turn` 0) to 3 (`turn` 1). `turn` is the share of its 25 turns. `ohms` is its value from end to end",
+  "facts": [
+    ["25 turns", "25 voltas"],
+    ["Half a watt", "Meio watt"],
+    ["Reads 0–1023", "Lê de 0 a 1023"],
+    ["3 legs", "3 pernas"]
+  ],
+  "needs": [
+    ["Its ends on 5 V and GND", "As pontas no 5 V e no GND"],
+    ["A small screwdriver", "Uma chave de fenda pequena"]
+  ],
+  "reading": {"says": "{turn}"},
+  "practice": ["Writes on the serial monitor the voltage it is set to.", "Escreve no monitor serial a tensão em que ele está ajustado."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["3"]},
+      {"pin": "A0", "legs": ["OUT"]},
+      {"pin": "GND", "legs": ["1"]}
+    ]
+  },
+  "goes_with": [
+    {"part": "potentiometer", "tie": "instead", "why": ["Is turned by hand, any time", "Gira com a mão, a qualquer hora"]},
+    {"part": "resistor", "at": {"ohms": 10000}, "tie": "instead", "why": ["Has a fixed value", "Tem um valor fixo"]}
+  ]
+}

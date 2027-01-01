@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "name": "A DIP switch gives a device its number",
+  "license": "MIT",
+  "firmware": "address.hex",
+  "parts": [
+    {"id": "S1", "kind": "dip_switch_4", "way1": false, "way2": false, "way3": false, "way4": false, "legs": ["e10", "e11", "e12", "e13", "f13", "f12", "f11", "f10"]}
+  ],
+  "wires": [
+    {"from": "D2", "to": "a10", "color": "#e0a526"},
+    {"from": "D3", "to": "a11", "color": "#3f7fd9"},
+    {"from": "D4", "to": "a12", "color": "#3aa861"},
+    {"from": "D5", "to": "a13", "color": "#b45bd0"},
+    {"from": "j10", "to": "T-10", "color": "#e0a526"},
+    {"from": "j11", "to": "T-11", "color": "#e0a526"},
+    {"from": "j12", "to": "T-12", "color": "#e0a526"},
+    {"from": "j13", "to": "T-13", "color": "#e0a526"},
+    {"from": "GND", "to": "T-1", "color": "#2b2d31"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": "A joystick moves a servo",
+  "license": "MIT",
+  "firmware": "pan.hex",
+  "parts": [
+    {"id": "J1", "kind": "joystick", "x": 0.5, "y": 0.5, "legs": ["b3", "b4", "b5", "b6", "b7"]},
+    {"id": "M1", "kind": "servo", "legs": ["b14", "b15", "b16"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "B+1", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "a3", "to": "B-3", "color": "#2b2d31"},
+    {"from": "a4", "to": "B+4", "color": "#d83a34"},
+    {"from": "A0", "to": "a5", "color": "#e0a526"},
+    {"from": "A1", "to": "a6", "color": "#3f7fd9"},
+    {"from": "D2", "to": "a7", "color": "#3aa861"},
+    {"from": "a14", "to": "B-14", "color": "#2b2d31"},
+    {"from": "a15", "to": "B+15", "color": "#d83a34"},
+    {"from": "D9", "to": "a16", "color": "#e8752f"}
+  ]
+}

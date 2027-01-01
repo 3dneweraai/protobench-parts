@@ -1,0 +1,41 @@
+{
+  "name": {"name": ["Flex sensor", "Sensor de flexão"]},
+  "short": ["Flex", "Flexão"],
+  "tag": ["flex", "flexão"],
+  "search": "flex sensor bend sensor de flexao dobra dobrar luva glove finger dedo resistivo curvatura entrada input",
+  "shelf": "inputs",
+  "hint": ["Measures how far it is bent", "Mede o quanto está dobrado"],
+  "what": [
+    "A strip that changes its resistance as it is bent. Sewn to a glove, it follows a finger: that is how a hand moves a robot hand. It also tells that a door or a lid opened.",
+    "Uma fita que muda de resistência conforme é dobrada. Costurada numa luva, ela acompanha um dedo: é assim que uma mão move uma mão robótica. Também diz que uma porta ou uma tampa abriu."
+  ],
+  "how": [
+    "Straight it is about 25 kΩ, bent at 90° about 62 kΩ, and folded back about 100 kΩ. With a 47 kΩ resistor to GND, it gives a voltage that falls as it bends, and an analog pin reads it. One is not the same as the next, and the same one changes with use: have the program learn the two ends, straight and bent, before it starts.",
+    "Reta ela tem uns 25 kΩ, dobrada a 90° uns 62 kΩ, e dobrada de volta uns 100 kΩ. Com um resistor de 47 kΩ pro GND, dá uma tensão que cai conforme dobra, e um pino analógico lê. Uma não é igual à outra, e a mesma muda com o uso: faça o programa aprender as duas pontas, reta e dobrada, antes de começar."
+  ],
+  "here": ["Here, bend it with the slider above.", "Aqui, dobre com o controle ali em cima."],
+  "note": "a strip of 56 mm. `bend` is how far it is bent, in degrees: 25 kΩ straight, 62 kΩ at 90, 100 kΩ at 180. With a resistor of 47 kΩ in line, an analog pin reads it. Real ones are 25 kΩ ± 30 %: have the program learn the two ends",
+  "facts": [
+    ["Straight: 25 kΩ", "Reto: 25 kΩ"],
+    ["At 90°: 62 kΩ", "A 90°: 62 kΩ"],
+    ["56 mm of strip", "56 mm de fita"],
+    ["1 analog pin", "1 pino analógico"]
+  ],
+  "needs": [
+    [
+      "A resistor of 47 kΩ in line, for an analog pin to read it",
+      "Um resistor de 47 kΩ em série, pra um pino analógico ler"
+    ]
+  ],
+  "reading": {"says": "{bend}°"},
+  "practice": [
+    "Says on the serial monitor about how many degrees it is bent.",
+    "Diz no monitor serial quantos graus, mais ou menos, ele está dobrado."
+  ],
+  "wiring": {"rows": [{"pin": "5V", "legs": [1]}, {"pin": "A0", "legs": [2], "to_next": "47 kΩ"}, {"pin": "GND"}]},
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 47000}, "tie": "needs", "why": ["Lets an analog pin read it", "Permite que um pino analógico leia"]},
+    {"part": "servo", "tie": "with", "why": ["Follows the finger that bends it", "Acompanha o dedo que dobra ele"]},
+    {"part": "force_sensor", "tie": "instead", "why": ["Feels a press, and not a bend", "Sente aperto, e não dobra"]}
+  ]
+}

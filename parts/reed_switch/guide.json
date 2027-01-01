@@ -1,0 +1,51 @@
+{
+  "name": {"name": ["Reed switch", "Reed switch"]},
+  "short": "Reed switch",
+  "tag": "reed",
+  "search": "reed switch ampola vidro glass magnet magnetic ima magnetico door porta window janela sensor entrada input mka-14103 ky-021",
+  "shelf": "inputs",
+  "hint": [
+    "Closes a contact when a magnet is near",
+    "Fecha um contato quando tem um ímã por perto"
+  ],
+  "what": [
+    "Two thin strips of iron sealed in glass. A magnet pulls one to the other, and the contact closes without anything touching it. Use it to know whether a door is shut, or to count the turns of a wheel.",
+    "Duas lâminas finas de ferro dentro de um vidro. Um ímã puxa uma pra outra, e o contato fecha sem nada encostar nele. Use pra saber se uma porta está fechada, ou pra contar as voltas de uma roda."
+  ],
+  "how": [
+    "Connect one leg to a pin set as INPUT_PULLUP and the other to GND: with the magnet near it reads LOW, and far from it, HIGH. It closes with a small magnet at some 10 to 20 mm, along its length. It takes up to 0.5 A, so it can turn on a light but not a motor: the jump of current as it starts welds the strips together.",
+    "Ligue uma perna num pino em INPUT_PULLUP e a outra no GND: com o ímã perto lê LOW, e longe dele, HIGH. Ele fecha com um ímã pequeno a uns 10 a 20 mm, ao longo do comprimento. Aguenta até 0,5 A, então pode acender uma luz, mas não ligar um motor: o pulo de corrente da partida solda uma lâmina na outra."
+  ],
+  "here": [
+    "Here, click it to bring the magnet, and again to take it away.",
+    "Aqui, clique nele pra aproximar o ímã, e de novo pra tirar."
+  ],
+  "note": "normally open. `magnet` yes: a magnet is near and its legs are joined. `magnet` no: they are apart. Read it with the pin's pull-up, other leg to GND. 0.5 A at most. Its legs are 7 holes apart. Its contact does not bounce here, as a real one does for under a millisecond",
+  "facts": [
+    ["Magnet near: LOW", "Ímã perto: LOW"],
+    ["0.5 A at most", "0,5 A no máximo"],
+    ["No polarity", "Sem polaridade"],
+    ["1 digital pin", "1 pino digital"]
+  ],
+  "needs": [
+    ["A magnet on what moves", "Um ímã no que se move"],
+    ["One leg on a pin, the other on GND", "Uma perna num pino, a outra no GND"],
+    ["The pin's own pull-up", "O pull-up do próprio pino"]
+  ],
+  "now": ["set"],
+  "practice": ["Says on the serial monitor whether the door, which has the magnet, is open or shut.", "Diz no monitor serial se a porta, que tem o ímã, está aberta ou fechada."],
+  "wiring": {
+    "rows": [
+      {"pin": "2", "legs": [1]},
+      {"pin": "GND", "legs": [2]}
+    ],
+    "note": [
+      "With INPUT_PULLUP, the resistor it needs is inside the chip.",
+      "Com INPUT_PULLUP, o resistor necessário já está dentro do chip."
+    ]
+  },
+  "goes_with": [
+    {"part": "limit_switch", "tie": "instead", "why": ["Has to be touched, and needs no magnet", "Precisa de um toque, e não de um ímã"]},
+    {"part": "buzzer", "tie": "with", "why": ["Sounds when a door opens", "Apita quando uma porta abre"]}
+  ]
+}
