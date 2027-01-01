@@ -88,7 +88,7 @@ impl Rig {
     /// called the same are all joined. Five milliseconds later.
     pub fn new(
         id: &str,
-        settings: &[(&str, Dial)],
+        settings: &[(&'static str, Dial)],
         volts: &[(&str, f64)],
         ohms: &[(&str, &str, f64)],
     ) -> Self {
