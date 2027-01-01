@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "dip_switch_8",
+  "letter": "S",
+  "shopping": {"name": ["DIP switch of 8 ways", "Chave DIP de 8 vias"]},
+  "unsigned": true,
+  "settings": [
+    {"name": "way1", "rest": 0, "unit": "yes_or_no", "new": 0, "hand": {"name": ["Switch 1", "Chave 1"], "ends": [["Off", "Desligada"], ["On", "Ligada"]], "when": ["when I flip 1", "quando mudo a 1"]}},
+    {"name": "way2", "rest": 0, "unit": "yes_or_no", "new": 0, "hand": {"name": ["Switch 2", "Chave 2"], "ends": [["Off", "Desligada"], ["On", "Ligada"]], "when": ["when I flip 2", "quando mudo a 2"]}},
+    {"name": "way3", "rest": 0, "unit": "yes_or_no", "new": 0, "hand": {"name": ["Switch 3", "Chave 3"], "ends": [["Off", "Desligada"], ["On", "Ligada"]], "when": ["when I flip 3", "quando mudo a 3"]}},
+    {"name": "way4", "rest": 0, "unit": "yes_or_no", "new": 0, "hand": {"name": ["Switch 4", "Chave 4"], "ends": [["Off", "Desligada"], ["On", "Ligada"]], "when": ["when I flip 4", "quando mudo a 4"]}},
+    {"name": "way5", "rest": 0, "unit": "yes_or_no", "new": 0, "hand": {"name": ["Switch 5", "Chave 5"], "ends": [["Off", "Desligada"], ["On", "Ligada"]], "when": ["when I flip 5", "quando mudo a 5"]}},
+    {"name": "way6", "rest": 0, "unit": "yes_or_no", "new": 0, "hand": {"name": ["Switch 6", "Chave 6"], "ends": [["Off", "Desligada"], ["On", "Ligada"]], "when": ["when I flip 6", "quando mudo a 6"]}},
+    {"name": "way7", "rest": 0, "unit": "yes_or_no", "new": 0, "hand": {"name": ["Switch 7", "Chave 7"], "ends": [["Off", "Desligada"], ["On", "Ligada"]], "when": ["when I flip 7", "quando mudo a 7"]}},
+    {"name": "way8", "rest": 0, "unit": "yes_or_no", "new": 0, "hand": {"name": ["Switch 8", "Chave 8"], "ends": [["Off", "Desligada"], ["On", "Ligada"]], "when": ["when I flip 8", "quando mudo a 8"]}}
+  ],
+  "legs": [
+    {"name": "1A", "told": ["pin 1, on the side of the numbers", "pino 1, do lado dos números"]},
+    {"name": "2A", "told": ["pin 2, on the side of the numbers", "pino 2, do lado dos números"]},
+    {"name": "3A", "told": ["pin 3, on the side of the numbers", "pino 3, do lado dos números"]},
+    {"name": "4A", "told": ["pin 4, on the side of the numbers", "pino 4, do lado dos números"]},
+    {"name": "5A", "told": ["pin 5, on the side of the numbers", "pino 5, do lado dos números"]},
+    {"name": "6A", "told": ["pin 6, on the side of the numbers", "pino 6, do lado dos números"]},
+    {"name": "7A", "told": ["pin 7, on the side of the numbers", "pino 7, do lado dos números"]},
+    {"name": "8A", "told": ["pin 8, on the side of the numbers", "pino 8, do lado dos números"]},
+    {"name": "8B", "told": ["pin 9, on the side of ON", "pino 9, do lado do ON"]},
+    {"name": "7B", "told": ["pin 10, on the side of ON", "pino 10, do lado do ON"]},
+    {"name": "6B", "told": ["pin 11, on the side of ON", "pino 11, do lado do ON"]},
+    {"name": "5B", "told": ["pin 12, on the side of ON", "pino 12, do lado do ON"]},
+    {"name": "4B", "told": ["pin 13, on the side of ON", "pino 13, do lado do ON"]},
+    {"name": "3B", "told": ["pin 14, on the side of ON", "pino 14, do lado do ON"]},
+    {"name": "2B", "told": ["pin 15, on the side of ON", "pino 15, do lado do ON"]},
+    {"name": "1B", "told": ["pin 16, on the side of ON", "pino 16, do lado do ON"]}
+  ],
+  "must_join": [
+    {"any": ["1A", "1B", "2A", "2B", "3A", "3B", "4A", "4B", "5A", "5B", "6A", "6B", "7A", "7B", "8A", "8B"]},
+    {"when": ["1A", "1B"], "all": ["1A", "1B"]},
+    {"when": ["2A", "2B"], "all": ["2A", "2B"]},
+    {"when": ["3A", "3B"], "all": ["3A", "3B"]},
+    {"when": ["4A", "4B"], "all": ["4A", "4B"]},
+    {"when": ["5A", "5B"], "all": ["5A", "5B"]},
+    {"when": ["6A", "6B"], "all": ["6A", "6B"]},
+    {"when": ["7A", "7B"], "all": ["7A", "7B"]},
+    {"when": ["8A", "8B"], "all": ["8A", "8B"]}
+  ],
+  "branches": [
+    {"between": ["1A", "1B"], "how": "contact", "ohms": 0.05, "closed": "way1", "strong": true},
+    {"between": ["2A", "2B"], "how": "contact", "ohms": 0.05, "closed": "way2", "strong": true},
+    {"between": ["3A", "3B"], "how": "contact", "ohms": 0.05, "closed": "way3", "strong": true},
+    {"between": ["4A", "4B"], "how": "contact", "ohms": 0.05, "closed": "way4", "strong": true},
+    {"between": ["5A", "5B"], "how": "contact", "ohms": 0.05, "closed": "way5", "strong": true},
+    {"between": ["6A", "6B"], "how": "contact", "ohms": 0.05, "closed": "way6", "strong": true},
+    {"between": ["7A", "7B"], "how": "contact", "ohms": 0.05, "closed": "way7", "strong": true},
+    {"between": ["8A", "8B"], "how": "contact", "ohms": 0.05, "closed": "way8", "strong": true}
+  ],
+  "limits": {"amperes": 0.1, "by_heat": true},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", "contact"]},
+    {"does": "lets-through", "needs": ["joined", "closes", {"current": {"ways": 8, "least": 1e-05}}]}
+  ],
+  "words": {
+    "untried": ["Nobody flipped any of {part}.", "Ninguém mudou nenhuma de {part}."],
+    "try_it": ["Flip one of them, and look again.", "Mude uma delas, e olhe de novo."]
+  },
+  "stands": {"holes": "chip", "placed": 0, "front": true, "read": true},
+  "assembly": [
+    {"front": ["the side with the numbers", "o lado dos números"]}
+  ]
+}

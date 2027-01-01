@@ -1,0 +1,13 @@
+name: The light is on while the lever is pushed
+always: { problems: none }
+steps:
+  - expect: { L: dark, pin 3: high }
+    within: 100 ms
+  - set: S1
+    hit: yes
+  - expect: { L: lit, pin 3: low }
+    within: 100 ms
+  - set: S1
+    hit: no
+  - expect: { L: dark }
+    within: 100 ms

@@ -15,6 +15,10 @@ protobench-parts.workspace = true
 [dev-dependencies]
 protobench-conformance.workspace = true
 protobench-core.workspace = true
+protobench-engine-avr.workspace = true
+protobench-project.workspace = true
+protobench-scenario.workspace = true
+serde_json.workspace = true
 
 [lints]
 workspace = true

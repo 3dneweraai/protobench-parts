@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "name": "A slide switch lights one LED or the other",
+  "license": "MIT",
+  "firmware": "one_or_other.hex",
+  "parts": [
+    {"id": "S1", "kind": "slide_switch", "to_b": false, "legs": ["c10", "c11", "c12"]},
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["b11", "b15"]},
+    {"id": "D1", "kind": "led", "color": "green", "legs": ["d10", "d9"]},
+    {"id": "D2", "kind": "led", "color": "red", "legs": ["d12", "d13"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "a15", "color": "#d83a34"},
+    {"from": "a9", "to": "B-9", "color": "#2b2d31"},
+    {"from": "a13", "to": "B-13", "color": "#2b2d31"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"}
+  ]
+}

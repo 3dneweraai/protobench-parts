@@ -1,0 +1,7 @@
+{
+  "value": "49E",
+  "reads": ["OUT", "VCC", "GND"],
+  "kicad": [
+    {"library": "Protobench", "name": "hall_sensor", "footprint": "Package_TO_SOT_THT:TO-92Flat"}
+  ]
+}

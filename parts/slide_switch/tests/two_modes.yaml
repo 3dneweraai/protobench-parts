@@ -1,0 +1,24 @@
+name: At one end the light blinks slowly, and at the other fast
+always: { dangers: none }
+steps:
+  - expect: { pin 2: low, L: { blinks: 2 Hz } }
+    within: 3 s
+  - set: S1
+    to_b: yes
+  - expect: { pin 2: high, L: { blinks: 10 Hz } }
+    within: 2 s
+  - set: S1
+    to_b: no
+  - expect: { pin 2: low, L: { blinks: 2 Hz } }
+    within: 3 s
+---
+name: Slid again and again, it always holds the pin
+steps:
+  - set: S1
+    to_b: yes
+  - expect: { pin 2: { voltage: 5 V } }
+    within: 200 ms
+  - set: S1
+    to_b: no
+  - expect: { pin 2: { voltage: below 0.01 V } }
+    within: 200 ms

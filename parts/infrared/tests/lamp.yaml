@@ -1,0 +1,29 @@
+name: The remote turns the lamp on, makes it brighter and turns it off
+steps:
+  - wait: 200 ms
+  - expect: { D1: dark }
+  - press: U1
+    key: ">||"
+    for: 100 ms
+  - expect: { D1: lit }
+    within: 200 ms
+  - wait: 200 ms
+  - expect:
+      pin 9: { duty: 50% }
+  # Held, it goes on getting brighter until it can no more.
+  - press: U1
+    key: "+"
+    for: 700 ms
+  - wait: 200 ms
+  - expect:
+      pin 9: { duty: 100% }
+  - press: U1
+    keys: "- >||"
+  - expect: { D1: dark }
+    within: 300 ms
+  # And what makes it brighter does not turn it on.
+  - press: U1
+    key: "+"
+    for: 100 ms
+  - wait: 200 ms
+  - expect: { D1: dark }

@@ -1,0 +1,49 @@
+{
+  "name": {"name": ["Slide potentiometer {ohms}", "Potenciômetro deslizante {ohms}"]},
+  "title": ["Slide potentiometer", "Potenciômetro deslizante"],
+  "short": ["Slider", "Deslizante"],
+  "tag": ["slider", "deslizante"],
+  "search": "slide potentiometer slider fader potenciometro deslizante linear mixer mesa de som volume pot analog entrada input",
+  "comes_in_ohms": 10000,
+  "shelf": "inputs",
+  "hint": [
+    "A slider the program reads as a number",
+    "Um controle deslizante que o programa lê como número"
+  ],
+  "what": [
+    "The slider of a mixing desk: it gives a voltage between 0 and 5 V, by how far along it is, and a look tells where it is set. Use it for a volume, a brightness or a speed, or several side by side.",
+    "O controle de uma mesa de som: dá uma tensão entre 0 e 5 V, conforme a posição, e só de olhar se vê em quanto está. Use pra um volume, um brilho ou uma velocidade, ou vários lado a lado."
+  ],
+  "how": [
+    "A contact slides along a strip of 10 kΩ, 60 mm long. With leg 1 on GND and leg 3 on 5 V, OUT gives a voltage in between, and an analog pin reads it from 0 to 1023. Legs 1 and 3 are at its two ends, and OUT is beside one of them: never join OUT to 5 V, for at one end that is a short circuit to GND.",
+    "Um contato desliza sobre uma fita de 10 kΩ, com 60 mm. Com a perna 1 no GND e a 3 no 5 V, o OUT dá uma tensão entre as duas, e um pino analógico lê de 0 a 1023. As pernas 1 e 3 ficam nas duas pontas, e o OUT fica ao lado de uma delas: nunca ligue o OUT no 5 V, porque numa das pontas isso é um curto com o GND."
+  ],
+  "note": "a potentiometer that slides: 1 and 3 are its ends, and OUT goes from 1 (`slide` 0) to 3 (`slide` 1). `ohms` is its value from end to end. It stands beside the breadboard with a wire soldered to each leg",
+  "facts": [
+    ["60 mm of travel", "60 mm de curso"],
+    "0–5 V",
+    ["Reads 0–1023", "Lê de 0 a 1023"],
+    ["1 analog pin", "1 pino analógico"]
+  ],
+  "needs": [
+    ["Its ends on 5 V and GND", "As pontas no 5 V e no GND"],
+    ["OUT on an analog pin, A0 to A5", "OUT num pino analógico, A0 a A5"]
+  ],
+  "reading": {"says": "{slide}"},
+  "practice": ["The light on pin 9 gets as bright as the slider is far along.", "A luz no pino 9 brilha conforme a posição do controle."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["3"]},
+      {"pin": "A0", "legs": ["OUT"]},
+      {"pin": "GND", "legs": ["1"]}
+    ],
+    "note": [
+      "The light is an LED with a 220 Ω resistor, from pin 9 to GND.",
+      "A luz é um LED com um resistor de 220 Ω, do pino 9 pro GND."
+    ]
+  },
+  "goes_with": [
+    {"part": "potentiometer", "tie": "instead", "why": ["Turns, and takes little room", "Gira, e ocupa pouco espaço"]},
+    {"part": "led", "tie": "with", "why": ["Has its brightness set by the slider", "Tem o brilho regulado por ele"]}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "tilts": true,
+  "body": {"at": [0, 0, "5.5 * tilted"], "half": [2.7, "2.7 + 4.6 * tilted"], "tall": [0, "14.4 - 7.5 * tilted"]},
+  "paints": {
+    "can": {"color": "f0d183", "rough": 0.3, "metal": true},
+    "epoxy": {"color": "3b2c20", "rough": 0.6},
+    "lead": {"color": "d0d2d4", "rough": 0.3, "metal": true}
+  },
+  "shapes": [
+    {"tube": {"path": [{"leg": 1, "by": [0, -2.5, 0]}, {"leg": 1, "by": [0, 2, 0]}, {"leg": 1, "by": [0, "3.2 + 0.6 * tilted", "0.5 * tilted"]}, {"leg": 1, "by": [0, "3.4 + 0.6 * tilted", "1.6 * tilted"]}], "radius": 0.27, "sides": 8, "paint": "lead"}},
+    {"tube": {"path": [{"leg": 2, "by": [0, -2.5, 0]}, {"leg": 2, "by": [0, 2, 0]}, {"leg": 2, "by": [0, "3.2 + 0.6 * tilted", "0.5 * tilted"]}, {"leg": 2, "by": [0, "3.4 + 0.6 * tilted", "1.6 * tilted"]}], "radius": 0.27, "sides": 8, "paint": "lead"}},
+    {"lathe": {"at": [0, 3.2, 0], "profile": [[0, "0.01 * tilted"], [0, "2.35 * (1 - tilted)"], ["0.35 * (1 - tilted)", "2.45 * (1 - tilted)"]], "sides": 24, "paint": "epoxy"}},
+    {"lathe": {"at": [0, 3.3, 0], "profile": [[0, "2.6 * (1 - tilted)"], ["10.4 * (1 - tilted)", "2.6 * (1 - tilted)"], ["10.9 * (1 - tilted)", "2.1 * (1 - tilted)"], ["10.9 * (1 - tilted)", 0]], "sides": 24, "paint": "can"}},
+    {"lathe": {"at": [0, 4, 1.4], "toward": "front", "profile": [[0, 0], [0, "2.45 * tilted"], ["0.35 * tilted", "2.45 * tilted"]], "sides": 24, "paint": "epoxy"}},
+    {"lathe": {"at": [0, 4, 1.5], "toward": "front", "profile": [[0, "2.6 * tilted"], ["10.4 * tilted", "2.6 * tilted"], ["10.9 * tilted", "2.1 * tilted"], ["10.9 * tilted", 0]], "sides": 24, "paint": "can"}}
+  ],
+  "above": {
+    "marks": [
+      {"disc": {"radius": 2.6, "fill": "d9c48a", "edge": "8d7a45"}},
+      {"disc": {"radius": 1.9, "fill": "e6d5a3"}}
+    ]
+  }
+}

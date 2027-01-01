@@ -3,7 +3,7 @@
 
 use behaviour::{
     Adapter, Buzzer, Clock, Coded, Dht, Dial, Lcd, Motion, Oled, Panel, Pixels, Ranger, Screen,
-    Servo, Strip, Tft, Tone,
+    Servo, Strip, Tft, Thermometer, Tone,
 };
 use protobench_conformance::{Scenario, check};
 use protobench_contracts::{Engine, EngineError, Input, PinId, Span, Time, Volt};
@@ -302,6 +302,37 @@ fn dht() {
         let make = || Box::new(Dht::new(id, Dial::new(21.0), Dial::new(45.0))) as Box<_>;
         check(make, &scenario).unwrap();
     }
+}
+
+#[test]
+fn thermometer() {
+    let us = |us| Time::ZERO + Span::from_us(us);
+    // A reset it answers, CC and BE, and a bit that is read; and power goes
+    // while it holds the wire for the next.
+    let mut inputs = vec![
+        volts(Thermometer::GND, us(5), 0.0),
+        volts(Thermometer::VDD, us(10), 5.0),
+        volts(Thermometer::DQ, us(20), 5.0),
+        volts(Thermometer::DQ, us(1_000), 0.0),
+        volts(Thermometer::DQ, us(1_500), 5.0),
+    ];
+    for bit in 0..16 {
+        let at = 2_000 + bit * 70;
+        let held = if 0xbecc >> bit & 1 == 1 { 6 } else { 60 };
+        inputs.push(volts(Thermometer::DQ, us(at), 0.0));
+        inputs.push(volts(Thermometer::DQ, us(at + held), 5.0));
+    }
+    inputs.push(volts(Thermometer::DQ, us(4_000), 0.0));
+    inputs.push(volts(Thermometer::DQ, us(4_030), 5.0));
+    inputs.push(volts(Thermometer::DQ, us(4_070), 0.0));
+    inputs.push(volts(Thermometer::VDD, us(4_080), 0.0));
+    inputs.push(volts(Thermometer::VDD, us(5_000), 5.0));
+    let scenario = Scenario {
+        length: Span::from_ms(8),
+        inputs,
+    };
+    let make = || Box::new(Thermometer::new(Dial::new(21.0), 0)) as Box<_>;
+    check(make, &scenario).unwrap();
 }
 
 #[test]

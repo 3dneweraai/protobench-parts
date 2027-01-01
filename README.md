@@ -8,8 +8,8 @@ one is a folder in [`parts`](parts/), and Protobench loads all of them from one
 file, [`protobench.library`](protobench.library).
 
 It is a library like any other: whoever wants their own parts makes a repository
-like this one. Protobench does not open one by the name of its repository yet:
-that is being made.
+like this one, and Protobench opens it by its name. See
+[a part of your own](https://github.com/3dneweraai/protobench/blob/main/docs/your-own-parts.md).
 
 ## A part
 
@@ -21,6 +21,7 @@ that is being made.
 | `guide.json` | All that is told of it, in English and Portuguese |
 | `practice.ino` | The sketch that shows it at work |
 | `code/` | What it does in time, in Rust, for one that has a memory or a clock. Most have none. |
+| `tests/` | Circuits with the part, each with a real sketch and the [scenarios](https://github.com/3dneweraai/protobench/blob/main/docs/scenarios.md) that say what has to happen |
 
 [Parts as packages](https://github.com/3dneweraai/protobench/blob/main/docs/part-packages.md)
 says why it is so, and
@@ -36,8 +37,10 @@ what the code and the bench say to each other. In Rust,
 
 builds the code of the parts, checks every folder and writes
 `protobench.library`. It needs Rust with the target `wasm32-unknown-unknown`,
-and takes the packer from Protobench. What was packed goes in the same commit:
-the CI refuses a file that is not what the folders pack to.
+and takes the packer from Protobench. Leave `protobench.library` out of the
+commit (`git restore protobench.library`): it is written once for each version,
+so that two changes do not meet in it. For the same reason, a new part goes in
+`library.json` beside the ones it is like, and not at the end.
 
 The tests are run on the modules themselves, by the bench of Protobench:
 
@@ -45,12 +48,19 @@ The tests are run on the modules themselves, by the bench of Protobench:
 cargo test
 ```
 
+Each circuit in the `tests` of a part is four files of the same name: the
+project, `.json`, its sketch, `.ino`, the program made of it, `.hex`, and the
+scenarios, `.yaml`. `./sketches.sh` compiles the sketches that changed, and
+takes `arduino-cli`.
+
 The code of a part cannot open a file, reach the network or run on without end:
 there is no call for that. See [trust](https://github.com/3dneweraai/protobench/blob/main/docs/part-packages.md#trust).
 
 ## A version
 
-A tag, `v1.2.0`, is a version. Protobench keeps a copy of one of them, by its
+A tag, `v1.2.0`, is a version. The commit it is on has what `./pack.sh` wrote,
+and the CI refuses a tag whose file is not what the folders pack to. Between two
+versions, the file there is the one of the last. Protobench keeps a copy of one of them, by its
 hash, and a new one gets there by a pull request that changes that copy, with
 all the tests of the bench run on it.
 

@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": "A reed switch counts the turns of a wheel",
+  "license": "MIT",
+  "firmware": "turns.hex",
+  "parts": [
+    {"id": "S1", "kind": "reed_switch", "magnet": false, "legs": ["c10", "c17"]}
+  ],
+  "wires": [
+    {"from": "D2", "to": "a10", "color": "#e0a526"},
+    {"from": "GND", "to": "a17", "color": "#2b2d31"}
+  ]
+}
