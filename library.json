@@ -37,6 +37,8 @@
     "sht31",
     "lm75a",
     "bh1750",
+    "ads1115",
+    "ina219",
     "rgb_led",
     "seven_segment",
     "lcd",
@@ -52,6 +54,7 @@
     "motor",
     "relay",
     "shift_register",
+    "mcp4725",
     "led"
   ]
 }

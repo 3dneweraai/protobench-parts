@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "mcp4725",
+  "letter": "U",
+  "shopping": {
+    "name": ["Digital to analog converter MCP4725, 12 bits", "Conversor digital-analógico MCP4725, 12 bits"]
+  },
+  "settings": [],
+  "legs": [
+    {"name": "GND", "told": ["the GND beside VCC", "o GND do lado do VCC"]},
+    {"name": "VCC"},
+    {"name": "SDA"},
+    {"name": "SCL"},
+    {"name": "GND", "told": ["the GND beside OUT", "o GND do lado do OUT"]},
+    {"name": "OUT", "pushes": true}
+  ],
+  "must_join": [{"all": ["VCC", "SDA", "SCL", "OUT"]}, {"any": [1, 5]}],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VCC", "against": 1, "volts": 2.7},
+    "shows": "asked",
+    "hears": [{"i2c": {}}, {"leaves": {"leg": "VCC"}}],
+    "hair": 0.0001
+  },
+  "branches": [
+    {"between": ["VCC", 1], "how": "supply", "ohms": 20000},
+    {"between": [1, 5], "how": "metal", "strong": true},
+    {"between": ["VCC", "SCL"], "how": "resists", "ohms": 10000},
+    {"between": ["VCC", "SDA"], "how": "resists", "ohms": 10000},
+    {"between": ["VCC", "OUT"], "how": "pushes"},
+    {"between": ["OUT", 1], "how": "pushes"}
+  ],
+  "limits": {"volts": 6},
+  "i2c": {"address": "0x60", "sda": "SDA", "scl": "SCL"},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2.7}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x60: see that the program uses it, as in begin(0x60), and gives it a voltage, as in setVoltage(2048, false).", "O endereço dele é 0x60: veja se o programa usa esse, como em begin(0x60), e pede uma tensão, como em setVoltage(2048, false)."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]}
+  ]
+}
