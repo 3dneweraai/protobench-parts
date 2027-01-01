@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "id": "lcd_parallel",
+  "letter": "LCD",
+  "shopping": {"name": ["LCD display 16 × 2 (HD44780), with its 16 pins", "Display LCD 16 × 2 (HD44780), com os 16 pinos"]},
+  "shows": ["text"],
+  "legs": [
+    {"name": "VSS"},
+    {"name": "VDD"},
+    {"name": "V0"},
+    {"name": "RS"},
+    {"name": "RW"},
+    {"name": "E"},
+    {"name": "D0"},
+    {"name": "D1"},
+    {"name": "D2"},
+    {"name": "D3"},
+    {"name": "D4"},
+    {"name": "D5"},
+    {"name": "D6"},
+    {"name": "D7"},
+    {"name": "A"},
+    {"name": "K"}
+  ],
+  "must_join": [
+    {"all": ["VSS", "VDD", "V0", "RS", "RW", "E", "D4", "D5", "D6", "D7"]}
+  ],
+  "code": {"interface": 1, "told_as": "lcd", "fed": {"by": "VDD", "against": "VSS", "volts": 4}, "shows": "characters", "hears": [
+    {"level": {"leg": "V0", "volts": 1.5}},
+    {"level": {"leg": "RS", "volts": [0.6, 2.2]}},
+    {"level": {"leg": "RW", "volts": [0.6, 2.2]}},
+    {"level": {"leg": "E", "volts": [0.6, 2.2]}},
+    {"level": {"leg": "D0", "volts": [0.6, 2.2]}},
+    {"level": {"leg": "D1", "volts": [0.6, 2.2]}},
+    {"level": {"leg": "D2", "volts": [0.6, 2.2]}},
+    {"level": {"leg": "D3", "volts": [0.6, 2.2]}},
+    {"level": {"leg": "D4", "volts": [0.6, 2.2]}},
+    {"level": {"leg": "D5", "volts": [0.6, 2.2]}},
+    {"level": {"leg": "D6", "volts": [0.6, 2.2]}},
+    {"level": {"leg": "D7", "volts": [0.6, 2.2]}},
+    {"step": {"between": ["A", "K"], "volts": 0.2}}
+  ]},
+  "branches": [
+    {"between": ["VDD", "VSS"], "how": "supply", "ohms": 2500},
+    {"between": ["A", "K"], "how": "light", "junction": {"volts": 3.0, "ohms": 105}, "strong": true},
+    {"between": ["VDD", "V0"], "how": "resists", "ohms": 11000},
+    {"between": ["VDD", "RS"], "how": "resists", "ohms": 40000},
+    {"between": ["VDD", "RW"], "how": "resists", "ohms": 40000},
+    {"between": ["VDD", "D0"], "how": "resists", "ohms": 40000},
+    {"between": ["VDD", "D1"], "how": "resists", "ohms": 40000},
+    {"between": ["VDD", "D2"], "how": "resists", "ohms": 40000},
+    {"between": ["VDD", "D3"], "how": "resists", "ohms": 40000},
+    {"between": ["VDD", "D4"], "how": "resists", "ohms": 40000},
+    {"between": ["VDD", "D5"], "how": "resists", "ohms": 40000},
+    {"between": ["VDD", "D6"], "how": "resists", "ohms": 40000},
+    {"between": ["VDD", "D7"], "how": "resists", "ohms": 40000}
+  ],
+  "deeds": [
+    {"does": "shows", "needs": ["joined", {"power": 4}, "does"]}
+  ],
+  "words": {
+    "write_it": ["Turn V0 down towards GND until the letters show, and see that the pins the program names are the ones of RS, E and D4 to D7.", "Baixe o V0 na direção do GND até as letras aparecerem, e veja se os pinos que o programa diz são os do RS, do E e do D4 ao D7."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["Its pins are numbered: 1 is VSS, and 16, the last, is K.", "Os pinos dele são numerados: o 1 é o VSS, e o 16, o último, é o K."]}
+  ]
+}

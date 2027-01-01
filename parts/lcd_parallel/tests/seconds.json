@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "name": "A display with its own sixteen pins counts the seconds",
+  "license": "MIT",
+  "firmware": "seconds.hex",
+  "parts": [
+    {
+      "id": "LCD1",
+      "kind": "lcd_parallel",
+      "legs": [
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39",
+        "e40",
+        "e41",
+        "e42",
+        "e43",
+        "e44",
+        "e45"
+      ]
+    },
+    {
+      "id": "P1",
+      "kind": "potentiometer",
+      "ohms": 10000,
+      "turn": 0.5,
+      "legs": [
+        "e10",
+        "e11",
+        "e12"
+      ]
+    },
+    {
+      "id": "R1",
+      "kind": "resistor",
+      "ohms": 220,
+      "legs": [
+        "c44",
+        "c50"
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "from": "D12",
+      "to": "a33",
+      "color": "#3f7fd9"
+    },
+    {
+      "from": "D11",
+      "to": "a35",
+      "color": "#3f7fd9"
+    },
+    {
+      "from": "D5",
+      "to": "a40",
+      "color": "#3f7fd9"
+    },
+    {
+      "from": "D4",
+      "to": "a41",
+      "color": "#3f7fd9"
+    },
+    {
+      "from": "D3",
+      "to": "a42",
+      "color": "#3f7fd9"
+    },
+    {
+      "from": "D2",
+      "to": "a43",
+      "color": "#3f7fd9"
+    },
+    {
+      "from": "a31",
+      "to": "T+30",
+      "color": "#d83a34"
+    },
+    {
+      "from": "a30",
+      "to": "T-30",
+      "color": "#2b2d31"
+    },
+    {
+      "from": "a34",
+      "to": "T-34",
+      "color": "#2b2d31"
+    },
+    {
+      "from": "a45",
+      "to": "T-45",
+      "color": "#2b2d31"
+    },
+    {
+      "from": "5V",
+      "to": "T+1",
+      "color": "#d83a34"
+    },
+    {
+      "from": "GND",
+      "to": "T-1",
+      "color": "#2b2d31"
+    },
+    {
+      "from": "a10",
+      "to": "T-10",
+      "color": "#2b2d31"
+    },
+    {
+      "from": "a12",
+      "to": "T+12",
+      "color": "#d83a34"
+    },
+    {
+      "from": "b11",
+      "to": "b32",
+      "color": "#e0a526"
+    },
+    {
+      "from": "a50",
+      "to": "T+50",
+      "color": "#d83a34"
+    }
+  ]
+}

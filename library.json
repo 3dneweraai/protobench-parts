@@ -35,6 +35,7 @@
     "rgb_led",
     "seven_segment",
     "lcd",
+    "lcd_parallel",
     "oled",
     "ws2812",
     "buzzer",
