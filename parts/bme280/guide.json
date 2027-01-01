@@ -1,0 +1,49 @@
+{
+  "name": {"name": ["Weather sensor", "Sensor de clima"]},
+  "short": "BME280",
+  "tag": "BME280",
+  "search": "bme280 bmp280 gy-bme280 weather clima tempo temperature temperatura humidity umidade pressure pressao barometer barometro altitude altimeter altimetro i2c",
+  "shelf": "inputs",
+  "hint": [
+    "Temperature, humidity and air pressure, on two wires",
+    "Temperatura, umidade e pressão do ar, em dois fios"
+  ],
+  "what": [
+    "Measures how warm and how damp the air is, and how hard it presses. Use it in a weather station, or to tell how high something is: the pressure falls as it goes up.",
+    "Mede a temperatura, a umidade e a pressão do ar. Use numa estação do tempo ou pra saber a altura de algo: a pressão cai conforme ele sobe."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x76, and many examples try 0x77 first. It keeps numbers of its own, by which a library works out what it measured; begin() of the library sets it to measure over and over. The pressure falls by about 1 hPa for each 8 m up, and that is how it makes an altimeter.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x76, e muitos exemplos tentam antes o 0x77. Ele guarda números próprios, com que a biblioteca calcula o que foi medido; o begin() da biblioteca deixa o sensor medindo sem parar. A pressão cai cerca de 1 hPa a cada 8 m de subida, e é assim que ele vira um altímetro."
+  ],
+  "here": [
+    "Here, change the three above. It is exact: a real one warms itself a little, and says a degree more.",
+    "Aqui, mude os três ali em cima. Ele é exato: um de verdade se aquece um pouco e mostra um grau a mais."
+  ],
+  "note": "a BME280 on the board of 4 pins with a regulator, on I2C at 0x76 (never 0x77). SDA to A4, SCL to A5 (on a Mega, D20 and D21); the board pulls both up. 0xD0 reads 0x60. It measures only when told: 0xF2 how finely the humidity, then 0xF4 the rest and the mode, 1 once and 3 over and over; 0xF5 the filter and the rest between. From 0xF7, eight bytes: pressure and temperature of 20 bits, humidity of 16, raw; the sums of the datasheet, with the numbers from 0x88 and 0xE1, make them degrees, pascals and percent. Read before it is done it says 0x80000, or what was there before. `celsius` -40 to 85, `hectopascals` 300 to 1100, `humidity` 0 to 100. It is exact: it does not warm itself and makes no noise. In a sketch: Adafruit_BME280 bme; bme.begin(0x76); bme.readTemperature(), readHumidity(), readPressure() in pascals, readAltitude(1013.25)",
+  "facts": [
+    ["-40 to 85 °C", "-40 a 85 °C"],
+    ["0–100% humidity", "0–100% de umidade"],
+    "300–1100 hPa",
+    "I²C 0x76",
+    "3–5 V"
+  ],
+  "needs": [
+    ["5 V on VIN, and GND", "5 V no VIN, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
+  ],
+  "reading": {"says": "{celsius} · {humidity} · {hectopascals} hPa"},
+  "practice": [
+    "Writes the temperature, the humidity and the pressure, in hPa, once a second.",
+    "Escreve a temperatura, a umidade e a pressão, em hPa, uma vez por segundo."
+  ],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VIN"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}],
+    "note": ["No resistors: the board has its own.", "Sem resistores: a placa já tem os dela."]
+  },
+  "goes_with": [
+    {"part": "oled", "tie": "with", "why": ["Draws the weather on the same two wires", "Desenha o clima nos mesmos dois fios"]},
+    {"part": "aht20", "tie": "instead", "why": ["Cheaper, with no pressure", "Mais barato, sem a pressão"]},
+    {"part": "dht22", "tie": "instead", "why": ["On one pin, slower, with no pressure", "Num pino só, mais lento, sem pressão"]}
+  ]
+}
