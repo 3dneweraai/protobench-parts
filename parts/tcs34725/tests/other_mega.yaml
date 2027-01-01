@@ -1,0 +1,12 @@
+name: It says how many lux there are, and its leg goes low
+always: { problems: none }
+steps:
+  - set: U1
+    red: 255
+    green: 255
+    blue: 255
+    lux: 500
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - expect: { serial: { prints: "<485 to 515> lux, told" } }
+    within: 2 s

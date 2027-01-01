@@ -94,6 +94,13 @@ name = "checked"
 version = "0.1.0"
 
 [[package]]
+name = "compass"
+version = "0.1.0"
+dependencies = [
+ "libm",
+]
+
+[[package]]
 name = "cpufeatures"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -242,6 +249,14 @@ name = "hashbrown"
 version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
+
+[[package]]
+name = "hmc5883l"
+version = "0.1.0"
+dependencies = [
+ "compass",
+ "protobench-part",
+]
 
 [[package]]
 name = "hours"
@@ -486,6 +501,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "qmc5883l"
+version = "0.1.0"
+dependencies = [
+ "compass",
+ "protobench-part",
+]
+
+[[package]]
 name = "quote"
 version = "1.0.47"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -650,6 +673,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "tcs34725"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "thiserror"
 version = "2.0.30"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -696,6 +726,13 @@ name = "version_check"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+
+[[package]]
+name = "vl53l0x"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
 
 [[package]]
 name = "wasm-bindgen"
