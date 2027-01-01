@@ -1,0 +1,45 @@
+{
+  "name": {"name": ["Lux meter", "Sensor de lux"]},
+  "short": "BH1750",
+  "tag": "BH1750",
+  "search": "bh1750 bh1750fvi gy-302 gy302 gy-30 light luz lux lumens luminosity luminosidade brightness brilho luximetro i2c",
+  "shelf": "inputs",
+  "hint": ["Says how much light there is, in lux", "Informa quanta luz há, em lux"],
+  "what": [
+    "Measures how much light falls on it, as a number that is the same anywhere: lux. Use it to dim a screen, to open a blind or to see whether a plant gets its sun.",
+    "Mede quanta luz chega nele, num número que vale em qualquer lugar: o lux. Use pra regular o brilho de uma tela, abrir uma persiana ou ver se uma planta toma sol."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x23 with ADDR loose or on GND. It measures every 120 ms, from 1 to 54,612 lux. A room at night has some 100 lux, a desk by a window 500, and the sun 100,000, for which the library opens it for less time.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x23 com o ADDR solto ou no GND. Ele mede a cada 120 ms, de 1 a 54.612 lux. Uma sala à noite tem uns 100 lux, uma mesa perto da janela 500, e o sol 100.000, e pra ele a biblioteca encurta a exposição."
+  ],
+  "here": [
+    "Here, change the light above, or type how many lux.",
+    "Aqui, mude a luz ali em cima, ou digite quantos lux."
+  ],
+  "note": "a BH1750 on a GY-302, on I2C at 0x23 (0x5C, ADDR high, is not simulated). SDA to A4, SCL to A5 (on a Mega, D20 and D21); the board pulls both up. One byte tells it what to do: 0x10 measures over and over to 1 lux, 0x11 to half a lux, 0x13 to 4 lux; 0x20, 0x21 and 0x23 once; 0x00 off, 0x01 on, 0x07 forgets. 120 ms later, 16 for the coarse one, two bytes read are lux x 1.2, high one first; before that, what was there. 0x40-0x47 and 0x60-0x7F set how long it is open, 69 as it starts: with 31 it goes to 121,000 lux. `lux` 0 to 100000. It is exact; a real one is up to 20 % out. In a sketch, from BH1750.h: BH1750 light; Wire.begin(); light.begin(); light.readLightLevel()",
+  "facts": [
+    ["1 to 54,612 lux", "1 a 54.612 lux"],
+    ["8 readings a second", "8 leituras por segundo"],
+    "I²C 0x23",
+    "3–5 V"
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
+  ],
+  "reading": {"says": "{lux} lx"},
+  "practice": [
+    "Writes how many lux there are, twice a second.",
+    "Escreve quantos lux há, duas vezes por segundo."
+  ],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}],
+    "note": ["No resistors: the board has its own. ADDR may stay loose.", "Sem resistores: a placa já tem os dela. O ADDR pode ficar solto."]
+  },
+  "goes_with": [
+    {"part": "light_sensor", "tie": "instead", "why": ["Only lighter or darker, on an analog pin", "Só mais claro ou escuro, num pino analógico"]},
+    {"part": "ws2812", "tie": "with", "why": ["Shines less as it gets darker", "Brilha menos conforme escurece"]},
+    {"part": "servo", "tie": "with", "why": ["Opens a blind by the light", "Abre uma persiana conforme a luz"]}
+  ]
+}
