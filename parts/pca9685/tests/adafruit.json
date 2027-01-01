@@ -5,24 +5,25 @@
   "firmware": "adafruit.hex",
   "parts": [
     {"id": "U1", "kind": "pca9685", "legs": ["c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29"]},
-    {"id": "M1", "kind": "servo", "legs": ["c34", "c35", "c36"]},
-    {"id": "PS1", "kind": "supply", "volts": 5, "legs": ["c40", "c41"]},
-    {"id": "D1", "kind": "led", "color": "blue", "legs": ["c45", "c46"]}
+    {"id": "M1", "kind": "servo", "legs": ["h16", "h17", "h18"]},
+    {"id": "PS1", "kind": "supply", "volts": 5, "legs": ["h20", "h21"]},
+    {"id": "D1", "kind": "led", "color": "blue", "legs": ["h24", "h25"]}
   ],
   "wires": [
     {"from": "a8", "to": "B-8", "color": "#2b2d31"},
     {"from": "A5", "to": "a10", "color": "#3aa861"},
     {"from": "A4", "to": "a11", "color": "#3f7fd9"},
     {"from": "a12", "to": "B+12", "color": "#d83a34"},
-    {"from": "a36", "to": "a14", "color": "#e0a526"},
-    {"from": "a45", "to": "a29", "color": "#e0a526"},
+    {"from": "j18", "to": "a14", "color": "#e0a526"},
+    {"from": "j24", "to": "a29", "color": "#e0a526"},
     {"from": "GND", "to": "B-1", "color": "#2b2d31"},
     {"from": "5V", "to": "B+2", "color": "#d83a34"},
-    {"from": "a40", "to": "T+40", "color": "#d83a34"},
+    {"from": "j20", "to": "T+20", "color": "#d83a34"},
     {"from": "a13", "to": "T+13", "color": "#d83a34"},
-    {"from": "a35", "to": "T+35", "color": "#d83a34"},
-    {"from": "a41", "to": "B-41", "color": "#2b2d31"},
-    {"from": "a34", "to": "B-34", "color": "#2b2d31"},
-    {"from": "a46", "to": "B-46", "color": "#2b2d31"}
+    {"from": "j17", "to": "T+17", "color": "#d83a34"},
+    {"from": "j21", "to": "T-21", "color": "#2b2d31"},
+    {"from": "j16", "to": "T-16", "color": "#2b2d31"},
+    {"from": "j25", "to": "T-25", "color": "#2b2d31"},
+    {"from": "B-30", "to": "T-30", "color": "#2b2d31"}
   ]
 }
