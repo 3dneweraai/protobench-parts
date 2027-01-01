@@ -1,0 +1,27 @@
+{
+  "cable": {"colors": ["d83a34", "2b2d31"], "reach": 30, "room": [11, 13, 31]},
+  "body": {"at": [0, 0, -4], "half": [9.2, 14], "tall": [0, 9]},
+  "paints": {
+    "film": {"color": "aeab9a", "rough": 0.3},
+    "black": {"color": "2a2a2b", "rough": 0.5},
+    "silver": {"color": "b9bcc0", "rough": 0.3, "metal": true},
+    "clip": {"color": "1d1e20", "rough": 0.55},
+    "pad": {"color": "34363a", "rough": 0.9},
+    "steel": {"color": "b8bcc2", "rough": 0.28, "metal": true},
+    "one": {"color": "d83a34", "rough": 0.45},
+    "two": {"color": "2b2d31", "rough": 0.45}
+  },
+  "shapes": [
+    {"lathe": {"at": [0, 0, 0], "profile": [[0, 9.14], [0.46, 9.14], [0.46, 0]], "sides": 48, "paint": "film"}},
+    {"block": {"at": [0, 0.23, -14], "half": [3.8, 0.23, 7], "paint": "film"}},
+    {"lathe": {"at": [0, 0.46, 0], "profile": [[0, 7.4], [0.03, 7.35], [0.03, 0]], "sides": 48, "paint": "black"}},
+    {"lathe": {"at": [0, 0.49, 0], "profile": [[0, 6.35], [0.02, 6.3], [0.02, 0]], "sides": 40, "paint": "pad"}},
+    {"each": {"at": [[-1.27, 0.47, -14.2], [1.27, 0.47, -14.2]], "shapes": [{"block": {"at": [0, 0, 0], "half": [0.55, 0.03, 6.9], "paint": "silver"}}]}},
+    {"block": {"at": [0, 0.95, -22.3], "half": [2.9, 1, 2.6], "paint": "clip", "bevel": 0.2}},
+    {"tube": {"path": [[-0.699, 3, -30.4], [-0.8, 2.6, -28.8], [-1.27, 1.2, -26.4], [-1.27, 0.95, -24.4]], "radius": 0.6, "paint": "one"}},
+    {"tube": {"path": [[0.699, 3, -30.4], [0.8, 2.6, -28.8], [1.27, 1.2, -26.4], [1.27, 0.95, -24.4]], "radius": 0.6, "paint": "two"}},
+    {"block": {"at": [0, "0.5 + 1 * min(newtons * 1000, 1)", 0], "half": ["0.01 + 4.3 * min(newtons * 1000, 1)", "0.001 + min(newtons * 1000, 1)", "0.01 + 4.3 * min(newtons * 1000, 1)"], "paint": "pad"}},
+    {"block": {"at": [0, "0.5 + 2 * min(newtons * 1000, 1) + 0.4 * min(newtons, 20)", 0], "half": ["0.01 + 5.2 * min(newtons * 1000, 1)", "0.001 + 0.4 * min(newtons, 20)", "0.01 + 5.2 * min(newtons * 1000, 1)"], "paint": "steel"}}
+  ],
+  "above": {"case": {"fill": "3a3b3e", "ink": "ffffff", "name": "FSR"}}
+}
