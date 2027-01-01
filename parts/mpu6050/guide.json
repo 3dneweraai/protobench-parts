@@ -1,0 +1,53 @@
+{
+  "name": {"name": ["Motion and tilt sensor", "Sensor de movimento e inclinação"]},
+  "short": "MPU6050",
+  "tag": "MPU6050",
+  "search": "mpu6050 mpu-6050 gy-521 gy521 accelerometer acelerometro gyroscope giroscopio imu tilt inclinacao motion movimento angle angulo balance equilibrio drone i2c",
+  "shelf": "inputs",
+  "hint": [
+    "Feels tilt, turning and pushes, in three axes",
+    "Sente inclinação, giro e empurrão, em três eixos"
+  ],
+  "what": [
+    "Feels how it is tilted, how fast it turns and how it is pushed. Use it to level something, to balance a robot or to steer with your hand.",
+    "Sente como está inclinado, a que velocidade gira e como é empurrado. Use pra nivelar algo, equilibrar um robô ou controlar com a mão."
+  ],
+  "how": [
+    "It has an accelerometer, which feels weight and pushes in three axes, and a gyroscope, which feels turning. It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x68. It starts asleep and reads zeros until the program wakes it, which the begin() of a library does. INT can tell a pin of each reading or of a movement. XDA and XCL are not used.",
+    "Ele tem um acelerômetro, que sente peso e empurrão em três eixos, e um giroscópio, que sente o giro. É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x68. Começa dormindo e só dá zeros até o programa acordar o sensor, o que o begin() da biblioteca faz. O INT pode avisar um pino de cada leitura ou de um movimento. XDA e XCL não são usados."
+  ],
+  "here": [
+    "Here, tilt it, turn it and push it above. It goes there as fast as a hand, and is perfect: a real one is a little out.",
+    "Aqui, incline, gire e empurre ali em cima. Ele vai na velocidade de uma mão e é perfeito: um de verdade erra um pouco."
+  ],
+  "note": "an MPU6050 on a GY-521, on I2C at 0x68 (0x69, AD0 high, is not simulated). The board pulls SDA and SCL up and runs at 3.3 V inside. It starts asleep, all readings 0: write 0 to 0x6B. From 0x3B, seven numbers of 16 bits, high byte first: force X, Y, Z, 16384 to a g; temperature, 340 to a degree, 0 at 36.53; turning X, Y, Z, 131 to a degree a second. 0x1C and 0x1B change the scales. `roll`, `pitch`, `yaw` are where a hand takes it, in degrees, at 180 a second; flat, Z feels 1 g. `push_x`, `push_y`, `push_z` are in g, besides its weight. It is perfect; a real one is a little out, and trembles. The run stops, and says so, at its queue, its motion processor, its self-test, its own bus and waking by itself. In a sketch: Adafruit_MPU6050 mpu; mpu.begin(); mpu.getEvent(&a, &g, &t), or MPU6050 mpu; mpu.initialize(); mpu.getMotion6()",
+  "facts": [
+    ["Tilt and pushes, ±2 to ±16 g", "Inclinação, ±2 a ±16 g"],
+    ["Turning, ±250 to ±2000 °/s", "Giro, ±250 a ±2000 °/s"],
+    "I²C 0x68",
+    "3–5 V"
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
+  ],
+  "practice": ["Writes how strongly it is pulled down: 9.8 while it lies flat.", "Escreve com que força ele é puxado pra baixo: 9,8 deitado na mesa."],
+  "example": "Level tray",
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"pin": "SCL", "legs": ["SCL"]},
+      {"pin": "SDA", "legs": ["SDA"]}
+    ],
+    "note": [
+      "No resistors: the board has its own. XDA, XCL, AD0 and INT may stay loose.",
+      "Sem resistores: a placa já tem os dela. XDA, XCL, AD0 e INT podem ficar soltos."
+    ]
+  },
+  "goes_with": [
+    {"part": "servo", "tie": "with", "why": ["Keeps something level as you tilt it", "Mantém algo nivelado quando você inclina"]},
+    {"part": "lcd", "tie": "with", "why": ["Shows the angle on the same two wires", "Mostra o ângulo nos mesmos dois fios"]},
+    {"part": "motion_sensor", "tie": "instead", "why": ["Sees somebody pass, and feels nothing", "Vê alguém passar, mas não sente nada"]}
+  ]
+}

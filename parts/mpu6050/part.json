@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "mpu6050",
+  "letter": "U",
+  "shopping": {"name": ["Motion and tilt sensor MPU6050 (GY-521)", "Sensor de movimento e inclinação MPU6050 (GY-521)"]},
+  "settings": [
+    {"name": "roll", "from": -180, "to": 180, "rest": 0, "new": 0, "decimals": 1, "hand": {"name": ["Tilt to the side, in degrees (X)", "Inclinar de lado, em graus (X)"], "step": 5}},
+    {"name": "pitch", "from": -90, "to": 90, "rest": 0, "new": 0, "decimals": 1, "hand": {"name": ["Tilt forward, in degrees (Y)", "Inclinar pra frente, em graus (Y)"], "step": 5}},
+    {"name": "yaw", "from": -180, "to": 180, "rest": 0, "new": 0, "decimals": 1, "hand": {"name": ["Turn on the table, in degrees (Z)", "Girar na mesa, em graus (Z)"], "step": 5}},
+    {"name": "push_x", "from": -4, "to": 4, "rest": 0, "new": 0, "decimals": 2, "hand": {"name": ["Push along X, in g", "Empurrar em X, em g"], "step": 0.1}},
+    {"name": "push_y", "from": -4, "to": 4, "rest": 0, "new": 0, "decimals": 2, "hand": {"name": ["Push along Y, in g", "Empurrar em Y, em g"], "step": 0.1}},
+    {"name": "push_z", "from": -4, "to": 4, "rest": 0, "new": 0, "decimals": 2, "hand": {"name": ["Push along Z, in g", "Empurrar em Z, em g"], "step": 0.1}},
+    {"name": "celsius", "from": -40, "to": 85, "rest": 25, "unit": "celsius", "new": 25, "decimals": 1, "hand": {"name": ["Temperature", "Temperatura"], "step": 0.5}}
+  ],
+  "legs": [
+    {"name": "VCC"},
+    {"name": "GND"},
+    {"name": "SCL"},
+    {"name": "SDA"},
+    {"name": "XDA"},
+    {"name": "XCL"},
+    {"name": "AD0"},
+    {"name": "INT"}
+  ],
+  "must_join": [
+    {"all": ["VCC", "GND", "SCL", "SDA"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 3}, "shows": "asked", "hears": [
+    {"i2c": {}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 1000},
+    {"between": ["VCC", "SCL"], "how": "resists", "ohms": 4700},
+    {"between": ["VCC", "SDA"], "how": "resists", "ohms": 4700},
+    {"between": ["AD0", "GND"], "how": "resists", "ohms": 4700}
+  ],
+  "limits": {"volts": 6},
+  "i2c": {"address": "0x68", "sda": "SDA", "scl": "SCL"},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 3}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x68: see that the program uses it, wakes the sensor with begin() and reads it.", "O endereço dele é 0x68: veja se o programa usa esse, acorda o sensor com begin() e faz a leitura."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["VCC comes before GND here, the other way around from a display: swapped, it burns.", "Aqui o VCC vem antes do GND, ao contrário de um display: invertido, ele queima."]}
+  ]
+}

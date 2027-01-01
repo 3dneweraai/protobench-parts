@@ -226,6 +226,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "mpu6050"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "nema17"
 version = "0.1.0"
 dependencies = [

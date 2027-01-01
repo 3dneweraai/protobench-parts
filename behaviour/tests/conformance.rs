@@ -2,8 +2,8 @@
 //! time to exactly where it was.
 
 use behaviour::{
-    Adapter, Buzzer, Clock, Dht, Dial, Lcd, Motion, Oled, Panel, Pixels, Ranger, Screen, Servo,
-    Strip, Tone,
+    Adapter, Buzzer, Clock, Coded, Dht, Dial, Lcd, Motion, Oled, Panel, Pixels, Ranger, Screen,
+    Servo, Strip, Tone,
 };
 use protobench_conformance::{Scenario, check};
 use protobench_contracts::{Engine, EngineError, Input, PinId, Span, Time, Volt};
@@ -358,4 +358,43 @@ fn strip() {
     }
     let pixels = Pixels::new();
     goes_back(|| Box::new(Strip::new(&pixels)), &inputs);
+}
+
+#[test]
+fn mpu6050() {
+    const ADDRESS: u8 = 0x68;
+    let [vcc, gnd, scl, sda] = [0, 1, 2, 3].map(PinId);
+    let us = |us| Time::ZERO + Span::from_us(us);
+    let mut script = wires::Script::default();
+    script.wait(Span::from_ms(2));
+    // Awake, with a sample each millisecond that INT tells of, and read.
+    for told in [[0x6b, 0x00], [0x1a, 0x03], [0x1c, 0x01], [0x38, 0x41]] {
+        script.write(ADDRESS, &told);
+    }
+    script.wait(Span::from_ms(5));
+    script.write(ADDRESS, &[0x3a]);
+    script.read(ADDRESS, 15);
+    // Until it is read; then power goes.
+    script.write(ADDRESS, &[0x37, 0xa0]);
+    script.wait(Span::from_ms(2));
+    let cut = script.at + Span::from_ms(1);
+    script.wait(Span::from_ms(20));
+    script.write(ADDRESS, &[0x75]);
+    script.read(ADDRESS, 1);
+    let mut inputs = vec![
+        volts(gnd, us(5), 0.0),
+        volts(vcc, us(10), 5.0),
+        volts(sda, us(20), 5.0),
+        volts(scl, us(20), 5.0),
+        volts(vcc, cut, 0.0),
+        volts(vcc, cut + Span::from_ms(10), 5.0),
+    ];
+    inputs.extend(script.inputs(sda, scl));
+    inputs.sort_by_key(|(at, _)| *at);
+    let scenario = Scenario {
+        length: script.at - Time::ZERO,
+        inputs,
+    };
+    let make = || Box::new(Coded::new("mpu6050", &[("roll", Dial::new(30.0))])) as Box<_>;
+    check(make, &scenario).unwrap();
 }
