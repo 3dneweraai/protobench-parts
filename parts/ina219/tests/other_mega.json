@@ -7,7 +7,9 @@
   "parts": [
     {"id": "U1", "kind": "ina219", "legs": ["c8", "c9", "c10", "c11", "c12", "c13"]},
     {"id": "PS1", "kind": "supply", "volts": 12, "legs": ["c26", "c27"]},
-    {"id": "R1", "kind": "resistor", "ohms": 1000, "legs": ["c16", "c20"]}
+    {"id": "R1", "kind": "resistor", "ohms": 1000, "legs": ["c16", "c20"]},
+    {"id": "S1", "kind": "button", "legs": ["e22", "f24"]},
+    {"id": "R2", "kind": "resistor", "ohms": 1000, "legs": ["h24", "h28"]}
   ],
   "wires": [
     {"from": "D20", "to": "a10", "color": "#3f7fd9"},
@@ -19,6 +21,9 @@
     {"from": "a26", "to": "a8", "color": "#d83a34"},
     {"from": "a27", "to": "B-27", "color": "#2b2d31"},
     {"from": "a9", "to": "a16", "color": "#e0a526"},
-    {"from": "a20", "to": "B-20", "color": "#2b2d31"}
+    {"from": "a20", "to": "B-20", "color": "#2b2d31"},
+    {"from": "b9", "to": "a22", "color": "#e0a526"},
+    {"from": "j28", "to": "T-28", "color": "#2b2d31"},
+    {"from": "B-29", "to": "T-29", "color": "#2b2d31"}
   ]
 }
