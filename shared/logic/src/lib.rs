@@ -113,6 +113,7 @@ pub fn gates<const N: usize>(
 }
 
 /// The number on some legs, the first of them its lowest bit.
+#[must_use]
 pub fn number(bench: &Bench, legs: &[usize]) -> u8 {
     let bits = legs.iter().rev();
     bits.fold(0, |number, leg| {
