@@ -1,0 +1,44 @@
+{
+  "name": {"name": ["AHT20 sensor", "Sensor AHT20"]},
+  "short": "AHT20",
+  "tag": "AHT20",
+  "search": "aht20 aht10 aht21 aht temperature temperatura humidity umidade weather clima ar air i2c",
+  "shelf": "inputs",
+  "hint": [
+    "Temperature and humidity, small and cheap, on two wires",
+    "Temperatura e umidade, pequeno e barato, em dois fios"
+  ],
+  "what": [
+    "Measures how warm and how damp the air is, better than a DHT22 and for less. Use it in a weather station, a greenhouse or a fan that turns on by itself.",
+    "Mede a temperatura e a umidade do ar, melhor que um DHT22 e por menos. Use numa estação do tempo, numa estufa ou num ventilador que liga sozinho."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is always 0x38, so there is only one on a bus. It measures when it is told to and takes 80 ms, which the library waits for.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é sempre 0x38, então só cabe um no barramento. Ele mede quando o programa manda e leva 80 ms, que a biblioteca espera."
+  ],
+  "here": [
+    "Here, change the temperature and the humidity above.",
+    "Aqui, mude a temperatura e a umidade ali em cima."
+  ],
+  "note": "an AHT20 on a board with a regulator, on I2C at 0x38. SDA to A4, SCL to A5 (on a Mega, D20 and D21); the board pulls both up. Write 0xAC 0x33 0x00 to measure; it takes 75 ms, and bit 7 of the first byte read is 1 meanwhile. Then read seven bytes: how it is (0x18 when ready), 20 bits of humidity (x 100 / 2^20 %), 20 bits of temperature (x 200 / 2^20 - 50 °C), and a check. 0xBA begins again, 0xBE 0x08 0x00 makes it ready. Read with no new order it says the same again. `celsius` -40 to 85 and `humidity` 0 to 100. It is exact; a real one is up to 0.3 °C and 2 % out. In a sketch: Adafruit_AHTX0 aht; aht.begin(); aht.getEvent(&humidity, &temp)",
+  "facts": [["-40 to 85 °C", "-40 a 85 °C"], ["0–100% humidity", "0–100% de umidade"], "I²C 0x38", "3–5 V"],
+  "needs": [
+    ["5 V on VIN, and GND", "5 V no VIN, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
+  ],
+  "reading": {"says": "{celsius} · {humidity}"},
+  "practice": [
+    "Writes the temperature and the humidity once a second.",
+    "Escreve a temperatura e a umidade uma vez por segundo."
+  ],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VIN"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}],
+    "note": ["No resistors: the board has its own.", "Sem resistores: a placa já tem os dela."]
+  },
+  "goes_with": [
+    {"part": "lcd", "tie": "with", "why": ["Shows both on the same two wires", "Mostra os dois nos mesmos dois fios"]},
+    {"part": "relay", "tie": "with", "why": ["Turns a fan on when it is too warm", "Liga um ventilador quando esquenta"]},
+    {"part": "bme280", "tie": "instead", "why": ["Feels the air pressure too", "Sente também a pressão do ar"]},
+    {"part": "dht22", "tie": "instead", "why": ["On one pin, and slower", "Num pino só, e mais lento"]}
+  ]
+}

@@ -1,0 +1,5 @@
+name: A fuse that is too small melts
+dangers: allowed
+steps:
+  - expect: { F1: burning }
+    within: 6 s
