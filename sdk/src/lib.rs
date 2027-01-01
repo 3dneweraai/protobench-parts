@@ -45,7 +45,7 @@ mod shows;
 mod time;
 
 pub use bench::{Bench, CLOSED, Leg, OPEN};
-pub use shows::{Asked, Characters, Dots, Knob, Lights, Shows, Tone};
+pub use shows::{Asked, Characters, Dots, Hours, Knob, Lights, Shows, Steps, Tone};
 pub use time::{Span, Time};
 
 #[doc(hidden)]
@@ -62,8 +62,10 @@ pub trait Part {
     }
 
     /// Its own supply came or went, by the `fed` of its `part.json`. Without
-    /// it the bench lets go of its legs, and calls it for nothing else. The
-    /// levels of its legs are known already.
+    /// it the bench lets go of its legs, and calls it for nothing else but
+    /// [`Part::pass`] and the [`Part::wake`] it asked for. What it keeps is
+    /// kept: what forgets with no power forgets here. The levels of its legs
+    /// are known already.
     fn fed(&mut self, bench: &mut Bench, at: Time, is_fed: bool) {
         let _ = (bench, at, is_fed);
     }
@@ -77,6 +79,12 @@ pub trait Part {
     /// The voltage between two legs it hears the `step` of moved, to this.
     fn stepped(&mut self, bench: &mut Bench, at: Time, volts: f64) {
         let _ = (bench, at, volts);
+    }
+
+    /// Something holds a leg it hears that of, or nothing does any more: a leg
+    /// that nothing holds is at no voltage at all, and not at 0 V.
+    fn held(&mut self, bench: &mut Bench, at: Time, leg: Leg, is_held: bool) {
+        let _ = (bench, at, leg, is_held);
     }
 
     /// The voltage of a leg it hears the `volts` of changed.
@@ -114,7 +122,9 @@ pub trait Part {
         let _ = (bench, at);
     }
 
-    /// The time it asked for came: see [`Bench::wake_at`].
+    /// The time it asked for came: see [`Bench::wake_at`]. Or a voltage it hears
+    /// leave did before that: see [`Bench::leaves`]. What it asked for is over
+    /// then too, and it asks again.
     fn wake(&mut self, bench: &mut Bench, at: Time) {
         let _ = (bench, at);
     }
@@ -166,6 +176,12 @@ macro_rules! part {
             #[unsafe(no_mangle)]
             pub extern "C" fn stepped(at: Time, volts: f64) {
                 running().with(|part, bench| <$part as Part>::stepped(part, bench, at, volts));
+            }
+            #[unsafe(no_mangle)]
+            pub extern "C" fn held(at: Time, leg: i32, is_held: i32) {
+                running().with(|part, bench| {
+                    <$part as Part>::held(part, bench, at, Leg(leg as usize), is_held != 0)
+                });
             }
             #[unsafe(no_mangle)]
             pub extern "C" fn moved(at: Time, leg: i32) {

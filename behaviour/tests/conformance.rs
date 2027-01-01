@@ -2,7 +2,8 @@
 //! time to exactly where it was.
 
 use behaviour::{
-    Buzzer, Dht, Dial, Lcd, Motion, Oled, Panel, Pixels, Ranger, Screen, Servo, Strip, Tone,
+    Adapter, Buzzer, Clock, Dht, Dial, Lcd, Motion, Oled, Panel, Pixels, Ranger, Screen, Servo,
+    Strip, Tone,
 };
 use protobench_conformance::{Scenario, check};
 use protobench_contracts::{Engine, EngineError, Input, PinId, Span, Time, Volt};
@@ -16,6 +17,21 @@ fn at_ms(ms: u64) -> Time {
 fn volts(pin: PinId, at: Time, volts: f64) -> (Time, Input) {
     let voltage = Some(Volt(volts));
     (at, Input::Pin { pin, voltage })
+}
+
+#[test]
+fn supply() {
+    // Joined to the ground, then with too much on it, then with nothing.
+    let scenario = Scenario {
+        length: Span::from_ms(1_500),
+        inputs: vec![
+            volts(Adapter::MINUS, at_ms(2), 0.0),
+            volts(Adapter::PLUS, at_ms(2), 11.8),
+            volts(Adapter::PLUS, at_ms(30), 0.0),
+            volts(Adapter::PLUS, at_ms(1_100), 12.0),
+        ],
+    };
+    check(|| Box::new(Adapter::new(12.0)), &scenario).unwrap();
 }
 
 #[test]
@@ -214,6 +230,44 @@ fn oled() {
     // It ended fed and as power leaves it: off, whatever is in its memory.
     assert!(!panel.is_on());
     assert_eq!(panel.count(), 0);
+}
+
+#[test]
+fn clocks() {
+    let start = protobench_library::date::read("2026-12-31T23:59:58").unwrap();
+    // Where each keeps what makes its pin move: 1,024 times a second, and
+    // 4,096.
+    for (id, control) in [("ds3231", [0x0e, 0x08]), ("ds1307", [0x07, 0x11])] {
+        let us = |us| Time::ZERO + Span::from_us(us);
+        let mut script = wires::Script::default();
+        script.wait(Span::from_ms(2));
+        script.write(Clock::ADDRESS, &[0x00]);
+        script.read(Clock::ADDRESS, 7);
+        script.write(Clock::ADDRESS, &control);
+        script.wait(Span::from_ms(5));
+        // Power goes in the middle of a byte, and it goes on by its battery.
+        let cut = script.at + wires::quarters(35);
+        script.write(Clock::ADDRESS, &[0x00, 0x30]);
+        script.wait(Span::from_ms(20));
+        script.write(Clock::ADDRESS, &[0x00]);
+        script.read(Clock::ADDRESS, 3);
+        let mut inputs = vec![
+            volts(Clock::GND, us(5), 0.0),
+            volts(Clock::VCC, us(10), 5.0),
+            volts(Clock::SDA, us(20), 5.0),
+            volts(Clock::SCL, us(20), 5.0),
+            volts(Clock::VCC, cut, 0.0),
+            volts(Clock::VCC, cut + Span::from_ms(10), 5.0),
+        ];
+        inputs.extend(script.inputs(Clock::SDA, Clock::SCL));
+        inputs.sort_by_key(|(at, _)| *at);
+        let scenario = Scenario {
+            length: script.at - Time::ZERO,
+            inputs,
+        };
+        let make = || Box::new(Clock::new(id, start, true)) as Box<_>;
+        check(make, &scenario).unwrap();
+    }
 }
 
 #[test]

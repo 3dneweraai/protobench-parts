@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "id": "a4988",
+  "letter": "U",
+  "shopping": {"name": ["Stepper driver A4988, with its heat sink", "Driver de motor de passo A4988, com dissipador"]},
+  "remembers": true,
+  "legs": [
+    {"name": "ENABLE"},
+    {"name": "MS1"},
+    {"name": "MS2"},
+    {"name": "MS3"},
+    {"name": "RESET"},
+    {"name": "SLEEP"},
+    {"name": "STEP"},
+    {"name": "DIR"},
+    {"name": "GND", "told": ["the GND beside DIR", "o GND do lado do DIR"]},
+    {"name": "VDD"},
+    {"name": "1B", "pushes": true},
+    {"name": "1A", "pushes": true},
+    {"name": "2A", "pushes": true},
+    {"name": "2B", "pushes": true},
+    {"name": "GND", "told": ["the GND beside VMOT", "o GND do lado do VMOT"]},
+    {"name": "VMOT", "heavy": true}
+  ],
+  "must_join": [
+    {"all": ["STEP", "DIR", "VDD", "VMOT"]},
+    {"any": [9, 15]},
+    {"all": ["RESET"], "or_to": ["SLEEP", "VDD"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VDD", "against": 9, "volts": 3}, "passes": true, "hears": [
+    {"level": {"leg": "ENABLE", "share": [0.3, 0.7]}},
+    {"level": {"leg": "MS1", "share": [0.3, 0.7]}},
+    {"level": {"leg": "MS2", "share": [0.3, 0.7]}},
+    {"level": {"leg": "MS3", "share": [0.3, 0.7]}},
+    {"level": {"leg": "RESET", "share": [0.3, 0.7]}},
+    {"level": {"leg": "SLEEP", "share": [0.3, 0.7]}},
+    {"level": {"leg": "STEP", "share": [0.3, 0.7]}},
+    {"level": {"leg": "DIR", "share": [0.3, 0.7]}},
+    {"leaves": {"between": ["1A", "1B"]}},
+    {"leaves": {"between": ["2A", "2B"]}},
+    {"leaves": {"between": ["VMOT", 9]}}
+  ]},
+  "branches": [
+    {"between": ["VMOT", 15], "how": "supply", "ohms": 100000, "strong": true},
+    {"between": ["VDD", 9], "how": "supply", "ohms": 1000},
+    {"between": [9, 15], "how": "metal", "strong": true},
+    {"between": ["VDD", "SLEEP"], "how": "resists", "ohms": 100000},
+    {"between": ["ENABLE", 9], "how": "resists", "ohms": 100000},
+    {"between": ["MS1", 9], "how": "resists", "ohms": 100000},
+    {"between": ["MS2", 9], "how": "resists", "ohms": 100000},
+    {"between": ["MS3", 9], "how": "resists", "ohms": 100000},
+    {"between": ["VMOT", "1A"], "how": "pushes"},
+    {"between": ["VMOT", "1B"], "how": "pushes"},
+    {"between": ["VMOT", "2A"], "how": "pushes"},
+    {"between": ["VMOT", "2B"], "how": "pushes"},
+    {"between": ["1A", "1B"], "how": "pushes"},
+    {"between": ["2A", "2B"], "how": "pushes"}
+  ],
+  "limits": {"amperes": 2, "volts": 35},
+  "settings": [
+    {"name": "limit", "from": 0.1, "to": 2, "unit": "ampere", "new": 1, "values": [0.35, 0.5, 1, 1.5, 2]}
+  ],
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 8}, {"high": "VDD"}, {"high": "RESET"}, {"high": "SLEEP"}, {"low": "ENABLE"}, {"driven": "DIR"}, {"told": ["STEP", "bits"]}, "does"]}
+  ],
+  "words": {
+    "feed_it": ["Take its VMOT to the + of a supply of 8 to 35 V, never to a pin.", "Leve o VMOT dele no + de uma fonte de 8 a 35 V, nunca num pino."],
+    "does_it": ["{part} gives the motor its current, a step for each pulse.", "{part} dá a corrente do motor, um passo por pulso."],
+    "write_it": ["Each rise of STEP is a step: give it one pulse for each, no more than some 1,000 a second to start with.", "Cada subida do STEP é um passo: dê um pulso pra cada um, no máximo uns 1000 por segundo pra começar."]
+  },
+  "stands": {"holes": {"across": [[0, 1, 2, 3, 4, 5, 6, 7], [7, 6, 5, 4, 3, 2, 1, 0]]}, "placed": 0, "front": true},
+  "assembly": [
+    {"care": ["Read the names under the board: ENABLE goes to the left, in front. Turned around, it burns when the power comes.", "Leia os nomes embaixo da placa: o ENABLE fica à esquerda, na frente. Virada, ela queima quando a energia chega."]},
+    {"care": ["Never take the motor off, or put it on, with the supply on: the spark burns the driver.", "Nunca tire nem ponha o motor com a fonte ligada: a faísca queima o driver."]},
+    {"note": ["Its two rows of pins are 5 holes apart. If the row in front does not reach, put it in e of the same columns: it is the same point.", "As duas fileiras de pinos ficam a 5 furos uma da outra. Se a da frente não alcançar, ponha na e das mesmas colunas: é o mesmo ponto."]},
+    {"note": ["Glue the heat sink on the black chip, and set the small screw before the motor goes in: turned all the way, it heats the motor.", "Cole o dissipador no chip preto, e ajuste o parafusinho antes de pôr o motor: todo aberto, ele esquenta o motor."]}
+  ]
+}

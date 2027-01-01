@@ -1,0 +1,18 @@
+[package]
+name = "stepper"
+description = "A 28BYJ-48 of 5 V on its ULN2003: a small geared stepper motor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+rotor.workspace = true
+
+[lints]
+workspace = true

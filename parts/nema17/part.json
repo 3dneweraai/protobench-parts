@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "nema17",
+  "letter": "M",
+  "shopping": {"name": ["Stepper motor NEMA 17, 1.7 A, 4 wires", "Motor de passo NEMA 17, 1,7 A, 4 fios"]},
+  "shows": ["angle"],
+  "legs": [
+    {"name": "A+", "heavy": true, "told": ["one end of a coil", "uma ponta de uma bobina"]},
+    {"name": "A-", "heavy": true, "told": ["the other end of that coil", "a outra ponta dessa bobina"]},
+    {"name": "B+", "heavy": true, "told": ["one end of the other coil", "uma ponta da outra bobina"]},
+    {"name": "B-", "heavy": true, "told": ["the other end of the other coil", "a outra ponta da outra bobina"]}
+  ],
+  "code": {"interface": 1, "shows": "steps", "hears": [
+    {"leaves": {"between": ["A+", "A-"]}},
+    {"leaves": {"between": ["B+", "B-"]}}
+  ]},
+  "branches": [
+    {"between": ["A+", "A-"], "how": "resists", "ohms": 1.5, "strong": true},
+    {"between": ["B+", "B-"], "how": "resists", "ohms": 1.5, "strong": true}
+  ],
+  "takes_by": 2,
+  "limits": {"amperes": 1.7, "by_heat": true},
+  "deeds": [
+    {"does": "turns", "needs": ["joined", {"current": {"ways": 2, "least": 0.05}}, "does"]}
+  ],
+  "words": {
+    "resist_it": ["It goes on a driver, such as an A4988, which holds its current: no resistor does that.", "Ele vai num driver, como o A4988, que segura a corrente: resistor nenhum faz isso."],
+    "feed_it": ["Take its four wires to 1A, 1B, 2A and 2B of a driver such as an A4988, and never to pins.", "Leve os quatro fios em 1A, 1B, 2A e 2B de um driver como o A4988, e nunca em pinos."],
+    "does_it": ["{part} is where its steps took it.", "{part} está onde os passos levaram."],
+    "replace_it": ["Set the screw of its driver for less current, and then put another motor in its place.", "Ajuste o parafuso do driver pra menos corrente, e depois ponha outro motor no lugar."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5},
+  "assembly": [
+    {"care": ["Find the two wires of each coil before anything: with no power, join two of them, and if the shaft gets hard to turn they are of the same coil.", "Ache os dois fios de cada bobina antes de tudo: sem energia, junte dois deles, e se o eixo ficar duro de girar são da mesma bobina."]},
+    {"note": ["If it turns the wrong way, swap the two wires of one coil, with the supply off.", "Se girar pro lado errado, troque os dois fios de uma bobina, com a fonte desligada."]}
+  ]
+}

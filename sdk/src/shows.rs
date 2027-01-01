@@ -147,3 +147,38 @@ impl Shows for Knob {
         put(to, &mut at, &self.waited.to_le_bytes());
     }
 }
+
+/// `steps`: how the steps of a motor go.
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct Steps {
+    /// How many it was told to take and did not, less than none when it was to
+    /// go backwards.
+    pub lost: f64,
+    /// Whether coils of it that undo each other are on together.
+    pub is_clashing: bool,
+}
+
+impl Shows for Steps {
+    fn write(&self, to: &mut [u8]) {
+        let mut at = 0;
+        put(to, &mut at, &self.lost.to_le_bytes());
+        put(to, &mut at, &u32::from(self.is_clashing).to_le_bytes());
+    }
+}
+
+/// `hours`: the time a clock keeps.
+#[derive(Debug, Clone, Default)]
+pub struct Hours {
+    /// What it shows, in seconds since 2000. None while it stands still.
+    pub at: Option<f64>,
+    /// How often it was read.
+    pub asked: Asked,
+}
+
+impl Shows for Hours {
+    fn write(&self, to: &mut [u8]) {
+        let mut at = 0;
+        put(to, &mut at, &self.at.unwrap_or(-1.0).to_le_bytes());
+        self.asked.write(&mut to[at..]);
+    }
+}

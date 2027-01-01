@@ -1,0 +1,26 @@
+{
+  "cable": {"colors": ["d83a34", "2b2d31"], "reach": 25, "room": [18, 25, 26]},
+  "body": {"half": [16, 25], "tall": [0, 23]},
+  "paints": {
+    "black": {"color": "232427", "rough": 0.5},
+    "seam": {"color": "17181a", "rough": 0.7},
+    "green": {"color": "2f9e5b", "rough": 0.45},
+    "steel": {"color": "c9ccd0", "rough": 0.3, "metal": true}
+  },
+  "labels": {
+    "name": {"size": [16, 5], "ground": "d9dadc", "marks": [{"text": {"text": "DC SUPPLY", "at": [8, 1.5], "tall": 1.9, "color": "2b2d31"}}, {"text": {"text": "2 A", "at": [8, 3.7], "tall": 1.5, "color": "2b2d31"}}]}
+  },
+  "shapes": [
+    {"block": {"at": [0, 11, 3], "half": [15, 11, 20], "paint": "black", "bevel": 2.5}},
+    {"block": {"at": [0, 11, 3], "half": [15.1, 0.3, 17.4], "paint": "seam", "bevel": 0.05}},
+    {"block": {"at": [0, 11, 3], "half": [12.4, 0.3, 20.1], "paint": "seam", "bevel": 0.05}},
+    {"label": {"at": [-12, 22.03, -1], "size": [24, 7.5], "print": "name", "rough": 0.5}},
+    {"block": {"at": [0, 5, -20.5], "half": [6, 5, 4], "paint": "green", "bevel": 0.4}},
+    {"each": {"at": [[-2.6, 10, -20.5], [2.6, 10, -20.5]], "shapes": [
+      {"post": {"at": [0, 0, 0], "radius": 1.8, "height": 0.4, "paint": "steel", "bevel": 0.1}}
+    ]}}
+  ],
+  "above": {
+    "case": {"fill": "2b2d31", "ink": "ffffff", "name": "DC"}
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "value": "A4988",
+  "reads": ["STEP", "DIR", "ENABLE", "MS1", "MS2", "MS3", "RESET", "SLEEP", "1A", "1B", "2A", "2B", 9, 15, "VDD", "VMOT"],
+  "kicad": [
+    {"library": "Protobench", "name": "A4988_Board", "footprint": "Protobench:A4988_Board"}
+  ]
+}

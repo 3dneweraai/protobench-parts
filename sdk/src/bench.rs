@@ -27,6 +27,18 @@ struct Pull {
     ohms: f64,
 }
 
+/// The most voltages a part hears leave where they are nothing to it.
+const LEAVES: usize = 8;
+
+/// What one of them is at, and from where to where it is nothing.
+#[repr(C)]
+#[derive(Clone, Copy)]
+struct Leave {
+    is: f64,
+    from: f64,
+    to: f64,
+}
+
 /// The memory both sides talk by, as `docs/part-packages.md` of Protobench
 /// lays it out.
 #[doc(hidden)]
@@ -48,6 +60,7 @@ pub struct Block {
     why_long: i32,
     pulses_at: i32,
     pulses_most: i32,
+    leaves: [Leave; LEAVES],
 }
 
 /// The bench, as a part sees it.
@@ -67,6 +80,11 @@ impl Bench {
             plus: 0.0,
             ohms: 0.0,
         };
+        let leave = Leave {
+            is: 0.0,
+            from: 0.0,
+            to: 0.0,
+        };
         Self {
             block: Block {
                 volts: [0.0; LEGS],
@@ -85,6 +103,7 @@ impl Bench {
                 why_long: 0,
                 pulses_at: 0,
                 pulses_most: 0,
+                leaves: [leave; LEAVES],
             },
             shown: [0; SHOWN],
         }
@@ -114,6 +133,24 @@ impl Bench {
     #[must_use]
     pub fn is_high(&self, leg: Leg) -> bool {
         self.block.levels >> leg.0 & 1 == 1
+    }
+
+    /// From where to where a voltage is nothing to the part, from now on, by its
+    /// place among the `leaves` it hears, from 0. Once it is anywhere else the
+    /// part is woken, with [`Part::wake`]. Until this is told, that is at
+    /// 0 alone. The bench looks at it by itself: what fills a capacitor moves a
+    /// leg thousands of times a millisecond, and this is for that to cost the
+    /// part nothing.
+    pub fn leaves(&mut self, which: usize, from: f64, to: f64) {
+        let leave = &mut self.block.leaves[which];
+        (leave.from, leave.to) = (from, to);
+    }
+
+    /// What one of the voltages it hears leave is at, by its place among them,
+    /// from 0.
+    #[must_use]
+    pub fn stands_at(&self, which: usize) -> f64 {
+        self.block.leaves[which].is
     }
 
     /// Pulls a leg to another, by so many ohms, from now until it is told

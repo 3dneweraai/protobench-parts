@@ -3,6 +3,15 @@
 version = 4
 
 [[package]]
+name = "a4988"
+version = "0.1.0"
+dependencies = [
+ "libm",
+ "protobench-part",
+ "rotor",
+]
+
+[[package]]
 name = "air"
 version = "0.1.0"
 dependencies = [
@@ -94,6 +103,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "ds1307"
+version = "0.1.0"
+dependencies = [
+ "hours",
+ "protobench-part",
+]
+
+[[package]]
+name = "ds3231"
+version = "0.1.0"
+dependencies = [
+ "hours",
+ "protobench-part",
+]
+
+[[package]]
 name = "encoder"
 version = "0.1.0"
 dependencies = [
@@ -136,6 +161,14 @@ name = "hashbrown"
 version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
+
+[[package]]
+name = "hours"
+version = "0.1.0"
+dependencies = [
+ "libm",
+ "protobench-part",
+]
 
 [[package]]
 name = "indexmap"
@@ -193,6 +226,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "nema17"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "rotor",
+]
+
+[[package]]
 name = "oled"
 version = "0.1.0"
 dependencies = [
@@ -218,7 +259,7 @@ dependencies = [
 [[package]]
 name = "protobench-conformance"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=342577bb9559f5e6ead0aa1b08d1e1fb90319607#342577bb9559f5e6ead0aa1b08d1e1fb90319607"
+source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
 dependencies = [
  "protobench-contracts",
 ]
@@ -226,12 +267,12 @@ dependencies = [
 [[package]]
 name = "protobench-contracts"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=342577bb9559f5e6ead0aa1b08d1e1fb90319607#342577bb9559f5e6ead0aa1b08d1e1fb90319607"
+source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
 
 [[package]]
 name = "protobench-core"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=342577bb9559f5e6ead0aa1b08d1e1fb90319607#342577bb9559f5e6ead0aa1b08d1e1fb90319607"
+source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
 dependencies = [
  "libm",
  "protobench-contracts",
@@ -240,7 +281,7 @@ dependencies = [
 [[package]]
 name = "protobench-library"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=342577bb9559f5e6ead0aa1b08d1e1fb90319607#342577bb9559f5e6ead0aa1b08d1e1fb90319607"
+source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
 dependencies = [
  "libm",
  "serde",
@@ -255,7 +296,7 @@ version = "0.1.0"
 [[package]]
 name = "protobench-parts"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=342577bb9559f5e6ead0aa1b08d1e1fb90319607#342577bb9559f5e6ead0aa1b08d1e1fb90319607"
+source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
 dependencies = [
  "libm",
  "protobench-contracts",
@@ -276,6 +317,14 @@ dependencies = [
 name = "relay"
 version = "0.1.0"
 dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "rotor"
+version = "0.1.0"
+dependencies = [
+ "libm",
  "protobench-part",
 ]
 
@@ -354,6 +403,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3763264f6b73151db08c50ff20d7d8a0b8796e021cdea7ceedad07b80155fa0e"
 
 [[package]]
+name = "stepper"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "rotor",
+]
+
+[[package]]
 name = "string-interner"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -361,6 +418,13 @@ checksum = "23de088478b31c349c9ba67816fa55d9355232d63c3afea8bf513e31f0f1d2c0"
 dependencies = [
  "hashbrown 0.15.5",
  "serde",
+]
+
+[[package]]
+name = "supply"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
 ]
 
 [[package]]

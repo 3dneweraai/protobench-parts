@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "ds1307",
+  "letter": "U",
+  "shopping": {"name": ["Real-time clock DS1307, with battery holder", "Relógio de tempo real DS1307, com suporte de bateria"]},
+  "settings": [
+    {"name": "time", "from": "2000-01-01T00:00:00", "to": "2099-12-31T23:59:59", "rest": "2027-01-01T08:30:00", "unit": "date", "new": "2027-01-01T08:30:00", "hand": {"name": ["Date and time", "Data e hora"]}},
+    {"name": "battery", "rest": 1, "unit": "yes_or_no", "new": 1, "hand": {"name": ["Battery", "Bateria"], "ends": [["No battery", "Sem bateria"], ["With battery", "Com bateria"]]}}
+  ],
+  "legs": [
+    {"name": "GND"},
+    {"name": "VCC"},
+    {"name": "SDA"},
+    {"name": "SCL"},
+    {"name": "SQW"}
+  ],
+  "must_join": [
+    {"all": ["GND", "VCC", "SDA", "SCL"]}
+  ],
+  "code": {"interface": 1, "told_as": "clock-i2c", "fed": {"by": "VCC", "against": "GND", "volts": 3.75}, "hair": 0.01, "shows": "hours", "hears": [
+    {"i2c": {}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 3300},
+    {"between": ["VCC", "SDA"], "how": "resists", "ohms": 3300},
+    {"between": ["VCC", "SCL"], "how": "resists", "ohms": 3300}
+  ],
+  "limits": {"volts": 7},
+  "i2c": {"address": "0x68", "sda": "SDA", "scl": "SCL"},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 4.5}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x68: see that the program uses it, and asks for the time, as with rtc.now().", "O endereço dele é 0x68: veja se o programa usa esse, e se pede a hora, como com rtc.now()."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["It works on 5 V only: with 3.3 V it does not answer.", "Ele só funciona com 5 V: com 3,3 V não responde."]},
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]}
+  ]
+}

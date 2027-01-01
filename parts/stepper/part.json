@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "stepper",
+  "letter": "M",
+  "shopping": {"name": ["Stepper motor 28BYJ-48 with its ULN2003 board", "Motor de passo 28BYJ-48 com a placa ULN2003"]},
+  "shows": ["angle"],
+  "legs": [
+    {"name": "IN1"},
+    {"name": "IN2"},
+    {"name": "IN3"},
+    {"name": "IN4"},
+    {"name": "GND", "told": ["the - of its board", "o - da placa dele"]},
+    {"name": "VCC", "heavy": true, "told": ["the + of its board", "o + da placa dele"]}
+  ],
+  "code": {"interface": 1, "told_as": "28byj-48", "fed": {"by": "VCC", "against": "GND", "volts": 0}, "passes": true, "shows": "steps", "hears": [
+    {"level": {"leg": "IN1", "volts": [1.2, 2]}},
+    {"level": {"leg": "IN2", "volts": [1.2, 2]}},
+    {"level": {"leg": "IN3", "volts": [1.2, 2]}},
+    {"level": {"leg": "IN4", "volts": [1.2, 2]}},
+    {"step": {"between": ["VCC", "GND"], "volts": 0.01}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 100000, "strong": true}
+  ],
+  "deeds": [
+    {"does": "turns", "needs": ["joined", {"power": 4}, {"driven": "IN1"}, {"driven": "IN2"}, {"driven": "IN3"}, {"driven": "IN4"}, "does"]}
+  ],
+  "words": {
+    "feed_it": ["Take the + of its board to 5V, and leave only IN1 to IN4 on pins.", "Leve o + da placa dele pro 5V, e deixe só o IN1 a IN4 em pinos."],
+    "does_it": ["{part} is where its steps took it.", "{part} está onde os passos levaram."],
+    "write_it": ["Give the Stepper library its pins in the order IN1, IN3, IN2, IN4, and ask for 15 turns a minute at most.", "Dê os pinos pra biblioteca Stepper na ordem IN1, IN3, IN2, IN4, e peça no máximo 15 voltas por minuto."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket"},
+  "assembly": [
+    {"care": ["The white plug of the motor goes in the white socket of the green board: it fits one way only.", "O plugue branco do motor vai no soquete branco da placa verde: só entra de um jeito."]},
+    {"note": ["The small cap beside - and + stays on: without it the motor gets no power.", "A pecinha ao lado do - e do + fica no lugar: sem ela o motor não recebe energia."]}
+  ]
+}

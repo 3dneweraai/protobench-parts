@@ -1,0 +1,55 @@
+{
+  "name": {"name": ["Four-wire stepper motor", "Motor de passo de quatro fios"]},
+  "short": "NEMA 17",
+  "tag": "NEMA 17",
+  "search": "nema17 nema 17 stepper motor passo bipolar 4 wires fios impressora 3d printer cnc a4988",
+  "shelf": "power",
+  "hint": [
+    "Strong and exact, 200 steps a turn",
+    "Forte e exato, 200 passos por volta"
+  ],
+  "what": [
+    "Turns in 200 equal steps and holds still with force, as in a 3D printer. Use it to move something heavy, or fast, to an exact place: a belt, a carriage, a drill.",
+    "Gira em 200 passos iguais e segura parado com força, como numa impressora 3D. Use pra levar algo pesado, ou rápido, a um lugar exato: uma esteira, um carrinho, uma furadeira."
+  ],
+  "how": [
+    "Two coils pull a magnet around, and the way of the current in each says where to. A driver such as the A4988 turns them, never a pin: each coil is only 1.5 Ω and takes up to 1.7 A. Stepped too fast from standing it hums and stays: start at some 400 steps a second and speed up little by little. Held still it takes as much as turning.",
+    "Duas bobinas puxam um ímã em volta, e o sentido da corrente em cada uma diz pra onde. Quem comanda é um driver como o A4988, nunca um pino: cada bobina tem só 1,5 Ω e puxa até 1,7 A. Se os passos vierem rápido demais com ele parado, ele zumbe e não sai: comece com uns 400 por segundo e acelere aos poucos. Segurando parado ele gasta o mesmo que girando."
+  ],
+  "here": [
+    "There is nothing on its shaft here. With a load it loses steps at less speed.",
+    "Aqui não tem nada no eixo. Com carga ele perde passos em velocidades menores."
+  ],
+  "note": "a NEMA 17 of 200 steps a turn, two coils of 1.5 Ω and 1.7 A. Its legs are A+ A- for one coil and B+ B- for the other, and go only to 1A 1B 2A 2B of an `a4988`. Joined to pins, or straight to a supply, it burns them",
+  "facts": [
+    ["200 steps a turn, 1.8° each", "200 passos por volta, de 1,8°"],
+    ["1.7 A a coil at most", "Até 1,7 A por bobina"],
+    ["1.5 Ω a coil", "1,5 Ω por bobina"],
+    ["4 wires, 2 for each coil", "4 fios, 2 pra cada bobina"]
+  ],
+  "needs": [
+    ["A driver, such as the A4988", "Um driver, como o A4988"],
+    ["A supply of 8 to 35 V, by the driver", "Uma fonte de 8 a 35 V, pelo driver"]
+  ],
+  "now": ["angle"],
+  "practice": ["A turn one way, a wait, and a turn back.", "Uma volta pra um lado, espera, e uma volta pro outro."],
+  "example": "Conveyor belt",
+  "wiring": {
+    "rows": [
+      {"other": ["1A of the A4988", "1A do A4988"], "legs": ["A+"]},
+      {"other": ["1B of the A4988", "1B do A4988"], "legs": ["A-"]},
+      {"other": ["2A of the A4988", "2A do A4988"], "legs": ["B+"]},
+      {"other": ["2B of the A4988", "2B do A4988"], "legs": ["B-"]}
+    ],
+    "note": [
+      "The two ends of a coil go to the same number. Mixed up, the motor hums and does not turn.",
+      "As duas pontas de uma bobina vão no mesmo número. Misturadas, o motor zumbe e não gira."
+    ]
+  },
+  "goes_with": [
+    {"part": "a4988", "tie": "needs", "why": ["Gives it its current, a step at a time", "Dá a corrente dele, um passo por vez"]},
+    {"part": "supply", "tie": "needs", "why": ["Feeds it, through the driver", "Alimenta ele, pelo driver"]},
+    {"part": "stepper", "tie": "instead", "why": ["Weaker and slower, and enough for a hand", "Mais fraco e lento, e basta pra um ponteiro"]},
+    {"part": "motor", "tie": "instead", "why": ["Spins fast, and counts nothing", "Gira rápido, e não conta nada"]}
+  ]
+}

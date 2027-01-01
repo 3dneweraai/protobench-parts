@@ -1,0 +1,15 @@
+[package]
+name = "hours"
+description = "What the DS1307 and the DS3231 do alike"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+protobench-part.workspace = true
+libm.workspace = true
+
+[lints]
+workspace = true
