@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "id": "l293d",
+  "letter": "U",
+  "shopping": {"name": ["Motor driver L293D", "Driver de motor L293D"]},
+  "legs": [
+    {"name": "EN1", "told": ["pin 1", "pino 1"]},
+    {"name": "IN1", "told": ["pin 2", "pino 2"]},
+    {"name": "OUT1", "pushes": true, "heavy": true, "told": ["pin 3", "pino 3"]},
+    {"name": "GND", "told": ["pin 4", "pino 4"]},
+    {"name": "GND", "told": ["pin 5", "pino 5"]},
+    {"name": "OUT2", "pushes": true, "heavy": true, "told": ["pin 6", "pino 6"]},
+    {"name": "IN2", "told": ["pin 7", "pino 7"]},
+    {"name": "VMOT", "heavy": true, "told": ["pin 8", "pino 8"]},
+    {"name": "EN2", "told": ["pin 9", "pino 9"]},
+    {"name": "IN3", "told": ["pin 10", "pino 10"]},
+    {"name": "OUT3", "pushes": true, "heavy": true, "told": ["pin 11", "pino 11"]},
+    {"name": "GND", "told": ["pin 12", "pino 12"]},
+    {"name": "GND", "told": ["pin 13", "pino 13"]},
+    {"name": "OUT4", "pushes": true, "heavy": true, "told": ["pin 14", "pino 14"]},
+    {"name": "IN4", "told": ["pin 15", "pino 15"]},
+    {"name": "VCC", "told": ["pin 16", "pino 16"]}
+  ],
+  "must_join": [
+    {"all": ["VCC", "VMOT"]},
+    {"any": [4, 5, 12, 13]},
+    {"when": ["OUT1"], "all": ["IN1"]},
+    {"when": ["OUT2"], "all": ["IN2"]},
+    {"when": ["OUT1", "OUT2"], "all": ["EN1"]},
+    {"when": ["OUT3"], "all": ["IN3"]},
+    {"when": ["OUT4"], "all": ["IN4"]},
+    {"when": ["OUT3", "OUT4"], "all": ["EN2"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": 4, "volts": 4.5}, "after": 8e-07, "passes": true, "hears": [
+    {"level": {"leg": "EN1", "volts": [1.5, 2.3]}},
+    {"level": {"leg": "EN2", "volts": [1.5, 2.3]}},
+    {"level": {"leg": "IN1", "volts": [1.5, 2.3]}},
+    {"level": {"leg": "IN2", "volts": [1.5, 2.3]}},
+    {"level": {"leg": "IN3", "volts": [1.5, 2.3]}},
+    {"level": {"leg": "IN4", "volts": [1.5, 2.3]}},
+    {"level": {"leg": "VMOT", "volts": [3.5, 4]}},
+    {"leaves": {"pull": "OUT1"}},
+    {"leaves": {"pull": "OUT2"}},
+    {"leaves": {"pull": "OUT3"}},
+    {"leaves": {"pull": "OUT4"}}
+  ]},
+  "branches": [
+    {"between": ["VMOT", 4], "how": "supply", "ohms": 2500, "strong": true},
+    {"between": ["VCC", 4], "how": "supply", "ohms": 250},
+    {"between": [4, 5], "how": "metal", "strong": true},
+    {"between": [4, 12], "how": "metal", "strong": true},
+    {"between": [4, 13], "how": "metal", "strong": true},
+    {"between": ["EN1", "VCC"], "how": "resists", "ohms": 1000000},
+    {"between": ["EN2", "VCC"], "how": "resists", "ohms": 1000000},
+    {"between": ["IN1", "VCC"], "how": "resists", "ohms": 1000000},
+    {"between": ["IN2", "VCC"], "how": "resists", "ohms": 1000000},
+    {"between": ["IN3", "VCC"], "how": "resists", "ohms": 1000000},
+    {"between": ["IN4", "VCC"], "how": "resists", "ohms": 1000000},
+    {"between": ["VMOT", "OUT1"], "how": "pushes"},
+    {"between": ["VMOT", "OUT2"], "how": "pushes"},
+    {"between": ["VMOT", "OUT3"], "how": "pushes"},
+    {"between": ["VMOT", "OUT4"], "how": "pushes"},
+    {"between": ["OUT1", 4], "how": "pushes"},
+    {"between": ["OUT2", 4], "how": "pushes"},
+    {"between": ["OUT3", 4], "how": "pushes"},
+    {"between": ["OUT4", 4], "how": "pushes"}
+  ],
+  "limits": {"amperes": 0.6, "by_heat": true, "volts": 36},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 4.5}, {"high": "VCC"}, "does"]}
+  ],
+  "words": {
+    "feed_it": ["It takes two supplies: 5 V on pin 16, for itself, and 4.5 to 36 V on pin 8, for the motors. Both with their - on GND.", "Ele recebe duas alimentações: 5 V no pino 16, pra ele, e de 4,5 a 36 V no pino 8, pros motores. As duas com o - no GND."],
+    "does_it": ["{part} takes each output where its input is.", "{part} leva cada saída pra onde está a entrada dela."],
+    "write_it": ["Put one of the two inputs HIGH and the other LOW, and EN1 HIGH, or at an analogWrite to go slower.", "Ponha uma das duas entradas em HIGH e a outra em LOW, e o EN1 em HIGH, ou num analogWrite pra ir mais devagar."]
+  },
+  "stands": {"holes": "chip", "placed": 0, "front": true},
+  "assembly": [
+    "notch",
+    {"note": ["The four pins in the middle are all ground, and take its heat away: wire as many as you can.", "Os quatro pinos do meio são todos terra, e levam embora o calor dele: ligue quantos puder."]}
+  ]
+}
