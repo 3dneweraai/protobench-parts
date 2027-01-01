@@ -2,7 +2,7 @@
 //! its input is above half of the supply, and is not back until the input is
 //! under a third of it.
 
-use logic::{Chip, Logic, gates};
+use logic::{Chip, gates};
 use protobench_part::{Bench, Leg, part};
 
 /// The input of each.
@@ -26,4 +26,4 @@ impl Chip for Inverters {
     }
 }
 
-part!(Logic<Inverters>);
+part!(logic::Logic<Inverters>);

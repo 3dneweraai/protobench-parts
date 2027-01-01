@@ -1,7 +1,7 @@
 //! The CD4017: ten outputs of which one is high, and each rise of its clock
 //! passes it on to the next.
 
-use logic::{Chip, Logic, Output, cd};
+use logic::{Chip, Output, cd};
 use protobench_part::{Bench, Leg, part};
 
 /// Holds the clock still while it is high. With the clock high, its fall ticks
@@ -67,4 +67,4 @@ impl Chip for Decade {
     }
 }
 
-part!(Logic<Decade>);
+part!(logic::Logic<Decade>);

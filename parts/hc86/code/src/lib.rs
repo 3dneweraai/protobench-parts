@@ -1,6 +1,6 @@
 //! The 74HC86: four gates of two inputs, each high when the two are not the same.
 
-use logic::{Chip, Logic, gates};
+use logic::{Chip, gates};
 use protobench_part::{Bench, Leg, part};
 
 /// The two inputs of each gate.
@@ -24,4 +24,4 @@ impl Chip for Gates {
     }
 }
 
-part!(Logic<Gates>);
+part!(logic::Logic<Gates>);

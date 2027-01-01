@@ -1,7 +1,7 @@
 //! The 74HC74: two memories of one bit. As its clock goes up each takes what is
 //! on D, and holds it until the next.
 
-use logic::{Chip, Logic};
+use logic::Chip;
 use protobench_part::{Bench, Leg, part};
 
 /// The legs of each: what empties it and what fills it, while low, its bit and
@@ -57,4 +57,4 @@ impl Chip for FlipFlops {
     }
 }
 
-part!(Logic<FlipFlops>);
+part!(logic::Logic<FlipFlops>);

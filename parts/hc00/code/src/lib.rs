@@ -1,6 +1,6 @@
 //! The 74HC00: four gates of two inputs, each low only when both are high.
 
-use logic::{Chip, Logic, gates};
+use logic::{Chip, gates};
 use protobench_part::{Bench, Leg, part};
 
 /// The two inputs of each gate.
@@ -24,4 +24,4 @@ impl Chip for Gates {
     }
 }
 
-part!(Logic<Gates>);
+part!(logic::Logic<Gates>);

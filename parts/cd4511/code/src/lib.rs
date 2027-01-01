@@ -1,6 +1,6 @@
 //! The CD4511: lights the bars of a digit by a number from 0 to 9, and holds it.
 
-use logic::{Chip, Logic, Output, number};
+use logic::{Chip, Output, number};
 use protobench_part::{Bench, Leg, part};
 
 /// All the bars, while it is low.
@@ -56,4 +56,4 @@ impl Chip for Digit {
     }
 }
 
-part!(Logic<Digit>);
+part!(logic::Logic<Digit>);

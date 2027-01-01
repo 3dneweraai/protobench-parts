@@ -1,7 +1,7 @@
 //! The 74HC193: a counter from 0 to 15, with a clock to go up and another to go
 //! down.
 
-use logic::{Chip, Logic, number};
+use logic::{Chip, number};
 use protobench_part::{Bench, Leg, part};
 
 /// Its two clocks. Each counts as it goes up, with the other high.
@@ -58,4 +58,4 @@ impl Chip for Counter {
     }
 }
 
-part!(Logic<Counter>);
+part!(logic::Logic<Counter>);

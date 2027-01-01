@@ -1,7 +1,7 @@
 //! The 74HC138: of its eight outputs, the one its number says is low and the
 //! others high.
 
-use logic::{Chip, Logic, number};
+use logic::{Chip, number};
 use protobench_part::{Bench, Leg, part};
 
 /// The chip. It holds nothing.
@@ -36,4 +36,4 @@ impl Chip for Decoder {
     }
 }
 
-part!(Logic<Decoder>);
+part!(logic::Logic<Decoder>);

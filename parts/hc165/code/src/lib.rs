@@ -1,7 +1,7 @@
 //! The 74HC165: while `PL` is low it takes its eight inputs, and then hands them
 //! over on `Q7`, one more each time `CP` goes up, the last first.
 
-use logic::{Chip, Logic, number};
+use logic::{Chip, number};
 use protobench_part::{Bench, Leg, part};
 
 /// Takes the inputs while it is low.
@@ -55,4 +55,4 @@ impl Chip for Inputs {
     }
 }
 
-part!(Logic<Inputs>);
+part!(logic::Logic<Inputs>);
