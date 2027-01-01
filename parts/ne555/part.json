@@ -31,7 +31,7 @@
     {"between": ["VCC", "GND"], "how": "supply", "ohms": 2000},
     {"between": ["VCC", "OUT"], "how": "pushes", "drop": 1.2, "amperes": 0.2, "steered": {"from": "GND", "of": ["on", "GND"], "volts": -1, "gain": 100000.0, "ohms": 7}},
     {"between": ["OUT", "GND"], "how": "pushes", "drop": 0.05, "amperes": 0.2},
-    {"between": ["VCC", "DIS"], "how": "pushes", "drop": 1.2, "amperes": 0, "steered": {"from": "GND", "of": ["on", "GND"], "volts": -1, "gain": 100000.0, "ohms": 10}},
+    {"between": ["VCC", "DIS"], "how": "pushes", "drop": 1.2, "amperes": 0, "steered": {"leg": "DIS", "from": "GND", "of": ["on", "GND"], "volts": -1, "gain": 100000.0, "ohms": 10}},
     {"between": ["DIS", "GND"], "how": "pushes", "drop": 0.02, "amperes": 0.2},
     {"between": ["VCC", "CTRL"], "how": "resists", "ohms": 5000},
     {"between": ["VCC", "RESET"], "how": "resists", "ohms": 50000}
