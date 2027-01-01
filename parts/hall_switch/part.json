@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "hall_switch",
+  "letter": "U",
+  "shopping": {"name": ["Hall sensor A3144, digital", "Sensor Hall A3144, digital"]},
+  "settings": [
+    {"name": "field", "from": -100, "to": 100, "rest": 0, "new": 0, "hand": {"name": ["Magnet, in millitesla", "Ímã, em militesla"], "ends": [["North pole", "Polo norte"], ["South pole", "Polo sul"]], "when": ["when I bring a magnet", "quando aproximo um ímã"]}}
+  ],
+  "legs": [
+    {"name": "VCC"},
+    {"name": "GND"},
+    {"name": "OUT", "pushes": true}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 4}},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 1140},
+    {"between": ["OUT", "GND"], "how": "pushes"}
+  ],
+  "limits": {"amperes": 0.025, "volts": 28},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 4.5}, {"pin": "OUT"}, {"pulled": "OUT"}, {"read": "OUT"}, {"answers": "OUT"}]}
+  ],
+  "words": {
+    "untried": ["No magnet came near {part}.", "Nenhum ímã chegou perto de {part}."],
+    "try_it": [
+      "Bring the south pole of a magnet near its print, and look again.",
+      "Aproxime da escrita dele o polo sul de um ímã, e olhe de novo."
+    ]
+  },
+  "stands": {"holes": "row", "placed": 2, "front": true},
+  "assembly": [
+    {"front": ["the side with the print", "o lado com a escrita"]},
+    {"note": ["The side with the print feels the south pole of a magnet. The other pole does nothing.", "O lado com a escrita sente o polo sul de um ímã. O outro polo não faz nada."]}
+  ]
+}
