@@ -1,0 +1,50 @@
+{
+  "name": {"name": ["Load cell", "Célula de carga"]},
+  "short": ["Load cell", "Célula"],
+  "tag": ["load cell", "célula de carga"],
+  "search": "load cell celula de carga scale balanca weight peso strain gauge extensometro hx711 5kg kg bar barra force forca",
+  "shelf": "inputs",
+  "hint": [
+    "Feels weight, up to 5 kg",
+    "Sente o peso, até 5 kg"
+  ],
+  "what": [
+    "A bar of aluminium that bends by less than a hair under a weight, and says by how much. Use it in a scale, or to know how much is left in a pot or a bottle.",
+    "Uma barra de alumínio que entorta menos que um fio de cabelo com o peso, e diz quanto. Use numa balança, ou pra saber quanto sobrou num pote ou numa garrafa."
+  ],
+  "how": [
+    "Four resistances glued to the bar change with the bend, two up and two down. Fed by the red wire and the black one, it gives 1 thousandth of that voltage between the green and the white with 5 kg on it: 4 mV. Only an amplifier such as the HX711 sees that. One end is screwed down and the other hangs free. It takes 7.5 kg at most.",
+    "Quatro resistências coladas na barra mudam quando ela entorta, duas pra cima e duas pra baixo. Alimentada pelo fio vermelho e pelo preto, ela dá 1 milésimo dessa tensão entre o verde e o branco com 5 kg em cima: 4 mV. Só um amplificador como o HX711 enxerga isso. Uma ponta é aparafusada e a outra fica solta no ar. Ela aguenta no máximo 7,5 kg."
+  ],
+  "here": [
+    "Here, put weight on it above. As a real one, it does not say exactly zero when it is empty.",
+    "Aqui, ponha o peso ali em cima. Como uma de verdade, ela não diz exatamente zero quando está vazia."
+  ],
+  "note": "a load cell, a bridge of four 1 kΩ gauges that gives 1 mV for each volt it is fed by, between A+ and A-, with 5 kg on it. `grams` is the weight on it. Its legs E+, E-, A- and A+ go to those of an `hx711` of the same names, and never to an analog pin: 4 mV is less than one step of it. Empty, it is off zero by some 200 g, as real ones are: tare",
+  "facts": [
+    ["Up to 5 kg", "Até 5 kg"],
+    ["1 mV for each volt, full", "1 mV por volt, cheia"],
+    "1 kΩ",
+    ["4 wires", "4 fios"]
+  ],
+  "needs": [
+    ["An amplifier, the HX711", "Um amplificador, o HX711"]
+  ],
+  "reading": {"says": "{grams} g"},
+  "practice": ["Takes what is on it as zero, and then writes the weight in grams.", "Toma o que está em cima como zero, e depois escreve o peso em gramas."],
+  "wiring": {
+    "rows": [
+      {"other": ["E+ of the HX711", "E+ do HX711"], "legs": ["E+"]},
+      {"other": ["E- of the HX711", "E- do HX711"], "legs": ["E-"]},
+      {"other": ["A- of the HX711", "A- do HX711"], "legs": ["A-"]},
+      {"other": ["A+ of the HX711", "A+ do HX711"], "legs": ["A+"]}
+    ],
+    "note": [
+      "Red is E+, black is E-, white is A- and green is A+.",
+      "Vermelho é o E+, preto é o E-, branco é o A- e verde é o A+."
+    ]
+  },
+  "goes_with": [
+    {"part": "hx711", "tie": "needs", "why": ["Sees the 4 mV it gives", "Enxerga os 4 mV que ela dá"]}
+  ]
+}

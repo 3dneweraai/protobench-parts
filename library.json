@@ -27,6 +27,8 @@
     "ds1307",
     "ds3231",
     "mpu6050",
+    "hx711",
+    "load_cell",
     "rgb_led",
     "seven_segment",
     "lcd",

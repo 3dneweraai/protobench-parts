@@ -1,0 +1,58 @@
+{
+  "name": {"name": ["Load cell amplifier", "Amplificador de célula de carga"]},
+  "short": "HX711",
+  "tag": "HX711",
+  "tag_by_leg": true,
+  "search": "hx711 load cell celula de carga scale balanca weight peso amplifier amplificador adc 24 bit strain gauge extensometro kg",
+  "shelf": "inputs",
+  "hint": [
+    "Reads what a load cell says, for a scale",
+    "Lê o que uma célula de carga diz, pra uma balança"
+  ],
+  "what": [
+    "Measures the few thousandths of a volt a load cell gives, which an analog pin cannot see, and sends them as a number. Use it in a scale, or to know how hard something is pushed.",
+    "Mede os poucos milésimos de volt que uma célula de carga dá, que um pino analógico não enxerga, e manda como número. Use numa balança, ou pra saber com que força algo é empurrado."
+  ],
+  "how": [
+    "It feeds the cell by E+ and E- and measures between A+ and A-, ten times a second. DT goes low when there is a number, and each pulse on SCK takes one of its 24 bits. In a sketch the library HX711 does it. The number has no unit: call tare() with nothing on the scale, then put something of a known weight and divide, to find the value for set_scale(). For the 5 kg cell it is about 430 for each gram.",
+    "Ele alimenta a célula por E+ e E- e mede entre A+ e A-, dez vezes por segundo. O DT desce quando há um número, e cada pulso no SCK busca um dos 24 bits dele. No sketch, a biblioteca HX711 faz isso. O número não tem unidade: chame tare() com a balança vazia, depois ponha algo de peso conhecido e divida, pra achar o valor do set_scale(). Com a célula de 5 kg dá uns 430 por grama."
+  ],
+  "here": [
+    "Here it always says the same for the same weight. The last digits of a real one never stand still: take the average of a few.",
+    "Aqui ele sempre diz o mesmo pro mesmo peso. Num de verdade os últimos dígitos nunca param: tire a média de alguns."
+  ],
+  "note": "an HX711 board: a 24-bit ADC for a `load_cell`, 10 measures a second. Wire VCC to 5V, GND to GND, DT and SCK to any two pins, and E+ E- A- A+ to the legs of the cell of the same names; B- and B+ are a second input, and may stay loose. The first measure is 0.4 s after power. 430 counts to a gram with the `load_cell` of 5 kg here, and an empty one does not read 0: tare. SCK high for 60 µs puts it to sleep, and the cell with it. In a sketch: HX711 scale; scale.begin(DT, SCK); scale.set_scale(430); scale.tare(); scale.get_units(5)",
+  "facts": [
+    ["24 bits, ±20 mV", "24 bits, ±20 mV"],
+    ["10 readings a second", "10 leituras por segundo"],
+    "2.6–5.5 V",
+    ["2 digital pins", "2 pinos digitais"]
+  ],
+  "needs": [
+    ["A load cell, by its four wires", "Uma célula de carga, pelos quatro fios dela"],
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["Two pins, for DT and SCK", "Dois pinos, pro DT e SCK"]
+  ],
+  "practice": ["Takes what is on it as zero, and then writes the weight in grams.", "Toma o que está em cima como zero, e depois escreve o peso em gramas."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"pin": "2", "legs": ["DT"]},
+      {"pin": "3", "legs": ["SCK"]},
+      {"other": ["red wire of the cell", "fio vermelho da célula"], "legs": ["E+"]},
+      {"other": ["its black wire", "o fio preto dela"], "legs": ["E-"]},
+      {"other": ["its white wire", "o fio branco dela"], "legs": ["A-"]},
+      {"other": ["its green wire", "o fio verde dela"], "legs": ["A+"]}
+    ],
+    "note": [
+      "If the weight comes out negative, swap the white wire and the green one.",
+      "Se o peso sair negativo, troque o fio branco com o verde."
+    ]
+  },
+  "goes_with": [
+    {"part": "load_cell", "tie": "needs", "why": ["What it measures", "É o que ele mede"]},
+    {"part": "lcd", "tie": "with", "why": ["Shows the weight", "Mostra o peso"]},
+    {"part": "button", "tie": "with", "why": ["Sets the scale to zero with a bowl on it", "Zera a balança com a tigela em cima"]}
+  ]
+}
