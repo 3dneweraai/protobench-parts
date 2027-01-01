@@ -13,15 +13,17 @@
     {"all": ["S", "-"]}
   ],
   "branches": [
-    {"between": ["S", "-"], "how": "light", "junction": {"volts": 2.1, "ohms": 82}, "strong": true},
+    {"between": ["S", "-"], "how": "supply", "ohms": 1000000},
+    {"between": ["S", "-"], "how": "light", "junction": {"saturation": 4.6e-20, "emission": 2, "ohms": 82}, "strong": true},
     {"between": ["5V", "S"], "how": "resists", "ohms": 10000}
   ],
   "reversed": "dark",
-  "limits": {"amperes": 0.045},
+  "takes_by": 2,
+  "limits": {"volts": 5.5},
   "words": {"turn_it": ["Take its S to a pin, and its - to GND.", "Leve o S dele num pino, e o - no GND."]},
   "deeds": [
-    {"does": "lights", "needs": ["joined", {"current": {"least": 0.005, "onwards": true}}]},
-    {"does": "blinks", "needs": ["joined", {"current": {"least": 0.005, "onwards": true}}, "does"]}
+    {"does": "lights", "needs": ["joined", {"current": {"ways": 2, "least": 0.005, "onwards": true}}]},
+    {"does": "blinks", "needs": ["joined", {"current": {"ways": 2, "least": 0.005, "onwards": true}}, "does"]}
   ],
   "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket"},
   "assembly": [

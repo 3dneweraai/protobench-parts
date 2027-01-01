@@ -11,8 +11,8 @@
     "Um laser vermelho numa plaquinha, já com o resistor. Aponte pra um sensor de luz do outro lado de uma porta e você tem uma barreira: quem passa corta o feixe. Ou mova com dois servos pra desenhar numa parede."
   ],
   "how": [
-    "S to a pin and − to GND: HIGH turns it on. It takes about 33 mA at 5 V, more than the 20 mA that is good for a pin and under the 40 mA it stands: for a beam that stays on, put a transistor in between. The pin in the middle has no name, and is left alone: between it and S there is only a resistor of 10 kΩ. At 5 mW it is not a toy: never into an eye, not by a mirror either.",
-    "S num pino e − no GND: HIGH acende. Ele puxa uns 33 mA em 5 V, mais que os 20 mA que fazem bem a um pino e abaixo dos 40 mA que ele aguenta: pra um feixe sempre aceso, ponha um transistor no meio. O pino do meio não tem nome, e fica sem nada: entre ele e o S só existe um resistor de 10 kΩ. Com 5 mW ele não é brinquedo: nunca num olho, nem por um espelho."
+    "S to a pin and − to GND: HIGH turns it on. It takes 33 mA from 5 V and some 27 from a pin, more than the 20 mA that is good for a pin and under the 40 mA it stands: for a beam that stays on, put a transistor in between. The pin in the middle has no name, and is left alone: between it and S there is only a resistor of 10 kΩ. At 5 mW it is not a toy: never into an eye, not by a mirror either.",
+    "S num pino e − no GND: HIGH acende. Ele puxa 33 mA do 5 V e uns 27 de um pino, mais que os 20 mA que fazem bem a um pino e abaixo dos 40 mA que ele aguenta: pra um feixe sempre aceso, ponha um transistor no meio. O pino do meio não tem nome, e fica sem nada: entre ele e o S só existe um resistor de 10 kΩ. Com 5 mW ele não é brinquedo: nunca num olho, nem por um espelho."
   ],
   "here": [
     "Here it lights its own lens, and its beam reaches no other part: set by hand the light sensor it points at.",

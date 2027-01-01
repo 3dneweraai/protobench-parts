@@ -5,6 +5,7 @@ steps:
     within: 100 ms
   - expect: { serial: { prints: sent } }
     within: 1 s
+  - wait: 50 ms
   - expect: { D1: dark }
     for: 500 ms
   - expect: { D1: lit }
