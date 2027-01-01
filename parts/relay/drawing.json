@@ -1,0 +1,20 @@
+{
+  "along": [1, 2],
+  "middle": [1, 5],
+  "body": {"half": [9.5, 7.8], "tall": [0, 15.8]},
+  "paints": {
+    "blue": {"color": "1d5cb5", "rough": 0.36}
+  },
+  "labels": {
+    "name": {"size": [16, 8], "ground": "1d5cb5", "marks": [{"frame": {"at": [8, 4], "half": [7.6, 3.6], "width": 0.2, "color": "e9eeee"}}, {"text": {"text": "RELAY", "at": [8, 2.7], "tall": 2.6, "color": "e9eeee"}}, {"text": {"text": "COIL 5 VDC", "at": [8, 5.9], "tall": 1.5, "color": "e9eeee"}}]}
+  },
+  "shapes": [
+    {"pins": 0.8},
+    {"block": {"at": [0, 8.2, 0], "half": [9.5, 7.6, 7.8], "paint": "blue", "bevel": 0.4}},
+    {"label": {"at": [-8, 15.82, -4], "size": [16, 8], "print": "name", "rough": 0.36}}
+  ],
+  "above": {
+    "reach": 3.5,
+    "case": {"fill": "2b6cb8", "ink": "ffffff", "name": "RELAY", "grown": 1.8}
+  }
+}

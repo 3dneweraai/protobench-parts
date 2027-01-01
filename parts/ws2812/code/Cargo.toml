@@ -1,0 +1,17 @@
+[package]
+name = "ws2812"
+description = "A strip of eight WS2812, lights of any color on one wire"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+
+[lints]
+workspace = true

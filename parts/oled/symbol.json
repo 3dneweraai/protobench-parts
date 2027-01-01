@@ -1,0 +1,6 @@
+{
+  "value": "OLED 128 × 64",
+  "kicad": [
+    {"library": "Protobench", "name": "OLED_128x64_I2C", "footprint": "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"}
+  ]
+}

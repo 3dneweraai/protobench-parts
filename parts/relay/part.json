@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "relay",
+  "letter": "K",
+  "shopping": {"name": ["Relay, 5 V coil", "Relé com bobina de 5 V"]},
+  "shows": ["pull"],
+  "legs": [
+    {"name": "S1", "heavy": true},
+    {"name": "S2", "heavy": true},
+    {"name": "NC"},
+    {"name": "COM"},
+    {"name": "NO"}
+  ],
+  "must_join": [
+    {"all": ["S1", "S2"]},
+    {"when": ["COM"], "any": ["NC", "NO"]},
+    {"when": ["NC", "NO"], "all": ["COM"]}
+  ],
+  "coil": ["S1", "S2"],
+  "code": {"interface": 1, "passes": true},
+  "branches": [
+    {"between": ["S1", "S2"], "how": "resists", "ohms": 70, "strong": true},
+    {"between": ["COM", "NC"], "how": "contact", "closed": 1, "strong": true},
+    {"between": ["COM", "NO"], "how": "contact", "strong": true}
+  ],
+  "deeds": [
+    {"does": "pulls", "needs": ["joined", {"current": {"least": 0.02}}, "does"]}
+  ],
+  "stands": {"holes": {"across": [[0, 6], [0, 3, 6]]}, "placed": 0, "front": true},
+  "assembly": [
+    {"care": ["S1 and S2 are the coil. Go by the drawing on its case.", "S1 e S2 são a bobina. Vá pelo desenho na caixa dele."]}
+  ]
+}

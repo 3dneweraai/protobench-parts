@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "motor",
+  "letter": "M",
+  "shopping": {"name": ["Small DC motor, 5 V", "Motor DC pequeno de 5 V"]},
+  "alike": true,
+  "shows": ["speed"],
+  "legs": [
+    {"heavy": true},
+    {"heavy": true}
+  ],
+  "coil": [1, 2],
+  "code": {"interface": 1, "passes": true},
+  "branches": [
+    {"between": [1, 2], "how": "resists", "ohms": 20, "strong": true}
+  ],
+  "deeds": [
+    {"does": "turns", "needs": ["joined", {"current": {"least": 0.02}}, "does"]}
+  ],
+  "stands": {"holes": "row", "apart": true, "placed": 5},
+  "assembly": [
+    {"note": ["Its two wires go in the holes. Swapped, it turns the other way.", "Os dois fios dele vão nos furos. Trocados, ele gira pro outro lado."]}
+  ]
+}

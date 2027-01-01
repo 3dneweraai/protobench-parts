@@ -1,0 +1,16 @@
+{
+  "lies": {
+    "leads": [1.6, 4.4],
+    "girth": [1.6, 0.9],
+    "strokes": [
+      {"circle": {"at": [1.8, 0], "radius": 0.2, "fill": "page"}},
+      {"circle": {"at": [4.2, 0], "radius": 0.2, "fill": "page"}},
+      {"line": [[1.5, 0.65], [4.5, 0.65]]},
+      {"line": [[3, 0.65], [3, 1.4]]},
+      {"line": [[2.4, 1.4], [3.6, 1.4]]}
+    ]
+  },
+  "kicad": [
+    {"library": "Switch", "name": "SW_Push", "footprint": "Button_Switch_THT:SW_PUSH_6mm_H5mm", "upright": true}
+  ]
+}

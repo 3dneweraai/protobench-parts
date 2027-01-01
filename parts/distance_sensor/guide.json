@@ -1,0 +1,45 @@
+{
+  "name": {"name": ["Distance sensor", "Sensor de distância"]},
+  "short": "HC-SR04",
+  "tag": ["distance", "distância"],
+  "search": "distance distancia ultrasonic ultrassonico hc-sr04 sensor",
+  "shelf": "inputs",
+  "hint": [
+    "Measures distance from 2 to 400 cm by sound",
+    "Mede distâncias de 2 a 400 cm com som"
+  ],
+  "what": [
+    "Measures how far away an object is, from 2 to 400 cm, with a sound too high to hear. Use it for a parking aid, a robot that avoids walls or the level of a tank.",
+    "Mede a que distância está um objeto, de 2 a 400 cm, com um som agudo demais pra gente ouvir. Use num sensor de ré, num robô que desvia de paredes ou pra medir o nível de uma caixa d’água."
+  ],
+  "how": [
+    "A 10 µs pulse on TRIG makes it send the sound. ECHO then stays high for as long as the sound takes to go and come back: about 58 µs for each centimeter. The model is the HC-SR04, and it runs on 5 V.",
+    "Um pulso de 10 µs no TRIG faz ele emitir o som. O ECHO fica ligado pelo tempo que o som leva pra ir e voltar: uns 58 µs por centímetro. O modelo é o HC-SR04, e funciona com 5 V."
+  ],
+  "note": "HC-SR04: 10 µs on TRIG, then ECHO stays high 58 µs for each `cm`. In a sketch: NewPing sonar(TRIG, ECHO, 200), its two pins and how far to wait for, and ping_cm(), 0 for nothing there; or pulseIn(ECHO, HIGH) / 58",
+  "facts": [
+    "HC-SR04",
+    "2–400 cm",
+    "5 V",
+    ["2 digital pins", "2 pinos digitais"]
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["Two pins, for TRIG and ECHO", "Dois pinos, pro TRIG e pro ECHO"]
+  ],
+  "reading": {"says": "{cm}"},
+  "practice": ["Shows the distance on the serial monitor, in centimeters.", "Mostra a distância no monitor serial, em centímetros."],
+  "example": "Parking sensor",
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "2", "legs": ["TRIG"]},
+      {"pin": "3", "legs": ["ECHO"]},
+      {"pin": "GND", "legs": ["GND"]}
+    ]
+  },
+  "goes_with": [
+    {"part": "motion_sensor", "tie": "instead", "why": ["Only says that something moved", "Só diz que algo se mexeu"]},
+    {"part": "buzzer", "tie": "with", "why": ["Beeps when something gets close", "Apita quando algo chega perto"]}
+  ]
+}

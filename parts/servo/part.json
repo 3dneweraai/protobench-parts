@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "servo",
+  "letter": "M",
+  "shopping": {"name": ["Servo motor SG90", "Servo motor SG90"]},
+  "shows": ["angle"],
+  "legs": [
+    {"name": "GND"},
+    {"name": "VCC", "heavy": true},
+    {"name": "SIG"}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 4}, "passes": true, "hears": [
+    {"level": {"leg": "SIG", "volts": 2}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 500, "strong": true}
+  ],
+  "deeds": [
+    {"does": "turns", "needs": ["joined", {"power": 4}, {"told": ["SIG", "place"]}, "does"]}
+  ],
+  "words": {
+    "feed_it": ["Take its VCC to 5V, and leave only SIG on a pin.", "Leve o VCC dele pro 5V, e deixe só o SIG num pino."],
+    "does_it": ["{part} went where it was told.", "{part} foi pra onde mandaram."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "pin"},
+  "assembly": [
+    {"care": ["GND is the brown or black wire, VCC the red one, and SIG the orange or yellow one.", "GND é o fio marrom ou preto, VCC o vermelho, e SIG o laranja ou amarelo."]}
+  ]
+}

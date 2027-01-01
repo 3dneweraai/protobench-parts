@@ -1,0 +1,23 @@
+{
+  "cable": {"colors": ["6b3f22", "d83a34", "e8852f"], "reach": 6, "room": [20, 30, 12]},
+  "body": {"half": [16.2, 6], "tall": [0, 30]},
+  "paints": {
+    "blue": {"color": "2463c4", "rough": 0.3},
+    "white": {"color": "f0efea", "rough": 0.4},
+    "red": {"color": "e04036", "rough": 0.4}
+  },
+  "shapes": [
+    {"block": {"at": [0, 11, 0], "half": [11.4, 11, 6], "paint": "blue", "bevel": 0.4}},
+    {"block": {"at": [0, 17, 0], "half": [16.2, 1.25, 6], "paint": "blue", "bevel": 0.2}},
+    {"post": {"at": [-5.4, 22, 0], "radius": 5.9, "height": 4.4, "paint": "blue", "bevel": 0.4}},
+    {"post": {"at": [1.2, 22, 0], "radius": 2.8, "height": 4.4, "paint": "blue", "bevel": 0.3}},
+    {"turns": {"at": [-5.4, 26.4, 0], "by": "angle", "shapes": [
+      {"post": {"at": [0, 0, 0], "radius": 3.4, "height": 3.6, "paint": "white", "bevel": 0.3}},
+      {"block": {"at": [8, 2.6, 0], "half": [8.6, 0.8, 1.9], "paint": "white", "bevel": 0.5}},
+      {"post": {"at": [14.6, 3.45, 0], "radius": 1.1, "height": 0.3, "paint": "red", "bevel": 0.05}}
+    ]}}
+  ],
+  "above": {
+    "case": {"fill": "2b5fae", "ink": "ffffff", "name": "SERVO"}
+  }
+}

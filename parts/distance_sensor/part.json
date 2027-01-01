@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "distance_sensor",
+  "letter": "U",
+  "shopping": {"name": ["Distance sensor HC-SR04", "Sensor de distância HC-SR04"]},
+  "settings": [
+    {"name": "cm", "from": 2, "to": 400, "only_told": true, "rest": 0, "unit": "centimeters", "new": 30, "hand": {"name": ["Distance", "Distância"], "reach": [2, 150], "ends": [["2 cm", "2 cm"], ["1.5 m", "1,5 m"]]}}
+  ],
+  "asked_by": "TRIG",
+  "legs": [
+    {"name": "VCC"},
+    {"name": "TRIG"},
+    {"name": "ECHO", "pushes": true},
+    {"name": "GND"}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 4}, "hears": [
+    {"level": {"leg": "TRIG", "volts": 2.5}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 1000}
+  ],
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 4}, {"told": ["TRIG", "trigger"]}, {"pin": "ECHO"}, {"answers": "ECHO"}, {"read": "ECHO"}]}
+  ],
+  "stands": {"holes": "row", "placed": 4, "wire_ends_in": "socket", "front": true},
+  "assembly": [
+    {"front": ["Its two eyes", "Os dois olhos"]}
+  ]
+}

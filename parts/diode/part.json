@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "diode",
+  "letter": "D",
+  "shopping": {"name": ["Diode 1N4148", "Diodo 1N4148"]},
+  "legs": [
+    {"name": "+", "told": ["end with no band", "ponta sem a faixa"]},
+    {"name": "-", "told": ["end with the band", "ponta com a faixa"]}
+  ],
+  "branches": [
+    {"between": ["+", "-"], "how": "diode", "junction": {"saturation": 2.5e-9, "emission": 1.75, "ohms": 0.6}, "strong": true}
+  ],
+  "reversed": "blocks",
+  "limits": {"amperes": 0.2},
+  "deeds": [
+    {"does": "lets-through", "needs": ["joined", {"current": {"least": 1e-05, "onwards": true}}]}
+  ],
+  "words": {
+    "turned": ["{part} is the wrong way round: the leg by the band goes in {2}.", "{part} está ao contrário: a perna do lado da faixa vai em {2}."],
+    "legs": [["The leg with no band", "A perna sem a faixa"], ["The leg by the band", "A perna do lado da faixa"]],
+    "backwards": ["{part} is the wrong way around, and lets nothing through.", "{part} está ao contrário, e não deixa passar nada."],
+    "why_backwards": ["Current goes through a diode one way only: toward its stripe.", "A corrente só passa num diodo em um sentido: na direção da faixa."],
+    "turn_it": ["Turn it around: its stripe goes to the side of GND.", "Vire a peça: a faixa vai pro lado do GND."]
+  },
+  "stands": {"holes": {"pair": 3}, "placed": 2},
+  "assembly": [
+    {"care": ["The band is at the − end. The wrong way round the circuit does not work.", "A faixa fica na ponta do −. Ao contrário, o circuito não funciona."]}
+  ]
+}

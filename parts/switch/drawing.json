@@ -1,0 +1,23 @@
+{
+  "tilts": true,
+  "body": {"half": [4.3, 1.9], "tall": [0, 6.9]},
+  "paints": {
+    "steel": {"color": "cfd2d5", "rough": 0.28, "metal": true},
+    "slot": {"color": "0c0c0d", "rough": 0.9},
+    "lever": {"color": "242528", "rough": 0.45},
+    "on": {"color": "35c759", "rough": 0.4}
+  },
+  "shapes": [
+    {"pins": 1.2},
+    {"block": {"at": [0, 2.7, 0], "half": [4.3, 1.7, 1.9], "paint": "steel", "bevel": 0.3}},
+    {"block": {"at": [0, 4.4, 0], "half": [2.6, 0.03, 0.95], "paint": "slot"}},
+    {"block": {"at": ["2.5 * closed - 1.25", 5.6, 0], "half": [1.1, 1.3, 0.85], "paint": "lever", "bevel": 0.2}},
+    {"lathe": {"at": [3.5, 4.4, 0], "profile": [[0, 0.42], [0.03, 0]], "sides": 16, "paint": "on"}}
+  ],
+  "above": {
+    "marks": [
+      {"around": {"by": 1.6, "round": 0.4, "fill": "5a5c62", "edge": "2b2c30"}},
+      {"box": {"from": [-1.6, -0.9], "to": [0.4, 0.9], "fill": "e9e9ea", "round": 0.3, "edge": "85868b"}}
+    ]
+  }
+}

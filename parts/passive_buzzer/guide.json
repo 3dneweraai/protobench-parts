@@ -1,0 +1,47 @@
+{
+  "name": {"name": ["Passive buzzer", "Buzzer passivo"]},
+  "short": ["Passive", "Passivo"],
+  "tag": "buzzer",
+  "search": "buzzer passive passivo som sound tone tom nota note musica music melody melodia speaker alto-falante piezo ky-006",
+  "shelf": "shows",
+  "hint": [
+    "Plays notes and melodies from a program",
+    "Toca notas e melodias que o programa manda"
+  ],
+  "what": [
+    "A tiny speaker that plays the notes a program sends. Use it for melodies, ringtones and warnings with different sounds.",
+    "Um alto-falante minúsculo que toca as notas que o programa manda. Use pra melodias, toques e avisos com sons diferentes."
+  ],
+  "how": [
+    "It sounds only when the voltage goes up and down, and how many times a second is the note: 440 is an A. The tone() function does that on any pin. With a steady voltage it stays silent. Its coil is only 16 Ω, so put a 100 Ω resistor in line to protect the pin.",
+    "Só soa quando a tensão sobe e desce, e quantas vezes por segundo é a nota: 440 é um lá. A função tone() faz isso em qualquer pino. Com tensão parada, fica mudo. A bobina tem só 16 Ω, então ponha um resistor de 100 Ω em série pra proteger o pino."
+  ],
+  "here": [
+    "Here, the loudspeaker at the top turns the sound off.",
+    "Aqui, o alto-falante lá em cima desliga o som."
+  ],
+  "note": "a coil of 16 Ω and a plate, with no oscillator: it sounds the note it is given, a voltage that goes up and down, as tone() or a timer makes on a pin, from 20 times a second up; a steady voltage only heats it. Put 100 Ω in line: straight on a pin it takes more than the 40 mA a pin gives. In a sketch: tone(9, 440). `run` tells the note it sounds at the end of a stretch, in Hz",
+  "facts": [
+    "16 Ω",
+    ["Any note", "Qualquer nota"],
+    ["Needs tone()", "Precisa de tone()"],
+    ["1 digital pin", "1 pino digital"]
+  ],
+  "needs": [
+    ["A resistor of 100 Ω in line", "Um resistor de 100 Ω em série"],
+    ["A pin that goes up and down, as tone() makes it", "Um pino que sobe e desce, como o tone() faz"]
+  ],
+  "now": ["note"],
+  "practice": ["Plays three notes, C, E and G, and rests for a second.", "Toca três notas, dó, mi e sol, e descansa um segundo."],
+  "example": "Melody",
+  "wiring": {
+    "rows": [
+      {"pin": "9", "through": ["100 Ω"], "legs": ["+"]},
+      {"pin": "GND", "legs": ["-"]}
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 100}, "tie": "needs", "why": ["In line, to protect the pin", "Em série, pra proteger o pino"]},
+    {"part": "buzzer", "tie": "instead", "why": ["Beeps with no tone(), in one pitch", "Apita sem tone(), num tom só"]}
+  ]
+}

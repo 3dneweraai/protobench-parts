@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "switch",
+  "letter": "S",
+  "shopping": {"name": ["Slide switch", "Chave liga-desliga"]},
+  "alike": true,
+  "unsigned": true,
+  "settings": [
+    {"name": "closed", "rest": 0, "unit": "yes_or_no", "new": 0, "hand": {"name": ["On", "Ligada"], "ends": [["Off", "Desligada"], ["On", "Ligada"]], "when": ["when I flip", "quando mudo"], "by_click": true}}
+  ],
+  "legs": [
+    {},
+    {}
+  ],
+  "branches": [
+    {"between": [1, 2], "how": "contact", "closed": "closed", "strong": true}
+  ],
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", "contact"]},
+    {"does": "lets-through", "needs": ["joined", "closes", {"current": {"least": 1e-05}}]}
+  ],
+  "words": {
+    "untried": ["Nobody flipped {part}.", "Ninguém mudou {part} de posição."],
+    "try_it": ["Flip it, and look again.", "Mude de posição, e olhe de novo."]
+  },
+  "stands": {"holes": {"pair": 2}, "placed": 1, "real_legs": "three_in_line"},
+  "assembly": [
+    "legs"
+  ]
+}

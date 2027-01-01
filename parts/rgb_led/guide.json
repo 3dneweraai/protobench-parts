@@ -1,0 +1,50 @@
+{
+  "name": {"name": ["RGB LED", "LED RGB"]},
+  "short": "RGB",
+  "tag": "RGB",
+  "drawn": ["RGB LED", "LED RGB"],
+  "search": "led rgb color cor colorido red green blue vermelho verde azul",
+  "shelf": "shows",
+  "hint": [
+    "One light that mixes into any color",
+    "Uma luz só que vira qualquer cor"
+  ],
+  "what": [
+    "A single light that can show almost any color, by mixing red, green and blue. Use it to show a state by color: green for fine, red for a problem.",
+    "Uma luz só que mostra quase qualquer cor, misturando vermelho, verde e azul. Use pra mostrar um estado pela cor: verde pra tudo certo, vermelho pra problema."
+  ],
+  "how": [
+    "Each color has its own leg, R, G and B, and the three share the negative, −, which goes to GND. How bright each one is sets the mix, so use pins with PWM (~) and analogWrite(). Each color needs its own resistor and burns above 30 mA.",
+    "Cada cor tem a sua perna, R, G e B, e as três dividem o negativo, −, que vai no GND. O brilho de cada uma faz a mistura, então use pinos com PWM (~) e analogWrite(). Cada cor precisa do seu resistor e queima acima de 30 mA."
+  ],
+  "note": "three LEDs with one negative: a resistor on each color",
+  "facts": [
+    ["Common negative", "Negativo comum"],
+    ["30 mA a color at most", "Até 30 mA por cor"],
+    ["3 PWM pins", "3 pinos PWM"]
+  ],
+  "needs": [
+    ["A resistor on each color: R, G and B", "Um resistor em cada cor: R, G e B"],
+    ["The second leg, −, on GND", "A segunda perna, −, no GND"]
+  ],
+  "now": [
+    {"amps": {"branch": 1, "told": ["Red", "Vermelho"], "brief": "R"}},
+    {"amps": {"branch": 2, "told": ["Green", "Verde"], "brief": "G"}},
+    {"amps": {"branch": 3, "told": ["Blue", "Azul"], "brief": "B"}}
+  ],
+  "practice": ["Shows another color every second, by chance.", "Mostra outra cor a cada segundo, ao acaso."],
+  "example": "Parking sensor",
+  "wiring": {
+    "rows": [
+      {"pin": "~9", "through": ["220 Ω"], "legs": ["R"]},
+      {"pin": "~10", "through": ["220 Ω"], "legs": ["G"]},
+      {"pin": "~11", "through": ["220 Ω"], "legs": ["B"]},
+      {"pin": "GND", "legs": ["-"]}
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "tie": "needs", "why": ["One for each color", "Um pra cada cor"]},
+    {"part": "led", "tie": "instead", "why": ["One color, on one pin", "Uma cor, num pino só"]},
+    {"part": "ws2812", "tie": "instead", "why": ["Eight lights on a single pin", "Oito luzes num pino só"]}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "light_sensor",
+  "letter": "R",
+  "shopping": {"name": ["Light sensor (LDR)", "Sensor de luz (LDR)"]},
+  "alike": true,
+  "unsigned": true,
+  "settings": [
+    {"name": "light", "from": 0, "to": 1, "rest": 0, "unit": "share", "new": 0.5, "hand": {"name": ["Light", "Luz"], "ends": [["Dark", "Escuro"], ["Bright", "Claro"]]}}
+  ],
+  "legs": [
+    {},
+    {}
+  ],
+  "branches": [
+    {"between": [1, 2], "how": "resists", "ohms": "1e5 * pow(10, -2 * light)"}
+  ],
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"divides": null}]}
+  ],
+  "stands": {"holes": {"pair": 1}, "placed": 3},
+  "assembly": [
+    {"note": ["Either way round.", "De qualquer lado."]}
+  ]
+}

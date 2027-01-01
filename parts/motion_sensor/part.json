@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "motion_sensor",
+  "letter": "U",
+  "shopping": {"name": ["Motion sensor HC-SR501", "Sensor de movimento HC-SR501"]},
+  "settings": [
+    {"name": "moving", "rest": 0, "unit": "yes_or_no", "new": 0, "hand": {"name": ["Someone moves", "Alguém passando"], "ends": [["Nobody", "Ninguém"], ["Someone moves", "Alguém passando"]]}}
+  ],
+  "legs": [
+    {"name": "VCC"},
+    {"name": "OUT", "pushes": true},
+    {"name": "GND"}
+  ],
+  "code": {"interface": 1},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 1000}
+  ],
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 4}, {"pin": "OUT"}, {"read": "OUT"}, {"answers": "OUT"}]}
+  ],
+  "words": {
+    "untried": ["Nothing moved in front of {part}.", "Nada se mexeu na frente de {part}."],
+    "try_it": ["Make something move in front of it, and look again.", "Faça algo se mexer na frente dele, e olhe de novo."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket"},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]}
+  ]
+}

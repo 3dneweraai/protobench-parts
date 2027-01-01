@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "encoder",
+  "letter": "ENC",
+  "shopping": {"name": ["Rotary encoder KY-040", "Encoder rotativo KY-040"]},
+  "settings": [
+    {"name": "position", "from": -1000, "to": 1000, "rest": 0, "unit": "clicks", "new": 0, "hand": {"name": ["Turn", "Girar"], "when": ["when I turn", "quando giro"]}}
+  ],
+  "presses": 5,
+  "legs": [
+    {"name": "GND"},
+    {"name": "+"},
+    {"name": "SW"},
+    {"name": "DT"},
+    {"name": "CLK"}
+  ],
+  "must_join": [
+    {"all": ["GND"]},
+    {"any": ["SW", "DT", "CLK"]}
+  ],
+  "code": {"interface": 1, "passes": true, "shows": "knob"},
+  "branches": [
+    {"between": ["+", "CLK"], "how": "resists", "ohms": 10000},
+    {"between": ["+", "DT"], "how": "resists", "ohms": 10000},
+    {"between": ["CLK", "GND"], "how": "contact", "strong": true},
+    {"between": ["DT", "GND"], "how": "contact", "strong": true},
+    {"between": ["SW", "GND"], "how": "contact", "strong": true}
+  ],
+  "takes_by": 2,
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", "knob"]}
+  ],
+  "words": {
+    "untried": ["Nobody turned {part}.", "Ninguém girou {part}."],
+    "try_it": ["Turn it, and look again.", "Gire, e olhe de novo."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket"},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]}
+  ]
+}

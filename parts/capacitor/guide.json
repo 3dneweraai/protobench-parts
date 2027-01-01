@@ -1,0 +1,48 @@
+{
+  "name": {"name": ["Ceramic capacitor {farads}", "Capacitor cerâmico {farads}"]},
+  "title": ["Ceramic capacitor", "Capacitor cerâmico"],
+  "short": "{farads}",
+  "tag": "capacitor",
+  "search": "capacitor ceramic ceramico condensador",
+  "shelf": "basics",
+  "hint": [
+    "Smooths fast noise in the supply",
+    "Filtra ruídos rápidos da alimentação"
+  ],
+  "what": [
+    "Stores a very small charge and gives it back almost at once. Use it next to a chip, between 5 V and GND, to absorb fast electrical noise, or with a resistor to time something short.",
+    "Guarda uma carga bem pequena e devolve quase na hora. Use perto de um chip, entre o 5 V e o GND, pra absorver ruído elétrico rápido, ou com um resistor pra marcar um tempo curto."
+  ],
+  "how": [
+    "Through a resistor, it fills to about 63% in a time equal to resistance times capacitance: 10 kΩ and 100 nF take 1 ms. It has no polarity, so it works either way around.",
+    "Através de um resistor, ele enche até uns 63% num tempo igual à resistência vezes a capacitância: 10 kΩ e 100 nF levam 1 ms. Não tem polaridade: funciona dos dois lados."
+  ],
+  "note": "ceramic, no sides",
+  "facts": [
+    "100 nF",
+    ["22 pF to 1 µF", "22 pF a 1 µF"],
+    ["No polarity", "Sem polaridade"],
+    ["2 legs", "2 pernas"]
+  ],
+  "needs": [
+    ["Between 5 V and GND, close to the chip", "Entre o 5 V e o GND, perto do chip"],
+    ["Any way around: it has no sides", "Não tem lado certo"]
+  ],
+  "now": ["stored"],
+  "practice": ["Times how long it takes to fill: about 1000 µs for 100 nF.", "Mede quanto tempo ele leva pra encher: uns 1000 µs com 100 nF."],
+  "wiring": {
+    "rows": [
+      {"pin": "8", "through": ["10 kΩ"], "legs": [1], "to_next": "wire"},
+      {"pin": "A0"},
+      {"pin": "GND", "legs": [2]}
+    ],
+    "note": [
+      "To absorb noise, it goes from 5 V to GND, close to the chip, with no resistor.",
+      "Pra absorver ruído, vai do 5 V ao GND, perto do chip, sem resistor."
+    ]
+  },
+  "goes_with": [
+    {"part": "electrolytic", "tie": "instead", "why": ["Stores much more, for slow changes", "Guarda bem mais, pra variações lentas"]},
+    {"part": "shift_register", "tie": "with", "why": ["A chip whose supply it cleans", "Um chip com a alimentação limpa por ele"]}
+  ]
+}

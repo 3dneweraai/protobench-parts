@@ -1,0 +1,18 @@
+[package]
+name = "dht22"
+description = "A DHT22: how warm and how damp the air is, in tenths"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+air.workspace = true
+
+[lints]
+workspace = true

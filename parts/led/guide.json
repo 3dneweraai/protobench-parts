@@ -1,0 +1,51 @@
+{
+  "name": {"names": {"red": ["Red LED", "LED vermelho"], "yellow": ["Yellow LED", "LED amarelo"], "green": ["Green LED", "LED verde"], "blue": ["Blue LED", "LED azul"], "white": ["White LED", "LED branco"]}},
+  "title": "LED",
+  "short": "LED",
+  "search": "led light luz diode diodo lampada",
+  "shelf": "shows",
+  "stands_for_shelf": true,
+  "hint": [
+    "Lights up when current passes through",
+    "Acende quando passa corrente"
+  ],
+  "what": [
+    "A small light that turns on when current passes through it. Use it to show that something is on, to signal a state, or just to blink.",
+    "Uma luz pequena que acende quando passa corrente por ela. Use pra mostrar que algo está ligado, pra sinalizar um estado ou só pra piscar."
+  ],
+  "how": [
+    "Current goes in by the longer leg, + (anode), and out by the shorter one, − (cathode); backwards, it does not light. It keeps from 1.8 V (red) to 3 V (blue and white) and burns above 30 mA, so it always needs a resistor in line: 220 Ω works for all five colors at 5 V.",
+    "A corrente entra pela perna mais comprida, + (anodo), e sai pela mais curta, − (catodo); ao contrário, não acende. Fica com 1,8 V (vermelho) a 3 V (azul e branco) e queima acima de 30 mA, por isso sempre precisa de um resistor em série: 220 Ω serve pras cinco cores em 5 V."
+  ],
+  "note": "about 2 V (3 V blue and white), 30 mA at most: always with a resistor",
+  "facts": [
+    ["5 colors", "5 cores"],
+    ["1.8 to 3 V", "1,8 a 3 V"],
+    ["30 mA at most", "Até 30 mA"],
+    ["Has polarity", "Tem polaridade"]
+  ],
+  "needs": [
+    ["A resistor in line, always", "Um resistor em série, sempre"],
+    ["The longer leg, +, on the side of the pin", "A perna mais comprida, +, do lado do pino"]
+  ],
+  "now": ["lit"],
+  "practice": ["Blinks: half a second on, half a second off.", "Pisca: meio segundo aceso, meio segundo apagado."],
+  "example": "Blink with a button",
+  "wiring": {
+    "rows": [
+      {"pin": "8", "through": ["220 Ω"], "legs": ["+"]},
+      {"pin": "GND", "legs": ["-"]}
+    ],
+    "note": [
+      "The longer leg is the +.",
+      "A perna mais comprida é o +."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "tie": "needs", "why": ["In line, so it does not burn out", "Em série, pra ele não queimar"]},
+    {"part": "rgb_led", "tie": "instead", "why": ["Any color in a single light", "Qualquer cor numa luz só"]},
+    {"part": "diode", "tie": "instead", "why": ["Also one way only, without light", "Também só num sentido, sem luz"]},
+    {"part": "potentiometer", "tie": "with", "why": ["Sets the brightness", "Regula o brilho"]},
+    {"part": "shift_register", "tie": "with", "why": ["Controls eight with 3 pins", "Controla oito com 3 pinos"]}
+  ]
+}

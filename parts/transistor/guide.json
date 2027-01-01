@@ -1,0 +1,52 @@
+{
+  "name": {"name": ["NPN transistor", "Transistor NPN"]},
+  "short": "NPN",
+  "tag": "transistor",
+  "search": "transistor npn 2n2222 bc547 bc548",
+  "shelf": "basics",
+  "hint": [
+    "Switches a large current with a small one",
+    "Liga uma corrente grande com uma pequena"
+  ],
+  "what": [
+    "Uses a small current to turn a much larger one on and off. Use it when a pin has to control something that takes more than the 40 mA a pin can give.",
+    "Usa uma corrente pequena pra ligar e desligar uma bem maior. Use quando um pino precisa controlar algo que puxa mais do que os 40 mA que ele aguenta."
+  ],
+  "how": [
+    "A little current into the base (B) lets up to 600 mA flow from the collector (C) to the emitter (E). The load goes between 5 V and C, and E goes to GND. A 1 kΩ resistor between the pin and B protects both. The part is an NPN, a 2N2222.",
+    "Um pouco de corrente na base (B) deixa passar até 600 mA do coletor (C) pro emissor (E). A carga vai entre o 5 V e o C, e o E vai no GND. Um resistor de 1 kΩ entre o pino e a B protege os dois. É um NPN, o 2N2222."
+  ],
+  "note": "NPN 2N2222: a pin on B, through 1 kΩ, switches up to 600 mA from C to E",
+  "facts": [
+    "NPN 2N2222",
+    ["600 mA at most", "Até 600 mA"],
+    ["Gain of 200", "Ganho de 200"],
+    ["3 legs", "3 pernas"]
+  ],
+  "needs": [
+    ["A resistor of 1 kΩ between the pin and the base, B", "Um resistor de 1 kΩ entre o pino e a base, B"]
+  ],
+  "now": [
+    {"amps": {"branch": 2, "told": ["Into the base", "Na base"], "brief": "base"}},
+    {"amps": {"branch": 1, "told": ["Collector", "Coletor"], "brief": "collector"}},
+    {"volts": {"told": ["From C to E", "De C a E"]}}
+  ],
+  "practice": ["Runs a motor for 2 seconds and stops it for 2, from a pin that could not feed it.", "Liga um motor por 2 segundos e para por 2, com um pino que não daria conta dele."],
+  "example": "Automatic fan",
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "through": ["load"], "legs": ["C"]},
+      {"pin": "3", "through": ["1 kΩ"], "legs": ["B"]},
+      {"pin": "GND", "legs": ["E"]}
+    ],
+    "note": [
+      "What it controls goes between 5 V and C. Here, a motor with its diode.",
+      "O que ele controla vai entre o 5 V e o C. Aqui, um motor com o diodo dele."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 1000}, "tie": "needs", "why": ["Between the pin and the base", "Entre o pino e a base"]},
+    {"part": "motor", "tie": "with", "why": ["Runs from a pin through one", "Um pino liga o motor através dele"]},
+    {"part": "relay", "tie": "with", "why": ["Its coil needs one", "A bobina precisa de um"]}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "temperature_sensor",
+  "letter": "R",
+  "shopping": {"name": ["Temperature sensor (NTC, 10 kΩ)", "Sensor de temperatura (NTC de 10 kΩ)"]},
+  "alike": true,
+  "unsigned": true,
+  "settings": [
+    {"name": "celsius", "from": -55, "to": 150, "rest": 0, "unit": "celsius", "new": 25, "hand": {"name": ["Temperature", "Temperatura"], "reach": [-10, 60], "step": 0.5}}
+  ],
+  "legs": [
+    {},
+    {}
+  ],
+  "branches": [
+    {"between": [1, 2], "how": "resists", "ohms": "1e4 * exp(3950 * (1 / (celsius + 273.15) - 1 / 298.15))"}
+  ],
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"divides": null}]}
+  ],
+  "stands": {"holes": {"pair": 1}, "placed": 3},
+  "assembly": [
+    {"note": ["Either way round.", "De qualquer lado."]}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "lies": {
+    "leads": [1.6, 4.4],
+    "girth": [1.6, 1.5],
+    "strokes": [
+      {"circle": {"at": [3, 0], "radius": 1.4, "fill": "body"}},
+      {"upright": {"at": [3, 0], "strokes": [{"shape": {"by": [[-0.8, -0.35], [-0.3, -0.35], [0.3, -0.85], [0.3, 0.85], [-0.3, 0.35], [-0.8, 0.35]], "fill": "empty"}}, {"line": [[0.7, -0.45], [0.85, 0], [0.7, 0.45]]}]}},
+      {"plus": [1, 0.8]}
+    ]
+  },
+  "kicad": [
+    {"library": "Device", "name": "Buzzer", "footprint": "Buzzer_Beeper:Buzzer_12x9.5RM7.6", "lead": 1}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "value": "{color}",
+  "lies": {
+    "leads": [2.1, 3.8],
+    "girth": [2.2, 1],
+    "strokes": [
+      {"shape": {"by": [[2.1, 1], [2.1, -1], [3.8, 0]], "fill": "light"}},
+      {"wide": [[3.8, 1], [3.8, -1]]},
+      {"ray": [[2.9, 1.2], [3.75, 2.05]]},
+      {"ray": [[3.9, 1.2], [4.75, 2.05]]}
+    ]
+  },
+  "kicad": [
+    {"library": "Device", "name": "LED", "footprint": "LED_THT:LED_D5.0mm", "pins": [["2"], ["1"]]}
+  ]
+}

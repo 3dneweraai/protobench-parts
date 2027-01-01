@@ -1,0 +1,49 @@
+{
+  "name": {"name": ["Electrolytic capacitor {farads}", "Capacitor eletrolítico {farads}"]},
+  "title": ["Electrolytic capacitor", "Capacitor eletrolítico"],
+  "short": "{farads}",
+  "tag": "capacitor",
+  "search": "capacitor electrolytic eletrolitico condensador",
+  "shelf": "basics",
+  "hint": [
+    "Stores charge and steadies the voltage",
+    "Guarda carga e segura a tensão firme"
+  ],
+  "what": [
+    "Stores electric charge and keeps a voltage steady when the load changes. Use it across the supply of something that pulls a lot of current at once, or to smooth a PWM signal.",
+    "Guarda carga elétrica e mantém a tensão firme quando o consumo muda. Use na alimentação de algo que puxa muita corrente de repente, ou pra alisar um sinal PWM."
+  ],
+  "how": [
+    "It fills while the voltage around it is higher and gives charge back when it drops. The larger the value in µF, the longer it lasts. It has polarity: the leg on the side of the stripe is the negative, and connected backwards it bursts.",
+    "Ele enche enquanto a tensão em volta está mais alta e devolve carga quando ela cai. Quanto maior o valor em µF, mais tempo dura. Tem polaridade: a perna do lado da faixa é o negativo e, ligado ao contrário, ele estoura."
+  ],
+  "note": "1 to 1000 µF, with sides: its + goes to the higher voltage, or it bursts",
+  "facts": [
+    "100 µF",
+    ["1 to 1000 µF", "1 a 1000 µF"],
+    ["Has polarity", "Tem polaridade"],
+    ["2 legs", "2 pernas"]
+  ],
+  "needs": [
+    ["The stripe, −, on the negative side: the wrong way around it bursts", "A faixa, −, no lado negativo: ao contrário, ele estoura"]
+  ],
+  "now": ["stored"],
+  "practice": ["Turns the pulses of a PWM pin into a steady voltage, and shows it in volts.", "Transforma os pulsos de um pino PWM numa tensão firme e mostra em volts."],
+  "example": "Stored energy",
+  "wiring": {
+    "rows": [
+      {"pin": "~9", "through": ["10 kΩ"], "legs": ["+"], "to_next": "wire"},
+      {"pin": "A1"},
+      {"pin": "GND", "legs": ["-"]}
+    ],
+    "note": [
+      "The stripe marks the −. To steady a supply, + goes to 5 V and − to GND.",
+      "A faixa marca o −. Pra firmar a alimentação, o + vai no 5 V e o − no GND."
+    ]
+  },
+  "goes_with": [
+    {"part": "capacitor", "tie": "instead", "why": ["Smaller, for fast noise", "Menor, pra ruído rápido"]},
+    {"part": "motor", "tie": "with", "why": ["The voltage drops when it starts", "A tensão cai quando ele arranca"]},
+    {"part": "servo", "tie": "with", "why": ["Pulls a lot when it moves", "Puxa muito quando se mexe"]}
+  ]
+}

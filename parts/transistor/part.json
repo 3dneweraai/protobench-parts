@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "transistor",
+  "letter": "Q",
+  "shopping": {"name": ["NPN transistor 2N2222", "Transistor NPN 2N2222"]},
+  "legs": [
+    {"name": "C", "wants": "+"},
+    {"name": "B"},
+    {"name": "E", "wants": "-"}
+  ],
+  "branches": [
+    {"between": ["C", "E"], "how": "channel", "transistor": {"saturation": 1e-14, "gain": 200, "reverse_gain": 3}, "strong": true},
+    {"between": ["B", "E"], "how": "diode", "strong": true}
+  ],
+  "limits": {"amperes": 0.6},
+  "deeds": [
+    {"does": "lets-through", "needs": ["joined", "opens", {"current": {"least": 1e-05, "onwards": true}}]}
+  ],
+  "stands": {"holes": "row", "placed": 3, "front": true},
+  "assembly": [
+    {"care": ["Which leg is which changes with the maker: find C, B and E in the data sheet of yours.", "A ordem das pernas muda com o fabricante: ache C, B e E na folha de dados do seu."]}
+  ]
+}

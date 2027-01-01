@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "led",
+  "letter": "D",
+  "shopping": {"names": {"red": ["Red LED, 5 mm", "LED vermelho de 5 mm"], "yellow": ["Yellow LED, 5 mm", "LED amarelo de 5 mm"], "green": ["Green LED, 5 mm", "LED verde de 5 mm"], "blue": ["Blue LED, 5 mm", "LED azul de 5 mm"], "white": ["White LED, 5 mm", "LED branco de 5 mm"]}},
+  "choices": [
+    {"name": "color", "of": [{"is": "red", "told": ["red", "vermelho"], "search": "red vermelho vermelha", "swatch": "ff453a"}, {"is": "yellow", "told": ["yellow", "amarelo"], "search": "yellow amarelo amarela", "swatch": "ffcc00"}, {"is": "green", "told": ["green", "verde"], "search": "green verde", "swatch": "30d158"}, {"is": "blue", "told": ["blue", "azul"], "search": "blue azul", "swatch": "286eff"}, {"is": "white", "told": ["white", "branco"], "search": "white branco branca", "swatch": "f2f4f8"}]}
+  ],
+  "shows": ["light"],
+  "legs": [
+    {"name": "+", "told": ["long leg", "perna comprida"]},
+    {"name": "-", "told": ["short leg", "perna curta"]}
+  ],
+  "branches": [
+    {"between": ["+", "-"], "how": "light", "junction": {"by": "color", "is": {"red": {"volts": 1.8, "ohms": 5}, "yellow": {"volts": 2.0, "ohms": 5}, "green": {"volts": 2.1, "ohms": 6}, "blue": {"volts": 3.0, "ohms": 8}, "white": {"volts": 3.0, "ohms": 8}}}, "strong": true}
+  ],
+  "reversed": "dark",
+  "limits": {"amperes": 0.03},
+  "words": {
+    "turned": ["{part} is the wrong way round: its long leg goes in {1}.", "{part} está ao contrário: a perna comprida vai em {1}."],
+    "legs": [["The long leg", "A perna comprida"], ["The short leg", "A perna curta"]]
+  },
+  "deeds": [
+    {"does": "lights", "needs": ["joined", {"current": {"least": 0.0005, "onwards": true}}]},
+    {"does": "blinks", "needs": ["joined", {"current": {"least": 0.0005, "onwards": true}}, "does"]}
+  ],
+  "stands": {"holes": {"pair": 1}, "placed": 3},
+  "assembly": [
+    {"care": ["The wrong way round it does not light. The flat side of its rim is the −.", "Ao contrário, ele não acende. O lado chato da borda é o −."]}
+  ]
+}

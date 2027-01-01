@@ -1,0 +1,57 @@
+{
+  "name": {"name": ["Rotary encoder", "Encoder rotativo"]},
+  "short": "Encoder",
+  "tag": "encoder",
+  "tag_by_leg": true,
+  "search": "encoder rotary rotativo ky-040 ky040 ec11 knob girar clique click quadrature quadratura menu volume entrada input",
+  "shelf": "inputs",
+  "hint": [
+    "A knob that counts turns, with a push button",
+    "Botão giratório que conta os giros e também aperta"
+  ],
+  "what": [
+    "A knob that turns without end and reports each click, to the right or to the left. Use it to move through a menu or to adjust a value, and press it to confirm.",
+    "Um controle giratório sem fim que avisa cada clique, pra direita ou pra esquerda. Use pra andar num menu ou ajustar um valor, e aperte pra confirmar."
+  ],
+  "how": [
+    "One turn has 20 clicks. At each one, CLK and DT go to GND one after the other, and which goes first tells the direction. It reports movement, not position: the program does the counting. SW goes to GND while the knob is pressed. The module, a KY-040, has the pull-ups of CLK and DT; SW uses the one of the pin.",
+    "Uma volta tem 20 cliques. Em cada um, CLK e DT vão pro GND um depois do outro, e qual vai primeiro diz o sentido. Ele avisa o movimento, não a posição: quem conta é o programa. O SW vai pro GND enquanto o eixo está apertado. O módulo, um KY-040, já tem os pull-ups do CLK e do DT; o SW usa o do pino."
+  ],
+  "here": [
+    "Here, turn it a click at a time above, and hold it down to press it.",
+    "Aqui, gire um clique por vez ali em cima, e segure nele pra apertar."
+  ],
+  "note": "a KY-040: a knob with no end, 20 clicks a turn, with a button. Set `position`, in clicks from where it began, more for clockwise, and a hand takes it there at 16 ms a click, each a whole cycle of its two contacts, 4 ms a step: clockwise CLK goes low, then DT, then CLK high, then DT; the other way DT goes first. At rest both are high, pulled to + by 10 kΩ each on the module, so join + to 5V. Wait for CLK to fall and read DT: high, it went clockwise. `press` and `release` hold its button, which joins SW to GND: read SW with the pin's pull-up. In a sketch: Encoder knob(DT, CLK), its two pins, and knob.read() / 4 is the clicks. Its contacts do not bounce here, as real ones do. `run` tells the click it is at",
+  "facts": [
+    "KY-040",
+    ["20 clicks a turn", "20 cliques por volta"],
+    ["With a button", "Com botão"],
+    "5 V",
+    ["3 digital pins", "3 pinos digitais"]
+  ],
+  "needs": [
+    ["5 V on +, and GND", "5 V no +, e GND"],
+    ["A pin each for CLK, DT and SW, and the pull-up of the one on SW", "Um pino pra cada: CLK, DT e SW, e o pull-up do que está no SW"]
+  ],
+  "reading": {"says": "{position}"},
+  "now": ["clicks"],
+  "practice": ["Counts the clicks on the serial monitor: up to the right, down to the left.", "Conta os cliques no monitor serial: sobe pra direita, desce pra esquerda."],
+  "example": "Volume",
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["+"]},
+      {"pin": "2", "legs": ["CLK"]},
+      {"pin": "3", "legs": ["DT"]},
+      {"pin": "4", "legs": ["SW"]},
+      {"pin": "GND", "legs": ["GND"]}
+    ],
+    "note": [
+      "SW is the push button: set its pin as INPUT_PULLUP.",
+      "O SW é o botão de apertar: configure o pino dele como INPUT_PULLUP."
+    ]
+  },
+  "goes_with": [
+    {"part": "potentiometer", "tie": "instead", "why": ["Has two ends and keeps its place", "Tem começo e fim, e guarda a posição"]},
+    {"part": "oled", "tie": "with", "why": ["Shows a menu to move through", "Mostra um menu pra percorrer"]}
+  ]
+}

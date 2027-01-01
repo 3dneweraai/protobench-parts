@@ -1,0 +1,52 @@
+{
+  "name": {"name": ["LCD display, 16 × 2", "Display LCD 16 × 2"]},
+  "short": "LCD",
+  "tag": "LCD",
+  "search": "lcd display tela texto text 16x2 1602 i2c twi pcf8574 hd44780 visor",
+  "shelf": "shows",
+  "hint": [
+    "Shows two lines of 16 characters",
+    "Mostra duas linhas de 16 letras"
+  ],
+  "what": [
+    "A screen that shows two lines of 16 characters each. Use it for menus, messages and readings such as the temperature.",
+    "Uma tela que mostra duas linhas de 16 caracteres cada. Use pra menus, mensagens e leituras como a temperatura."
+  ],
+  "how": [
+    "It is connected by I²C, a bus of two wires that several devices can share: SDA on A4 and SCL on A5. Its address is 0x27. The LiquidCrystal I2C library writes the text, with print(). It has a backlight and room for eight characters you draw yourself.",
+    "É ligada por I²C, um barramento de dois fios que vários aparelhos podem dividir: SDA no A4 e SCL no A5. O endereço é 0x27. A biblioteca LiquidCrystal I2C escreve o texto, com print(). Tem luz de fundo e espaço pra oito caracteres desenhados por você."
+  ],
+  "note": "16 x 2 characters (HD44780) behind a PCF8574 at I2C address 0x27: SDA to A4, SCL to A5; it pulls both up itself. A byte written to it is the pins of the display: bit 0 RS, 1 RW, 2 E, 3 the backlight, 4 to 7 its data D4 to D7, four bits at a time. In a sketch: LiquidCrystal_I2C lcd(0x27, 16, 2), with lcd.init() and lcd.backlight(). `run` tells what it shows",
+  "facts": [
+    "16 × 2",
+    "I²C 0x27",
+    "5 V",
+    ["22 mA with the backlight", "22 mA com a luz acesa"]
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["SDA on A4 and SCL on A5, the pins of I²C", "SDA no A4 e SCL no A5, os pinos do I²C"]
+  ],
+  "now": ["lines"],
+  "practice": ["Writes a word on the first line.", "Escreve uma palavra na primeira linha."],
+  "example": "Thermometer",
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"pin": "SDA", "legs": ["SDA"]},
+      {"pin": "SCL", "legs": ["SCL"]}
+    ],
+    "note": [
+      "No resistors: the module has its own on SDA and SCL.",
+      "Sem resistores: o módulo já tem os dele no SDA e no SCL."
+    ]
+  },
+  "goes_with": [
+    {"part": "oled", "tie": "instead", "why": ["Same I²C wires, and it draws too", "Mesmos fios I²C, e também desenha"]},
+    {"part": "seven_segment", "tie": "instead", "why": ["A single digit, without I²C", "Um algarismo só, sem I²C"]},
+    {"part": "dht11", "tie": "with", "why": ["Gives it something to show", "Dá uma leitura pra mostrar"]},
+    {"part": "temperature_sensor", "tie": "with", "why": ["Makes a thermometer with it", "Faz um termômetro com ele"]},
+    {"part": "keypad", "tie": "with", "why": ["Types what it shows", "Digita o que ele mostra"]}
+  ]
+}

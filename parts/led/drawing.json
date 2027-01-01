@@ -1,0 +1,22 @@
+{
+  "tilts": true,
+  "body": {"half": [2.9, 2.9], "tall": [0.2, 12.4]},
+  "current": 7.5,
+  "paints": {
+    "lead": {"color": "c9cbcd", "rough": 0.35, "metal": true},
+    "dome": {"color": {"by": "color", "is": {"red": "b81f1c", "yellow": "c99a1c", "green": "2c963e", "blue": "2a52c4", "white": "d4dae2"}}, "rough": 0.16, "lamps": [0, 1]}
+  },
+  "shapes": [
+    {"tube": {"path": [{"leg": 1, "by": [0, -2, 0]}, {"leg": 1, "by": [0, 1, 0]}, [-1.27, 3, 0], [-1.27, 4.4, 0]], "radius": 0.27, "paint": "lead"}},
+    {"tube": {"path": [{"leg": 2, "by": [0, -2, 0]}, {"leg": 2, "by": [0, 1, 0]}, [1.27, 3, 0], [1.27, 4.4, 0]], "radius": 0.27, "paint": "lead"}},
+    {"lathe": {"at": [0, 4.2, 0], "profile": [[0, 0], [0, 2.9], [1, 2.9], [1, 2.5], [5.6, 2.5], [6.08773, 2.45196], [6.55671, 2.3097], [6.98893, 2.07867], [7.36777, 1.76777], [7.67867, 1.38893], [7.9097, 0.95671], [8.05196, 0.48773], [8.1, 0]], "sides": 32, "paint": "dome"}},
+    {"lamp": {"at": [0, 9.2, 0], "light": {"by": "color"}, "reach": 15}}
+  ],
+  "above": {
+    "marks": [
+      {"disc": {"radius": 2.5, "fill": {"by": "color", "is": {"red": "e5484d", "yellow": "f0b429", "green": "3aa861", "blue": "3f7fd9", "white": "ffffff"}}, "edge": "55565b"}},
+      {"disc": {"radius": 0.6, "fill": "ffffff", "at": [-0.8, -0.8]}}
+    ],
+    "on_desk": {"up": 7, "marks": [{"disc": {"radius": 2.2, "fill": {"by": "color", "is": {"red": "e5484d", "yellow": "f0b429", "green": "3aa861", "blue": "3f7fd9", "white": "ffffff"}}, "edge": "55565b"}}]}
+  }
+}

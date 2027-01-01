@@ -1,0 +1,14 @@
+[package]
+name = "air"
+description = "What the DHT11 and the DHT22 do alike"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+protobench-part.workspace = true
+
+[lints]
+workspace = true

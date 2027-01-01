@@ -1,0 +1,52 @@
+{
+  "name": {"name": ["Push button", "Botão"]},
+  "short": ["Button", "Botão"],
+  "tag": ["button", "botão"],
+  "search": "button botao push tecla pushbutton tactile entrada input",
+  "shelf": "inputs",
+  "stands_for_shelf": true,
+  "hint": [
+    "Closes a contact while you press it",
+    "Fecha um contato enquanto você aperta"
+  ],
+  "what": [
+    "Connects two wires while you press it and separates them when you let go. Use it to start something, to choose an option or to count presses.",
+    "Junta dois fios enquanto você aperta e separa quando solta. Use pra iniciar alguma coisa, escolher uma opção ou contar toques."
+  ],
+  "how": [
+    "Connect one leg to a pin and the other to GND, and set the pin as INPUT_PULLUP: a resistor inside the chip holds it HIGH. Pressed, it reads LOW; released, it reads HIGH. No other part is needed. It has four legs: the two that face each other across the gap are always joined, so wire opposite corners.",
+    "Ligue uma perna num pino e a outra no GND, e configure o pino como INPUT_PULLUP: um resistor dentro do chip segura ele em HIGH. Apertado, lê LOW; solto, lê HIGH. Não precisa de mais nada. São quatro pernas: as duas de frente uma pra outra, por cima do vão, estão sempre juntas, então use cantos opostos."
+  ],
+  "here": [
+    "Here, hold it down to press it.",
+    "Aqui, segure nele pra apertar."
+  ],
+  "note": "joins its legs while pressed; read it with the pin's pull-up, other leg to GND. It has four, across the gap: 1 and 2 are at opposite corners, such as e10 and f12, and the other two, f10 and e12, are the same metal as the one each faces",
+  "facts": [
+    ["Pressed: LOW", "Apertado: LOW"],
+    ["4 legs, 2 contacts", "4 pernas, 2 contatos"],
+    ["No polarity", "Sem polaridade"],
+    ["1 digital pin", "1 pino digital"]
+  ],
+  "needs": [
+    ["One leg on a pin, the other on GND", "Uma perna num pino, a outra no GND"],
+    ["The pin's own pull-up", "O pull-up do próprio pino"]
+  ],
+  "now": ["pressed"],
+  "practice": ["The light of the board is on while the button is pressed.", "A luz da placa fica acesa enquanto o botão está apertado."],
+  "example": "Blink with a button",
+  "wiring": {
+    "rows": [
+      {"pin": "2", "legs": [1]},
+      {"pin": "GND", "legs": [2]}
+    ],
+    "note": [
+      "With INPUT_PULLUP, the resistor it needs is inside the chip.",
+      "Com INPUT_PULLUP, o resistor necessário já está dentro do chip."
+    ]
+  },
+  "goes_with": [
+    {"part": "switch", "tie": "instead", "why": ["Stays on after you let go", "Continua ligada depois que solta"]},
+    {"part": "keypad", "tie": "instead", "why": ["16 keys on 8 pins", "16 teclas em 8 pinos"]}
+  ]
+}

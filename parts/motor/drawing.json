@@ -1,0 +1,25 @@
+{
+  "cable": {"colors": ["d83a34", "2b2d31"], "reach": 9, "room": [17.5, 31, 17.5]},
+  "body": {"half": [11, 11], "tall": [0, 30.5]},
+  "paints": {
+    "white": {"color": "e8e6df", "rough": 0.5},
+    "steel": {"color": "cdd0d4", "rough": 0.3, "metal": true},
+    "axle": {"color": "b8bbc0", "rough": 0.3, "metal": true},
+    "orange": {"color": "f07a22", "rough": 0.35}
+  },
+  "shapes": [
+    {"post": {"at": [0, 0, 0], "radius": 9.4, "height": 5, "paint": "white", "bevel": 0.5}},
+    {"post": {"at": [0, 5, 0], "radius": 9.7, "height": 18, "paint": "steel", "bevel": 0.9}},
+    {"post": {"at": [0, 23, 0], "radius": 3, "height": 1.6, "paint": "steel", "bevel": 0.2}},
+    {"turns": {"at": [0, 24.6, 0], "shapes": [
+      {"post": {"at": [0, 0, 0], "radius": 0.9, "height": 5, "paint": "axle", "bevel": 0.1}},
+      {"post": {"at": [0, 2, 0], "radius": 2.7, "height": 3.4, "paint": "orange", "bevel": 0.6}},
+      {"block": {"at": [9, 3.7, 0], "half": [7.4, 0.3, 2.9], "paint": "orange", "bevel": 0.25, "turned": [0, 24.06423]}},
+      {"block": {"at": [-4.5, 3.7, -7.79423], "half": [7.4, 0.3, 2.9], "paint": "orange", "bevel": 0.25, "turned": [120, 24.06423]}},
+      {"block": {"at": [-4.5, 3.7, 7.79423], "half": [7.4, 0.3, 2.9], "paint": "orange", "bevel": 0.25, "turned": [240, 24.06423]}}
+    ]}}
+  ],
+  "above": {
+    "case": {"fill": "b9bcc2", "ink": "1d1d1f", "name": "DC"}
+  }
+}

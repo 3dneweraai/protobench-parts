@@ -1,0 +1,14 @@
+{
+  "value": "NTC 10 kΩ",
+  "lies": {
+    "leads": [1.3, 4.7],
+    "girth": [1.3, 1.3],
+    "strokes": [
+      {"box": {"between": [[1.3, 0.75], [4.7, -0.75]], "fill": "body"}},
+      {"line": [[1.5, -1.2], [2.1, -1.2], [4.1, 1.2]]}
+    ]
+  },
+  "kicad": [
+    {"library": "Device", "name": "Thermistor_NTC", "footprint": "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal"}
+  ]
+}

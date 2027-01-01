@@ -1,0 +1,52 @@
+{
+  "name": {"name": ["Resistor {ohms}", "Resistor {ohms}"]},
+  "title": "Resistor",
+  "short": "{ohms}",
+  "on_the_way": true,
+  "search": "resistor resistencia ohm r",
+  "shelf": "basics",
+  "stands_for_shelf": true,
+  "hint": [
+    "Limits the current through a circuit",
+    "Limita a corrente de um circuito"
+  ],
+  "what": [
+    "Limits how much current flows through a circuit. Use it in line with a light so it does not burn out, to hold a pin at a known level, or to divide a voltage.",
+    "Limita quanta corrente passa num circuito. Use em série com uma luz pra ela não queimar, pra segurar um pino num nível conhecido ou pra dividir uma tensão."
+  ],
+  "how": [
+    "The more ohms (Ω), the less current: current is voltage divided by resistance. What it holds back turns into heat. It has no polarity, so it works either way around.",
+    "Quanto mais ohms (Ω), menos corrente: a corrente é a tensão dividida pela resistência. O que ele segura vira calor. Não tem polaridade: funciona dos dois lados."
+  ],
+  "note": "limits a current",
+  "facts": [
+    "220 Ω",
+    ["Any value in ohms", "Qualquer valor em ohms"],
+    ["No polarity", "Sem polaridade"],
+    ["2 legs", "2 pernas"]
+  ],
+  "needs": [
+    ["Any way around: it has no sides", "Não tem lado certo"]
+  ],
+  "practice": ["Keeps an LED lit, with the current held to what it takes.", "Mantém um LED aceso, com a corrente que ele aguenta."],
+  "example": "Blink with a button",
+  "wiring": {
+    "rows": [
+      {"pin": "8", "legs": [1]},
+      {"pin": "GND", "through": ["led"], "legs": [2]}
+    ],
+    "note": [
+      "In line with the LED: the current that goes through one goes through the other.",
+      "Em série com o LED: a corrente que passa num passa no outro."
+    ]
+  },
+  "goes_with": [
+    {"part": "potentiometer", "tie": "instead", "why": ["Changes value as you turn it", "Muda de valor quando você gira"]},
+    {"part": "led", "tie": "with", "why": ["Always needs one in line", "Sempre precisa de um em série"]},
+    {"part": "rgb_led", "tie": "with", "why": ["Needs one for each color", "Precisa de um pra cada cor"]},
+    {"part": "light_sensor", "tie": "with", "why": ["Is read with one of 10 kΩ", "É lido com um de 10 kΩ"]},
+    {"part": "temperature_sensor", "tie": "with", "why": ["Is read with one of 10 kΩ", "É lido com um de 10 kΩ"]},
+    {"part": "transistor", "tie": "with", "why": ["Needs one on its base", "Precisa de um na base"]},
+    {"part": "passive_buzzer", "tie": "with", "why": ["Needs one of 100 Ω in line", "Precisa de um de 100 Ω em série"]}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "body": {"half": [4.75, 4.75], "tall": [0, 7.3]},
+  "current": 2,
+  "paints": {
+    "blue": {"color": "1f5fb4", "rough": 0.42},
+    "white": {"color": "e9e7e0", "rough": 0.5},
+    "dark": {"color": "242528", "rough": 0.5}
+  },
+  "shapes": [
+    {"pins": 1.2},
+    {"block": {"at": [0, 3.4, 0], "half": [4.75, 2.4, 4.75], "paint": "blue", "bevel": 0.35}},
+    {"turns": {"at": [0, 5.8, 0], "by": "135 - turn * 270", "shapes": [
+      {"post": {"at": [0, 0, 0], "radius": 3.7, "height": 1.3, "paint": "white", "bevel": 0.3}},
+      {"still": {"at": [0, 0, 0], "shapes": [
+        {"block": {"at": [0, 1.33, -1.3], "half": [0.38, 0.05, 2], "paint": "dark"}}
+      ]}}
+    ]}}
+  ],
+  "above": {
+    "reach": 3.5,
+    "marks": [
+      {"box": {"from": [-4.8, -4.8], "to": [4.8, 4.8], "fill": "2f63b8", "round": 0.6, "edge": "1d4585"}},
+      {"disc": {"radius": 3.1, "fill": "eceded", "edge": "85868b"}},
+      {"line": {"path": [[0, 0], [0, -2.6]], "width": 0.6, "ink": "55565b"}}
+    ]
+  }
+}

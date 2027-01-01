@@ -1,0 +1,47 @@
+{
+  "name": {"name": ["Buzzer", "Buzzer"]},
+  "short": "Buzzer",
+  "tag": "buzzer",
+  "search": "buzzer beep som sound apito campainha active ativo",
+  "shelf": "shows",
+  "hint": [
+    "Beeps at a fixed pitch when powered",
+    "Apita num tom fixo quando recebe energia"
+  ],
+  "what": [
+    "Beeps while it has power, always at the same pitch. Use it for an alarm, a warning or the click of a key.",
+    "Apita enquanto recebe energia, sempre no mesmo tom. Use num alarme, num aviso ou no toque de uma tecla."
+  ],
+  "how": [
+    "It is the active kind: the circuit that makes the sound is inside, so digitalWrite() is enough to turn it on and off. It takes about 25 mA at 5 V, which a pin can give. The leg marked + goes to the pin.",
+    "É do tipo ativo: o circuito que faz o som já vem dentro, então basta digitalWrite() pra ligar e desligar. Puxa uns 25 mA em 5 V, o que um pino consegue dar. A perna marcada com + vai no pino."
+  ],
+  "here": [
+    "Here, the loudspeaker at the top turns the sound off.",
+    "Aqui, o alto-falante lá em cima desliga o som."
+  ],
+  "note": "beeps by itself while it has 5 V, about 30 mA; in the window it is heard",
+  "facts": [
+    "5 V",
+    "25 mA",
+    ["One pitch: 2300 Hz", "Um tom só: 2300 Hz"],
+    ["1 digital pin", "1 pino digital"]
+  ],
+  "needs": [
+    "5 V",
+    ["The + on the positive side", "O + no lado positivo"]
+  ],
+  "now": ["sounds"],
+  "practice": ["A short beep every second.", "Um apito curto a cada segundo."],
+  "example": "Crossing",
+  "wiring": {
+    "rows": [
+      {"pin": "4", "legs": ["+"]},
+      {"pin": "GND", "legs": ["-"]}
+    ]
+  },
+  "goes_with": [
+    {"part": "passive_buzzer", "tie": "instead", "why": ["Plays notes, not a single beep", "Toca notas, e não um apito só"]},
+    {"part": "distance_sensor", "tie": "with", "why": ["Says when to beep", "Diz a hora de apitar"]}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "ws2812",
+  "letter": "PX",
+  "shopping": {"name": ["Light stick, 8 × WS2812B", "Barra de 8 LEDs WS2812B"]},
+  "shows": ["colors"],
+  "legs": [
+    {"name": "VCC"},
+    {"name": "DIN"},
+    {"name": "GND"}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 3.5}, "passes": true, "shows": "lights", "hears": [
+    {"pulses": {"leg": "DIN", "share": [0.3, 0.7], "rests": 5e-05}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": "5 / (8 * 1e-3)", "strong": true}
+  ],
+  "deeds": [
+    {"does": "lights", "needs": ["joined", {"power": 3.5}, {"told": ["DIN", "bits"]}, "does"]}
+  ],
+  "stands": {"holes": "row", "apart": true, "placed": 5},
+  "assembly": [
+    {"care": ["Use the end marked DIN, and not DOUT. Its pads may need a wire soldered to each.", "Use a ponta marcada DIN, e não DOUT. Pode ser preciso soldar um fio em cada contato."]}
+  ]
+}

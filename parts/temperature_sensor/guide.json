@@ -1,0 +1,50 @@
+{
+  "name": {"name": ["Temperature sensor", "Sensor de temperatura"]},
+  "short": "NTC",
+  "tag": ["temperature", "temperatura"],
+  "search": "temperature temperatura ntc termistor calor sensor",
+  "comes_in_ohms": 10000,
+  "shelf": "inputs",
+  "hint": [
+    "Measures temperature by its resistance",
+    "Mede temperatura pela resistência"
+  ],
+  "what": [
+    "Changes its resistance with the temperature. Use it in a thermometer, a thermostat, or to turn a fan on when it gets hot.",
+    "Muda de resistência conforme a temperatura. Use num termômetro, num termostato ou pra ligar um ventilador quando esquenta."
+  ],
+  "how": [
+    "It is an NTC thermistor: 10 kΩ at 25 °C, less when it is warmer and more when it is colder. With a 10 kΩ resistor to GND, it gives a voltage that rises with the heat. An analog pin reads it, and the program works out the degrees with a formula. It has no polarity.",
+    "É um termistor NTC: 10 kΩ a 25 °C, menos quando esquenta e mais quando esfria. Com um resistor de 10 kΩ pro GND, dá uma tensão que sobe com o calor. Um pino analógico lê, e o programa calcula os graus com uma fórmula. Não tem polaridade."
+  ],
+  "here": [
+    "Here, change the temperature above.",
+    "Aqui, mude a temperatura ali em cima."
+  ],
+  "note": "NTC of 10 kΩ at 25 °C, less when warmer; read it in a divider",
+  "facts": [
+    "NTC",
+    ["10 kΩ at 25 °C", "10 kΩ a 25 °C"],
+    ["-55 to 150 °C", "-55 a 150 °C"],
+    ["1 analog pin", "1 pino analógico"]
+  ],
+  "needs": [
+    ["A resistor of 10 kΩ in line, for an analog pin to read it", "Um resistor de 10 kΩ em série, pra um pino analógico ler"]
+  ],
+  "reading": {"says": "{celsius}"},
+  "practice": ["Works out the temperature and shows it on the serial monitor, in °C.", "Calcula a temperatura e mostra no monitor serial, em °C."],
+  "example": "Thermometer",
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": [1]},
+      {"pin": "A0", "legs": [2], "to_next": "10 kΩ"},
+      {"pin": "GND"}
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 10000}, "tie": "needs", "why": ["Lets an analog pin read it", "Permite que um pino analógico leia"]},
+    {"part": "dht11", "tie": "instead", "why": ["Also measures humidity", "Também mede umidade"]},
+    {"part": "dht22", "tie": "instead", "why": ["Also humidity, both in tenths", "Também umidade, as duas em décimos"]},
+    {"part": "lcd", "tie": "with", "why": ["Shows the reading", "Mostra a leitura"]}
+  ]
+}

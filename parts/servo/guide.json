@@ -1,0 +1,46 @@
+{
+  "name": {"name": ["Servo", "Servo"]},
+  "short": "Servo",
+  "tag": "servo",
+  "search": "servo motor sg90 angle angulo pwm",
+  "shelf": "power",
+  "hint": [
+    "Turns to an angle and holds it",
+    "Gira até um ângulo e fica parado nele"
+  ],
+  "what": [
+    "An arm that turns to the angle you ask for, from 0 to 180°, and stays there. Use it to steer, open a latch, or point a sensor.",
+    "Um braço que gira até o ângulo pedido, de 0 a 180°, e fica lá. Use pra dar direção, abrir uma trava ou apontar um sensor."
+  ],
+  "how": [
+    "The angle is the length of a pulse on SIG, repeated every 20 ms: 0.5 ms is 0° and 2.5 ms is 180°. The Servo library does this with write(angle), on any digital pin. It turns 60° in 0.12 s and takes about 180 mA while it moves, from 5 V and not from a pin.",
+    "O ângulo é a duração de um pulso no SIG, repetido a cada 20 ms: 0,5 ms é 0° e 2,5 ms é 180°. A biblioteca Servo faz isso com write(ângulo), em qualquer pino digital. Gira 60° em 0,12 s e puxa uns 180 mA enquanto se mexe, do 5 V e não de um pino."
+  ],
+  "note": "SG90: a pulse every 20 ms on SIG sets its angle, from 0.5 ms for 0° to 2.5 ms for 180°, 1.5 ms for the middle. In a sketch: Servo, with attach(9, 500, 2500), or it goes from 4° to 171° only",
+  "facts": [
+    "0–180°",
+    "5 V",
+    ["60° in 0.12 s", "60° em 0,12 s"],
+    ["180 mA moving", "180 mA em movimento"],
+    ["1 digital pin", "1 pino digital"]
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["A pin for SIG", "Um pino pro SIG"]
+  ],
+  "now": ["angle"],
+  "practice": ["Goes to one end and to the other, a second in each.", "Vai até uma ponta e até a outra, um segundo em cada."],
+  "example": "Automatic fan",
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "9", "legs": ["SIG"]},
+      {"pin": "GND", "legs": ["GND"]}
+    ]
+  },
+  "goes_with": [
+    {"part": "motor", "tie": "instead", "why": ["Spins without stopping", "Gira sem parar"]},
+    {"part": "electrolytic", "tie": "with", "why": ["Holds the voltage when it moves", "Segura a tensão quando ele se mexe"]},
+    {"part": "potentiometer", "tie": "with", "why": ["Sets the angle by hand", "Escolhe o ângulo com a mão"]}
+  ]
+}

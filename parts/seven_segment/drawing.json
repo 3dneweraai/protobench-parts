@@ -1,0 +1,47 @@
+{
+  "along": [1, 5],
+  "middle": [3, 8],
+  "body": {"half": [6.35, 9.5], "tall": [0, 8.8]},
+  "paints": {
+    "black": {"color": "1d1e21", "rough": 0.45},
+    "face": {"color": "2b2c30", "rough": 0.6},
+    "off": {"color": "4c302e", "rough": 0.35, "lamps": [0, 1]}
+  },
+  "shapes": [
+    {"pins": 1},
+    {"block": {"at": [0, 4.6, 0], "half": [6.35, 4, 9.5], "paint": "black", "bevel": 0.2}},
+    {"block": {"at": [0, 8.6, 0], "half": [6, 0.06, 9.1], "paint": "face"}},
+    {"each": {"at": [[0, 8.7, -5.6]], "shapes": [
+      {"lamp": {"at": [0, 0.4, 0], "light": "red", "reach": 3.6}},
+      {"block": {"at": [0, 0, 0], "half": [2.45, 0.08, 0.6], "paint": "off"}}
+    ]}},
+    {"each": {"at": [[3.1, 8.7, -2.8], [3.1, 8.7, 2.8]], "shapes": [
+      {"lamp": {"at": [0, 0.4, 0], "light": "red", "reach": 3.6}},
+      {"block": {"at": [0, 0, 0], "half": [0.6, 0.08, 2.3], "paint": "off"}}
+    ]}},
+    {"each": {"at": [[0, 8.7, 5.6]], "shapes": [
+      {"lamp": {"at": [0, 0.4, 0], "light": "red", "reach": 3.6}},
+      {"block": {"at": [0, 0, 0], "half": [2.45, 0.08, 0.6], "paint": "off"}}
+    ]}},
+    {"each": {"at": [[-3.1, 8.7, 2.8], [-3.1, 8.7, -2.8]], "shapes": [
+      {"lamp": {"at": [0, 0.4, 0], "light": "red", "reach": 3.6}},
+      {"block": {"at": [0, 0, 0], "half": [0.6, 0.08, 2.3], "paint": "off"}}
+    ]}},
+    {"each": {"at": [[0, 8.7, 0]], "shapes": [
+      {"lamp": {"at": [0, 0.4, 0], "light": "red", "reach": 3.6}},
+      {"block": {"at": [0, 0, 0], "half": [2.45, 0.08, 0.6], "paint": "off"}}
+    ]}},
+    {"each": {"at": [[5, 8.7, 6]], "shapes": [
+      {"lamp": {"at": [0, 0.4, 0], "light": "red", "reach": 3.6}},
+      {"block": {"at": [0, 0, 0], "half": [0.6, 0.08, 0.6], "paint": "off"}}
+    ]}}
+  ],
+  "above": {
+    "reach": 3.5,
+    "over": true,
+    "case": {"grown": 1.8},
+    "marks": [
+      {"words": {"text": "8", "size": 12, "ink": "e5484d"}}
+    ]
+  }
+}

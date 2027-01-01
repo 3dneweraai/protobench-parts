@@ -1,0 +1,51 @@
+{
+  "name": {"name": ["7-segment display", "Display de 7 segmentos"]},
+  "short": ["Digit", "Dígito"],
+  "tag": "display",
+  "drawn": ["7 segments", "7 segmentos"],
+  "search": "display 7 seven sete segment segmentos digit numero number digito",
+  "shelf": "shows",
+  "hint": [
+    "Shows a digit from 0 to 9",
+    "Mostra um número de 0 a 9"
+  ],
+  "what": [
+    "Shows one digit, from 0 to 9, with seven bars that light up, and a decimal point. Use it for a counter, a score or a countdown.",
+    "Mostra um algarismo, de 0 a 9, com sete barras que acendem, mais um ponto. Use num contador, num placar ou numa contagem regressiva."
+  ],
+  "how": [
+    "Each bar, A to G, has its own leg, and the program chooses which ones to light. The two middle legs, −, are the shared negative and go to GND. Each bar is a small LED, so each needs its own resistor.",
+    "Cada barra, de A a G, tem a sua perna, e o programa escolhe quais acender. As duas pernas do meio, −, são o negativo comum e vão no GND. Cada barra é um LED pequeno, então cada uma precisa do seu resistor."
+  ],
+  "note": "a digit; its two - are one negative: a resistor on each segment",
+  "facts": [
+    ["1 digit and a point", "1 algarismo e ponto"],
+    ["Common negative", "Negativo comum"],
+    ["30 mA a bar at most", "Até 30 mA por barra"],
+    ["7 digital pins", "7 pinos digitais"]
+  ],
+  "needs": [
+    ["A resistor on each segment", "Um resistor em cada segmento"],
+    ["The two in the middle, −, on GND", "As duas do meio, −, no GND"]
+  ],
+  "now": ["segments"],
+  "practice": ["Counts from 0 to 9, one each second. Each number in the list is a drawing of bars.", "Conta de 0 a 9, um por segundo. Cada número da lista é um desenho de barras."],
+  "example": "Parking sensor",
+  "wiring": {
+    "rows": [
+      {"pin": "2", "through": ["220 Ω"], "legs": ["A"]},
+      {"pin": "3", "through": ["220 Ω"], "legs": ["B"]},
+      {"pin": "4", "through": ["220 Ω"], "legs": ["C"]},
+      {"pin": "5", "through": ["220 Ω"], "legs": ["D"]},
+      {"pin": "6", "through": ["220 Ω"], "legs": ["E"]},
+      {"pin": "7", "through": ["220 Ω"], "legs": ["F"]},
+      {"pin": "8", "through": ["220 Ω"], "legs": ["G"]},
+      {"pin": "GND", "legs": ["-"]}
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "tie": "needs", "why": ["One for each bar", "Um pra cada barra"]},
+    {"part": "lcd", "tie": "instead", "why": ["Two lines of text on two pins", "Duas linhas de texto em dois pinos"]},
+    {"part": "shift_register", "tie": "with", "why": ["Lights the bars with 3 pins", "Acende as barras com 3 pinos"]}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "passive_buzzer",
+  "letter": "B",
+  "shopping": {"name": ["Passive buzzer", "Buzzer passivo"]},
+  "shows": ["sound", "note"],
+  "unsigned": true,
+  "legs": [
+    {"name": "+", "told": ["long leg", "perna comprida"]},
+    {"name": "-", "told": ["short leg", "perna curta"]}
+  ],
+  "code": {"interface": 1, "shows": "tone", "hears": [
+    {"step": {"between": ["+", "-"], "volts": 0.05}}
+  ]},
+  "branches": [
+    {"between": ["+", "-"], "how": "resists", "ohms": 16, "strong": true}
+  ],
+  "deeds": [
+    {"does": "sounds", "needs": ["joined", {"current": {"least": 0.0005}}, "does"]}
+  ],
+  "stands": {"holes": {"pair": 3}, "placed": 4},
+  "assembly": [
+    {"care": ["Most have a + on top, over the leg that is the +.", "A maioria tem um + em cima, sobre a perna do +."]}
+  ]
+}

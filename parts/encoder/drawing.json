@@ -1,0 +1,40 @@
+{
+  "cable": {"colors": ["2b2d31", "d83a34", "e8e6df", "3aa861", "e0a526"], "reach": 20.5, "room": [9.5, 26, 20.5], "turns_back": [0, 3, -8]},
+  "body": {"at": [0, 0, -3.75], "half": [9.5, 16.75], "tall": [0, 26]},
+  "paints": {
+    "black": {"color": "1d1e20", "rough": 0.55},
+    "steel": {"color": "c9cbcd", "rough": 0.35, "metal": true},
+    "board": {"color": "17181b", "rough": 0.45},
+    "can": {"color": "c6c8cb", "rough": 0.4, "metal": true},
+    "dark": {"color": "26272b", "rough": 0.42},
+    "white": {"color": "eeece6", "rough": 0.5}
+  },
+  "labels": {
+    "names": {"size": [12.7, 1.6], "ground": "17181b", "marks": [{"text": {"text": "GND", "at": [1.27, 0.8], "tall": 0.95, "color": "e9eeee"}}, {"text": {"text": "+", "at": [3.81, 0.8], "tall": 0.95, "color": "e9eeee"}}, {"text": {"text": "SW", "at": [6.35, 0.8], "tall": 0.95, "color": "e9eeee"}}, {"text": {"text": "DT", "at": [8.89, 0.8], "tall": 0.95, "color": "e9eeee"}}, {"text": {"text": "CLK", "at": [11.43, 0.8], "tall": 0.95, "color": "e9eeee"}}]}
+  },
+  "shapes": [
+    {"block": {"at": [0, 1.6, 0], "half": [9.5, 0.8, 13], "paint": "board", "bevel": 0.1}},
+    {"each": {"at": [[-7, 0, -10.5], [7, 0, -10.5], [-7, 0, 10.5], [7, 0, 10.5]], "shapes": [
+      {"post": {"at": [0, 0, 0], "radius": 1, "height": 0.8, "paint": "steel", "bevel": 0.1}}
+    ]}},
+    {"block": {"at": [0, 3.67, -11.7], "half": [6.35, 1.27, 1.27], "paint": "black", "bevel": 0.15}},
+    {"each": {"at": [[-5.08, 3.67, -11.7], [-2.54, 3.67, -11.7], [0, 3.67, -11.7], [2.54, 3.67, -11.7], [5.08, 3.67, -11.7]], "shapes": [
+      {"tube": {"path": [[0, 0, 0], [0, 0, -3]], "radius": 0.32, "paint": "steel", "sides": 8}},
+      {"block": {"at": [0, 0, -5.3], "half": [1.2, 1.25, 3.5], "paint": "black", "bevel": 0.2}}
+    ]}},
+    {"label": {"at": [-6.35, 2.43, -10.1], "size": [12.7, 1.6], "print": "names", "rough": 0.45}},
+    {"block": {"at": [0, 5.65, 2.5], "half": [6, 3.25, 6.2], "paint": "can", "bevel": 0.3}},
+    {"post": {"at": [0, 8.9, 2.5], "radius": 3.5, "height": 5, "paint": "can", "bevel": 0.3}},
+    {"turns": {"at": [0, 13.9, 2.5], "shapes": [
+      {"pressed": {"shapes": [
+        {"post": {"at": [0, 0, 0], "radius": 3, "height": 2, "paint": "can"}},
+        {"post": {"at": [0, 1.6, 0], "radius": 7.4, "height": 10.5, "paint": "dark", "bevel": 0.9}},
+        {"block": {"at": [0, 12.13, -3.6], "half": [0.5, 0.05, 3], "paint": "white"}},
+        {"block": {"at": [0, 6.85, -7.42], "half": [0.5, 4.25, 0.05], "paint": "white"}}
+      ]}}
+    ]}}
+  ],
+  "above": {
+    "case": {"fill": "25262b", "ink": "ffffff", "name": "KY-040"}
+  }
+}

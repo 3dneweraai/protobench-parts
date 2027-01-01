@@ -1,0 +1,17 @@
+[package]
+name = "passive_buzzer"
+description = "A buzzer with no oscillator of its own"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+
+[lints]
+workspace = true

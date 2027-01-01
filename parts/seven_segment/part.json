@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "seven_segment",
+  "letter": "D",
+  "shopping": {"name": ["7-segment display, 1 digit, common cathode", "Display de 7 segmentos, 1 dígito, catodo comum"]},
+  "shows": ["text"],
+  "legs": [
+    {"name": "E", "wants": "+"},
+    {"name": "D", "wants": "+"},
+    {"name": "-"},
+    {"name": "C", "wants": "+"},
+    {"name": "DP", "wants": "+"},
+    {"name": "G", "wants": "+"},
+    {"name": "F", "wants": "+"},
+    {"name": "-"},
+    {"name": "A", "wants": "+"},
+    {"name": "B", "wants": "+"}
+  ],
+  "must_join": [
+    {"any": [3, 8]},
+    {"any": ["E", "D", "C", "DP", "G", "F", "A", "B"]}
+  ],
+  "branches": [
+    {"between": ["A", 3], "how": "light", "junction": {"volts": 1.8, "ohms": 5}, "strong": true},
+    {"between": ["B", 3], "how": "light", "junction": {"volts": 1.8, "ohms": 5}, "strong": true},
+    {"between": ["C", 3], "how": "light", "junction": {"volts": 1.8, "ohms": 5}, "strong": true},
+    {"between": ["D", 3], "how": "light", "junction": {"volts": 1.8, "ohms": 5}, "strong": true},
+    {"between": ["E", 3], "how": "light", "junction": {"volts": 1.8, "ohms": 5}, "strong": true},
+    {"between": ["F", 3], "how": "light", "junction": {"volts": 1.8, "ohms": 5}, "strong": true},
+    {"between": ["G", 3], "how": "light", "junction": {"volts": 1.8, "ohms": 5}, "strong": true},
+    {"between": ["DP", 3], "how": "light", "junction": {"volts": 1.8, "ohms": 5}, "strong": true},
+    {"between": [8, 3], "how": "metal", "strong": true}
+  ],
+  "reversed": "dark",
+  "limits": {"amperes": 0.03},
+  "deeds": [
+    {"does": "lights", "needs": ["joined", {"current": {"ways": 8, "least": 0.0005, "onwards": true}}]},
+    {"does": "blinks", "needs": ["joined", {"current": {"ways": 8, "least": 0.0005, "onwards": true}}, "does"]}
+  ],
+  "words": {
+    "resist_it": ["Put a 220 Ω resistor in line with each of its segments.", "Ponha um resistor de 220 Ω no caminho de cada segmento."],
+    "turn_it": ["Take its - to GND, and each of its other legs to a pin, by a resistor.", "Leve o - dele pro GND, e cada uma das outras pernas pra um pino, com um resistor."]
+  },
+  "stands": {"holes": {"across": [[0, 1, 2, 3, 4], [0, 1, 2, 3, 4]]}, "placed": 0, "front": true, "read": true},
+  "assembly": [
+    "point"
+  ]
+}

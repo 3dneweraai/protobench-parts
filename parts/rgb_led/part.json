@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "rgb_led",
+  "letter": "D",
+  "shopping": {"name": ["RGB LED, common cathode", "LED RGB, catodo comum"]},
+  "shows": ["light", "color"],
+  "legs": [
+    {"name": "R", "wants": "+"},
+    {"name": "-", "told": ["longest leg", "perna mais comprida"]},
+    {"name": "G", "wants": "+"},
+    {"name": "B", "wants": "+"}
+  ],
+  "must_join": [
+    {"all": ["-"]},
+    {"any": ["R", "G", "B"]}
+  ],
+  "branches": [
+    {"between": ["R", "-"], "how": "light", "junction": {"volts": 1.8, "ohms": 5}, "strong": true},
+    {"between": ["G", "-"], "how": "light", "junction": {"volts": 2.1, "ohms": 6}, "strong": true},
+    {"between": ["B", "-"], "how": "light", "junction": {"volts": 3.0, "ohms": 8}, "strong": true}
+  ],
+  "reversed": "dark",
+  "limits": {"amperes": 0.03},
+  "deeds": [
+    {"does": "lights", "needs": ["joined", {"current": {"ways": 3, "least": 0.0005, "onwards": true}}]},
+    {"does": "blinks", "needs": ["joined", {"current": {"ways": 3, "least": 0.0005, "onwards": true}}, "does"]}
+  ],
+  "words": {
+    "resist_it": ["Put a 220 Ω resistor in line with each of its colors.", "Ponha um resistor de 220 Ω no caminho de cada cor."],
+    "turn_it": ["Take its - to GND, and each of its other legs to a pin, by a resistor.", "Leve o - dele pro GND, e cada uma das outras pernas pra um pino, com um resistor."]
+  },
+  "stands": {"holes": "row", "placed": 3},
+  "assembly": [
+    {"care": ["Find the longest leg first: it is the −, the second one.", "Ache primeiro a perna mais comprida: é o −, a segunda."]}
+  ]
+}

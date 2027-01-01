@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "button",
+  "letter": "S",
+  "shopping": {"name": ["Push button", "Botão de apertar"]},
+  "alike": true,
+  "presses": 1,
+  "unsigned": true,
+  "legs": [
+    {},
+    {}
+  ],
+  "branches": [
+    {"between": [1, 2], "how": "contact", "strong": true}
+  ],
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", "contact"]},
+    {"does": "lets-through", "needs": ["joined", "closes", {"current": {"least": 1e-05}}]}
+  ],
+  "stands": {"holes": "gap", "placed": 1, "real_legs": "four_across"},
+  "assembly": [
+    "legs"
+  ]
+}

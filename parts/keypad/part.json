@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "keypad",
+  "letter": "KP",
+  "shopping": {"name": ["Membrane keypad 4 × 4", "Teclado de membrana 4 × 4"]},
+  "keys": "123A456B789C*0#D",
+  "unsigned": true,
+  "legs": [
+    {"name": "R1"},
+    {"name": "R2"},
+    {"name": "R3"},
+    {"name": "R4"},
+    {"name": "C1"},
+    {"name": "C2"},
+    {"name": "C3"},
+    {"name": "C4"}
+  ],
+  "must_join": [
+    {"any": ["R1", "R2", "R3", "R4"]},
+    {"any": ["C1", "C2", "C3", "C4"]}
+  ],
+  "branches": [
+    {"between": ["R1", "C1"], "how": "contact", "ohms": 100, "strong": true},
+    {"between": ["R1", "C2"], "how": "contact", "ohms": 100, "strong": true},
+    {"between": ["R1", "C3"], "how": "contact", "ohms": 100, "strong": true},
+    {"between": ["R1", "C4"], "how": "contact", "ohms": 100, "strong": true},
+    {"between": ["R2", "C1"], "how": "contact", "ohms": 100, "strong": true},
+    {"between": ["R2", "C2"], "how": "contact", "ohms": 100, "strong": true},
+    {"between": ["R2", "C3"], "how": "contact", "ohms": 100, "strong": true},
+    {"between": ["R2", "C4"], "how": "contact", "ohms": 100, "strong": true},
+    {"between": ["R3", "C1"], "how": "contact", "ohms": 100, "strong": true},
+    {"between": ["R3", "C2"], "how": "contact", "ohms": 100, "strong": true},
+    {"between": ["R3", "C3"], "how": "contact", "ohms": 100, "strong": true},
+    {"between": ["R3", "C4"], "how": "contact", "ohms": 100, "strong": true},
+    {"between": ["R4", "C1"], "how": "contact", "ohms": 100, "strong": true},
+    {"between": ["R4", "C2"], "how": "contact", "ohms": 100, "strong": true},
+    {"between": ["R4", "C3"], "how": "contact", "ohms": 100, "strong": true},
+    {"between": ["R4", "C4"], "how": "contact", "ohms": 100, "strong": true}
+  ],
+  "takes_by": 16,
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", "keys"]}
+  ],
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "pin", "read": true},
+  "assembly": [
+    {"note": ["With the keys facing you, its wires are R1 to R4 and then C1 to C4, from the left.", "Com as teclas viradas pra você, os fios são R1 a R4 e depois C1 a C4, da esquerda."]}
+  ]
+}

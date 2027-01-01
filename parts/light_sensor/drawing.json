@@ -1,0 +1,30 @@
+{
+  "tilts": true,
+  "body": {"half": [2.6, 2.6], "tall": [0, 5.6]},
+  "current": 4,
+  "paints": {
+    "clay": {"color": "d8b985", "rough": 0.5},
+    "film": {"color": "c4521e", "rough": 0.3},
+    "track": {"color": "efe3c4", "rough": 0.45}
+  },
+  "shapes": [
+    {"pins": 3.6},
+    {"post": {"at": [0, 3.5, 0], "radius": 2.6, "height": 1.9, "paint": "clay", "bevel": 0.25}},
+    {"lathe": {"at": [0, 5.42, 0], "profile": [[0, 2.25], [0.02, 0]], "sides": 28, "paint": "film"}},
+    {"still": {"at": [0, 5.45, 0], "shapes": [
+      {"block": {"at": [0, 0, -1.65], "half": [0.81018, 0.03, 0.11], "paint": "track"}},
+      {"block": {"at": [0, 0, -1.1], "half": [1.33231, 0.03, 0.11], "paint": "track"}},
+      {"block": {"at": [0, 0, -0.55], "half": [1.56404, 0.03, 0.11], "paint": "track"}},
+      {"block": {"at": [0, 0, 0], "half": [1.634, 0.03, 0.11], "paint": "track"}},
+      {"block": {"at": [0, 0, 0.55], "half": [1.56404, 0.03, 0.11], "paint": "track"}},
+      {"block": {"at": [0, 0, 1.1], "half": [1.33231, 0.03, 0.11], "paint": "track"}},
+      {"block": {"at": [0, 0, 1.65], "half": [0.81018, 0.03, 0.11], "paint": "track"}}
+    ]}}
+  ],
+  "above": {
+    "marks": [
+      {"disc": {"radius": 2.5, "fill": "efc49a", "edge": "a8764a"}},
+      {"line": {"path": [[-1.5, -1], [-0.75, 1], [0, -1], [0.75, 1], [1.5, -1]], "width": 0.4, "ink": "8a4a2a"}}
+    ]
+  }
+}

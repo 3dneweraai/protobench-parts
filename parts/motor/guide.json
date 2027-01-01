@@ -1,0 +1,52 @@
+{
+  "name": {"name": ["DC motor", "Motor DC"]},
+  "short": "Motor",
+  "tag": "motor",
+  "search": "motor dc fan helice ventilador",
+  "shelf": "power",
+  "stands_for_shelf": true,
+  "hint": [
+    "Spins a propeller while it has power",
+    "Gira uma hélice enquanto tem energia"
+  ],
+  "what": [
+    "Spins without stopping while it has power; here it carries a propeller. Use it for a fan, or for anything that has to keep turning.",
+    "Gira sem parar enquanto recebe energia; aqui, com uma hélice. Use num ventilador ou em qualquer coisa que precise continuar rodando."
+  ],
+  "how": [
+    "With the two wires swapped, it spins the other way. It takes about 250 mA to start and 70 mA to keep going at 5 V, and a pin gives 40 mA at most. So the pin controls a transistor, and the transistor feeds the motor. A diode across it absorbs the voltage spike when it stops.",
+    "Com os dois fios trocados, gira ao contrário. Puxa uns 250 mA pra arrancar e 70 mA pra continuar girando em 5 V, e um pino dá no máximo 40 mA. Por isso o pino controla um transistor, e o transistor alimenta o motor. Um diodo entre as pernas absorve o pico de tensão quando ele para."
+  ],
+  "note": "takes 250 mA to start: through a transistor, with a diode across it",
+  "facts": [
+    "5 V",
+    ["250 mA to start", "250 mA pra arrancar"],
+    ["70 mA running", "70 mA girando"],
+    ["Turns both ways", "Gira pros dois lados"]
+  ],
+  "needs": [
+    ["A transistor: a pin cannot give what it takes", "Um transistor: um pino não dá o que ele puxa"],
+    ["A diode across it", "Um diodo junto dele"]
+  ],
+  "now": ["speed"],
+  "practice": ["Runs for 3 seconds and rests for 1, over and over.", "Gira por 3 segundos e descansa 1, sem parar."],
+  "example": "Automatic fan",
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": [1], "to_next": "diode"},
+      {"way": "collector", "legs": [2]},
+      {"way": "base", "pin": "3", "through": ["1 kΩ"]},
+      {"way": "emitter", "pin": "GND"}
+    ],
+    "note": [
+      "The pin controls the transistor (NPN), and the transistor feeds the motor.",
+      "O pino controla o transistor (NPN), e o transistor alimenta o motor."
+    ]
+  },
+  "goes_with": [
+    {"part": "transistor", "tie": "needs", "why": ["Gives the current a pin cannot", "Dá a corrente que um pino não dá"]},
+    {"part": "diode", "tie": "needs", "why": ["Absorbs the spike when it stops", "Absorve o pico quando ele para"]},
+    {"part": "servo", "tie": "instead", "why": ["Goes to an angle and stays", "Vai até um ângulo e fica"]},
+    {"part": "electrolytic", "tie": "with", "why": ["Holds the voltage when it starts", "Segura a tensão quando ele arranca"]}
+  ]
+}

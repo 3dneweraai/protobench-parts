@@ -1,0 +1,6 @@
+{
+  "value": "Keypad 4 × 4",
+  "kicad": [
+    {"library": "Protobench", "name": "Keypad_4x4", "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"}
+  ]
+}

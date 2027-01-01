@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "dht22",
+  "letter": "U",
+  "shopping": {"name": ["Temperature and humidity sensor DHT22", "Sensor de temperatura e umidade DHT22"]},
+  "settings": [
+    {"name": "celsius", "from": -40, "to": 80, "rest": 0, "unit": "celsius", "new": 24, "decimals": 1, "hand": {"name": ["Temperature", "Temperatura"], "step": 0.5}},
+    {"name": "humidity", "from": 0, "to": 100, "rest": 0, "unit": "percent", "new": 50, "decimals": 1, "hand": {"name": ["Humidity", "Umidade"]}}
+  ],
+  "legs": [
+    {"name": "VCC"},
+    {"name": "DATA"},
+    {"name": "NC"},
+    {"name": "GND"}
+  ],
+  "must_join": [
+    {"all": ["VCC", "DATA", "GND"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 3}, "shows": "asked", "hears": [
+    {"level": {"leg": "DATA", "share": [0.5, 0.5]}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 3300}
+  ],
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 3}, {"pin": "DATA"}, {"pulled": "DATA"}, {"told": ["DATA", "question"]}, {"answers": "DATA"}, {"read": "DATA"}]}
+  ],
+  "stands": {"holes": "row", "placed": 4, "front": true},
+  "assembly": [
+    {"front": ["The grid", "A grade"]},
+    {"care": ["On a small board with three pins, go by the names printed on it.", "Se for uma plaquinha de três pinos, vá pelos nomes impressos nela."]}
+  ]
+}

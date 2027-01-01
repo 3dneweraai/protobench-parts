@@ -1,0 +1,48 @@
+{
+  "name": {"name": ["Diode", "Diodo"]},
+  "short": ["Diode", "Diodo"],
+  "tag": ["diode", "diodo"],
+  "search": "diode diodo 1n4148 retificador",
+  "shelf": "basics",
+  "hint": [
+    "Lets current pass in one direction only",
+    "Deixa a corrente passar num sentido só"
+  ],
+  "what": [
+    "Lets current pass in one direction and blocks it in the other. Use it to protect a circuit from the voltage spike of a coil, or from a supply connected backwards.",
+    "Deixa a corrente passar num sentido e bloqueia no outro. Use pra proteger um circuito do pico de tensão de uma bobina, ou de uma alimentação ligada ao contrário."
+  ],
+  "how": [
+    "Current goes in by the plain side, + (anode), and out by the side with the band, − (cathode). It keeps about 0.7 V for itself while it conducts. This one, a 1N4148, takes up to 200 mA.",
+    "A corrente entra pelo lado liso, + (anodo), e sai pelo lado da faixa, − (catodo). Ele fica com uns 0,7 V enquanto conduz. Este, um 1N4148, aguenta até 200 mA."
+  ],
+  "note": "lets current from + to - only",
+  "facts": [
+    "1N4148",
+    ["Keeps 0.7 V", "Fica com 0,7 V"],
+    ["200 mA at most", "Até 200 mA"],
+    ["Has polarity", "Tem polaridade"]
+  ],
+  "needs": [
+    ["The side with the band, −, where the current leaves", "O lado da faixa, −, por onde a corrente sai"]
+  ],
+  "practice": ["Turns a motor on and off every second. Each time it stops, the diode takes the spike.", "Liga e desliga um motor a cada segundo. Quando ele para, o diodo absorve o pico."],
+  "example": "Automatic light",
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["-"], "to_next": "motor"},
+      {"way": "collector", "legs": ["+"]},
+      {"way": "base", "pin": "3", "through": ["1 kΩ"]},
+      {"way": "emitter", "pin": "GND"}
+    ],
+    "note": [
+      "Across the motor, with the band on the side of the 5 V.",
+      "Junto do motor, com a faixa do lado do 5 V."
+    ]
+  },
+  "goes_with": [
+    {"part": "led", "tie": "instead", "why": ["Also one way only, and lights up", "Também só num sentido, e acende"]},
+    {"part": "motor", "tie": "with", "why": ["Needs one to stop safely", "Precisa de um pra parar sem estrago"]},
+    {"part": "relay", "tie": "with", "why": ["Needs one across its coil", "Precisa de um na bobina"]}
+  ]
+}

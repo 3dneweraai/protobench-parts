@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "electrolytic",
+  "letter": "C",
+  "shopping": {"name": ["Electrolytic capacitor {farads}", "Capacitor eletrolítico {farads}"]},
+  "settings": [
+    {"name": "farads", "above": 0, "unit": "farad", "new": 0.0001, "made": [9.99e-7, 0.1], "values": [1e-06, 1e-05, 4.7e-05, 0.0001, 0.00047, 0.001]}
+  ],
+  "legs": [
+    {"name": "+", "told": ["long leg", "perna comprida"]},
+    {"name": "-", "told": ["short leg", "perna curta"]}
+  ],
+  "branches": [
+    {"between": ["+", "-"], "how": "holds", "farads": "farads"}
+  ],
+  "reversed": "bursts",
+  "deeds": [
+    {"does": "charges", "needs": ["joined", "does"]}
+  ],
+  "words": {
+    "backwards": ["{part} is the wrong way around, and bursts like that.", "{part} está ao contrário, e assim estoura."],
+    "why_backwards": ["An electrolytic capacitor takes voltage one way only. The other way it heats up until it bursts.", "Um capacitor eletrolítico só aceita tensão num sentido. No outro ele esquenta até estourar."],
+    "turn_it": ["Turn it around: its + goes to the higher voltage, and the leg by the stripe to GND.", "Vire a peça: o + vai na tensão mais alta, e a perna do lado da faixa vai no GND."],
+    "replace_it": ["Turn it around, with its + on the higher voltage, and put another in its place.", "Vire a peça, com o + na tensão mais alta, e coloque outra no lugar."]
+  },
+  "stands": {"holes": {"pair": 1}, "placed": 4, "grows": true},
+  "assembly": [
+    {"care": ["The stripe on its side marks the −. The wrong way round it can burst.", "A faixa na lateral marca o −. Ao contrário, ele pode estourar."]}
+  ]
+}

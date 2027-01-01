@@ -1,0 +1,48 @@
+{
+  "name": {"name": ["Switch", "Chave"]},
+  "short": ["Switch", "Chave"],
+  "tag": ["switch", "chave"],
+  "search": "switch chave interruptor slide entrada input",
+  "shelf": "inputs",
+  "hint": [
+    "Turns on or off and stays that way",
+    "Liga ou desliga e fica assim"
+  ],
+  "what": [
+    "Connects or separates two wires and stays in the position you leave it. Use it to turn a circuit on and off, or to pick between two modes.",
+    "Junta ou separa dois fios e fica na posição em que você deixar. Use pra ligar e desligar um circuito, ou pra escolher entre dois modos."
+  ],
+  "how": [
+    "In line with a circuit, it cuts the current or lets it pass. A program can read it too: one leg on a pin set as INPUT_PULLUP, the other on GND. On reads LOW, off reads HIGH.",
+    "Em série com um circuito, corta ou deixa passar a corrente. Um programa também pode ler: uma perna num pino em INPUT_PULLUP, a outra no GND. Ligada lê LOW, desligada lê HIGH."
+  ],
+  "here": [
+    "Here, click it to flip it.",
+    "Aqui, clique nela pra virar."
+  ],
+  "note": "stays `closed` or open",
+  "facts": [
+    ["On: LOW", "Ligada: LOW"],
+    ["No polarity", "Sem polaridade"],
+    ["1 digital pin", "1 pino digital"]
+  ],
+  "needs": [
+    ["To be in line with what it turns on", "Ficar em série com o que ela liga"]
+  ],
+  "now": ["set"],
+  "practice": ["Says on the serial monitor whether it is on or off.", "Diz no monitor serial se ela está ligada ou desligada."],
+  "wiring": {
+    "rows": [
+      {"pin": "2", "legs": [1]},
+      {"pin": "GND", "legs": [2]}
+    ],
+    "note": [
+      "With INPUT_PULLUP, the resistor it needs is inside the chip.",
+      "Com INPUT_PULLUP, o resistor necessário já está dentro do chip."
+    ]
+  },
+  "goes_with": [
+    {"part": "button", "tie": "instead", "why": ["Is on only while pressed", "Liga só enquanto está apertado"]},
+    {"part": "relay", "tie": "instead", "why": ["A contact the program moves", "Um contato que o programa move"]}
+  ]
+}

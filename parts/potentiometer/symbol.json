@@ -1,0 +1,25 @@
+{
+  "value": "{ohms}",
+  "fixed": {
+    "legs": [
+      {"leg": "OUT", "at": [0, 0], "faces": "board"},
+      {"leg": "1", "at": [3, -3], "faces": "up"},
+      {"leg": "2", "at": [3, 3], "faces": "down"}
+    ],
+    "swaps": [
+      {"legs": ["1", "2"], "when": [{"ground": "1", "not_ground": "2"}, {"supply": "2", "not_supply": "1"}]}
+    ],
+    "room": [[1, -2], [4, 2]],
+    "label": 4.4,
+    "strokes": [
+      {"lead": {"of": "1", "by": [[3, -3], [3, -1.7]]}},
+      {"lead": {"of": "2", "by": [[3, 3], [3, 1.7]]}},
+      {"box": {"between": [[2.25, -1.7], [3.75, 1.7]], "fill": "body"}},
+      {"lead": {"of": "OUT", "by": [[0, 0], [1.7, 0]]}},
+      {"shape": {"by": [[1.55, -0.4], [2.2, 0], [1.55, 0.4]], "fill": "ink"}}
+    ]
+  },
+  "kicad": [
+    {"library": "Device", "name": "R_Potentiometer", "footprint": "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical", "backwards": true}
+  ]
+}

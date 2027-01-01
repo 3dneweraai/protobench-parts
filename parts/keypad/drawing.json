@@ -1,0 +1,101 @@
+{
+  "cable": {"colors": ["6b3f22", "d83a34", "e8752f", "e0a526", "3aa861", "3f7fd9", "b45bd0", "8a8d93"], "reach": 46, "room": [34.5, 2.1, 46], "turns_back": [0, 1, -30]},
+  "body": {"at": [0, 0, -4], "half": [34.5, 42], "tall": [0, 2.1]},
+  "paints": {
+    "sheet": {"color": "1d1e22", "rough": 0.38},
+    "clear": {"color": "d9dcd6", "rough": 0.3},
+    "black": {"color": "1d1e20", "rough": 0.55},
+    "number": {"color": "2a5db0", "rough": 0.45},
+    "other": {"color": "c83a34", "rough": 0.45}
+  },
+  "labels": {
+    "key_1": {"size": [6, 5], "ground": "2a5db0", "marks": [{"text": {"text": "1", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]},
+    "key_2": {"size": [6, 5], "ground": "2a5db0", "marks": [{"text": {"text": "2", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]},
+    "key_3": {"size": [6, 5], "ground": "2a5db0", "marks": [{"text": {"text": "3", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]},
+    "key_4": {"size": [6, 5], "ground": "c83a34", "marks": [{"text": {"text": "A", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]},
+    "key_5": {"size": [6, 5], "ground": "2a5db0", "marks": [{"text": {"text": "4", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]},
+    "key_6": {"size": [6, 5], "ground": "2a5db0", "marks": [{"text": {"text": "5", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]},
+    "key_7": {"size": [6, 5], "ground": "2a5db0", "marks": [{"text": {"text": "6", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]},
+    "key_8": {"size": [6, 5], "ground": "c83a34", "marks": [{"text": {"text": "B", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]},
+    "key_9": {"size": [6, 5], "ground": "2a5db0", "marks": [{"text": {"text": "7", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]},
+    "key_10": {"size": [6, 5], "ground": "2a5db0", "marks": [{"text": {"text": "8", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]},
+    "key_11": {"size": [6, 5], "ground": "2a5db0", "marks": [{"text": {"text": "9", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]},
+    "key_12": {"size": [6, 5], "ground": "c83a34", "marks": [{"text": {"text": "C", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]},
+    "key_13": {"size": [6, 5], "ground": "c83a34", "marks": [{"text": {"text": "*", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]},
+    "key_14": {"size": [6, 5], "ground": "2a5db0", "marks": [{"text": {"text": "0", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]},
+    "key_15": {"size": [6, 5], "ground": "c83a34", "marks": [{"text": {"text": "#", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]},
+    "key_16": {"size": [6, 5], "ground": "c83a34", "marks": [{"text": {"text": "D", "at": [3, 2.5], "tall": 2.7, "color": "e9eeee"}}]}
+  },
+  "shapes": [
+    {"block": {"at": [0, 0.45, 0], "half": [34.5, 0.45, 38], "paint": "sheet", "bevel": 0.2}},
+    {"block": {"at": [0, 0.3, -40.5], "half": [10.2, 0.12, 2.5], "paint": "clear"}},
+    {"block": {"at": [0, 1.8, -44.5], "half": [10.2, 1.6, 1.5], "paint": "black", "bevel": 0.2}},
+    {"pressed": {"at": [-23.25, 0, -23], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "number", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_1", "rough": 0.45, "inset": 0.3}}
+    ]}},
+    {"pressed": {"at": [-7.75, 0, -23], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "number", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_2", "rough": 0.45, "inset": 0.3}}
+    ]}},
+    {"pressed": {"at": [7.75, 0, -23], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "number", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_3", "rough": 0.45, "inset": 0.3}}
+    ]}},
+    {"pressed": {"at": [23.25, 0, -23], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "other", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_4", "rough": 0.45, "inset": 0.3}}
+    ]}},
+    {"pressed": {"at": [-23.25, 0, -7], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "number", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_5", "rough": 0.45, "inset": 0.3}}
+    ]}},
+    {"pressed": {"at": [-7.75, 0, -7], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "number", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_6", "rough": 0.45, "inset": 0.3}}
+    ]}},
+    {"pressed": {"at": [7.75, 0, -7], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "number", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_7", "rough": 0.45, "inset": 0.3}}
+    ]}},
+    {"pressed": {"at": [23.25, 0, -7], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "other", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_8", "rough": 0.45, "inset": 0.3}}
+    ]}},
+    {"pressed": {"at": [-23.25, 0, 9], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "number", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_9", "rough": 0.45, "inset": 0.3}}
+    ]}},
+    {"pressed": {"at": [-7.75, 0, 9], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "number", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_10", "rough": 0.45, "inset": 0.3}}
+    ]}},
+    {"pressed": {"at": [7.75, 0, 9], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "number", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_11", "rough": 0.45, "inset": 0.3}}
+    ]}},
+    {"pressed": {"at": [23.25, 0, 9], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "other", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_12", "rough": 0.45, "inset": 0.3}}
+    ]}},
+    {"pressed": {"at": [-23.25, 0, 25], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "other", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_13", "rough": 0.45, "inset": 0.3}}
+    ]}},
+    {"pressed": {"at": [-7.75, 0, 25], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "number", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_14", "rough": 0.45, "inset": 0.3}}
+    ]}},
+    {"pressed": {"at": [7.75, 0, 25], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "other", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_15", "rough": 0.45, "inset": 0.3}}
+    ]}},
+    {"pressed": {"at": [23.25, 0, 25], "key": [6.2, 2.1, 5.4], "shapes": [
+      {"block": {"at": [0, 1.5, 0], "half": [6.2, 0.6, 5.4], "paint": "other", "bevel": 0.35}},
+      {"label": {"at": [-5.85, 2.12, -5.05], "size": [11.7, 10.1], "print": "key_16", "rough": 0.45, "inset": 0.3}}
+    ]}}
+  ],
+  "above": {
+    "case": {"fill": "2a2b30", "ink": "ffffff", "name": "4×4"}
+  }
+}

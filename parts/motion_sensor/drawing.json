@@ -1,0 +1,20 @@
+{
+  "cable": {"colors": ["d83a34", "e0a526", "2b2d31"], "reach": 10, "room": [16, 17, 12]},
+  "body": {"half": [16, 12], "tall": [0, 17]},
+  "paints": {
+    "green": {"color": "1f6b45", "rough": 0.45},
+    "black": {"color": "1d1e20", "rough": 0.55},
+    "white": {"color": "eeeeea", "rough": 0.32}
+  },
+  "shapes": [
+    {"block": {"at": [0, 4, 0], "half": [16, 0.8, 12], "paint": "green", "bevel": 0.1}},
+    {"each": {"at": [[-13.5, 0, -9.5], [13.5, 0, -9.5], [-13.5, 0, 9.5], [13.5, 0, 9.5]], "shapes": [
+      {"post": {"at": [0, 0, 0], "radius": 1.6, "height": 3.2, "paint": "black", "bevel": 0.1}}
+    ]}},
+    {"lathe": {"at": [0, 4.8, 0], "profile": [[0, 11.6], [2.4, 11.6], [2.4, 11]], "sides": 40, "paint": "white"}},
+    {"lathe": {"at": [0, 4.8, 0], "profile": [[2.4, 11], [4.8329, 10.62518], [7.1, 9.52628], [9.0468, 7.77817], [10.54064, 5.5], [11.4797, 2.84701], [11.8, 0]], "sides": 14, "paint": "white"}}
+  ],
+  "above": {
+    "case": {"fill": "2f7a45", "ink": "ffffff", "name": "PIR"}
+  }
+}

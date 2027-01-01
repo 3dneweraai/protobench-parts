@@ -1,0 +1,7 @@
+{
+  "value": "74HC595",
+  "reads": ["DS", "SHCP", "STCP", "OE", "MR", "Q0", "Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q7S", "GND", "VCC"],
+  "kicad": [
+    {"library": "74xx", "name": "74HC595", "footprint": "Package_DIP:DIP-16_W7.62mm"}
+  ]
+}

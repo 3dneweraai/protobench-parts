@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "resistor",
+  "letter": "R",
+  "shopping": {"name": ["Resistor {ohms}", "Resistor {ohms}"]},
+  "alike": true,
+  "unsigned": true,
+  "settings": [
+    {"name": "ohms", "above": 0, "unit": "ohm", "new": 220, "made": [0.1, 100000000], "values": [100, 220, 330, 470, 1000, 4700, 10000, 100000], "typed": true}
+  ],
+  "legs": [
+    {},
+    {}
+  ],
+  "branches": [
+    {"between": [1, 2], "how": "resists", "ohms": "ohms", "strong": "ohms < 200"}
+  ],
+  "limits": {"amperes": "sqrt(0.25 / ohms)", "by_heat": true},
+  "deeds": [
+    {"does": "lets-through", "needs": ["joined", {"current": {"least": 1e-05}}]}
+  ],
+  "words": {
+    "replace_it": ["Let less go through it, with more ohms, and put another in its place.", "Deixe passar menos corrente, com mais ohms, e coloque outra peça no lugar."]
+  },
+  "stands": {"holes": {"pair": 4}, "placed": 2},
+  "assembly": [
+    {"bands": "ohms"},
+    {"note": ["Either way round.", "De qualquer lado."]}
+  ]
+}

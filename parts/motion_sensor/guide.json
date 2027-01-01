@@ -1,0 +1,45 @@
+{
+  "name": {"name": ["Motion sensor", "Sensor de movimento"]},
+  "short": "PIR",
+  "tag": ["motion", "movimento"],
+  "search": "motion movimento presenca pir hc-sr501 sensor",
+  "shelf": "inputs",
+  "hint": [
+    "Detects people and animals moving nearby",
+    "Detecta gente e animais se mexendo por perto"
+  ],
+  "what": [
+    "Detects something warm, such as a person or an animal, moving in front of it. Use it for an alarm or a light that turns on by itself.",
+    "Detecta algo quente, como uma pessoa ou um bicho, se mexendo na frente dele. Use num alarme ou numa luz que acende sozinha."
+  ],
+  "how": [
+    "It is a PIR sensor, which sees the heat a body gives off. OUT goes high, at 3.3 V, when something moves, and stays high for 2.5 s after the last movement. It says that something moved, not what or how far. The model is the HC-SR501, and it runs on 5 V.",
+    "É um sensor PIR, que enxerga o calor que um corpo emite. O OUT liga, em 3,3 V, quando algo se mexe, e fica ligado por 2,5 s depois do último movimento. Ele diz que algo se mexeu, não o quê nem a que distância. O modelo é o HC-SR501, e funciona com 5 V."
+  ],
+  "note": "HC-SR501: OUT is at 3.3 V while something is `moving`, and for 2.5 s after it stops",
+  "facts": [
+    "HC-SR501",
+    ["Stays on 2.5 s", "Fica ligado 2,5 s"],
+    "5 V",
+    ["1 digital pin", "1 pino digital"]
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["A pin for OUT", "Um pino pro OUT"]
+  ],
+  "reading": {"says": ["someone there", "tem gente"], "when": "moving"},
+  "practice": ["Lights up the board while someone moves in front of it.", "Acende a luz da placa enquanto alguém se mexe na frente dele."],
+  "example": "Automatic light",
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "2", "legs": ["OUT"]},
+      {"pin": "GND", "legs": ["GND"]}
+    ]
+  },
+  "goes_with": [
+    {"part": "distance_sensor", "tie": "instead", "why": ["Also says how far away", "Também diz a que distância"]},
+    {"part": "relay", "tie": "with", "why": ["Turns a lamp on when someone passes", "Acende uma lâmpada quando alguém passa"]},
+    {"part": "light_sensor", "tie": "with", "why": ["So a lamp only turns on in the dark", "Pra lâmpada só acender no escuro"]}
+  ]
+}

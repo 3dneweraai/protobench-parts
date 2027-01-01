@@ -1,0 +1,7 @@
+{
+  "value": "DHT22",
+  "kicad": [
+    {"library": "Sensor", "name": "AM2302", "footprint": "Sensor:ASAIR_AM2302_P2.54mm_Vertical", "pins": [["1"], ["2"], [], ["3", "4"]], "backwards": true, "only_if_spare": [3, 4]},
+    {"library": "Sensor", "name": "DHT11", "footprint": "Sensor:Aosong_DHT11_5.5x12.0_P2.54mm", "backwards": true}
+  ]
+}

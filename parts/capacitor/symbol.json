@@ -1,0 +1,14 @@
+{
+  "value": "{farads}",
+  "lies": {
+    "leads": [2.65, 3.35],
+    "girth": [1.2, 1],
+    "strokes": [
+      {"wide": [[2.65, 1], [2.65, -1]]},
+      {"wide": [[3.35, 1], [3.35, -1]]}
+    ]
+  },
+  "kicad": [
+    {"library": "Device", "name": "C", "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"}
+  ]
+}

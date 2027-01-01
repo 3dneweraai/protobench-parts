@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "buzzer",
+  "letter": "B",
+  "shopping": {"name": ["Active buzzer, 5 V", "Buzzer ativo de 5 V"]},
+  "shows": ["sound"],
+  "legs": [
+    {"name": "+", "told": ["long leg", "perna comprida"]},
+    {"name": "-", "told": ["short leg", "perna curta"]}
+  ],
+  "branches": [
+    {"between": ["+", "-"], "how": "resists", "ohms": 200, "strong": true}
+  ],
+  "deeds": [
+    {"does": "sounds", "needs": ["joined", {"current": {"least": 0.008}}]}
+  ],
+  "stands": {"holes": {"pair": 3}, "placed": 4},
+  "assembly": [
+    {"care": ["Most have a + on top, over the leg that is the +.", "A maioria tem um + em cima, sobre a perna do +."]}
+  ]
+}

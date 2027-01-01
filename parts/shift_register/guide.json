@@ -1,0 +1,57 @@
+{
+  "name": {"name": ["Shift register", "Registrador de deslocamento"]},
+  "short": "74HC595",
+  "tag": "74HC595",
+  "tag_by_leg": true,
+  "search": "shift register registrador deslocamento 74hc595 595 chip ci spi outputs saidas",
+  "shelf": "chips",
+  "stands_for_shelf": true,
+  "hint": [
+    "Gives 8 outputs using only 3 pins",
+    "Dá 8 saídas usando só 3 pinos"
+  ],
+  "what": [
+    "A chip that turns 3 pins of the Arduino into 8 outputs. Use it when the pins run out: for a row of lights or the segments of a digit.",
+    "Um chip que transforma 3 pinos do Arduino em 8 saídas. Use quando faltam pinos: pra uma fileira de luzes ou os segmentos de um número."
+  ],
+  "how": [
+    "The program sends 8 bits, one at a time, on DS, with a pulse on SHCP for each. A pulse on STCP then shows all of them on Q0 to Q7 together. MR goes to 5 V and OE to GND, or nothing comes out. Each output gives up to 35 mA, and all of them 70 mA. The model is the 74HC595, and Q7S feeds a second chip.",
+    "O programa manda 8 bits, um por vez, no DS, com um pulso no SHCP pra cada um. Um pulso no STCP mostra todos juntos em Q0 a Q7. O MR vai no 5 V e o OE no GND, senão nada sai. Cada saída dá até 35 mA, e todas juntas 70 mA. O modelo é o 74HC595, e o Q7S alimenta um segundo chip."
+  ],
+  "note": "a 74HC595, eight outputs from three pins, by SPI or by hand: DS to D11, SHCP to D13, STCP to any pin; MR to 5V and OE to GND; 35 mA an output at most. In a sketch: SPI.transfer() or shiftOut(), then STCP high and low",
+  "facts": [
+    "74HC595",
+    ["8 outputs", "8 saídas"],
+    ["35 mA each at most", "Até 35 mA em cada"],
+    ["2 to 6 V", "2 a 6 V"],
+    ["3 digital pins", "3 pinos digitais"]
+  ],
+  "needs": [
+    ["5 V on VCC and MR, GND on GND and OE", "5 V no VCC e no MR, GND no GND e no OE"],
+    ["Three pins, for DS, SHCP and STCP", "Três pinos, pro DS, SHCP e STCP"],
+    ["A resistor for each LED", "Um resistor pra cada LED"]
+  ],
+  "now": [{"outputs": {"let_go_by": "OE"}}],
+  "practice": ["Lights the eight outputs, one after the other.", "Acende as oito saídas, uma depois da outra."],
+  "example": "Running light",
+  "wiring": {
+    "rows": [
+      {"pin": "11", "legs": ["DS"]},
+      {"pin": "13", "legs": ["SHCP"]},
+      {"pin": "10", "legs": ["STCP"]},
+      {"pin": "5V", "legs": ["VCC", "MR"]},
+      {"pin": "GND", "legs": ["GND", "OE"]},
+      {"pin": "GND", "through": ["470 Ω", "led"], "legs": ["Q0", "Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7"]}
+    ],
+    "note": [
+      "The last wire is eight: each output has an LED and a resistor of its own.",
+      "O último fio são oito: cada saída tem o seu LED e o seu resistor."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 470}, "tie": "needs", "why": ["One for each LED on its outputs", "Um pra cada LED nas saídas"]},
+    {"part": "capacitor", "tie": "with", "why": ["Next to VCC, cleans its supply", "Perto do VCC, limpa a alimentação"]},
+    {"part": "led", "tie": "with", "why": ["Lights eight with 3 pins", "Acende oito com 3 pinos"]},
+    {"part": "seven_segment", "tie": "with", "why": ["Lights its bars with 3 pins", "Acende as barras com 3 pinos"]}
+  ]
+}

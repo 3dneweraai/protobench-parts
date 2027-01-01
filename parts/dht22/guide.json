@@ -1,0 +1,56 @@
+{
+  "name": {"name": ["DHT22 sensor", "Sensor DHT22"]},
+  "short": "DHT22",
+  "tag": "DHT22",
+  "search": "dht22 am2302 dht temperature temperatura humidity umidade sensor clima weather ar air",
+  "shelf": "inputs",
+  "hint": [
+    "Measures temperature and humidity in tenths, below zero too",
+    "Mede temperatura e umidade em décimos, até abaixo de zero"
+  ],
+  "what": [
+    "Measures the temperature and the humidity of the air, in tenths of a degree and of a percent. Use it in a weather station, a greenhouse or a freezer, where it can go below zero.",
+    "Mede a temperatura e a umidade do ar, em décimos de grau e de por cento. Use numa estação do tempo, numa estufa ou num freezer, onde pode ficar abaixo de zero."
+  ],
+  "how": [
+    "It measures from -40 to 80 °C and from 0 to 100% of humidity, once every 2 seconds; asked sooner, it repeats the last reading. The two values come over a single wire, DATA, which needs a 10 kΩ resistor to 5 V. In a sketch, the DHT library reads it.",
+    "Mede de -40 a 80 °C e de 0 a 100% de umidade, uma vez a cada 2 segundos; se o programa pedir antes, repete a última leitura. Os dois valores vêm por um fio só, o DATA, que precisa de um resistor de 10 kΩ pro 5 V. No sketch, a biblioteca DHT faz a leitura."
+  ],
+  "here": [
+    "Here, change the temperature and the humidity above.",
+    "Aqui, mude a temperatura e a umidade ali em cima."
+  ],
+  "note": "temperature and humidity on one wire, in tenths. Hold DATA low for 1 ms and let it go: 30 µs later it holds it low for 80 µs and leaves it high for 80 µs, then come 40 bits, each 50 µs low and then high for 27 µs (a 0) or 70 µs (a 1), the highest first: humidity x 10 and degrees x 10, two bytes each with the high one first and the top bit of the degrees set below zero, then the sum of the four. DATA needs 10 kΩ to 5V, or the pin's own pull-up. -40 to 80 °C and 0 to 100 %. It measures every 2 s: asked sooner, it says the same again. In a sketch, from DHT.h: DHT sensor(2, DHT22)",
+  "facts": [
+    ["-40 to 80 °C", "-40 a 80 °C"],
+    ["0–100% humidity", "0–100% de umidade"],
+    ["Tenths", "Décimos"],
+    ["1 reading every 2 s", "1 leitura a cada 2 s"],
+    ["1 digital pin", "1 pino digital"]
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["A pin for DATA", "Um pino pro DATA"],
+    ["A resistor of 10 kΩ from DATA to 5 V", "Um resistor de 10 kΩ do DATA pro 5 V"]
+  ],
+  "reading": {"says": "{celsius} · {humidity}"},
+  "now": [{"answers": {"after": "0.8 ms"}}],
+  "practice": ["Shows the humidity, in %, every 2 seconds. For the temperature, use readTemperature().", "Mostra a umidade, em %, a cada 2 segundos. Pra temperatura, use readTemperature()."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"], "to_next": "10 kΩ"},
+      {"pin": "2", "legs": ["DATA"]},
+      {"pin": "GND", "legs": ["GND"]}
+    ],
+    "note": [
+      "The resistor keeps DATA high while nobody talks: a pull-up.",
+      "O resistor segura o DATA em 5 V enquanto ninguém fala: é um pull-up."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 10000}, "tie": "needs", "why": ["From DATA to 5 V, as a pull-up", "Do DATA pro 5 V, como pull-up"]},
+    {"part": "temperature_sensor", "tie": "instead", "why": ["Only temperature, on an analog pin", "Só temperatura, num pino analógico"]},
+    {"part": "dht11", "tie": "instead", "why": ["Simpler: whole numbers, 0 to 50 °C", "Mais simples: inteiros, de 0 a 50 °C"]},
+    {"part": "oled", "tie": "with", "why": ["Draws the reading as a chart", "Desenha a leitura num gráfico"]}
+  ]
+}

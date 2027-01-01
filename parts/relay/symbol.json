@@ -1,0 +1,38 @@
+{
+  "value": "5 V",
+  "fixed": {
+    "legs": [
+      {"leg": "S1", "at": [2, -4], "faces": "up"},
+      {"leg": "S2", "at": [2, 4], "faces": "down"},
+      {"leg": "COM", "at": [5, -4], "faces": "up", "flips_when": [{"ground": "COM"}]},
+      {"leg": "NC", "at": [9, -2], "faces": "away"},
+      {"leg": "NO", "at": [9, 2], "faces": "away"}
+    ],
+    "swaps": [
+      {"legs": ["S1", "S2"], "when": [{"ground": "S1"}, {"supply": "S2"}]},
+      {"legs": ["NC", "NO"], "when": [{"ground": "NC", "supply": "NO"}]}
+    ],
+    "room": [[0, -3], [8, 3]],
+    "label": 6.2,
+    "label_over": true,
+    "strokes": [
+      {"box": {"between": [[0, -3], [8, 3]], "fill": "body"}},
+      {"lead": {"of": "S1", "by": [[2, -4], [2, -1.4]]}},
+      {"lead": {"of": "S2", "by": [[2, 4], [2, 1.4]]}},
+      {"box": {"between": [[1, -1.4], [3, 1.4]], "fill": "page"}},
+      {"line": [[1, 0.7], [3, -0.7]]},
+      {"lead": {"of": "COM", "by": [[5, -4], [5, 0]]}},
+      {"lead": {"of": "NC", "by": [[9, -2], [6.3, -2], [6.3, -1.5]]}},
+      {"lead": {"of": "NO", "by": [[9, 2], [6.3, 2], [6.3, 1.5]]}},
+      {"follows": {"leg": "NC", "strokes": [{"line": [[5, 0], [6.5, -1.55]]}]}},
+      {"circle": {"at": [5, 0], "radius": 0.16, "fill": "ink"}},
+      {"line": [[3.3, 0], [3.7, 0]]},
+      {"line": [[4.1, 0], [4.5, 0]]},
+      {"name": {"of": "NC", "at": [7.3, -1.2]}},
+      {"name": {"of": "NO", "at": [7.3, 1.2]}}
+    ]
+  },
+  "kicad": [
+    {"library": "Relay", "name": "SANYOU_SRD_Form_C", "footprint": "Relay_THT:Relay_SPDT_SANYOU_SRD_Series_Form_C", "pins": [["5"], ["2"], ["4"], ["1"], ["3"]], "value": "SRD-05VDC-SL-C"}
+  ]
+}

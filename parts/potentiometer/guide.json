@@ -1,0 +1,48 @@
+{
+  "name": {"name": ["Potentiometer {ohms}", "Potenciômetro {ohms}"]},
+  "title": ["Potentiometer", "Potenciômetro"],
+  "short": ["Knob", "Potenc."],
+  "tag": ["knob", "potenciômetro"],
+  "search": "potentiometer potenciometro knob pot trimpot analog",
+  "comes_in_ohms": 10000,
+  "shelf": "basics",
+  "hint": [
+    "A knob the program reads as a number",
+    "Um botão de girar que o programa lê como número"
+  ],
+  "what": [
+    "A knob that gives a voltage between 0 and 5 V, depending on how far it is turned. Use it to set a volume, a brightness, a speed or an angle by hand.",
+    "Um controle de girar que dá uma tensão entre 0 e 5 V, conforme a posição. Use pra ajustar à mão um volume, um brilho, uma velocidade ou um ângulo."
+  ],
+  "how": [
+    "Inside, a contact slides along a resistance of 10 kΩ. With one end on 5 V and the other on GND, the middle leg, OUT, gives a voltage in between. An analog pin reads it as a number from 0 to 1023.",
+    "Por dentro, um contato desliza sobre uma resistência de 10 kΩ. Com uma ponta no 5 V e a outra no GND, a perna do meio, OUT, dá uma tensão entre as duas. Um pino analógico lê isso como um número de 0 a 1023."
+  ],
+  "note": "a knob: 1 and 2 are its ends, and OUT slides from 1 (`turn` 0) to 2 (`turn` 1). Its legs go by these names, not by their place",
+  "facts": [
+    "10 kΩ",
+    "0–5 V",
+    ["Reads 0–1023", "Lê de 0 a 1023"],
+    ["3 legs", "3 pernas"]
+  ],
+  "needs": [
+    ["Its ends on 5 V and GND", "As pontas no 5 V e no GND"],
+    ["OUT on an analog pin, A0 to A5", "OUT num pino analógico, A0 a A5"]
+  ],
+  "reading": {"says": "{turn}"},
+  "practice": ["Shows how far it is turned, from 0 to 1023, on the serial monitor.", "Mostra o quanto girou, de 0 a 1023, no monitor serial."],
+  "example": "Dimmer",
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["2"]},
+      {"pin": "A0", "legs": ["OUT"]},
+      {"pin": "GND", "legs": ["1"]}
+    ]
+  },
+  "goes_with": [
+    {"part": "encoder", "tie": "instead", "why": ["Turns without end, in clicks", "Gira sem fim, em cliques"]},
+    {"part": "resistor", "at": {"ohms": 10000}, "tie": "instead", "why": ["Has a fixed value", "Tem um valor fixo"]},
+    {"part": "servo", "tie": "with", "why": ["Turns as far as the knob does", "Gira o tanto que você girar"]},
+    {"part": "led", "tie": "with", "why": ["Has its brightness set by the knob", "Tem o brilho regulado por ele"]}
+  ]
+}

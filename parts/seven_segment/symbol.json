@@ -1,0 +1,7 @@
+{
+  "value": "7 segments",
+  "reads": ["A", "B", "C", "D", "E", "F", "G", "DP", 3, 8],
+  "kicad": [
+    {"library": "Display_Character", "name": "D168K", "footprint": "Display_7Segment:D1X8K", "pins": [["1"], ["2"], ["3"], ["4"], ["5"], ["10"], ["9"], ["8"], ["7"], ["6"]]}
+  ]
+}

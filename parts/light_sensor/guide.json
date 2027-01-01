@@ -1,0 +1,47 @@
+{
+  "name": {"name": ["Light sensor", "Sensor de luz"]},
+  "short": "LDR",
+  "tag": ["light", "luz"],
+  "search": "ldr light sensor luz fotoresistor claridade",
+  "shelf": "inputs",
+  "hint": [
+    "Measures how bright it is around it",
+    "Mede a claridade do ambiente"
+  ],
+  "what": [
+    "Changes its resistance with the light that falls on it. Use it to turn a lamp on when it gets dark, or to measure how bright a room is.",
+    "Muda de resistência conforme a luz que bate nele. Use pra acender uma lâmpada quando escurece, ou pra medir a claridade de um cômodo."
+  ],
+  "how": [
+    "Also called LDR: about 100 kΩ in the dark and 1 kΩ in strong light. With a 10 kΩ resistor to GND, it gives a voltage that rises with the light, and an analog pin reads it from 0 to 1023. It has no polarity.",
+    "Também chamado de LDR: uns 100 kΩ no escuro e 1 kΩ com luz forte. Com um resistor de 10 kΩ pro GND, dá uma tensão que sobe com a luz, e um pino analógico lê de 0 a 1023. Não tem polaridade."
+  ],
+  "here": [
+    "Here, change the light above and watch the current.",
+    "Aqui, mude a luz ali em cima e veja a corrente."
+  ],
+  "note": "LDR: 100 kΩ in the dark (`light` 0) to 1 kΩ in the sun (1)",
+  "facts": [
+    "LDR",
+    ["Dark: 100 kΩ", "Escuro: 100 kΩ"],
+    ["Bright: 1 kΩ", "Claro: 1 kΩ"],
+    ["1 analog pin", "1 pino analógico"]
+  ],
+  "needs": [
+    ["A resistor of 10 kΩ in line, for an analog pin to read it", "Um resistor de 10 kΩ em série, pra um pino analógico ler"]
+  ],
+  "reading": {"says": "{light}"},
+  "practice": ["Turns the light of the board on when it gets dark.", "Acende a luz da placa quando escurece."],
+  "example": "Crossing",
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": [1]},
+      {"pin": "A0", "legs": [2], "to_next": "10 kΩ"},
+      {"pin": "GND"}
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 10000}, "tie": "needs", "why": ["Lets an analog pin read it", "Permite que um pino analógico leia"]},
+    {"part": "motion_sensor", "tie": "with", "why": ["So a lamp waits for someone to pass", "Pra lâmpada esperar alguém passar"]}
+  ]
+}

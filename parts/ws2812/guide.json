@@ -1,0 +1,47 @@
+{
+  "name": {"name": ["Light strip, 8 × WS2812", "Fita de 8 LEDs WS2812"]},
+  "short": ["Strip", "Fita"],
+  "tag": ["strip", "fita"],
+  "tag_by_leg": true,
+  "search": "ws2812 ws2812b neopixel strip stick fita led rgb pixels luzes lights cores colors addressable enderecavel arco-iris rainbow",
+  "shelf": "shows",
+  "hint": [
+    "8 lights, each with its own color",
+    "8 luzes, cada uma com a sua cor"
+  ],
+  "what": [
+    "Eight lights in a row, each able to show its own color, all controlled by one pin. Use it for animations, a level bar or colored lighting.",
+    "Oito luzes em fila, cada uma com a cor que você quiser, todas controladas por um pino só. Use pra animações, uma barra de nível ou iluminação colorida."
+  ],
+  "how": [
+    "Each light has a WS2812B chip that takes its own color from DIN and passes the rest on to the next light. The timing is strict, so use a library: Adafruit NeoPixel or FastLED. Each light takes up to 60 mA in full white, almost half an ampere for the eight: keep the brightness low.",
+    "Cada luz tem um chip WS2812B, que pega a própria cor no DIN e passa o resto pra luz seguinte. O tempo dos sinais é exato, então use uma biblioteca: Adafruit NeoPixel ou FastLED. Cada luz puxa até 60 mA no branco total, quase meio ampere nas oito: mantenha o brilho baixo."
+  ],
+  "note": "a stick of eight WS2812B lights, sold as NeoPixel, of any color each: legs VCC, DIN and GND, DIN to any pin, with 470 Ω in between by good practice. A bit is DIN high and then low, 1.25 µs in all: high for 0.4 µs is a 0, for 0.8 µs a 1, each within 0.15 µs. 24 bits a light, green, red and blue, the top bit first; the first 24 are for the first light, and DIN low for 50 µs shows what was sent. At 16 MHz a bit is 20 ticks of the clock: send with interrupts off and every instruction counted, as example:rainbow does; digitalWrite takes 4 µs and reads as all ones, white. In a sketch: Adafruit_NeoPixel strip(8, 6, NEO_GRB + NEO_KHZ800), or FastLED.addLeds<WS2812B, 6, GRB>(lights, 8); setBrightness(60) of either. A light takes 1 mA dark and 20 mA more for each color at its brightest: all eight white are 0.49 A, so keep them dim. `run` tells the color of each light as #rrggbb from the first, how many times it was told to show, and the pulses that were neither a 0 nor a 1",
+  "facts": [
+    ["8 lights", "8 luzes"],
+    "WS2812B",
+    "5 V",
+    ["60 mA a light at most", "Até 60 mA por luz"],
+    ["1 digital pin", "1 pino digital"]
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["Any pin for DIN", "Qualquer pino pro DIN"],
+    ["Up to 60 mA for each light that is white", "Até 60 mA pra cada luz que estiver branca"]
+  ],
+  "now": ["pixels"],
+  "practice": ["A blue light runs along the strip.", "Uma luz azul corre pela fita."],
+  "example": "Rainbow",
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "6", "through": ["470 Ω"], "legs": ["DIN"]},
+      {"pin": "GND", "legs": ["GND"]}
+    ]
+  },
+  "goes_with": [
+    {"part": "rgb_led", "tie": "instead", "why": ["A single light, on three pins", "Uma luz só, em três pinos"]},
+    {"part": "resistor", "at": {"ohms": 470}, "tie": "with", "why": ["In line with DIN, to protect it", "Em série com o DIN, pra proteger"]}
+  ]
+}

@@ -1,0 +1,20 @@
+[package]
+name = "behaviour"
+description = "The tests of the parts, on their modules, by the bench of Protobench"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+protobench-contracts.workspace = true
+protobench-library.workspace = true
+protobench-parts.workspace = true
+
+[dev-dependencies]
+protobench-conformance.workspace = true
+protobench-core.workspace = true
+
+[lints]
+workspace = true

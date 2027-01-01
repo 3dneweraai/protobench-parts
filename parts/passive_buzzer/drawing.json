@@ -1,0 +1,26 @@
+{
+  "tilts": true,
+  "body": {"half": [5.2, 5.2], "tall": [0, 8.1]},
+  "paints": {
+    "black": {"color": "1f2023", "rough": 0.42},
+    "board": {"color": "2f7d4a", "rough": 0.5},
+    "white": {"color": "e8e8ea", "rough": 0.5}
+  },
+  "shapes": [
+    {"pins": 1},
+    {"lathe": {"at": [0, 0.6, 0], "profile": [[0, 0], [0, 5], [0.4, 5.2], [7, 5.2], [7.5, 4.8], [7.5, 1.35], [6.4, 1.2], [6.4, 0]], "sides": 40, "paint": "black"}},
+    {"lathe": {"at": [0, 0.6, 0], "profile": [[0, 5.26], [1, 5.26], [1, 5.2]], "sides": 40, "paint": "board"}},
+    {"still": {"at": [-3, 8.12, 0], "shapes": [
+      {"block": {"at": [0, 0, 0], "half": [0.6, 0.02, 0.13], "paint": "white"}},
+      {"block": {"at": [0, 0, 0], "half": [0.13, 0.02, 0.6], "paint": "white"}}
+    ]}}
+  ],
+  "above": {
+    "reach": 3,
+    "plus": 4.4,
+    "marks": [
+      {"disc": {"radius": 6, "fill": "26272b", "edge": "111113"}},
+      {"disc": {"radius": 1, "fill": "77797f"}}
+    ]
+  }
+}

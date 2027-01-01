@@ -1,0 +1,53 @@
+{
+  "name": {"name": ["Relay", "Relé"]},
+  "short": ["Relay", "Relé"],
+  "tag": ["relay", "relé"],
+  "search": "relay rele interruptor chave switch 5v",
+  "shelf": "power",
+  "hint": [
+    "Lets a pin switch a separate circuit",
+    "Faz um pino ligar um circuito separado"
+  ],
+  "what": [
+    "Lets a small signal turn a separate circuit on and off, with a contact moved by an electromagnet. Use it for a lamp, a pump or anything with a supply of its own.",
+    "Faz um sinal pequeno ligar e desligar um circuito separado, com um contato movido por um eletroímã. Use pra uma lâmpada, uma bomba ou qualquer coisa com alimentação própria."
+  ],
+  "how": [
+    "With 5 V between S1 and S2, the coil pulls the contact: COM leaves NC and joins NO. Without power, COM goes back to NC. The two circuits never touch. The coil takes about 70 mA, more than a pin gives, so it needs a transistor, with a diode across the coil.",
+    "Com 5 V entre S1 e S2, a bobina puxa o contato: o COM solta do NC e encosta no NO. Sem energia, o COM volta pro NC. Os dois circuitos nunca se encostam. A bobina puxa uns 70 mA, mais do que um pino dá, então precisa de um transistor, com um diodo entre as pernas da bobina."
+  ],
+  "note": "its coil, S1 to S2, takes 70 mA at 5 V: through a transistor, with a diode",
+  "facts": [
+    ["5 V coil", "Bobina de 5 V"],
+    "70 mA",
+    ["Contacts: COM, NO, NC", "Contatos: COM, NO, NC"]
+  ],
+  "needs": [
+    ["5 V between S1 and S2", "5 V entre S1 e S2"],
+    ["A transistor: a pin cannot give what it takes", "Um transistor: um pino não dá o que ele puxa"],
+    ["A diode across it", "Um diodo junto dele"]
+  ],
+  "now": [{"pull": {"rest": ["at rest: COM on NC", "solto: COM no NC"], "pulled": ["pulled: COM on NO", "acionado: COM no NO"], "brief": ["not pulled: COM is on NC", "pulled: COM is on NO"]}}],
+  "practice": ["Turns the light on its contact on and off, every 2 seconds.", "Acende e apaga a luz do contato dele, a cada 2 segundos."],
+  "example": "Automatic light",
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["S1"], "to_next": "diode"},
+      {"way": "collector", "legs": ["S2"]},
+      {"way": "base", "pin": "3", "through": ["1 kΩ"]},
+      {"way": "emitter", "pin": "GND"},
+      {"pin": "5V", "legs": ["COM"]},
+      {"pin": "GND", "through": ["220 Ω", "led"], "legs": ["NO"]}
+    ],
+    "note": [
+      "S1 and S2 are the coil. COM and NO are the circuit it turns on: here, an LED.",
+      "S1 e S2 são a bobina. COM e NO são o circuito que ela liga: aqui, um LED."
+    ]
+  },
+  "goes_with": [
+    {"part": "transistor", "tie": "needs", "why": ["Feeds the coil: a pin cannot", "Alimenta a bobina: um pino não dá conta"]},
+    {"part": "diode", "tie": "needs", "why": ["Absorbs the spike of the coil", "Absorve o pico da bobina"]},
+    {"part": "switch", "tie": "instead", "why": ["A contact you move by hand", "Um contato que você move com a mão"]},
+    {"part": "motion_sensor", "tie": "with", "why": ["Says when to turn the lamp on", "Avisa a hora de acender a lâmpada"]}
+  ]
+}

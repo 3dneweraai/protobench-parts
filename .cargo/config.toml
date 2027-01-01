@@ -1,0 +1,4 @@
+# A module has 1 MiB of memory at most, and Rust would give all of it to the
+# stack.
+[target.wasm32-unknown-unknown]
+rustflags = ["-Clink-arg=-zstack-size=32768"]

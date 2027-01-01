@@ -1,0 +1,13 @@
+{
+  "lies": {
+    "leads": [1.6, 4.4],
+    "girth": [1.6, 1.5],
+    "strokes": [
+      {"circle": {"at": [3, 0], "radius": 1.4, "fill": "body"}},
+      {"letter": {"is": "M", "at": [3, 0]}}
+    ]
+  },
+  "kicad": [
+    {"library": "Motor", "name": "Motor_DC", "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal"}
+  ]
+}
