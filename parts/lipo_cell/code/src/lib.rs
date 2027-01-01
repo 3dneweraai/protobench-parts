@@ -1,4 +1,4 @@
-//! A LiPo cell of 3.7 V.
+//! A cell of lithium polymer, of 3.7 V.
 
 use battery::{Battery, Make};
 use protobench_part::{Bench, Leg, Part, Time, part};
