@@ -15,7 +15,7 @@
     {"between": ["IN", "GND"], "how": "supply", "ohms": 2500},
     {"between": ["IN", "OUT"], "how": "pushes", "drop": 2, "amperes": 1.5, "steered": {"from": "GND", "volts": 5, "ohms": 0.02}}
   ],
-  "limits": {"amperes": 1.5, "volts": 35},
+  "limits": {"amperes": 1.5, "volts": 35, "watts": 1.5},
   "deeds": [
     {"does": "outputs", "needs": ["joined", {"power": 7}]}
   ],

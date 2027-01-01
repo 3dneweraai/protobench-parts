@@ -295,6 +295,18 @@ legs!(
     Buzzer { PLUS = 0, MINUS = 1 }
 );
 legs!(
+    /// An NE555, and the points inside it that its memory hears and drives.
+    Timer { GND = 0, RESET = 3, VCC = 7, OVER = 9, UNDER = 10, ON = 11 }
+);
+legs!(
+    /// A speaker.
+    Speaker { PLUS = 0, MINUS = 1 }
+);
+legs!(
+    /// An electret microphone with a MAX4466.
+    Microphone { OUT = 0, GND = 1, VCC = 2 }
+);
+legs!(
     /// A display of two lines of 16 characters.
     Lcd { GND = 0, VCC = 1, SDA = 2, SCL = 3 }
 );
@@ -330,9 +342,9 @@ legs!(
 #[allow(clippy::new_ret_no_self)]
 mod made {
     use super::{
-        Adapter, BipolarStepper, Buzzer, Clock, Coded, Dht, Dial, GearedStepper, Lcd, Motion, Ohm,
-        Oled, Panel, PinId, Pixels, Ranger, Screen, Servo, ShiftRegister, Span, StepDriver, Strip,
-        Thermometer, Tone,
+        Adapter, BipolarStepper, Buzzer, Clock, Coded, Dht, Dial, GearedStepper, Lcd, Microphone,
+        Motion, Ohm, Oled, Panel, PinId, Pixels, Ranger, Screen, Servo, ShiftRegister, Span,
+        Speaker, StepDriver, Strip, Thermometer, Timer, Tone,
     };
 
     impl GearedStepper {
@@ -488,6 +500,32 @@ mod made {
             let coded = Coded::new("passive_buzzer", &[]);
             tone.follow(coded.works().tone());
             coded
+        }
+    }
+
+    impl Timer {
+        /// One with no power yet.
+        #[must_use]
+        pub fn new() -> Coded {
+            Coded::new("ne555", &[])
+        }
+    }
+
+    impl Speaker {
+        /// One that sounds in `tone`.
+        #[must_use]
+        pub fn new(tone: &Tone) -> Coded {
+            let coded = Coded::new("speaker", &[]);
+            tone.follow(coded.works().tone());
+            coded
+        }
+    }
+
+    impl Microphone {
+        /// One that hears a hum so loud, from 0 to 1.
+        #[must_use]
+        pub fn new(loud: Dial) -> Coded {
+            Coded::new("max4466", &[("loud", loud)])
         }
     }
 

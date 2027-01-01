@@ -40,7 +40,7 @@
       {"between": ["OUT", "GAIN1"], "how": "resists", "ohms": 30000}
     ]
   },
-  "limits": {"volts": 12},
+  "limits": {"volts": 12, "watts": 1.2},
   "deeds": [
     {"does": "outputs", "needs": ["joined", {"power": 4}]}
   ],

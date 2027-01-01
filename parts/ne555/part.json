@@ -47,7 +47,7 @@
       {"between": ["under", "GND"], "how": "pushes", "amperes": 0.001}
     ]
   },
-  "limits": {"amperes": 0.2, "volts": 16},
+  "limits": {"amperes": 0.2, "volts": 16, "watts": 0.6},
   "deeds": [
     {"does": "outputs", "needs": ["joined", {"power": 4.5}, {"high": "RESET"}]}
   ],
