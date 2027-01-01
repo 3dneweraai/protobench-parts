@@ -1,0 +1,57 @@
+{
+  "name": {"name": ["DIP switch, 8 ways", "Chave DIP de 8 vias"]},
+  "short": ["DIP switch, 8", "Chave DIP de 8"],
+  "tag": ["DIP switch", "chave DIP"],
+  "tag_by_leg": true,
+  "search": "dip switch chave dip 8 ways vias eight oito address endereco configuracao setting binary binario entrada input",
+  "shelf": "inputs",
+  "hint": [
+    "Eight tiny switches in the space of a chip",
+    "Oito chavinhas no espaço de um chip"
+  ],
+  "what": [
+    "Eight small switches in a row, each on its own. They are set once and stay as they are. Use them to give a device its number, or to choose how it works without writing another program.",
+    "Oito chaves pequenas em fila, cada uma por si. São ajustadas uma vez e ficam como estão. Use pra dar um número a um aparelho, ou pra escolher como ele funciona sem gravar outro programa."
+  ],
+  "how": [
+    "Each switch joins the two legs that face each other across the gap while it is at ON. Take the legs of one side to pins set as INPUT_PULLUP and those of the other to GND: on reads LOW, off reads HIGH. Read together as the digits of a binary number, the eight make a number from 0 to 255. They are for signals, 0.1 A at most: they do not turn on a motor.",
+    "Cada chave junta as duas pernas que ficam de frente uma pra outra, por cima do vão, enquanto está em ON. Leve as pernas de um lado pra pinos em INPUT_PULLUP e as do outro pro GND: ligada lê LOW, desligada lê HIGH. Lidas juntas, como os dígitos de um número binário, as oito dão um número de 0 a 255. Elas são pra sinais, 0,1 A no máximo: não ligam um motor."
+  ],
+  "here": [
+    "Here, flip each one in the panel.",
+    "Aqui, mude cada uma no painel."
+  ],
+  "note": "eight contacts over the gap, as a chip of 16 legs. `way1` to `way8` set each one on or off: on, it joins 1A to 1B, 2A to 2B and so on. The A legs are on the side of the numbers and the B legs, right across, on the side of ON. Read the A legs with the pull-ups of the pins, and all the B legs to GND. 0.1 A at most through each",
+  "facts": [
+    ["On: LOW", "Ligada: LOW"],
+    ["0 to 255", "0 a 255"],
+    ["0.1 A at most", "0,1 A no máximo"],
+    ["8 digital pins", "8 pinos digitais"]
+  ],
+  "needs": [
+    ["A pin for each switch, with its own pull-up", "Um pino pra cada chave, com o pull-up do próprio pino"],
+    ["GND on the other side", "GND do outro lado"]
+  ],
+  "practice": ["Writes on the serial monitor the number that the switches make.", "Escreve no monitor serial o número que as chaves formam."],
+  "wiring": {
+    "rows": [
+      {"pin": "2", "legs": ["1A"]},
+      {"pin": "3", "legs": ["2A"]},
+      {"pin": "4", "legs": ["3A"]},
+      {"pin": "5", "legs": ["4A"]},
+      {"pin": "6", "legs": ["5A"]},
+      {"pin": "7", "legs": ["6A"]},
+      {"pin": "8", "legs": ["7A"]},
+      {"pin": "9", "legs": ["8A"]},
+      {"pin": "GND", "legs": ["1B", "2B", "3B", "4B", "5B", "6B", "7B", "8B"]}
+    ],
+    "note": [
+      "All the legs of the side of ON go to GND together.",
+      "Todas as pernas do lado do ON vão juntas pro GND."
+    ]
+  },
+  "goes_with": [
+    {"part": "dip_switch_4", "tie": "instead", "why": ["Four switches, 0 to 15", "Quatro chaves, 0 a 15"]},
+    {"part": "switch", "tie": "instead", "why": ["Only one, and easy to flip by hand", "Só uma, e fácil de mudar com a mão"]}
+  ]
+}

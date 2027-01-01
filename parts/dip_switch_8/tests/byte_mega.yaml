@@ -1,0 +1,14 @@
+name: The eight make a byte
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "0" } }
+    within: 200 ms
+  - set: S1
+    way8: yes
+    way2: yes
+  - expect: { serial: { prints: "10000010" } }
+    within: 100 ms
+  - set: S1
+    way8: no
+  - expect: { serial: { prints: "10" } }
+    within: 100 ms
