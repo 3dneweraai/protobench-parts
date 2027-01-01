@@ -8,4 +8,5 @@ mod aht20;
 mod bh1750;
 mod bme280;
 mod lm75a;
+mod sh1106;
 mod sht31;

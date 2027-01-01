@@ -590,6 +590,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "sh1106"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "shines",
+]
+
+[[package]]
 name = "sha2"
 version = "0.10.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -606,6 +614,10 @@ version = "0.1.0"
 dependencies = [
  "protobench-part",
 ]
+
+[[package]]
+name = "shines"
+version = "0.1.0"
 
 [[package]]
 name = "sht31"

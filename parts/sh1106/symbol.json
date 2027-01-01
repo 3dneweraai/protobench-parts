@@ -1,0 +1,4 @@
+{
+  "value": "OLED 128 × 64",
+  "kicad": [{"library": "Protobench", "name": "sh1106", "footprint": "Protobench:sh1106"}]
+}

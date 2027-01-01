@@ -1,0 +1,33 @@
+{
+  "name": {"name": ["OLED display, 1.3\"", "Display OLED 1,3\""]},
+  "short": "SH1106",
+  "tag": "SH1106",
+  "search": "oled display tela sh1106 128x64 1.3 i2c twi grafico graphic pixels pontos visor ssd1306",
+  "shelf": "shows",
+  "hint": ["128 × 64 dots again, half as big again", "Os mesmos 128 × 64 pontos, numa tela maior"],
+  "what": [
+    "A screen of 128 × 64 dots, as the 0.96\" one, and a third larger each way: what is on it is read from farther. Use it for text, charts and drawings.",
+    "Uma tela de 128 × 64 pontos, como a de 0,96\", e um terço maior em cada direção: dá pra ler de mais longe. Use pra textos, gráficos e desenhos."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x3C. Its chip is the SH1106, and not the SSD1306 of the small one: with a library for that one the picture comes out broken, here and on the real one. Use Adafruit SH110X, or U8g2 with the SH1106 in the name of the display.",
+    "É ligada por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x3C. O chip dela é o SH1106, e não o SSD1306 da pequena: com uma biblioteca feita pra aquele, a imagem sai quebrada, aqui e na de verdade. Use a Adafruit SH110X, ou a U8g2 com SH1106 no nome do display."
+  ],
+  "note": "128 x 64 dots that shine, an SH1106 at I2C address 0x3C: SDA to A4, SCL to A5 (on a Mega, D20 and D21); it pulls both up itself. After the address comes a control byte: 0x00 and commands follow, 0x40 and bytes of the picture follow. A byte is 8 dots down, its lowest bit at the top. Its memory has 132 columns and the glass is on 2 to 129, one page at a time: it is not an SSD1306, whose commands 0x20 to 0x22 and 0x8D do nothing here, and a library for that one shows a broken picture. It has no height but 64: asked for another, the run stops and says so. In a sketch: Adafruit_SH1106G display(128, 64, &Wire, -1), with begin(0x3C), which takes 1024 bytes of memory, half of an Uno's; or U8g2, U8G2_SH1106_128X64_NONAME_1_HW_I2C display(U8G2_R0), which takes 128. `run` tells how many dots are lit, and draws them at the end",
+  "facts": ["128 × 64", "I²C 0x3C", "3.3–5 V", ["One color", "Uma cor"], "SH1106"],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
+  ],
+  "now": ["dots"],
+  "practice": ["Writes a word at the top left of the screen.", "Escreve uma palavra no canto de cima da tela."],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}],
+    "note": ["No resistors: the module has its own on SDA and SCL.", "Sem resistores: o módulo já tem os dele no SDA e no SCL."]
+  },
+  "goes_with": [
+    {"part": "oled", "tie": "instead", "why": ["The same dots, smaller, with the more common chip", "Os mesmos pontos, menor, com o chip mais comum"]},
+    {"part": "lcd", "tie": "instead", "why": ["Simpler, text only", "Mais simples, só texto"]},
+    {"part": "encoder", "tie": "with", "why": ["Moves through a menu on it", "Percorre um menu na tela"]}
+  ]
+}
