@@ -1,0 +1,13 @@
+name: The LED is lit while the button is held
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - expect: { D1: dark }
+    within: 100 ms
+  - press: S1
+  - expect: { D1: lit }
+    within: 100 ms
+  - release: S1
+  - expect: { D1: dark }
+    within: 100 ms

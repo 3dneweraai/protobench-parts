@@ -12,6 +12,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "ads1115"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "aht20"
 version = "0.1.0"
 dependencies = [
@@ -274,6 +281,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "ina219"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "indexmap"
 version = "2.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -328,6 +342,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcp23017"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "mcp4725"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "memchr"
 version = "2.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -371,6 +399,20 @@ dependencies = [
 
 [[package]]
 name = "passive_buzzer"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "pca9685"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "pcf8574"
 version = "0.1.0"
 dependencies = [
  "protobench-part",
