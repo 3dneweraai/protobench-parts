@@ -106,6 +106,7 @@ impl<const N: usize> Bridge<N> {
     }
 
     fn drive(&self, bench: &mut Bench, n: usize) {
+        const ALL: f64 = f64::INFINITY;
         let Make {
             supply,
             ground,
@@ -124,7 +125,6 @@ impl<const N: usize> Bridge<N> {
             return;
         }
         // What goes into it lifts it above what it is pulled to.
-        const ALL: f64 = f64::INFINITY;
         let (from, to) = match output.to {
             To::Low if keeps => (-ALL, 0.0),
             To::Low if !output.is_weak => (-NOTHING * low.ohms, ALL),
