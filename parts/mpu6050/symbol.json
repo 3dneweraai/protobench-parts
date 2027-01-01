@@ -1,0 +1,6 @@
+{
+  "value": "MPU6050",
+  "kicad": [
+    {"library": "Protobench", "name": "GY-521_Board", "footprint": "Protobench:GY-521_Board"}
+  ]
+}
