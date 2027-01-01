@@ -72,13 +72,12 @@ fn takes(command: u16) -> Option<(Span, Option<Span>)> {
         0x2236 => (HIGH, every(500)),
         0x2220 => (MEDIUM, every(500)),
         0x222b => (LOW, every(500)),
-        0x2334 => (HIGH, every(250)),
+        0x2334 | FASTER => (HIGH, every(250)),
         0x2322 => (MEDIUM, every(250)),
         0x2329 => (LOW, every(250)),
         0x2737 => (HIGH, every(100)),
         0x2721 => (MEDIUM, every(100)),
         0x272a => (LOW, every(100)),
-        FASTER => (HIGH, every(250)),
         _ => return None,
     })
 }
