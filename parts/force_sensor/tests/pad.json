@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "name": "A pad that knows a light touch from a hard one",
+  "license": "MIT",
+  "firmware": "pad.hex",
+  "parts": [
+    {"id": "R1", "kind": "force_sensor", "newtons": 0, "legs": ["b3", "b4"]},
+    {"id": "R2", "kind": "resistor", "ohms": 10000, "legs": ["c4", "c8"]},
+    {"id": "R3", "kind": "resistor", "ohms": 150, "legs": ["c15", "c19"]},
+    {"id": "BZ1", "kind": "passive_buzzer", "legs": ["d19", "d22"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "a3", "color": "#d83a34"},
+    {"from": "A0", "to": "a4", "color": "#e0a526"},
+    {"from": "a8", "to": "GND", "color": "#2b2d31"},
+    {"from": "D8", "to": "a15", "color": "#3aa861"},
+    {"from": "a22", "to": "GND", "color": "#2b2d31"}
+  ]
+}

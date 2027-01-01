@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "name": "A slider sets how bright an LED is",
+  "license": "MIT",
+  "firmware": "fader.hex",
+  "parts": [
+    {"id": "R1", "kind": "slide_potentiometer", "ohms": 10000, "slide": 0, "legs": ["b5", "b6", "b7"]},
+    {"id": "R2", "kind": "resistor", "ohms": 220, "legs": ["b12", "b16"]},
+    {"id": "D1", "kind": "led", "color": "red", "legs": ["c16", "c17"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "B+1", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "a5", "to": "B-5", "color": "#2b2d31"},
+    {"from": "A0", "to": "a6", "color": "#e0a526"},
+    {"from": "a7", "to": "B+7", "color": "#d83a34"},
+    {"from": "D9", "to": "a12", "color": "#3f7fd9"},
+    {"from": "a17", "to": "B-17", "color": "#2b2d31"}
+  ]
+}

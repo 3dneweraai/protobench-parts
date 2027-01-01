@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": "A wheel with a magnet is counted on a Mega",
+  "license": "MIT",
+  "board": "mega",
+  "firmware": "wheel_mega.hex",
+  "parts": [
+    {"id": "U1", "kind": "hall_switch", "field": 0, "legs": ["b5", "b6", "b7"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "a5", "color": "#d83a34"},
+    {"from": "GND", "to": "a6", "color": "#2b2d31"},
+    {"from": "D18", "to": "a7", "color": "#e0a526"}
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": {"name": ["DS18B20 sensor", "Sensor DS18B20"]},
+  "short": "DS18B20",
+  "tag": "DS18B20",
+  "search": "ds18b20 18b20 dallas onewire one-wire 1-wire temperature temperatura thermometer termometro probe sonda waterproof prova d'agua sensor water agua aquarium aquario",
+  "shelf": "inputs",
+  "hint": [
+    "Measures temperature, and many of them share one pin",
+    "Mede temperatura, e vários deles dividem um pino só"
+  ],
+  "what": [
+    "Measures the temperature and sends it as a number, over a single wire. Use it at the end of a long cable, in water or in the ground, or when you need many thermometers on one pin.",
+    "Mede a temperatura e manda como número, por um fio só. Use na ponta de um cabo comprido, na água ou na terra, ou quando precisar de vários termômetros num pino só."
+  ],
+  "how": [
+    "It measures from -55 to 125 °C, in steps of 0.0625, and is right to half a degree between -10 and 85. Each reading takes 0.75 s. DQ needs a 4.7 kΩ resistor to 5 V, one for all the sensors on the wire. Each sensor has a number of its own, which the program calls it by. In a sketch, the libraries OneWire and DallasTemperature read it. If it says 85, it was read before it measured; if it says -127, nobody answered.",
+    "Mede de -55 a 125 °C, em passos de 0,0625, e acerta em meio grau entre -10 e 85. Cada leitura leva 0,75 s. O DQ precisa de um resistor de 4,7 kΩ pro 5 V, um só pra todos os sensores do fio. Cada sensor tem um número só dele, e é por ele que o programa chama. No sketch, as bibliotecas OneWire e DallasTemperature fazem a leitura. Se der 85, foi lido antes de medir; se der -127, ninguém respondeu."
+  ],
+  "here": [
+    "Here, change the temperature above. With more than one on a wire, choose a different number for each. It is perfect: a real one is up to half a degree out.",
+    "Aqui, mude a temperatura ali em cima. Com mais de um no mesmo fio, escolha um número diferente pra cada. Ele é perfeito: um de verdade erra até meio grau."
+  ],
+  "note": "a thermometer on one wire, 1-Wire, that many share. Legs, flat side to you: GND, DQ, VDD; VDD needs 3 to 5.5 V, and feeding it by DQ alone, with VDD on GND, is not simulated. DQ needs 4.7 kΩ to 5V, one for the whole wire: the pin's own pull-up is too weak. Measuring takes 750 ms with 12 bits, 94 ms with 9; read before that, it says what it measured last, and 85 after power comes. Each has a 64-bit number, from its `number` here, 1 to 6: where many share the wire give each another, or they answer as one. In a sketch: OneWire wire(2); DallasTemperature sensors(&wire); sensors.begin(); sensors.requestTemperatures(); sensors.getTempCByIndex(0). -127 is nobody there",
+  "facts": [
+    ["-55 to 125 °C", "-55 a 125 °C"],
+    ["±0.5 °C", "±0,5 °C"],
+    ["1 reading every 0.75 s", "1 leitura a cada 0,75 s"],
+    ["1 digital pin for many", "1 pino digital pra vários"],
+    "3–5.5 V"
+  ],
+  "needs": [
+    ["5 V on VDD, and GND", "5 V no VDD, e GND"],
+    ["A pin for DQ", "Um pino pro DQ"],
+    ["A resistor of 4.7 kΩ from DQ to 5 V", "Um resistor de 4,7 kΩ do DQ pro 5 V"]
+  ],
+  "reading": {"says": "{celsius}"},
+  "now": [{"answers": {"after": "0.48 ms"}}],
+  "practice": ["Writes the temperature, in °C, every second.", "Escreve a temperatura, em °C, a cada segundo."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VDD"], "to_next": "4.7 kΩ"},
+      {"pin": "2", "legs": ["DQ"]},
+      {"pin": "GND", "legs": ["GND"]}
+    ],
+    "note": [
+      "One resistor is enough for all the sensors on the wire.",
+      "Um resistor só basta pra todos os sensores do fio."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 4700}, "tie": "needs", "why": ["From DQ to 5 V, as a pull-up", "Do DQ pro 5 V, como pull-up"]},
+    {"part": "temperature_sensor", "tie": "instead", "why": ["Cheaper and quicker, on an analog pin", "Mais barato e rápido, num pino analógico"]},
+    {"part": "dht22", "tie": "instead", "why": ["Also humidity, in the air only", "Também mede umidade, mas só no ar"]},
+    {"part": "lcd", "tie": "with", "why": ["Shows the reading", "Mostra a leitura"]},
+    {"part": "relay", "tie": "with", "why": ["Turns a heater on and off by it", "Liga e desliga um aquecedor por ele"]}
+  ]
+}
