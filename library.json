@@ -14,6 +14,7 @@
     "capacitor",
     "electrolytic",
     "diode",
+    "rectifier",
     "transistor",
     "button",
     "switch",
@@ -63,6 +64,9 @@
     "tb6612",
     "supply",
     "motor",
+    "vibration_motor",
+    "fan",
+    "solenoid",
     "relay",
     "shift_register",
     "led"

@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "vibration_motor",
+  "letter": "M",
+  "shopping": {"name": ["Vibration motor, coin of 10 mm, 3 V", "Motor de vibração, moeda de 10 mm, 3 V"]},
+  "alike": true,
+  "shows": ["speed"],
+  "legs": [
+    {"heavy": true},
+    {"heavy": true}
+  ],
+  "coil": [1, 2],
+  "code": {"interface": 1, "passes": true},
+  "branches": [
+    {"between": [1, 2], "how": "resists", "ohms": 27, "strong": true}
+  ],
+  "limits": {"amperes": 0.15, "by_heat": true},
+  "deeds": [
+    {"does": "turns", "needs": ["joined", {"current": {"least": 0.02}}, "does"]}
+  ],
+  "words": {"does_it": ["{part} shakes.", "{part} está vibrando."]},
+  "stands": {"holes": "row", "apart": true, "placed": 5},
+  "assembly": [
+    {"note": ["Either way round: it shakes just the same.", "De qualquer lado: vibra do mesmo jeito."]},
+    {"care": ["Its wires are as thin as hair, and tear off: stick the coin down by its adhesive before you move them.", "Os fios dele são finos como cabelo, e arrancam: cole a moeda pelo adesivo antes de mexer neles."]}
+  ]
+}
