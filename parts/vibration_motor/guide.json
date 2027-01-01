@@ -1,0 +1,47 @@
+{
+  "name": {"name": ["Vibration motor", "Motor de vibração"]},
+  "short": ["Vibration", "Vibração"],
+  "tag": ["vibration", "vibração"],
+  "search": "vibration motor motor de vibracao vibracall vibra coin moeda 1027 haptic tremer shake celular phone pager",
+  "shelf": "shows",
+  "hint": ["Shakes, to be felt and not heard", "Treme, pra ser sentido e não ouvido"],
+  "what": [
+    "What makes a phone shake in a pocket: a motor the size of a coin, with a weight that is off center. Use it to tell something to who wears or holds your project, without a sound.",
+    "O que faz um celular tremer no bolso: um motor do tamanho de uma moeda, com um peso fora do centro. Use pra avisar algo a quem veste ou segura o seu projeto, sem barulho."
+  ],
+  "how": [
+    "It is made for 3 V: it takes 75 mA there, and 110 to start, from 2.3 V up. Through a transistor at 5 V it takes 120 mA and shakes harder: good for short buzzes, and not to be left on. That is more than a pin gives, so it needs a transistor, and a diode across it. How hard it shakes is set by PWM.",
+    "Ele é feito pra 3 V: puxa 75 mA ali, e 110 pra arrancar, a partir de 2,3 V. Por um transistor em 5 V ele puxa 120 mA e vibra mais forte: serve pra avisos curtos, e não pra ficar ligado. É mais do que um pino dá, então precisa de um transistor, e de um diodo junto dele. A força da vibração se ajusta por PWM."
+  ],
+  "note": "a coin motor of 3 V: 27 Ω to start, 75 mA at 3 V and some 120 mA at 5 V once it turns; starts from 2.3 V. Through a transistor, with a diode across it. At 5 V only for short buzzes",
+  "facts": [
+    "3 V",
+    ["75 mA running, 110 to start", "75 mA andando, 110 no arranque"],
+    ["10 mm across", "10 mm de diâmetro"],
+    ["No polarity", "Sem polaridade"]
+  ],
+  "needs": [
+    ["A transistor: a pin cannot give what it takes", "Um transistor: um pino não dá o que ele puxa"],
+    ["A diode across it", "Um diodo junto dele"]
+  ],
+  "now": ["speed"],
+  "practice": ["Two short buzzes every two seconds.", "Dois toques curtos a cada dois segundos."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": [1], "to_next": "diode"},
+      {"way": "collector", "legs": [2]},
+      {"way": "base", "pin": "3", "through": ["1 kΩ"]},
+      {"way": "emitter", "pin": "GND"}
+    ],
+    "note": [
+      "The pin controls the transistor (NPN), and the transistor feeds it.",
+      "O pino controla o transistor (NPN), e o transistor alimenta ele."
+    ]
+  },
+  "goes_with": [
+    {"part": "transistor", "tie": "needs", "why": ["Gives the current a pin cannot", "Dá a corrente que um pino não dá"]},
+    {"part": "diode", "tie": "needs", "why": ["Absorbs the spike when it stops", "Absorve o pico quando ele para"]},
+    {"part": "motor", "tie": "instead", "why": ["Has a shaft to turn things with", "Tem um eixo pra girar coisas"]},
+    {"part": "buzzer", "tie": "instead", "why": ["Is heard, and not felt", "É ouvido, e não sentido"]}
+  ]
+}

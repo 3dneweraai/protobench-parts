@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "solenoid",
+  "letter": "L",
+  "shopping": {"name": ["Push-pull solenoid JF-0530B, 6 V, 0.3 A", "Solenoide JF-0530B, 6 V, 0,3 A"]},
+  "alike": true,
+  "shows": ["pull"],
+  "legs": [
+    {"heavy": true},
+    {"heavy": true}
+  ],
+  "coil": [1, 2],
+  "code": {"interface": 1, "passes": true},
+  "branches": [
+    {"between": [1, 2], "how": "resists", "ohms": 20, "strong": true}
+  ],
+  "limits": {"amperes": 0.35, "by_heat": true},
+  "deeds": [
+    {"does": "pulls", "needs": ["joined", {"current": {"least": 0.02}}, "does"]}
+  ],
+  "words": {"does_it": ["{part} pulls its plunger in.", "{part} puxa o êmbolo."]},
+  "stands": {"holes": "row", "apart": true, "placed": 5},
+  "assembly": [
+    {"note": ["Either way round: it pulls just the same.", "De qualquer lado: puxa do mesmo jeito."]},
+    {"care": ["It gets hot when it is left on: a few seconds on, and as many off.", "Ele esquenta quando fica ligado: poucos segundos ligado, e outros tantos desligado."]}
+  ]
+}

@@ -1,0 +1,5 @@
+name: The wrong way round it stands still
+always: { dangers: none }
+steps:
+  - expect: { M1: stopped }
+    for: 2 s

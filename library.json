@@ -53,6 +53,9 @@
     "a4988",
     "supply",
     "motor",
+    "vibration_motor",
+    "fan",
+    "solenoid",
     "relay",
     "shift_register",
     "led"

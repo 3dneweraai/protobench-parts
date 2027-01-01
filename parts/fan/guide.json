@@ -1,0 +1,43 @@
+{
+  "name": {"name": ["Fan", "Cooler"]},
+  "short": ["Fan", "Cooler"],
+  "tag": ["fan", "cooler"],
+  "tag_by_leg": true,
+  "search": "fan cooler ventoinha ventilador 5v 40mm 4010 dc brushless vento wind air ar cooling resfriar",
+  "shelf": "shows",
+  "hint": ["Blows air, to cool something down", "Sopra ar, pra esfriar alguma coisa"],
+  "what": [
+    "A small fan, as those that cool a 3D printer or a Raspberry Pi. Turn it on when a sensor says it is hot, and off again when it cooled.",
+    "Um ventilador pequeno, como os que esfriam uma impressora 3D ou um Raspberry Pi. Ligue quando um sensor disser que esquentou, e desligue quando esfriar."
+  ],
+  "how": [
+    "It has electronics inside that turn it, so its red wire is the + and the black one the −: swapped, it stands still. It takes 0.16 A at 5 V, which a pin does not give: use a transistor. It starts at some 3.5 V and takes near a second to reach its speed. Fast PWM on its supply makes its electronics stumble: turn it on or off, or use PWM of a few tens of times a second.",
+    "Ele tem por dentro uma eletrônica que faz girar, por isso o fio vermelho é o + e o preto o −: trocados, ele fica parado. Puxa 0,16 A em 5 V, o que um pino não dá: use um transistor. Arranca com uns 3,5 V e leva quase um segundo pra chegar na velocidade. PWM rápido na alimentação faz a eletrônica dele se perder: ligue ou desligue, ou use PWM de poucas dezenas de vezes por segundo."
+  ],
+  "note": "a brushless fan of 5 V, 0.16 A, with two wires: + is the red one. Starts from 3.5 V, goes on down to 2.5 V, and stands still the wrong way round. Through a transistor, with a diode across it",
+  "facts": ["5 V", ["0.16 A", "0,16 A"], "40 × 40 × 10 mm", ["Has polarity", "Tem polaridade"]],
+  "needs": [
+    ["A transistor: a pin cannot give what it takes", "Um transistor: um pino não dá o que ele puxa"],
+    ["The red wire to the + of the supply", "O fio vermelho no + da alimentação"]
+  ],
+  "now": ["speed"],
+  "practice": ["Turns on for five seconds and off for five.", "Liga por cinco segundos e desliga por cinco."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["+"], "to_next": "diode"},
+      {"way": "collector", "legs": ["-"]},
+      {"way": "base", "pin": "3", "through": ["1 kΩ"]},
+      {"way": "emitter", "pin": "GND"}
+    ],
+    "note": [
+      "The pin controls the transistor (NPN), and the transistor feeds it.",
+      "O pino controla o transistor (NPN), e o transistor alimenta ele."
+    ]
+  },
+  "goes_with": [
+    {"part": "transistor", "tie": "needs", "why": ["Gives the current a pin cannot", "Dá a corrente que um pino não dá"]},
+    {"part": "diode", "tie": "needs", "why": ["Absorbs the spike when it stops", "Absorve o pico quando ele para"]},
+    {"part": "temperature_sensor", "tie": "with", "why": ["Says when it is time to turn it on", "Diz quando é hora de ligar"]},
+    {"part": "motor", "tie": "instead", "why": ["Turns either way, and by PWM", "Gira pros dois lados, e por PWM"]}
+  ]
+}
