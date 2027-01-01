@@ -1,0 +1,10 @@
+name: It goes by the formula of the books, with no program
+steps:
+  - wait: 300 ms
+  # 1.44 / (141 kOhm * 10 nF), and two thirds of the time on.
+  - expect:
+      pin 2: { frequency: 1023 Hz ± 2%, duty: 66.7% ± 1.5 }
+      # Between a third and two thirds of 5 V.
+      pin A0: { voltage: 2.53 V ± 0.05 }
+      D1: lit
+    within: 300 ms

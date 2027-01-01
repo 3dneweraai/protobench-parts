@@ -1,0 +1,49 @@
+{
+  "name": {"name": ["Regulator 7805", "Regulador 7805"]},
+  "short": "7805",
+  "tag": "7805",
+  "tag_by_leg": true,
+  "search": "regulator regulador 7805 l7805 lm7805 78xx 5v voltage tensao supply fonte battery bateria 9v 12v",
+  "shelf": "power",
+  "hint": [
+    "Makes 5 V out of 7 to 35 V",
+    "Faz 5 V a partir de 7 a 35 V"
+  ],
+  "what": [
+    "Takes a voltage that is too high, such as that of a 9 V battery or a 12 V supply, and gives a steady 5 V. Use it to feed a circuit, or servos, without a USB port.",
+    "Recebe uma tensão alta demais, como a de uma bateria de 9 V ou de uma fonte de 12 V, e dá 5 V firmes. Use pra alimentar um circuito, ou servos, sem uma porta USB."
+  ],
+  "how": [
+    "It keeps OUT 5 V above GND for as long as IN is some 2 V above that, and what is left over becomes heat: volts left over times amperes. With 12 V and 0.2 A that is 1.4 W, already too hot to touch; over some 1.5 W it wants a heat sink, and with a good one it gives up to 1.5 A. Put 0.1 µF from IN to GND and 10 µF from OUT to GND, both close to it.",
+    "Ele mantém o OUT 5 V acima do GND enquanto o IN estiver uns 2 V acima disso, e o que sobra vira calor: os volts que sobram vezes a corrente. Com 12 V e 0,2 A são 1,4 W, já quente demais pra tocar; passando de uns 1,5 W ele quer um dissipador e, com um bom, dá até 1,5 A. Ponha 0,1 µF do IN pro GND e 10 µF do OUT pro GND, os dois perto dele."
+  ],
+  "note": "a 7805 in TO-220. Legs, with the writing facing you: 1 IN, 2 GND, 3 OUT. IN takes 7 to 35 V, OUT gives 5 V. What is left over, (IN - 5) times the current, is heat: over some 1.5 W it wants a heat sink. Never join its OUT to the 5V of a board that is on USB",
+  "facts": [
+    "7805",
+    ["7 to 35 V in", "7 a 35 V na entrada"],
+    ["5 V out", "5 V na saída"],
+    ["1.5 A with a heat sink", "1,5 A com dissipador"]
+  ],
+  "needs": [
+    ["7 V or more on IN", "7 V ou mais no IN"],
+    ["The same GND as the rest", "O mesmo GND do resto"]
+  ],
+  "practice": ["Prints the 5 V it makes, halved by two resistors.", "Escreve a metade dos 5 V dele, por dois resistores."],
+  "wiring": {
+    "rows": [
+      {"other": ["+ of a 12 V supply", "+ de uma fonte de 12 V"], "legs": ["IN"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"other": ["10 kΩ to A0, and 10 kΩ from there to GND", "10 kΩ até o A0, e 10 kΩ dali pro GND"], "legs": ["OUT"]}
+    ],
+    "note": [
+      "The − of the supply goes to GND too. A0 reads 2.5 V, whatever the supply is set to.",
+      "O − da fonte também vai no GND. O A0 lê 2,5 V, seja qual for a tensão da fonte."
+    ]
+  },
+  "goes_with": [
+    {"part": "supply", "at": {"volts": 12}, "tie": "with", "why": ["Feeds it with more than it gives", "Alimenta com mais do que ele dá"]},
+    {"part": "electrolytic", "at": {"farads": 1e-05}, "tie": "with", "why": ["From OUT to GND, holds the voltage while the load changes", "Do OUT pro GND, segura a tensão enquanto o consumo muda"]},
+    {"part": "capacitor", "at": {"farads": 1e-07}, "tie": "with", "why": ["Next to its IN, keeps it from ringing", "Perto do IN, evita que ele oscile"]},
+    {"part": "ams1117_33", "tie": "instead", "why": ["Gives 3.3 V", "Dá 3,3 V"]}
+  ]
+}

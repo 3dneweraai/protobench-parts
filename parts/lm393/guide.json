@@ -1,0 +1,52 @@
+{
+  "name": {"name": ["Comparator LM393", "Comparador LM393"]},
+  "short": "LM393",
+  "tag": "LM393",
+  "tag_by_leg": true,
+  "search": "comparator comparador lm393 lm339 open collector coletor aberto threshold limite light sensor module sensor de luz chip ci analog",
+  "shelf": "chips",
+  "hint": [
+    "Says which of two voltages is higher",
+    "Diz qual de duas tensões é maior"
+  ],
+  "what": [
+    "Two comparators in one chip. Each looks at two voltages and says which is higher, with an output that is on or off. Use it to turn light, heat or sound into a yes or no at the level you choose.",
+    "Dois comparadores num chip só. Cada um olha duas tensões e diz qual é maior, com uma saída que está ligada ou desligada. Use pra transformar luz, calor ou som num sim ou não, no nível que você escolher."
+  ],
+  "how": [
+    "With IN− higher than IN+, it joins OUT to GND. With IN+ higher it lets go of OUT, and never pushes it up: a resistor of 10 kΩ from OUT to 5 V does that, or nothing is ever high. It takes up to 16 mA on OUT. Near the level where it changes, any noise makes it change back and forth: 100 kΩ or more from OUT to IN+ puts some distance between coming and going.",
+    "Com o IN− maior que o IN+, ele liga o OUT no GND. Com o IN+ maior ele solta o OUT, e nunca empurra pra cima: quem faz isso é um resistor de 10 kΩ do OUT pro 5 V, senão nada fica em alto. Ele recebe até 16 mA no OUT. Perto do nível em que muda, qualquer ruído faz ele mudar pra lá e pra cá: 100 kΩ ou mais do OUT pro IN+ afasta o nível de ida do de volta."
+  ],
+  "note": "an LM393, two comparators, 2 to 36 V. Pins: 1 OUT1, 2 IN1-, 3 IN1+, 4 GND, 5 IN2+, 6 IN2-, 7 OUT2, 8 VCC. Its outputs are open collector: each needs a pull-up, 10k to 5V, or INPUT_PULLUP on the pin that reads it. OUT is low while IN- is above IN+. The inputs work up to 1.5 V below VCC",
+  "facts": [
+    "LM393",
+    ["2 comparators", "2 comparadores"],
+    ["2 to 36 V", "2 a 36 V"],
+    ["16 mA at most", "16 mA no máximo"],
+    ["Open collector", "Coletor aberto"]
+  ],
+  "needs": [
+    ["2 to 36 V on VCC, and GND", "2 a 36 V no VCC, e GND"],
+    ["A resistor from OUT to 5 V", "Um resistor do OUT pro 5 V"]
+  ],
+  "practice": ["The light of the board is on while IN1+ is the higher one.", "A luz da placa acende enquanto o IN1+ é o maior."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"pin": "2", "legs": ["OUT1"]},
+      {"pin": "3V3", "legs": ["IN1-"]},
+      {"other": ["Middle leg of a potentiometer", "Perna do meio de um potenciômetro"], "legs": ["IN1+"]}
+    ],
+    "note": [
+      "INPUT_PULLUP is the resistor that holds OUT1 up. The ends of the potentiometer go on 5V and GND.",
+      "O INPUT_PULLUP é o resistor que segura o OUT1 em cima. As pontas do potenciômetro vão no 5V e no GND."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 10000}, "tie": "needs", "why": ["From OUT to 5 V: it only pulls down", "Do OUT pro 5 V: ele só puxa pra baixo"]},
+    {"part": "light_sensor", "tie": "with", "why": ["Says when it is dark, with no program", "Diz quando escureceu, sem programa"]},
+    {"part": "potentiometer", "tie": "with", "why": ["Sets the level where it changes", "Define o nível em que ele muda"]},
+    {"part": "lm358", "tie": "instead", "why": ["Makes a voltage larger, and not a yes or no", "Aumenta uma tensão, em vez de um sim ou não"]}
+  ]
+}

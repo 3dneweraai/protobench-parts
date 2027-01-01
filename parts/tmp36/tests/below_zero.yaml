@@ -1,0 +1,13 @@
+name: Half a volt at zero, and ten millivolts for each degree from there
+steps:
+  - expect:
+      pin A0: { voltage: 0.75 V ± 0.002 }
+      serial: { prints: "<24.4 to 25.1> C" }
+    within: 500 ms
+  - set: U1
+    celsius: -10
+  - wait: 200 ms
+  - expect:
+      pin A0: { voltage: 0.4 V ± 0.002 }
+      serial: { prints: "<-10.6 to -9.9> C" }
+    within: 500 ms

@@ -1,0 +1,7 @@
+{
+  "value": "L7805",
+  "reads": ["IN", "GND", "OUT"],
+  "kicad": [
+    {"library": "Protobench", "name": "lm7805", "footprint": "Package_TO_SOT_THT:TO-220-3_Vertical"}
+  ]
+}

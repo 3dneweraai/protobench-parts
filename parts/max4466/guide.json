@@ -1,0 +1,42 @@
+{
+  "name": {"name": ["Microphone MAX4466", "Microfone MAX4466"]},
+  "short": ["Mic", "Mic"],
+  "tag": ["microphone", "microfone"],
+  "search": "microphone microfone electret eletreto max4466 max9814 sound som voice voz clap palma audio level nivel sensor",
+  "shelf": "inputs",
+  "hint": [
+    "Turns sound into a voltage",
+    "Transforma som em tensão"
+  ],
+  "what": [
+    "An electret microphone with an amplifier behind it, on a small board. Its output goes up and down with the sound. Use it to hear a clap, to light LEDs with music, or to measure how loud a place is.",
+    "Um microfone de eletreto com um amplificador atrás, numa plaquinha. A saída sobe e desce com o som. Use pra ouvir uma palma, acender LEDs com a música ou medir o barulho de um lugar."
+  ],
+  "how": [
+    "In silence OUT rests at half the supply, 2.5 V or 1.65 V, and sound takes it up and down about that, more the louder it is. So one reading says little: take many for some 50 ms, and the highest less the lowest is how loud it was. A screw on its back sets how much it amplifies, from 25 to 125 times. It is fed with 2.4 to 5.5 V; the 3V3 is cleaner than the 5V.",
+    "No silêncio o OUT fica em metade da alimentação, 2,5 V ou 1,65 V, e o som leva ele pra cima e pra baixo disso, mais quanto mais alto. Por isso uma leitura só diz pouco: faça muitas por uns 50 ms, e a maior menos a menor é a altura do som. Um parafuso atrás define quanto ele amplifica, de 25 a 125 vezes. É alimentado com 2,4 a 5,5 V; o 3V3 é mais limpo que o 5V."
+  ],
+  "here": [
+    "Here, it hears a steady hum of 250 Hz, as loud as you set it above.",
+    "Aqui, ele ouve um zumbido de 250 Hz, na altura que você escolher ali em cima."
+  ],
+  "note": "a MAX4466 microphone board, 2.4 to 5.5 V: OUT, GND, VCC. OUT rests at half its supply and swings about it with the sound; take the highest less the lowest of some 50 ms of analogRead. Here it hears a hum of 250 Hz, as loud as `loud`, 0 to 1",
+  "facts": [
+    "MAX4466",
+    ["2.4 to 5.5 V", "2,4 a 5,5 V"],
+    ["Rests at half the supply", "Fica em metade da alimentação"],
+    ["1 analog pin", "1 pino analógico"]
+  ],
+  "needs": [
+    ["2.4 to 5.5 V on VCC", "2,4 a 5,5 V no VCC"],
+    ["Many readings, and not one", "Muitas leituras, e não uma"]
+  ],
+  "reading": {"says": "{loud}"},
+  "practice": ["Prints how loud it is, 20 times a second.", "Escreve a altura do som, 20 vezes por segundo."],
+  "wiring": {"rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "A0", "legs": ["OUT"]}]},
+  "goes_with": [
+    {"part": "lm386", "tie": "with", "why": ["Plays on a speaker what it hears", "Toca num alto-falante o que ele ouve"]},
+    {"part": "ws2812", "tie": "with", "why": ["Shows how loud it is, as a bar", "Mostra a altura do som, como uma barra"]},
+    {"part": "lm393", "tie": "with", "why": ["Says when it is louder than a level", "Diz quando passou de um nível"]}
+  ]
+}

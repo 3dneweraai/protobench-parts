@@ -1,0 +1,45 @@
+{
+  "name": {"name": ["Regulator AMS1117-3.3", "Regulador AMS1117-3.3"]},
+  "short": "AMS1117",
+  "tag": "AMS1117",
+  "tag_by_leg": true,
+  "search": "regulator regulador ams1117 lm1117 ld1117 3v3 3.3v voltage tensao supply fonte low dropout ldo esp sensor",
+  "shelf": "power",
+  "hint": [
+    "Makes 3.3 V out of 5 V",
+    "Faz 3,3 V a partir de 5 V"
+  ],
+  "what": [
+    "Gives a steady 3.3 V from 5 V. Use it to feed sensors, displays and radios of 3.3 V that take more than the 3V3 of the board gives.",
+    "Dá 3,3 V firmes a partir de 5 V. Use pra alimentar sensores, telas e rádios de 3,3 V que puxam mais do que o 3V3 da placa dá."
+  ],
+  "how": [
+    "It keeps OUT 3.3 V above GND, and needs IN only 1.1 V above that: with 4.5 V it already works, where a 7805 wants 2 V. What is left over becomes heat: from 5 V, 0.3 A are half a watt. It gives up to 1 A, and wants 10 µF or more from OUT to GND, or the real one rings.",
+    "Ele mantém o OUT 3,3 V acima do GND, e precisa do IN só 1,1 V acima disso: com 4,5 V já funciona, enquanto um 7805 quer 2 V. O que sobra vira calor: a partir de 5 V, 0,3 A são meio watt. Dá até 1 A, e quer 10 µF ou mais do OUT pro GND, senão o de verdade oscila."
+  ],
+  "note": "an AMS1117-3.3. Legs, with the writing facing you: 1 GND, 2 OUT, 3 IN, which is not the order of a 7805. IN takes 4.5 to 15 V, OUT gives 3.3 V, up to 1 A. It wants 10 uF from OUT to GND",
+  "facts": [
+    "AMS1117-3.3",
+    ["4.5 to 15 V in", "4,5 a 15 V na entrada"],
+    ["3.3 V out", "3,3 V na saída"],
+    ["1 A at most", "1 A no máximo"]
+  ],
+  "needs": [
+    ["4.5 V or more on IN", "4,5 V ou mais no IN"],
+    ["10 µF from OUT to GND", "10 µF do OUT pro GND"]
+  ],
+  "practice": ["Prints the 3.3 V it makes out of 5 V.", "Escreve os 3,3 V que ele faz a partir de 5 V."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["IN"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"pin": "A0", "legs": ["OUT"]}
+    ],
+    "note": ["10 µF go from OUT to GND, the + on OUT.", "10 µF vão do OUT pro GND, com o + no OUT."]
+  },
+  "goes_with": [
+    {"part": "electrolytic", "at": {"farads": 1e-05}, "tie": "with", "why": ["From OUT to GND, holds the voltage while the load changes", "Do OUT pro GND, segura a tensão enquanto o consumo muda"]},
+    {"part": "capacitor", "at": {"farads": 1e-07}, "tie": "with", "why": ["Next to its IN, keeps it from ringing", "Perto do IN, evita que ele oscile"]},
+    {"part": "lm7805", "tie": "instead", "why": ["Gives 5 V", "Dá 5 V"]}
+  ]
+}

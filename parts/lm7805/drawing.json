@@ -1,0 +1,32 @@
+{
+  "body": {"half": [5.0, 2.3], "tall": [0, 21.6]},
+  "current": 7,
+  "paints": {
+    "lead": {"color": "c9cbcd", "rough": 0.35, "metal": true},
+    "plate": {"color": "b4b7ba", "rough": 0.3, "metal": true},
+    "black": {"color": "222326", "rough": 0.55}
+  },
+  "labels": {
+    "name": {"size": [8.4, 5], "ground": "222326", "marks": [{"text": {"text": "L7805", "at": [4.2, 1.6], "tall": 1.9, "color": "b2b4b8"}}, {"text": {"text": "5 V", "at": [4.2, 3.7], "tall": 1, "color": "9c9ea2"}}]}
+  },
+  "shapes": [
+    {"tube": {"path": [{"leg": 1, "by": [0, -2, 0]}, {"leg": 1, "by": [0, 1.2, 0]}, [-2.54, 4.6, 0], [-2.54, 6.4, 0]], "radius": 0.36, "paint": "lead"}},
+    {"tube": {"path": [{"leg": 2, "by": [0, -2, 0]}, {"leg": 2, "by": [0, 1.2, 0]}, [0.0, 4.6, 0], [0.0, 6.4, 0]], "radius": 0.36, "paint": "lead"}},
+    {"tube": {"path": [{"leg": 3, "by": [0, -2, 0]}, {"leg": 3, "by": [0, 1.2, 0]}, [2.54, 4.6, 0], [2.54, 6.4, 0]], "radius": 0.36, "paint": "lead"}},
+    {"block": {"at": [-2.54, 5.4, 0], "half": [0.65, 1.2, 0.25], "paint": "lead", "bevel": 0.05}},
+    {"block": {"at": [0.0, 5.4, 0], "half": [0.65, 1.2, 0.25], "paint": "lead", "bevel": 0.05}},
+    {"block": {"at": [2.54, 5.4, 0], "half": [0.65, 1.2, 0.25], "paint": "lead", "bevel": 0.05}},
+    {"block": {"at": [0, 11, 0.2], "half": [5.0, 4.6, 2.0], "paint": "black", "bevel": 0.35}},
+    {"block": {"at": [0, 16.2, -1.35], "half": [5.0, 0.75, 0.65], "paint": "plate", "bevel": 0.08}},
+    {"block": {"at": [-3.45, 18.7, -1.35], "half": [1.55, 1.9, 0.65], "paint": "plate", "bevel": 0.05}},
+    {"block": {"at": [3.45, 18.7, -1.35], "half": [1.55, 1.9, 0.65], "paint": "plate", "bevel": 0.05}},
+    {"block": {"at": [0, 21.05, -1.35], "half": [5.0, 0.55, 0.65], "paint": "plate", "bevel": 0.08}},
+    {"label": {"at": [-4.2, 13.6, 2.21], "size": [8.4, 5], "print": "name", "rough": 0.55, "stands": true}}
+  ],
+  "above": {
+    "marks": [
+      {"rect": {"at": [-5, -2], "size": [10, 1.3], "fill": "b4b7ba", "edge": "8a8d90"}},
+      {"rect": {"at": [-5, -0.7], "size": [10, 2.9], "fill": "26272b", "edge": "111113"}}
+    ]
+  }
+}

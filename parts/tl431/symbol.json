@@ -1,0 +1,7 @@
+{
+  "value": "TL431",
+  "reads": ["REF", "K", "A"],
+  "kicad": [
+    {"library": "Protobench", "name": "tl431", "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide"}
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "name": {"name": ["Voltage reference TL431", "Referência de tensão TL431"]},
+  "short": "TL431",
+  "tag": "TL431",
+  "tag_by_leg": true,
+  "search": "tl431 reference referencia shunt regulator regulador zener ajustavel adjustable 2.5v precision precisao",
+  "shelf": "power",
+  "hint": [
+    "A precise 2.5 V to compare with",
+    "Um 2,5 V preciso pra comparar"
+  ],
+  "what": [
+    "Holds a voltage much better than a zener does: 2.495 V, within 2%, whatever the supply does. Use it as the reference of an analog reading, or to hold any voltage up to 36 V with two resistors.",
+    "Segura uma tensão muito melhor que um zener: 2,495 V, com 2% de erro, seja como for a alimentação. Use como referência de uma leitura analógica, ou pra segurar qualquer tensão até 36 V com dois resistores."
+  ],
+  "how": [
+    "It takes current from K, as much as needed, to hold REF 2.495 V above A. With REF joined to K, K stays at 2.495 V. With R1 from K to REF and R2 from REF to A, K stays at 2.495 × (1 + R1 / R2). A resistor always comes before it, from the supply to K, and leaves it 1 to 100 mA: with less than 1 mA the real one is not precise.",
+    "Ele puxa corrente do K, o quanto for preciso, pra segurar o REF 2,495 V acima do A. Com o REF ligado no K, o K fica em 2,495 V. Com R1 do K pro REF e R2 do REF pro A, o K fica em 2,495 × (1 + R1 / R2). Sempre vem um resistor antes dele, da alimentação pro K, que deixe passar de 1 a 100 mA: com menos de 1 mA o de verdade não é preciso."
+  ],
+  "note": "a TL431, a shunt reference. Legs, with the flat side facing you: 1 REF, 2 A (to GND), 3 K. Always with a resistor from the supply to K, for 1 to 100 mA. REF joined to K: 2.495 V. With R1 from K to REF and R2 from REF to A: 2.495*(1+R1/R2). Without R2 or REF it holds nothing",
+  "facts": [
+    "TL431",
+    "2.495 V",
+    ["Up to 36 V", "Até 36 V"],
+    ["1 to 100 mA", "1 a 100 mA"]
+  ],
+  "needs": [
+    ["A resistor from the supply to K", "Um resistor da alimentação pro K"],
+    ["REF on K, or between two resistors", "REF no K, ou entre dois resistores"]
+  ],
+  "practice": ["Works out the real 5 V of the board from the 2.495 V.", "Calcula os 5 V reais da placa a partir dos 2,495 V."],
+  "wiring": {
+    "rows": [
+      {"pin": "A0", "legs": ["K"]},
+      {"other": ["K", "K"], "legs": ["REF"]},
+      {"pin": "GND", "legs": ["A"]}
+    ],
+    "note": [
+      "1 kΩ goes from 5V to K, and lets 2.5 mA by.",
+      "1 kΩ vai do 5V pro K, e deixa passar 2,5 mA."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 1000}, "tie": "needs", "why": ["From the supply to K: it has no limit of its own", "Da alimentação pro K: ele não se limita sozinho"]},
+    {"part": "lm393", "tie": "with", "why": ["Compares a voltage with its 2.495 V", "Compara uma tensão com os 2,495 V dele"]},
+    {"part": "lm317", "tie": "instead", "why": ["Gives up to 1.5 A", "Dá até 1,5 A"]}
+  ]
+}

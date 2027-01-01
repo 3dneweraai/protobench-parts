@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": "A press of a button, and a second of light",
+  "license": "MIT",
+  "firmware": "monostable.hex",
+  "parts": [
+    {"id": "U1", "kind": "ne555", "legs": ["e10", "e11", "e12", "e13", "f13", "f12", "f11", "f10"]},
+    {"id": "R1", "kind": "resistor", "ohms": 91000, "legs": ["g11", "g5"]},
+    {"id": "C1", "kind": "electrolytic", "farads": 1e-05, "legs": ["j17", "j18"]},
+    {"id": "R2", "kind": "resistor", "ohms": 10000, "legs": ["b11", "b4"]},
+    {"id": "S1", "kind": "button", "legs": ["e24", "f24"]},
+    {"id": "R3", "kind": "resistor", "ohms": 470, "legs": ["c12", "c20"]},
+    {"id": "D1", "kind": "led", "color": "yellow", "legs": ["d20", "d21"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "j10", "color": "#d83a34"},
+    {"from": "i10", "to": "i5", "color": "#d83a34"},
+    {"from": "GND", "to": "a10", "color": "#2b2d31"},
+    {"from": "b13", "to": "h10", "color": "#d83a34"},
+    {"from": "h11", "to": "h12", "color": "#e0a526"},
+    {"from": "i12", "to": "i17", "color": "#e0a526"},
+    {"from": "GND", "to": "h18", "color": "#2b2d31"},
+    {"from": "5V", "to": "a4", "color": "#d83a34"},
+    {"from": "a11", "to": "a24", "color": "#3a72c4"},
+    {"from": "GND", "to": "j24", "color": "#2b2d31"},
+    {"from": "GND", "to": "b21", "color": "#2b2d31"}
+  ]
+}

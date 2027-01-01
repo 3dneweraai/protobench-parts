@@ -1,0 +1,11 @@
+name: With no pull-up it never goes high, and with that of the pin it does
+steps:
+  - expect: { pin 2: floating, L: dark }
+    within: 300 ms
+  - type: p
+  - expect: { pin 2: high, L: lit }
+    within: 300 ms
+  - set: RV1
+    turn: 20%
+  - expect: { pin 2: low, L: dark }
+    within: 300 ms

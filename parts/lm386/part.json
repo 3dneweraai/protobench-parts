@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "lm386",
+  "letter": "U",
+  "shopping": {"name": ["Audio amplifier LM386, DIP-8", "Amplificador de áudio LM386, DIP-8"]},
+  "legs": [
+    {"name": "GAIN1", "told": ["pin 1", "pino 1"]},
+    {"name": "-IN", "told": ["pin 2", "pino 2"]},
+    {"name": "+IN", "told": ["pin 3", "pino 3"]},
+    {"name": "GND", "told": ["pin 4", "pino 4"]},
+    {"name": "OUT", "pushes": true, "told": ["pin 5", "pino 5"]},
+    {"name": "VS", "told": ["pin 6", "pino 6"]},
+    {"name": "BYP", "told": ["pin 7", "pino 7"]},
+    {"name": "GAIN8", "told": ["pin 8", "pino 8"]}
+  ],
+  "must_join": [
+    {"all": ["GND", "VS", "OUT"]},
+    {"any": ["+IN", "-IN"]}
+  ],
+  "branches": [
+    {"between": ["VS", "GND"], "how": "supply", "ohms": 2000},
+    {"between": ["VS", "OUT"], "how": "pushes", "drop": 0.6, "amperes": 0.5, "steered": {"from": "GND", "of": ["seen", "GAIN1"], "gain": 100000.0, "ohms": 0.5}},
+    {"between": ["OUT", "GND"], "how": "pushes", "drop": 0.3, "amperes": 0.5},
+    {"between": ["+IN", "GND"], "how": "resists", "ohms": 50000},
+    {"between": ["-IN", "GND"], "how": "resists", "ohms": 50000},
+    {"between": ["GAIN1", "GAIN8"], "how": "resists", "ohms": 1350}
+  ],
+  "inside": {
+    "points": ["half", "seen", "other"],
+    "branches": [
+      {"between": ["VS", "BYP"], "how": "resists", "ohms": 50000},
+      {"between": ["BYP", "GND"], "how": "resists", "ohms": 50000},
+      {"between": ["VS", "half"], "how": "pushes", "amperes": 0.01, "steered": {"from": "GND", "of": ["BYP", "GND"], "ohms": 1}},
+      {"between": ["half", "GND"], "how": "pushes", "amperes": 0.01},
+      {"between": ["VS", "seen"], "how": "pushes", "amperes": 0.01, "steered": {"from": "half", "of": ["+IN", "GND"], "ohms": 1}},
+      {"between": ["seen", "GND"], "how": "pushes", "amperes": 0.01},
+      {"between": ["VS", "other"], "how": "pushes", "amperes": 0.01, "steered": {"from": "half", "of": ["-IN", "GND"], "ohms": 1}},
+      {"between": ["other", "GND"], "how": "pushes", "amperes": 0.01},
+      {"between": ["other", "GAIN8"], "how": "resists", "ohms": 150},
+      {"between": ["OUT", "GAIN1"], "how": "resists", "ohms": 30000}
+    ]
+  },
+  "limits": {"volts": 12},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 4}]}
+  ],
+  "words": {
+    "does_it": [
+      "{part} gives the speaker what it hears, 20 times larger or more.",
+      "{part} dá ao alto-falante o que ouve, 20 vezes maior ou mais."
+    ]
+  },
+  "stands": {"holes": "chip", "placed": 0, "front": true},
+  "assembly": ["notch"]
+}

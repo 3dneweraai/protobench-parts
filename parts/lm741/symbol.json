@@ -1,0 +1,7 @@
+{
+  "value": "LM741",
+  "reads": ["IN+", "IN-", "NULL1", "NULL2", "OUT", "NC", "V-", "V+"],
+  "kicad": [
+    {"library": "Protobench", "name": "lm741", "footprint": "Package_DIP:DIP-8_W7.62mm"}
+  ]
+}

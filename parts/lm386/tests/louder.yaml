@@ -1,0 +1,7 @@
+name: Twenty times what goes in comes out, about the half of the supply
+steps:
+  - wait: 1 s
+  # 5 V over 102.2 kOhm leave 0.11 V, from top to bottom: 2.1 V of it at OUT.
+  - expect:
+      SP1: { sounds: 440 Hz }
+      U1: { current: between 1 mA and 120 mA }

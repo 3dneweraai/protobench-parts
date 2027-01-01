@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "lm741",
+  "letter": "U",
+  "shopping": {"name": ["Op-amp LM741, DIP-8", "Amplificador operacional LM741, DIP-8"]},
+  "legs": [
+    {"name": "NULL1", "told": ["pin 1", "pino 1"]},
+    {"name": "IN-", "told": ["pin 2", "pino 2"]},
+    {"name": "IN+", "told": ["pin 3", "pino 3"]},
+    {"name": "V-", "wants": "-", "told": ["pin 4", "pino 4"]},
+    {"name": "NULL2", "told": ["pin 5", "pino 5"]},
+    {"name": "OUT", "pushes": true, "told": ["pin 6", "pino 6"]},
+    {"name": "V+", "wants": "+", "told": ["pin 7", "pino 7"]},
+    {"name": "NC", "told": ["pin 8", "pino 8"]}
+  ],
+  "must_join": [
+    {"all": ["V+", "V-", "IN+", "IN-", "OUT"]}
+  ],
+  "branches": [
+    {"between": ["V+", "V-"], "how": "supply", "ohms": 12000},
+    {"between": ["V+", "OUT"], "how": "pushes", "drop": 1.0, "amperes": 0.025, "steered": {"from": "V-", "of": ["IN+", "IN-"], "gain": 200000.0, "hertz": 1000000.0, "slew": 500000.0, "ohms": 75}},
+    {"between": ["OUT", "V-"], "how": "pushes", "drop": 1.0, "amperes": 0.025},
+    {"between": ["IN+", "IN-"], "how": "resists", "ohms": 2000000.0}
+  ],
+  "limits": {"volts": 36},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 10}]}
+  ],
+  "words": {
+    "feed_it": [
+      "{part} wants 10 V or more between its V+ and its V−: two batteries of 9 V, or a supply of 12 V.",
+      "{part} quer 10 V ou mais entre o V+ e o V−: duas baterias de 9 V, ou uma fonte de 12 V."
+    ],
+    "does_it": [
+      "{part} holds its output where its inputs say.",
+      "{part} segura a saída onde as entradas dizem."
+    ]
+  },
+  "stands": {"holes": "chip", "placed": 0, "front": true},
+  "assembly": ["notch", {"note": ["NULL1, NULL2 and NC stay with nothing on them.", "NULL1, NULL2 e NC ficam sem nada."]}]
+}

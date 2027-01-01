@@ -1,0 +1,49 @@
+{
+  "name": {"name": ["Adjustable regulator LM317", "Regulador ajustável LM317"]},
+  "short": "LM317",
+  "tag": "LM317",
+  "tag_by_leg": true,
+  "search": "regulator regulador lm317 adjustable ajustavel variable variavel voltage tensao supply fonte current source fonte de corrente bench bancada",
+  "shelf": "power",
+  "hint": [
+    "Gives the voltage that two resistors choose",
+    "Dá a tensão que dois resistores escolhem"
+  ],
+  "what": [
+    "A regulator whose voltage you choose, with two resistors or with a resistor and a potentiometer. Use it to build a supply that goes from 1.25 V to some 2 V less than it is fed.",
+    "Um regulador em que você escolhe a tensão, com dois resistores ou com um resistor e um potenciômetro. Use pra montar uma fonte que vai de 1,25 V até uns 2 V a menos do que recebe."
+  ],
+  "how": [
+    "It holds OUT 1.25 V above ADJ. With R1 from OUT to ADJ and R2 from ADJ to GND, OUT is 1.25 × (1 + R2 / R1): with 240 Ω and 720 Ω, 5 V. R1 stays at 240 Ω or less, for the real one wants some 5 to 10 mA going out to hold its voltage. What is left over becomes heat, as in a 7805, and with a heat sink it gives up to 1.5 A.",
+    "Ele mantém o OUT 1,25 V acima do ADJ. Com R1 do OUT pro ADJ e R2 do ADJ pro GND, o OUT é 1,25 × (1 + R2 / R1): com 240 Ω e 720 Ω, 5 V. R1 fica em 240 Ω ou menos, porque o de verdade quer uns 5 a 10 mA saindo pra segurar a tensão. O que sobra vira calor, como num 7805, e com dissipador ele dá até 1,5 A."
+  ],
+  "note": "an LM317 in TO-220. Legs, with the writing facing you: 1 ADJ, 2 OUT, 3 IN, which is not the order of a 7805. OUT = 1.25*(1+R2/R1), R1 (240 ohms or less) from OUT to ADJ, R2 from ADJ to GND. IN up to 40 V, and 3 V above OUT. Above 5.5 V its OUT never goes to a pin",
+  "facts": [
+    "LM317",
+    ["Up to 40 V in", "Até 40 V na entrada"],
+    ["1.25 V and up", "De 1,25 V pra cima"],
+    ["1.5 A with a heat sink", "1,5 A com dissipador"]
+  ],
+  "needs": [
+    ["IN 3 V above what it gives", "IN 3 V acima do que ele dá"],
+    ["Two resistors, which set the voltage", "Dois resistores, que definem a tensão"]
+  ],
+  "practice": ["Prints the voltage that two resistors chose.", "Escreve a tensão que dois resistores escolheram."],
+  "wiring": {
+    "rows": [
+      {"other": ["+ of a 12 V supply", "+ de uma fonte de 12 V"], "legs": ["IN"]},
+      {"pin": "A0", "legs": ["OUT"]},
+      {"other": ["220 Ω to OUT, and 330 Ω to GND", "220 Ω pro OUT, e 330 Ω pro GND"], "legs": ["ADJ"]}
+    ],
+    "note": [
+      "The − of the supply goes to GND. OUT is at 3.1 V; with 680 Ω to GND it would be 5.1 V.",
+      "O − da fonte vai no GND. O OUT fica em 3,1 V; com 680 Ω pro GND seriam 5,1 V."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 220}, "tie": "needs", "why": ["Two of them say how many volts", "Dois deles dizem quantos volts"]},
+    {"part": "potentiometer", "tie": "with", "why": ["In the place of R2, changes the voltage by hand", "No lugar do R2, muda a tensão com a mão"]},
+    {"part": "supply", "at": {"volts": 12}, "tie": "with", "why": ["Feeds it with more than it gives", "Alimenta com mais do que ele dá"]},
+    {"part": "lm7805", "tie": "instead", "why": ["Gives 5 V with no resistor", "Dá 5 V sem nenhum resistor"]}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "name": "A reference of 2.495 V, and one of twice that",
+  "license": "MIT",
+  "firmware": "two_voltages.hex",
+  "parts": [
+    {"id": "PS1", "kind": "supply", "volts": 9, "legs": ["+t1", "-t2"]},
+    {"id": "U1", "kind": "tl431", "legs": ["f10", "f11", "f12"]},
+    {"id": "R1", "kind": "resistor", "ohms": 1000, "legs": ["g12", "g18"]},
+    {"id": "U2", "kind": "tl431", "legs": ["f30", "f31", "f32"]},
+    {"id": "R2", "kind": "resistor", "ohms": 470, "legs": ["g32", "g38"]},
+    {"id": "R3", "kind": "resistor", "ohms": 10000, "legs": ["h32", "h30"]},
+    {"id": "R4", "kind": "resistor", "ohms": 10000, "legs": ["i30", "i24"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "-t5", "color": "#2b2d31"},
+    {"from": "+t18", "to": "j18", "color": "#d83a34"},
+    {"from": "j10", "to": "j12", "color": "#e0a526"},
+    {"from": "-t11", "to": "j11", "color": "#2b2d31"},
+    {"from": "A0", "to": "i12", "color": "#e0a526"},
+    {"from": "+t38", "to": "j38", "color": "#d83a34"},
+    {"from": "-t31", "to": "j31", "color": "#2b2d31"},
+    {"from": "-t24", "to": "j24", "color": "#2b2d31"},
+    {"from": "A1", "to": "i32", "color": "#3f9d57"}
+  ]
+}

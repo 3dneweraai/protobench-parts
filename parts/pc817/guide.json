@@ -1,0 +1,48 @@
+{
+  "name": {"name": ["Optocoupler PC817", "Optoacoplador PC817"]},
+  "short": "PC817",
+  "tag": "PC817",
+  "tag_by_leg": true,
+  "search": "optocoupler optoisolator optoacoplador isolador pc817 el817 4n35 isolation isolamento 12v 24v signal sinal light luz",
+  "shelf": "chips",
+  "hint": [
+    "Passes a signal on by light, with no wire between",
+    "Passa um sinal por luz, sem fio entre os lados"
+  ],
+  "what": [
+    "An LED and a transistor that sees it, in one chip: the signal goes across as light, and the two sides need not share even a ground. Use it to hear a 12 or 24 V signal with the Arduino, or to switch a circuit that must stay apart.",
+    "Um LED e um transistor que enxerga ele, num chip só: o sinal passa como luz, e os dois lados não precisam dividir nem o GND. Use pra ler um sinal de 12 ou 24 V com o Arduino, ou pra acionar um circuito que tem que ficar separado."
+  ],
+  "how": [
+    "Current from A to K lights it, and about as much may then go from C to E. The LED wants a resistor as any other does: from 12 V, 1 kΩ gives it 11 mA. On the other side, C goes to a pin with a pull-up and E to GND: the pin is low while there is light. It is slow: some 20 kHz, and not for a fast serial port. Yours may pass from half to twice or more of the current of its LED, by the letter after its name.",
+    "Corrente de A pra K acende ele, e mais ou menos a mesma corrente pode então ir de C pra E. O LED quer um resistor como qualquer outro: de 12 V, 1 kΩ dá 11 mA. Do outro lado, C vai num pino com pull-up e E no GND: o pino fica baixo enquanto há luz. Ele é lento: uns 20 kHz, e não serve pra uma serial rápida. O seu pode passar da metade ao dobro ou mais da corrente do LED, conforme a letra depois do nome."
+  ],
+  "note": "a PC817. Pins: 1 A, 2 K (its LED, which needs a resistor: 1k from 12 V, 330 ohms from 5 V), 3 E, 4 C. C to a pin with INPUT_PULLUP and E to GND: LOW while the LED is on, so the signal comes upside down. Up to 50 mA",
+  "facts": [
+    "PC817",
+    ["1 LED, 1 transistor", "1 LED, 1 transistor"],
+    ["50 mA at most", "50 mA no máximo"],
+    ["Two sides, apart", "Dois lados, separados"]
+  ],
+  "needs": [
+    ["A resistor before its LED", "Um resistor antes do LED dele"],
+    ["A pull-up on C", "Um pull-up no C"]
+  ],
+  "practice": ["Lights its LED by a pin, and says if the other side saw it.", "Acende o LED dele por um pino, e diz se o outro lado viu."],
+  "wiring": {
+    "rows": [
+      {"pin": "8", "legs": ["A"]},
+      {"pin": "GND", "legs": ["K", "E"]},
+      {"pin": "2", "legs": ["C"]}
+    ],
+    "note": [
+      "330 Ω go between pin 8 and A. INPUT_PULLUP holds C up.",
+      "330 Ω vão entre o pino 8 e o A. O INPUT_PULLUP segura o C em cima."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 330}, "tie": "needs", "why": ["Before its LED, as in any other", "Antes do LED dele, como em qualquer outro"]},
+    {"part": "supply", "at": {"volts": 12}, "tie": "with", "why": ["Its volts are heard with no wire between", "Os volts dela são lidos sem fio entre os dois"]},
+    {"part": "relay", "tie": "instead", "why": ["Takes more current, and is heard to switch", "Aguenta mais corrente, e dá pra ouvir armando"]}
+  ]
+}

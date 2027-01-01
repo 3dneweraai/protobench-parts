@@ -1,0 +1,7 @@
+{
+  "value": "LM317",
+  "reads": ["IN", "ADJ", "OUT"],
+  "kicad": [
+    {"library": "Protobench", "name": "lm317", "footprint": "Package_TO_SOT_THT:TO-220-3_Vertical"}
+  ]
+}

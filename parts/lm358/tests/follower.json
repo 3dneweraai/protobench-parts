@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "name": "A follower gives strength to a weak divider",
+  "license": "MIT",
+  "firmware": "follower.hex",
+  "parts": [
+    {"id": "U1", "kind": "lm358", "legs": ["e10", "e11", "e12", "e13", "f13", "f12", "f11", "f10"]},
+    {"id": "R1", "kind": "resistor", "ohms": 100000, "legs": ["a4", "a12"]},
+    {"id": "R2", "kind": "resistor", "ohms": 100000, "legs": ["b12", "b18"]},
+    {"id": "R3", "kind": "resistor", "ohms": 220, "legs": ["a10", "a20"]},
+    {"id": "R4", "kind": "resistor", "ohms": 100000, "legs": ["a25", "a30"]},
+    {"id": "R5", "kind": "resistor", "ohms": 100000, "legs": ["b30", "b36"]},
+    {"id": "R6", "kind": "resistor", "ohms": 220, "legs": ["c30", "c40"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "j10", "color": "#d83a34"},
+    {"from": "GND", "to": "a13", "color": "#2b2d31"},
+    {"from": "5V", "to": "b4", "color": "#d83a34"},
+    {"from": "GND", "to": "a18", "color": "#2b2d31"},
+    {"from": "GND", "to": "b20", "color": "#2b2d31"},
+    {"from": "b10", "to": "b11", "color": "#3f9d57"},
+    {"from": "A1", "to": "c12", "color": "#e0a526"},
+    {"from": "A0", "to": "c10", "color": "#3f9d57"},
+    {"from": "5V", "to": "b25", "color": "#d83a34"},
+    {"from": "GND", "to": "a36", "color": "#2b2d31"},
+    {"from": "GND", "to": "a40", "color": "#2b2d31"},
+    {"from": "A2", "to": "a30", "color": "#3a72c4"},
+    {"from": "j11", "to": "j12", "color": "#3f9d57"},
+    {"from": "GND", "to": "j13", "color": "#2b2d31"}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": "A note, loud enough for a speaker",
+  "license": "MIT",
+  "firmware": "louder.hex",
+  "parts": [
+    {"id": "U1", "kind": "lm386", "legs": ["e10", "e11", "e12", "e13", "f13", "f12", "f11", "f10"]},
+    {"id": "R1", "kind": "resistor", "ohms": 100000, "legs": ["a12", "a20"]},
+    {"id": "R2", "kind": "resistor", "ohms": 2200, "legs": ["b12", "b17"]},
+    {"id": "C1", "kind": "electrolytic", "farads": 0.00022, "legs": ["j13", "j14"]},
+    {"id": "SP1", "kind": "speaker", "legs": ["h14", "h18"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "j12", "color": "#d83a34"},
+    {"from": "GND", "to": "a11", "color": "#2b2d31"},
+    {"from": "b11", "to": "a13", "color": "#2b2d31"},
+    {"from": "D9", "to": "b20", "color": "#e0a526"},
+    {"from": "GND", "to": "a17", "color": "#2b2d31"},
+    {"from": "GND", "to": "j18", "color": "#2b2d31"}
+  ]
+}

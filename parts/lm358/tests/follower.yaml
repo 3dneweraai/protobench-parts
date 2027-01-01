@@ -1,0 +1,8 @@
+name: The divider keeps its 2.5 V, and the same one with no follower loses it
+steps:
+  - wait: 200 ms
+  - expect:
+      pin A1: { voltage: 2.5 V ± 0.02 }
+      pin A0: { voltage: 2.5 V ± 0.02 }
+      R3: { current: 11.4 mA ± 0.3 }
+      pin A2: { voltage: below 0.02 V }

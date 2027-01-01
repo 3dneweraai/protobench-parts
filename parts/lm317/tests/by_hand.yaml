@@ -1,0 +1,13 @@
+name: The voltage is 1.25 V for each R1 there is between OUT and ground
+steps:
+  # 1.25 * (1 + 1000 / 220) = 6.93 V, which its 9 V only just reach; A0 has half.
+  - wait: 300 ms
+  - expect: { pin A0: { voltage: 3.47 V ± 0.06 } }
+  - set: RV1
+    turn: 60%
+  - wait: 300 ms
+  - expect: { pin A0: { voltage: 1.76 V ± 0.04 } }
+  - set: RV1
+    turn: 100%
+  - wait: 300 ms
+  - expect: { pin A0: { voltage: 0.625 V ± 0.02 } }

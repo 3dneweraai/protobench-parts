@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "name": "An inverting amplifier, about 6 V",
+  "license": "MIT",
+  "firmware": "inverting.hex",
+  "parts": [
+    {"id": "U1", "kind": "lm741", "legs": ["e10", "e11", "e12", "e13", "f13", "f12", "f11", "f10"]},
+    {"id": "PS1", "kind": "supply", "volts": 12, "legs": ["+t30", "-t30"]},
+    {"id": "R1", "kind": "resistor", "ohms": 10000, "legs": ["a5", "a12"]},
+    {"id": "R2", "kind": "resistor", "ohms": 10000, "legs": ["b12", "b18"]},
+    {"id": "R3", "kind": "resistor", "ohms": 10000, "legs": ["a11", "a3"]},
+    {"id": "R4", "kind": "resistor", "ohms": 20000, "legs": ["b11", "b20"]},
+    {"id": "R5", "kind": "resistor", "ohms": 20000, "legs": ["j20", "j26"]},
+    {"id": "R6", "kind": "resistor", "ohms": 10000, "legs": ["i26", "i32"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "-t1", "color": "#2b2d31"},
+    {"from": "+t11", "to": "j11", "color": "#d83a34"},
+    {"from": "-t13", "to": "a13", "color": "#2b2d31"},
+    {"from": "+t5", "to": "b5", "color": "#d83a34"},
+    {"from": "-t18", "to": "a18", "color": "#2b2d31"},
+    {"from": "5V", "to": "b3", "color": "#d83a34"},
+    {"from": "j12", "to": "a20", "color": "#3f9d57"},
+    {"from": "c20", "to": "f20", "color": "#3f9d57"},
+    {"from": "A0", "to": "j27", "color": "#3f9d57"},
+    {"from": "h26", "to": "h27", "color": "#3f9d57"},
+    {"from": "-t32", "to": "j32", "color": "#2b2d31"}
+  ]
+}

@@ -1,0 +1,14 @@
+name: In silence it rests at the half of its supply, and sound swings about it
+steps:
+  - wait: 200 ms
+  - expect:
+      pin A0: { voltage: 2.5 V ± 0.03 }
+      serial: { prints: "0.0<number> V" }
+    within: 300 ms
+  - set: MK1
+    loud: 50%
+  - wait: 200 ms
+  - expect:
+      pin A0: { voltage: 2.5 V ± 0.05 }
+      serial: { prints: "2.<40 to 55> V" }
+    within: 500 ms

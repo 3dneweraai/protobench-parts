@@ -1,0 +1,14 @@
+name: In the light it is dark, and in the dark it shines
+steps:
+  - expect: { D1: dark }
+    within: 300 ms
+  - set: R1
+    light: 5%
+  - expect:
+      D1: lit
+      pin A1: { voltage: below 0.5 V }
+    within: 300 ms
+  - set: R1
+    light: 80%
+  - expect: { D1: dark }
+    within: 300 ms

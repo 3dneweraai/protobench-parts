@@ -1,0 +1,7 @@
+{
+  "value": "LM393",
+  "reads": ["IN1+", "IN1-", "IN2+", "IN2-", "OUT1", "OUT2", "GND", "VCC"],
+  "kicad": [
+    {"library": "Protobench", "name": "lm393", "footprint": "Package_DIP:DIP-8_W7.62mm"}
+  ]
+}

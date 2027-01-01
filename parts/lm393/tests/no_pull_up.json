@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": "An output that nothing holds up",
+  "license": "MIT",
+  "firmware": "no_pull_up.hex",
+  "parts": [
+    {"id": "U1", "kind": "lm393", "legs": ["e10", "e11", "e12", "e13", "f13", "f12", "f11", "f10"]},
+    {"id": "RV1", "kind": "potentiometer", "ohms": 10000, "turn": 0.9, "legs": ["a20", "a21", "a22"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "j10", "color": "#d83a34"},
+    {"from": "GND", "to": "a13", "color": "#2b2d31"},
+    {"from": "3V3", "to": "a11", "color": "#d9772b"},
+    {"from": "b21", "to": "a12", "color": "#e0a526"},
+    {"from": "5V", "to": "b20", "color": "#d83a34"},
+    {"from": "GND", "to": "b22", "color": "#2b2d31"},
+    {"from": "D2", "to": "a10", "color": "#3f9d57"},
+    {"from": "j11", "to": "j12", "color": "#3f9d57"},
+    {"from": "GND", "to": "j13", "color": "#2b2d31"}
+  ]
+}

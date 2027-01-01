@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "name": "Twelve volts heard by a pin, with no wire between",
+  "license": "MIT",
+  "firmware": "twelve_volts.hex",
+  "parts": [
+    {"id": "PS1", "kind": "supply", "volts": 12, "legs": ["+b1", "-b2"]},
+    {"id": "S1", "kind": "button", "legs": ["e20", "f20"]},
+    {"id": "R1", "kind": "resistor", "ohms": 1000, "legs": ["a20", "a10"]},
+    {"id": "U1", "kind": "pc817", "legs": ["e10", "e11", "f11", "f10"]},
+    {"id": "R2", "kind": "resistor", "ohms": 10000, "legs": ["j10", "j4"]}
+  ],
+  "wires": [
+    {"from": "+b20", "to": "g20", "color": "#d83a34"},
+    {"from": "-b11", "to": "a11", "color": "#2b2d31"},
+    {"from": "GND", "to": "j11", "color": "#2b2d31"},
+    {"from": "5V", "to": "i4", "color": "#d83a34"},
+    {"from": "D2", "to": "h10", "color": "#e0a526"}
+  ]
+}
