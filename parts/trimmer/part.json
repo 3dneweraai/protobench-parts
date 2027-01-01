@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "trimmer",
+  "letter": "R",
+  "shopping": {"name": ["Trimmer potentiometer 3296W, {ohms}", "Trimpot multivoltas 3296W, {ohms}"]},
+  "unsigned": true,
+  "settings": [
+    {"name": "ohms", "above": 0, "unit": "ohm", "new": 10000, "values": [1000, 2000, 5000, 10000, 20000, 50000, 100000], "typed": true},
+    {"name": "turn", "from": 0, "to": 1, "rest": 0, "unit": "share", "new": 0.5, "hand": {"name": ["Screw", "Parafuso"], "ends": [["Near 1", "Perto do 1"], ["Near 3", "Perto do 3"]], "when": ["when I turn the screw", "quando giro o parafuso"]}}
+  ],
+  "legs": [
+    {"name": "1", "wants": "-"},
+    {"name": "OUT", "told": ["the one in the middle", "a do meio"]},
+    {"name": "3", "wants": "+"}
+  ],
+  "must_join": [
+    {"all": ["OUT"]},
+    {"any": ["1", "3"]}
+  ],
+  "branches": [
+    {"between": ["1", "OUT"], "how": "resists", "ohms": "max(ohms * turn, 2)", "strong": true},
+    {"between": ["OUT", "3"], "how": "resists", "ohms": "max(ohms * (1 - turn), 2)", "strong": true}
+  ],
+  "limits": {"amperes": "min(sqrt(0.5 / ohms), 0.1)", "by_heat": true},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"divides": "OUT"}]}
+  ],
+  "stands": {"holes": "row", "placed": 2, "front": true},
+  "assembly": [
+    {"note": ["Its screw takes 25 turns from one end to the other, and clicks at the ends.", "O parafuso dá 25 voltas de uma ponta à outra, e estala quando chega nelas."]}
+  ]
+}

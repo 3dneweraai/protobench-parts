@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "name": "A trimmer sets where a light goes on",
+  "license": "MIT",
+  "firmware": "threshold.hex",
+  "parts": [
+    {"id": "R1", "kind": "trimmer", "ohms": 10000, "turn": 0.5, "legs": ["b5", "b6", "b7"]},
+    {"id": "R2", "kind": "potentiometer", "ohms": 10000, "turn": 0.6, "legs": ["b12", "b13", "b14"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "B+1", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "a5", "to": "B-5", "color": "#2b2d31"},
+    {"from": "A0", "to": "a6", "color": "#e0a526"},
+    {"from": "a7", "to": "B+7", "color": "#d83a34"},
+    {"from": "a12", "to": "B-12", "color": "#2b2d31"},
+    {"from": "A1", "to": "a13", "color": "#3f7fd9"},
+    {"from": "a14", "to": "B+14", "color": "#d83a34"}
+  ]
+}
