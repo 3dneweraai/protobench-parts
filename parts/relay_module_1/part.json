@@ -23,7 +23,7 @@
   ]},
   "branches": [
     {"between": ["VCC", "GND"], "how": "supply", "ohms": 20000, "strong": true},
-    {"between": ["VCC", "IN"], "how": "light", "junction": {"volts": 3.0, "ohms": 1000}},
+    {"between": ["VCC", "IN"], "how": "light", "junction": {"volts": 22.9, "ohms": 1000}},
     {"between": ["COM", "NC"], "how": "contact", "closed": 1, "strong": true},
     {"between": ["COM", "NO"], "how": "contact", "strong": true}
   ],

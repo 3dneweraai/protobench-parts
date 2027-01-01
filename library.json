@@ -41,7 +41,6 @@
     "ds3231",
     "mpu6050",
     "rgb_led",
-    "traffic_light",
     "seven_segment",
     "lcd",
     "oled",
