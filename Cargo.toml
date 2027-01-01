@@ -15,6 +15,7 @@ protobench-part = { path = "sdk" }
 air = { path = "shared/air" }
 hours = { path = "shared/hours" }
 rotor = { path = "shared/rotor" }
+tft = { path = "shared/tft" }
 libm = "0.2.16"
 protobench-conformance = { git = "https://github.com/3dneweraai/protobench", rev = "5fecfcfe7911f4574e48e5ac520823effbaef957" }
 protobench-contracts = { git = "https://github.com/3dneweraai/protobench", rev = "5fecfcfe7911f4574e48e5ac520823effbaef957" }

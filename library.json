@@ -31,6 +31,7 @@
     "seven_segment",
     "lcd",
     "oled",
+    "st7735",
     "ws2812",
     "buzzer",
     "passive_buzzer",

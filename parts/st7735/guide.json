@@ -1,0 +1,61 @@
+{
+  "name": {"name": ["Color TFT display, 1.8 inch", "Display TFT colorido de 1,8 polegada"]},
+  "short": "TFT 1.8\"",
+  "tag": "ST7735",
+  "search": "tft lcd color colour display tela colorida colorido st7735 st7735s st7735r 1.8 128x160 spi grafico graphic pixels imagem image visor kmr-1.8",
+  "shelf": "shows",
+  "hint": [
+    "Shows text, drawings and pictures in color, 128 × 160 dots",
+    "Mostra textos, desenhos e imagens em cores, 128 × 160 pontos"
+  ],
+  "what": [
+    "A small color screen of 128 × 160 dots. Use it for a game, a gauge or a picture, when one color is not enough.",
+    "Uma tela colorida pequena, de 128 × 160 pontos. Use pra um jogo, um mostrador ou uma imagem, quando uma cor só não basta."
+  ],
+  "how": [
+    "A light behind the glass, fed by LED, shines through dots that let red, green and blue pass. It is connected by SPI: SDA goes to MOSI and SCK to SCK, which are D11 and D13 of an Uno or a Nano, and D51 and D52 of a Mega. CS, A0 and RESET go to any three pins, and the program says which. The display keeps the picture itself, so it takes little of the board's memory. Until the program starts it, it is all white. A whole screen takes a moment to paint: change only what moved.",
+    "Uma luz atrás da tela, alimentada pelo LED, passa por pontos que deixam sair vermelho, verde e azul. É ligada por SPI: o SDA vai no MOSI e o SCK no SCK, que são o D11 e o D13 de um Uno ou de um Nano, e o D51 e o D52 de um Mega. CS, A0 e RESET vão em três pinos quaisquer, e o programa diz quais. A própria tela guarda a imagem, então ela gasta pouca memória da placa. Até o programa iniciar, ela fica toda branca. Pintar a tela inteira demora um pouco: mude só o que se mexeu."
+  ],
+  "here": [
+    "Here it takes 5 V on its pins with no harm. A real one works at 3.3 V: its maker wires it straight to an Uno, but 1 kΩ in series with CS, RESET, A0, SDA and SCK spares it. Its picture may come out upside down there: setRotation(2) turns it. Its SD card slot is not here.",
+    "Aqui ela aceita 5 V nos pinos sem estragar. Uma de verdade trabalha em 3,3 V: o fabricante liga direto num Uno, mas 1 kΩ em série no CS, RESET, A0, SDA e SCK poupa a tela. A imagem pode sair de cabeça pra baixo nela: o setRotation(2) vira. O encaixe de cartão SD dela não está aqui."
+  ],
+  "note": "128 x 160 dots in color, an ST7735S on SPI: SDA to MOSI (D11, D51 on a Mega), SCK to SCK (D13, D52), CS, A0 (data or command; DC on other boards) and RESET to any pins, LED to 5V through 47 ohms, or to 3V3 of a Nano, for the light behind it: unlit, nothing is seen; analogWrite dims it from a pin, through 100 ohms. White until a program wakes it; what its memory comes with is noise, so fill it first. Takes what Adafruit_ST7735 sends: windows (0x2A, 0x2B, 0x2C), 12, 16 or 18 bits a dot, the four rotations, inversion, sleep, reset. RESET low or floating, it hears nothing. Showing part of the glass (0x12) and scrolling (0x37) stop the run and say so; it answers nothing it is asked, and its SD slot is not simulated. In a sketch: Adafruit_ST7735 tft(CS, A0, RESET); tft.initR(INITR_BLACKTAB); tft.fillScreen(ST77XX_BLACK). Rotation 0 is upright here, its legs at the top. `run` tells the color of most of it and where the rest is; a picture of the bench shows it",
+  "facts": [
+    "128 × 160",
+    ["65,536 colors", "65.536 cores"],
+    "SPI",
+    "3.3–5 V",
+    "ST7735S"
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["47 Ω from 5 V to LED: with no light nothing is seen", "47 Ω do 5 V até o LED: sem luz não se vê nada"],
+    ["SDA and SCK on the pins of SPI: D11 and D13, or D51 and D52 of a Mega", "SDA e SCK nos pinos do SPI: D11 e D13, ou D51 e D52 de um Mega"],
+    ["CS, A0 and RESET on three pins the program knows of", "CS, A0 e RESET em três pinos que o programa conheça"]
+  ],
+  "now": ["picture"],
+  "example": "Bricks",
+  "practice": ["Writes a word on a blue screen.", "Escreve uma palavra numa tela azul."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"pin": "10", "legs": ["CS"]},
+      {"pin": "8", "legs": ["RESET"]},
+      {"pin": "9", "legs": ["A0"]},
+      {"pin": "11", "legs": ["SDA"]},
+      {"pin": "13", "legs": ["SCK"]},
+      {"pin": "5V", "through": ["47 Ω"], "legs": ["LED"]}
+    ],
+    "note": [
+      "With a real one, 1 kΩ in series with each of the five wires of signal spares it.",
+      "Com uma de verdade, 1 kΩ em série em cada um dos cinco fios de sinal poupa a tela."
+    ]
+  },
+  "goes_with": [
+    {"part": "oled", "tie": "instead", "why": ["Two wires and one color", "Dois fios e uma cor só"]},
+    {"part": "encoder", "tie": "with", "why": ["Moves through a menu on it", "Percorre um menu na tela"]},
+    {"part": "mpu6050", "tie": "with", "why": ["Draws how it is tilted", "Desenha como ele está inclinado"]}
+  ]
+}

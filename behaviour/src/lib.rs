@@ -327,6 +327,10 @@ legs!(
     Oled { GND = 0, VCC = 1, SCL = 2, SDA = 3 }
 );
 legs!(
+    /// A display in colours with an ST7735S.
+    Tft { VCC = 0, GND = 1, CS = 2, RESET = 3, A0 = 4, SDA = 5, SCK = 6, LED = 7 }
+);
+legs!(
     /// A 28BYJ-48 on its ULN2003, with its four inputs.
     GearedStepper { GND = 4, VCC = 5 }
 );
