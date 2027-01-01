@@ -46,6 +46,10 @@ const MEASURES: u8 = 1 << 1;
 const RESTS: u8 = 1 << 3;
 const TELLS: u8 = 1 << 4;
 
+/// In what it says of itself: there is a measure, and it has something to tell.
+const IS_READY: u8 = 1;
+const RINGS: u8 = 1 << 4;
+
 /// A step of its time, in microseconds.
 const STEP: u64 = 2_400;
 /// What a millisecond counts of something white lit by the LED, and of a room
@@ -59,8 +63,7 @@ pub struct Tcs34725 {
     registers: [u8; WRITTEN],
     /// All of the light, and its red, green and blue.
     counts: [u16; 4],
-    is_ready: bool,
-    rings: bool,
+    status: u8,
     /// How many measures in a row were out of its limits.
     out: u8,
     pointer: u8,
@@ -76,8 +79,7 @@ impl Tcs34725 {
         Self {
             registers,
             counts: [0; 4],
-            is_ready: false,
-            rings: false,
+            status: 0,
             out: 0,
             pointer: 0,
             goes_on: false,
@@ -131,7 +133,7 @@ impl Tcs34725 {
         let count = |light: f64| ((light + 0.5) as u64).min(u64::from(most)) as u16;
         let [red, green, blue] = colors;
         self.counts = [red + green + blue, red, green, blue].map(count);
-        self.is_ready = true;
+        self.status |= IS_READY;
     }
 
     /// Whether all of the light is out of its limits, for as many times in a row
@@ -151,12 +153,14 @@ impl Tcs34725 {
             few @ 0..4 => few,
             many => (many - 3) * 5,
         };
-        self.rings |= self.out >= times;
+        if self.out >= times {
+            self.status |= RINGS;
+        }
         self.ring(bench);
     }
 
     fn ring(&self, bench: &mut Bench) {
-        if self.rings && self.is(TELLS) {
+        if self.status & RINGS != 0 && self.is(TELLS) {
             bench.pull(INT, GND, 40.0);
         } else {
             bench.let_go(INT);
@@ -201,7 +205,7 @@ impl Part for Tcs34725 {
                 // Without that bit it is nothing to it.
             } else if byte & KIND == DOES {
                 if byte & 0x1f == CLEARS {
-                    self.rings = false;
+                    self.status &= !RINGS;
                     self.ring(bench);
                 }
             } else {
@@ -213,7 +217,7 @@ impl Part for Tcs34725 {
             let was = std::mem::replace(register, byte);
             if self.pointer == ENABLE {
                 if (was ^ byte) & (IS_ON | MEASURES) != 0 {
-                    self.is_ready = false;
+                    self.status &= !IS_READY;
                     self.begin(bench, at);
                 }
                 self.ring(bench);
@@ -226,7 +230,7 @@ impl Part for Tcs34725 {
     fn give(&mut self, _: &mut Bench, _: Time) -> u8 {
         let byte = match self.pointer {
             WHO => 0x44,
-            STATUS => u8::from(self.is_ready) | u8::from(self.rings) << 4,
+            STATUS => self.status,
             at @ DATA..=0x1b => {
                 let at = usize::from(at - DATA);
                 self.counts[at / 2].to_le_bytes()[at % 2]

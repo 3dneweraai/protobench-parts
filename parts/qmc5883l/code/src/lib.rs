@@ -80,10 +80,9 @@ impl Qmc5883l {
     #[allow(clippy::cast_possible_truncation)]
     fn measure(&mut self, bench: &Bench) {
         // Up to 2 gauss, or up to 8.
-        let scale = if self.control >> 4 & 3 == 0 {
-            12_000.0
-        } else {
-            3_000.0
+        let scale = match self.control >> 4 & 3 {
+            0 => 12_000.0,
+            _ => 3_000.0,
         };
         let held = [0, 1, 2].map(|setting| bench.setting(setting));
         let counts = compass::field(held[0], held[1], held[2]).map(|gauss| (gauss * scale).round());
