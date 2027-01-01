@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "name": "A reed switch counts the turns of a wheel, on a Mega",
+  "license": "MIT",
+  "board": "mega",
+  "firmware": "turns_mega.hex",
+  "parts": [
+    {"id": "S1", "kind": "reed_switch", "magnet": false, "legs": ["c10", "c17"]}
+  ],
+  "wires": [
+    {"from": "D18", "to": "a10", "color": "#e0a526"},
+    {"from": "GND", "to": "a17", "color": "#2b2d31"}
+  ]
+}

@@ -16,11 +16,15 @@ air = { path = "shared/air" }
 hours = { path = "shared/hours" }
 rotor = { path = "shared/rotor" }
 libm = "0.2.16"
-protobench-conformance = { git = "https://github.com/3dneweraai/protobench", rev = "5fecfcfe7911f4574e48e5ac520823effbaef957" }
-protobench-contracts = { git = "https://github.com/3dneweraai/protobench", rev = "5fecfcfe7911f4574e48e5ac520823effbaef957" }
-protobench-core = { git = "https://github.com/3dneweraai/protobench", rev = "5fecfcfe7911f4574e48e5ac520823effbaef957" }
-protobench-library = { git = "https://github.com/3dneweraai/protobench", rev = "5fecfcfe7911f4574e48e5ac520823effbaef957" }
-protobench-parts = { git = "https://github.com/3dneweraai/protobench", rev = "5fecfcfe7911f4574e48e5ac520823effbaef957" }
+protobench-conformance = { git = "https://github.com/3dneweraai/protobench", rev = "d7698d45fc3bdbd1083b7970aea757efa337f686" }
+protobench-contracts = { git = "https://github.com/3dneweraai/protobench", rev = "d7698d45fc3bdbd1083b7970aea757efa337f686" }
+protobench-core = { git = "https://github.com/3dneweraai/protobench", rev = "d7698d45fc3bdbd1083b7970aea757efa337f686" }
+protobench-engine-avr = { git = "https://github.com/3dneweraai/protobench", rev = "d7698d45fc3bdbd1083b7970aea757efa337f686" }
+protobench-library = { git = "https://github.com/3dneweraai/protobench", rev = "d7698d45fc3bdbd1083b7970aea757efa337f686" }
+protobench-parts = { git = "https://github.com/3dneweraai/protobench", rev = "d7698d45fc3bdbd1083b7970aea757efa337f686" }
+protobench-project = { git = "https://github.com/3dneweraai/protobench", rev = "d7698d45fc3bdbd1083b7970aea757efa337f686" }
+protobench-scenario = { git = "https://github.com/3dneweraai/protobench", rev = "d7698d45fc3bdbd1083b7970aea757efa337f686" }
+serde_json = "1"
 
 [workspace.lints.rust]
 missing_docs = "warn"

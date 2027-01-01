@@ -1,0 +1,13 @@
+name: The motor turns until something gets to the lever
+always: { dangers: none }
+steps:
+  - expect: { M1: turning, pin 2: low, serial: { prints: going } }
+    within: 1 s
+  - set: S1
+    hit: yes
+  - expect: { M1: stopped, pin 2: high, serial: { prints: at the end } }
+    within: 3 s
+  - set: S1
+    hit: no
+  - expect: { M1: stopped }
+    for: 500 ms

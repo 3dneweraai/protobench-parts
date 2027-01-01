@@ -1,0 +1,16 @@
+{
+  "value": "SW-520D",
+  "lies": {
+    "leads": [1.6, 4.4],
+    "girth": [1.7, 0.9],
+    "strokes": [
+      {"circle": {"at": [1.8, 0], "radius": 0.2, "fill": "page"}},
+      {"circle": {"at": [4.2, 0], "radius": 0.2, "fill": "page"}},
+      {"line": [[1.98, 0.08], [4.1, "0.2 + 1.1 * tilted"]]},
+      {"circle": {"at": [3, "0.55 + 0.6 * tilted"], "radius": 0.42, "fill": "page"}}
+    ]
+  },
+  "kicad": [
+    {"library": "Protobench", "name": "tilt_switch", "footprint": "Protobench:tilt_switch", "upright": true}
+  ]
+}

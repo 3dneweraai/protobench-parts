@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "tilt_switch",
+  "letter": "S",
+  "shopping": {"name": ["Tilt switch SW-520D", "Sensor de inclinação SW-520D"]},
+  "alike": true,
+  "unsigned": true,
+  "settings": [
+    {"name": "tilted", "rest": 0, "unit": "yes_or_no", "new": 0, "hand": {"name": ["It is", "Ele está"], "ends": [["Upright", "Em pé"], ["Lying down", "Deitado"]], "when": ["when I tilt", "quando inclino"], "by_click": true}}
+  ],
+  "legs": [
+    {},
+    {}
+  ],
+  "branches": [
+    {"between": [1, 2], "how": "contact", "ohms": 5, "closed": "1 - tilted", "strong": true}
+  ],
+  "limits": {"amperes": 0.02, "by_heat": true},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", "contact"]},
+    {"does": "lets-through", "needs": ["joined", "closes", {"current": {"least": 1e-05}}]}
+  ],
+  "words": {
+    "untried": ["Nobody tilted {part}.", "Ninguém inclinou {part}."],
+    "try_it": ["Tilt it, and look again.", "Incline ele, e olhe de novo."]
+  },
+  "stands": {"holes": {"pair": 1}, "placed": 3},
+  "assembly": [
+    {"note": ["It lies down with the breadboard: tilt the board to try it.", "Ele deita junto com a protoboard: incline a placa pra testar."]}
+  ]
+}
