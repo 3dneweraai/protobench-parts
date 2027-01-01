@@ -1,7 +1,7 @@
 //! An SH1106, as a library draws on it and as one for an SSD1306 does.
 
-use behaviour::Panel;
 use protobench_contracts::Span;
+use protobench_parts::Panel;
 
 use crate::bus::{Desk, conforms};
 use crate::wires::Script;
