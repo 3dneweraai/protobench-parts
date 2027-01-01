@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "sht31",
+  "letter": "U",
+  "shopping": {
+    "name": ["Temperature and humidity sensor SHT31 (GY-SHT31-D)", "Sensor de temperatura e umidade SHT31 (GY-SHT31-D)"]
+  },
+  "settings": [
+    {"name": "celsius", "from": -40, "to": 125, "rest": 25, "unit": "celsius", "new": 25, "decimals": 1, "hand": {"name": ["Temperature", "Temperatura"], "step": 0.5}},
+    {"name": "humidity", "from": 0, "to": 100, "rest": 50, "unit": "percent", "new": 50, "decimals": 1, "hand": {"name": ["Humidity", "Umidade"], "step": 1}}
+  ],
+  "legs": [{"name": "SDA"}, {"name": "SCL"}, {"name": "GND"}, {"name": "VIN"}],
+  "must_join": [{"all": ["SDA", "SCL", "GND", "VIN"]}],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VIN", "against": "GND", "volts": 2.5},
+    "shows": "asked",
+    "hears": [{"i2c": {}}]
+  },
+  "branches": [
+    {"between": ["VIN", "GND"], "how": "supply", "ohms": 5000},
+    {"between": ["VIN", "SCL"], "how": "resists", "ohms": 10000},
+    {"between": ["VIN", "SDA"], "how": "resists", "ohms": 10000}
+  ],
+  "limits": {"volts": 6},
+  "i2c": {"address": "0x44", "sda": "SDA", "scl": "SCL"},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2.5}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x44: see that the program uses it, as in begin(0x44), and reads it.", "O endereço dele é 0x44: veja se o programa usa esse, como em begin(0x44), e se faz a leitura."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]},
+    {"care": ["The two holes at the other end, AD and AL, stay empty.", "Os dois furos da outra ponta, AD e AL, ficam vazios."]}
+  ]
+}
