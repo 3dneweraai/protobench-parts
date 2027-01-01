@@ -79,6 +79,8 @@ pub struct Rig {
     part: EngineId,
     hand: EngineId,
     names: &'static [&'static str],
+    /// The net of each leg, one for all those called the same.
+    nets: Vec<NetId>,
     at: Time,
 }
 
@@ -108,17 +110,25 @@ impl Rig {
             todo: BTreeMap::new(),
             now: Time::ZERO,
         });
-        for (pin, name) in (0..).map(PinId).zip(names) {
-            let net = bench.net(*name);
+        let place = |name: &str| names.iter().position(|other| *other == name).unwrap();
+        let mut nets: Vec<NetId> = Vec::new();
+        for (n, (pin, name)) in (0..).map(PinId).zip(names).enumerate() {
+            let first = place(name);
+            let net = if first == n {
+                bench.net(*name)
+            } else {
+                nets[first]
+            };
+            nets.push(net);
             bench.connect(net, part, pin).unwrap();
-            if names.iter().position(|other| other == name) == Some(pin.0.into()) {
+            if first == n {
                 bench.connect(net, hand, pin).unwrap();
             }
         }
         let is_fed = |leg: &str| FED.contains(&leg);
         for (leg, volts) in volts.iter().filter(|(leg, _)| is_fed(leg)) {
             let load = bench.add(Load::new(Volt(*volts), Ohm(0.01)));
-            let net = bench.net(*leg);
+            let net = nets[place(leg)];
             bench.connect(net, load, Load::PIN).unwrap();
         }
         let own = resistances(id, &[]).into_iter();
@@ -130,14 +140,16 @@ impl Rig {
                 b: NodeId(0),
                 resistance: Ohm(ohms),
             };
-            let (a, b) = (bench.net(a), bench.net(b));
-            bench.part(resistor, a, b).unwrap();
+            bench
+                .part(resistor, nets[place(a)], nets[place(b)])
+                .unwrap();
         }
         let mut rig = Self {
             bench,
             part,
             hand,
             names,
+            nets,
             at: Time::ZERO,
         };
         for (leg, volts) in volts.iter().filter(|(leg, _)| !is_fed(leg)) {
@@ -147,9 +159,13 @@ impl Rig {
         rig
     }
 
+    fn place(&self, leg: &str) -> usize {
+        let place = self.names.iter().position(|name| *name == leg);
+        place.unwrap_or_else(|| panic!("no leg is called {leg}"))
+    }
+
     fn sets(&mut self, at: Time, leg: &str, volts: Option<f64>) {
-        let pin = self.names.iter().position(|name| *name == leg);
-        let pin = u16::try_from(pin.unwrap()).unwrap();
+        let pin = u16::try_from(self.place(leg)).unwrap();
         let hand = self.bench.engine_mut::<Hand>(self.hand).unwrap();
         hand.todo.insert((at, pin), volts);
     }
@@ -188,24 +204,24 @@ impl Rig {
     }
 
     /// What one of its legs is at.
-    pub fn volts(&mut self, leg: &str) -> f64 {
-        let net: NetId = self.bench.net(leg);
+    pub fn volts(&self, leg: &str) -> f64 {
+        let net = self.nets[self.place(leg)];
         self.bench.voltage(net).map_or(0.0, |volts| volts.0)
     }
 
-    pub fn is_high(&mut self, leg: &str) -> bool {
+    pub fn is_high(&self, leg: &str) -> bool {
         self.volts(leg) > 2.5
     }
 
     /// Which of these are high, a 1 for each, the last one first: as a number
     /// is written.
-    pub fn bits(&mut self, legs: &[&str]) -> u32 {
+    pub fn bits(&self, legs: &[&str]) -> u32 {
         let all = legs.iter().rev();
         all.fold(0, |bits, leg| bits << 1 | u32::from(self.is_high(leg)))
     }
 
     /// What it is between two of them.
-    pub fn across(&mut self, a: &str, b: &str) -> f64 {
+    pub fn across(&self, a: &str, b: &str) -> f64 {
         self.volts(a) - self.volts(b)
     }
 

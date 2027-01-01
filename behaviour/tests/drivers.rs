@@ -74,10 +74,10 @@ fn an_output_that_is_low_is_no_source() {
         ("EN1", 5.0),
         ("IN1", 0.0),
     ];
-    let mut rig = Rig::new("l293d", &[], &volts, &[("OUT1", "GND", MOTOR)]);
+    let rig = Rig::new("l293d", &[], &volts, &[("OUT1", "GND", MOTOR)]);
     assert!(is_near(rig.volts("OUT1"), 0.0, 1e-3));
     // And from the supply it keeps it.
-    let mut rig = Rig::new("l293d", &[], &volts, &[("VMOT", "OUT1", MOTOR)]);
+    let rig = Rig::new("l293d", &[], &volts, &[("VMOT", "OUT1", MOTOR)]);
     let amperes = (9.0 - 0.7) / (MOTOR + 0.83);
     let out = rig.volts("OUT1");
     assert!(is_near(out, 0.7 + 0.83 * amperes, 0.01), "{out}");
@@ -86,7 +86,7 @@ fn an_output_that_is_low_is_no_source() {
 #[test]
 fn an_input_of_an_l293d_that_is_left_loose_is_high() {
     let volts = [("GND", 0.0), ("VCC", 5.0), ("VMOT", 9.0), ("IN2", 0.0)];
-    let mut rig = Rig::new("l293d", &[], &volts, &[("OUT1", "OUT2", MOTOR)]);
+    let rig = Rig::new("l293d", &[], &volts, &[("OUT1", "OUT2", MOTOR)]);
     assert!(rig.across("OUT1", "OUT2") > 6.0);
 }
 
@@ -101,14 +101,14 @@ fn l298n(volts: f64, caps: [bool; 2], more: &[(&str, f64)]) -> Rig {
 
 #[test]
 fn an_l298n_makes_its_own_five_volts_and_holds_its_motors_on() {
-    let mut rig = l298n(12.0, [true; 2], &[]);
+    let rig = l298n(12.0, [true; 2], &[]);
     assert!(is_near(rig.volts("5V"), 5.0, 0.01));
     let amperes = (12.0 - 1.6) / (MOTOR + 0.95);
     let motor = rig.across("OUT1", "OUT2");
     assert!(is_near(motor, amperes * MOTOR, 0.01), "{motor}");
     // With too little it makes less, and below what it works with, nothing.
     assert!(is_near(l298n(6.5, [true; 2], &[]).volts("5V"), 4.5, 0.01));
-    let mut low = l298n(5.0, [true; 2], &[]);
+    let low = l298n(5.0, [true; 2], &[]);
     assert!(is_near(low.across("OUT1", "OUT2"), 0.0, 1e-3));
 }
 
