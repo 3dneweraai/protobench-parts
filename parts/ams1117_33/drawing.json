@@ -7,7 +7,7 @@
     "black": {"color": "222326", "rough": 0.55}
   },
   "labels": {
-    "name": {"size": [8.4, 5], "ground": "222326", "marks": [{"text": {"text": "AMS1117", "at": [4.2, 1.6], "tall": 1.9, "color": "b2b4b8"}}, {"text": {"text": "3.3 V", "at": [4.2, 3.7], "tall": 1, "color": "9c9ea2"}}]}
+    "name": {"size": [8.4, 5], "ground": "222326", "marks": [{"text": {"text": "AMS1117", "at": [4.2, 1.6], "tall": 1.5, "color": "b2b4b8"}}, {"text": {"text": "3.3 V", "at": [4.2, 3.7], "tall": 1, "color": "9c9ea2"}}]}
   },
   "shapes": [
     {"tube": {"path": [{"leg": 1, "by": [0, -2, 0]}, {"leg": 1, "by": [0, 1.2, 0]}, [-2.54, 4.6, 0], [-2.54, 6.4, 0]], "radius": 0.36, "paint": "lead"}},
@@ -21,6 +21,7 @@
     {"block": {"at": [-3.45, 18.7, -1.35], "half": [1.55, 1.9, 0.65], "paint": "plate", "bevel": 0.05}},
     {"block": {"at": [3.45, 18.7, -1.35], "half": [1.55, 1.9, 0.65], "paint": "plate", "bevel": 0.05}},
     {"block": {"at": [0, 21.05, -1.35], "half": [5.0, 0.55, 0.65], "paint": "plate", "bevel": 0.08}},
+    {"lathe": {"at": [0, 18.78, -2.02], "toward": "front", "profile": [[0, 1.85], [0, 2.75], [1.34, 2.75], [1.34, 1.85], [0, 1.85]], "sides": 24, "paint": "plate"}},
     {"label": {"at": [-4.2, 13.6, 2.21], "size": [8.4, 5], "print": "name", "rough": 0.55, "stands": true}}
   ],
   "above": {
