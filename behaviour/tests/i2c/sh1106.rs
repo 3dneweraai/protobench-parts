@@ -73,12 +73,15 @@ fn the_glass_is_on_the_columns_in_the_middle() {
 fn what_is_drawn_for_the_other_chip_comes_out_broken() {
     let mut desk = desk();
     // All of it at once, from the first column, as for an SSD1306.
-    desk.write(&[0x00, 0x20, 0x00, 0x21, 0x00, 0x7f, 0x22, 0x00, 0x07]);
+    desk.write(&[0x00, 0x10, 0x20, 0x00, 0x21, 0x00, 0x7f, 0x22, 0x00, 0x07]);
     let mut dots = [0xff; 1_025];
     dots[0] = 0x40;
     desk.write(&dots);
-    let lit = panel(&desk).count();
-    assert!(lit > 0 && lit <= 8 * 128, "{lit}");
+    // It goes along one page from the column that the last of these says, and
+    // the picture begins at the row that another does.
+    let panel = panel(&desk);
+    assert_eq!(panel.count(), 8 * 123);
+    assert_eq!(panel.bounds(), Some([5, 1, 127, 8]));
 }
 
 #[test]
