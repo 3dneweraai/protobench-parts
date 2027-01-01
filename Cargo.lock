@@ -127,6 +127,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "ds18b20"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "ds3231"
 version = "0.1.0"
 dependencies = [

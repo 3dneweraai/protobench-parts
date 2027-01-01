@@ -36,6 +36,7 @@
     "motion_sensor",
     "dht11",
     "dht22",
+    "ds18b20",
     "ds1307",
     "ds3231",
     "mpu6050",
