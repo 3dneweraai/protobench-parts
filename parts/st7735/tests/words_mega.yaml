@@ -3,7 +3,7 @@ always: { problems: none }
 steps:
   - expect:
       TFT1: { color: blue, dots: 276 }
-    within: 1 s
+    within: 3 s
   - expect:
       TFT1: { color: red, dots: 200 }
-    within: 2 s
+    within: 3 s

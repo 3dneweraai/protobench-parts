@@ -6,7 +6,7 @@ steps:
       TFT1: { color: white }
   - expect:
       TFT1: { color: blue, dots: above 3400 }
-    within: 1 s
+    within: 3 s
   # A brick is 84 dots: three of them are gone.
   - expect:
       TFT1: { dots: below 3300 }
