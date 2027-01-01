@@ -15,8 +15,10 @@ protobench-part = { path = "sdk" }
 air = { path = "shared/air" }
 comparator = { path = "shared/comparator" }
 battery = { path = "shared/battery" }
+checked = { path = "shared/checked" }
 hours = { path = "shared/hours" }
 rotor = { path = "shared/rotor" }
+weather = { path = "shared/weather" }
 libm = "0.2.16"
 protobench-conformance = { git = "https://github.com/3dneweraai/protobench", rev = "7efe59a6de4d760581dec3143ce06a2530cf1b2d" }
 protobench-contracts = { git = "https://github.com/3dneweraai/protobench", rev = "7efe59a6de4d760581dec3143ce06a2530cf1b2d" }

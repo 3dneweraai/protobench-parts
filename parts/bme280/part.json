@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "bme280",
+  "letter": "U",
+  "shopping": {
+    "name": ["Temperature, humidity and air pressure sensor BME280 (GY-BME280, 5 V, 4 pins)", "Sensor de temperatura, umidade e pressão BME280 (GY-BME280, 5 V, 4 pinos)"]
+  },
+  "settings": [
+    {"name": "celsius", "from": -40, "to": 85, "rest": 25, "unit": "celsius", "new": 25, "decimals": 1, "hand": {"name": ["Temperature", "Temperatura"], "step": 0.5}},
+    {"name": "hectopascals", "from": 300, "to": 1100, "rest": 1013.2, "new": 1013.2, "decimals": 1, "hand": {"name": ["Air pressure, in hPa", "Pressão do ar, em hPa"], "step": 1, "reach": [850, 1050]}},
+    {"name": "humidity", "from": 0, "to": 100, "rest": 50, "unit": "percent", "new": 50, "decimals": 1, "hand": {"name": ["Humidity", "Umidade"], "step": 1}}
+  ],
+  "legs": [{"name": "SDA"}, {"name": "SCL"}, {"name": "GND"}, {"name": "VIN"}],
+  "must_join": [{"all": ["SDA", "SCL", "GND", "VIN"]}],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VIN", "against": "GND", "volts": 2.5},
+    "shows": "asked",
+    "hears": [{"i2c": {}}]
+  },
+  "branches": [
+    {"between": ["VIN", "GND"], "how": "supply", "ohms": 5000},
+    {"between": ["VIN", "SCL"], "how": "resists", "ohms": 10000},
+    {"between": ["VIN", "SDA"], "how": "resists", "ohms": 10000}
+  ],
+  "limits": {"volts": 6},
+  "i2c": {"address": "0x76", "sda": "SDA", "scl": "SCL"},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2.5}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x76, and many examples try 0x77: see that the program uses 0x76, as in begin(0x76), and reads it.", "O endereço dele é 0x76, e muitos exemplos tentam o 0x77: veja se o programa usa o 0x76, como em begin(0x76), e se faz a leitura."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["Many boards sold as a BME280 have a BMP280, which feels no humidity: on those, begin() of this library fails.", "Muitas placas vendidas como BME280 têm um BMP280, que não sente umidade: nelas, o begin() desta biblioteca falha."]},
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]}
+  ]
+}

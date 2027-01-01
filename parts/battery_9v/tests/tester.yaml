@@ -1,7 +1,7 @@
 name: It reads one that is new, one half used and one that is done
 always: { dangers: none }
 steps:
-  - expect: { pin A0: { voltage: about 4.8 V ± 2% }, serial: { prints: "9.5" } }
+  - expect: { pin A0: { voltage: about 4.8 V ± 2% }, serial: { prints: "9.60 V" } }
     within: 1 s
   - set: BT1
     charge: 50%

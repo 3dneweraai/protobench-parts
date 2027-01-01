@@ -1,4 +1,5 @@
 name: With no resistor the pin gives more than it stands
+dangers: allowed
 steps:
   - expect: { D1: { current: above 40 mA } }
     within: 500 ms

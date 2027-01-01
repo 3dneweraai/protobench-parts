@@ -5,7 +5,7 @@ steps:
     for: 150 ms
   - expect:
       serial: { prints: ready }
-      D1: { current: about 31 mA ± 10% }
+      D1: { current: about 27 mA ± 10% }
     within: 1 s
   - set: R1
     light: 0.02

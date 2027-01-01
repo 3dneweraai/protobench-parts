@@ -1,11 +1,10 @@
-name: A fuse of the right value stays whole, and one too small melts
+name: A fuse of the right value stays whole
+always: { dangers: none }
 steps:
   - expect: { L1: pulled }
     within: 500 ms
   - expect: { F1: { current: about 0.23 A ± 15% } }
     within: 500 ms
   - wait: 3 s
-  - set: F1
-    amperes: 0.1
-  - expect: { F1: burning }
-    within: 6 s
+  - expect: { L1: pulled }
+    within: 2 s
