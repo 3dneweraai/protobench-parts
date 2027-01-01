@@ -73,7 +73,9 @@ fn the_glass_is_on_the_columns_in_the_middle() {
 fn what_is_drawn_for_the_other_chip_comes_out_broken() {
     let mut desk = desk();
     // All of it at once, from the first column, as for an SSD1306.
-    desk.write(&[0x00, 0x10, 0x20, 0x00, 0x21, 0x00, 0x7f, 0x22, 0x00, 0x07]);
+    desk.write(&[
+        0x00, 0xb0, 0x10, 0x20, 0x00, 0x21, 0x00, 0x7f, 0x22, 0x00, 0x07,
+    ]);
     let mut dots = [0xff; 1_025];
     dots[0] = 0x40;
     desk.write(&dots);
