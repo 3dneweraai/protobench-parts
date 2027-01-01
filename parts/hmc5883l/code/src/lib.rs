@@ -184,7 +184,7 @@ impl Part for Hmc5883l {
     fn wake(&mut self, bench: &mut Bench, at: Time) {
         if let Some(rang) = self.rang {
             // One that was asked for alone is not followed by another.
-            if self.told[usize::from(MODE)] & 3 == 0 {
+            if matches!(self.told[usize::from(MODE)] & 3, 0) {
                 return self.begin(bench, rang);
             }
             self.rang = None;
