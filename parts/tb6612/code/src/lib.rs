@@ -49,7 +49,7 @@ fn ends(ways: [bool; 2], is_time: bool) -> [To; 2] {
 }
 
 impl Tb6612 {
-    fn goes(&mut self, bench: &mut Bench) {
+    fn goes(&mut self, bench: &mut Bench, at: Time) {
         let is_on = self.is_fed && bench.is_high(MOTORS) && bench.is_high(STBY);
         let [a, b] = [0, 1].map(|n| {
             if is_on {
@@ -59,7 +59,7 @@ impl Tb6612 {
                 [To::Off; 2]
             }
         });
-        self.bridge.go(bench, [a[0], a[1], b[0], b[1]]);
+        self.bridge.go(bench, at, [a[0], a[1], b[0], b[1]]);
     }
 }
 
@@ -71,17 +71,17 @@ impl Part for Tb6612 {
         }
     }
 
-    fn fed(&mut self, bench: &mut Bench, _: Time, is_fed: bool) {
+    fn fed(&mut self, bench: &mut Bench, at: Time, is_fed: bool) {
         self.is_fed = is_fed;
-        self.goes(bench);
+        self.goes(bench, at);
     }
 
-    fn heard(&mut self, bench: &mut Bench, _: Time) {
-        self.goes(bench);
+    fn heard(&mut self, bench: &mut Bench, at: Time) {
+        self.goes(bench, at);
     }
 
-    fn pass(&mut self, bench: &mut Bench, _: Span, volts: f64) {
-        self.bridge.take(bench, 0.0001, volts);
+    fn pass(&mut self, bench: &mut Bench, span: Span, volts: f64) {
+        self.bridge.pass(bench, span, volts, 0.0001);
     }
 }
 

@@ -5,7 +5,7 @@
 //! it, and more as more does. One made of field-effect ones is a small
 //! resistance, and nothing else.
 
-use protobench_part::{Bench, Leg};
+use protobench_part::{Bench, Leg, Span, Time};
 use rotor::Taken;
 
 /// What goes into an output that is low without it keeping its volt, in
@@ -64,6 +64,11 @@ struct Output {
 pub struct Bridge<const N: usize> {
     make: Make,
     outputs: [Output; N],
+    /// What they gave since it was last told, in ampere seconds, until when it
+    /// was counted, and when it was told.
+    gave: f64,
+    counted: Time,
+    told: Time,
     taken: Taken,
 }
 
@@ -80,12 +85,17 @@ impl<const N: usize> Bridge<N> {
         Self {
             make,
             outputs,
+            gave: 0.0,
+            counted: Time::ZERO,
+            told: Time::ZERO,
             taken: Taken::default(),
         }
     }
 
-    /// Takes each where it says.
-    pub fn go(&mut self, bench: &mut Bench, to: [To; N]) {
+    /// Takes each where it says, from `at` on.
+    pub fn go(&mut self, bench: &mut Bench, at: Time, to: [To; N]) {
+        // Until now they were where they were.
+        self.count(bench, at);
         for (n, to) in to.into_iter().enumerate() {
             if self.outputs[n].to != to {
                 self.outputs[n].to = to;
@@ -93,11 +103,6 @@ impl<const N: usize> Bridge<N> {
                 self.drive(bench, n);
             }
         }
-    }
-
-    /// As its legs are let go of with the power, all is off.
-    pub fn stop(&mut self, bench: &mut Bench) {
-        self.go(bench, [To::Off; N]);
     }
 
     fn drive(&self, bench: &mut Bench, n: usize) {
@@ -129,7 +134,8 @@ impl<const N: usize> Bridge<N> {
     }
 
     /// Something else goes into one of those that are low.
-    pub fn wake(&mut self, bench: &mut Bench) {
+    pub fn wake(&mut self, bench: &mut Bench, at: Time) {
+        self.count(bench, at);
         let low = self.make.low;
         for n in 0..N {
             let output = self.outputs[n];
@@ -151,8 +157,7 @@ impl<const N: usize> Bridge<N> {
     }
 
     /// What its outputs give, in amperes, all of it out of its supply.
-    #[must_use]
-    pub fn amperes(&self, bench: &Bench) -> f64 {
+    fn amperes(&self, bench: &Bench) -> f64 {
         let Make { supply, high, .. } = self.make;
         let gives = self.outputs.iter().filter(|output| output.to == To::High);
         let gives = gives.map(|output| {
@@ -162,10 +167,19 @@ impl<const N: usize> Bridge<N> {
         gives.sum()
     }
 
-    /// Says what the first branch of the part resists, which is at so many
-    /// volts, with so many amperes more than what the outputs give.
-    pub fn take(&mut self, bench: &mut Bench, more: f64, volts: f64) {
-        let amperes = self.amperes(bench) + more;
-        self.taken.tell(bench, amperes, volts);
+    fn count(&mut self, bench: &Bench, at: Time) {
+        self.gave += self.amperes(bench) * (at - self.counted).as_secs_f64();
+        self.counted = at.max(self.counted);
+    }
+
+    /// Says what the first branch of the part resists, which was at so many
+    /// volts for a while, with so many amperes more than what the outputs gave
+    /// on average: one that goes on and off a thousand times a second is seen as
+    /// the supply sees it.
+    pub fn pass(&mut self, bench: &mut Bench, span: Span, volts: f64, more: f64) {
+        self.told = self.told + span;
+        self.count(bench, self.told);
+        let gave = std::mem::take(&mut self.gave) / span.as_secs_f64().max(1e-9);
+        self.taken.tell(bench, gave + more, volts);
     }
 }

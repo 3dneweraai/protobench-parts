@@ -1,0 +1,51 @@
+{
+  "name": {"name": ["Tilt switch", "Sensor de inclinação"]},
+  "short": ["Tilt switch", "Inclinação"],
+  "tag": ["tilt switch", "inclinação"],
+  "search": "tilt switch sensor inclinacao sw-520d sw520d sw-200d ball bola esfera vibration vibracao ky-020 ky-017 entrada input",
+  "shelf": "inputs",
+  "hint": [
+    "Opens a contact when it is tilted",
+    "Abre um contato quando é inclinado"
+  ],
+  "what": [
+    "A little can with two balls inside that roll. Upright, they join its two legs; tilted, they roll away and the contact opens. Use it to know whether a box was moved, or whether something fell over.",
+    "Uma latinha com duas bolinhas que rolam dentro. Em pé, elas juntam as duas pernas; inclinada, rolam pro outro lado e o contato abre. Use pra saber se mexeram numa caixa, ou se alguma coisa caiu."
+  ],
+  "how": [
+    "Connect one leg to a pin set as INPUT_PULLUP and the other to GND: upright reads LOW, and tilted by more than about 45°, HIGH. It tells only whether it is tilted, and not how much. The balls tremble as they roll, so wait some milliseconds before believing it. It is for signals alone: 20 mA is its most, so never put a motor or a lamp in line with it.",
+    "Ligue uma perna num pino em INPUT_PULLUP e a outra no GND: em pé lê LOW, e inclinado mais do que uns 45°, HIGH. Ele só diz se está inclinado, e não quanto. As bolinhas tremem enquanto rolam, então espere alguns milissegundos antes de acreditar. Serve só pra sinais: o máximo dele é 20 mA, então nunca ponha um motor ou uma lâmpada em série com ele."
+  ],
+  "here": [
+    "Here, click it to lay it down, and again to stand it up.",
+    "Aqui, clique nele pra deitar, e de novo pra levantar."
+  ],
+  "note": "an SW-520D. `tilted` no: it is upright and its legs are joined. `tilted` yes: they are apart. Read it with the pin's pull-up, other leg to GND. 20 mA at most. Its balls do not tremble here, as real ones do",
+  "facts": [
+    ["Upright: LOW", "Em pé: LOW"],
+    ["Opens near 45°", "Abre perto de 45°"],
+    ["20 mA at most", "20 mA no máximo"],
+    ["No polarity", "Sem polaridade"],
+    ["1 digital pin", "1 pino digital"]
+  ],
+  "needs": [
+    ["One leg on a pin, the other on GND", "Uma perna num pino, a outra no GND"],
+    ["The pin's own pull-up", "O pull-up do próprio pino"]
+  ],
+  "now": ["set"],
+  "practice": ["The light of the board comes on when the sensor is tilted.", "A luz da placa acende quando o sensor é inclinado."],
+  "wiring": {
+    "rows": [
+      {"pin": "2", "legs": [1]},
+      {"pin": "GND", "legs": [2]}
+    ],
+    "note": [
+      "With INPUT_PULLUP, the resistor it needs is inside the chip.",
+      "Com INPUT_PULLUP, o resistor necessário já está dentro do chip."
+    ]
+  },
+  "goes_with": [
+    {"part": "mpu6050", "tie": "instead", "why": ["Tells how much it is tilted, and which way", "Diz quanto está inclinado, e pra que lado"]},
+    {"part": "buzzer", "tie": "with", "why": ["Sounds when a box is moved", "Apita quando mexem numa caixa"]}
+  ]
+}

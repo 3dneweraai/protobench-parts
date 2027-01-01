@@ -1,0 +1,44 @@
+{
+  "name": {"name": ["Force sensor", "Sensor de força"]},
+  "short": ["Force", "Força"],
+  "tag": ["force", "força"],
+  "search": "force sensor fsr fsr402 402 sensor de forca pressao pressure peso weight touch toque apertar resistivo entrada input",
+  "shelf": "inputs",
+  "hint": ["Feels how hard it is pressed", "Sente com quanta força é apertado"],
+  "what": [
+    "A thin disk that feels how hard it is pressed. Use it for a drum pad, for a button that knows a light touch from a hard one, or to know that somebody sat down. It is no scale: it tells more from less, and not grams.",
+    "Um disco fino que sente com quanta força é apertado. Use num pad de bateria, num botão que diferencia um toque leve de um forte, ou pra saber que alguém sentou. Não é balança: diz mais ou menos, e não gramas."
+  ],
+  "how": [
+    "With nothing on it, it hardly conducts: 10 MΩ. At 0.2 N, the weight of 20 g, it is near 21 kΩ, at 1 N near 6 kΩ, and at 10 N near 1 kΩ. With a 10 kΩ resistor to GND, it gives a voltage that rises with the force, fast at first and then slower, and an analog pin reads it from 0 to 1023. Keep the current near 1 mA: 10 mA ruins it.",
+    "Sem nada em cima ele quase não conduz: 10 MΩ. Com 0,2 N, o peso de 20 g, fica perto de 21 kΩ, com 1 N perto de 6 kΩ, e com 10 N perto de 1 kΩ. Com um resistor de 10 kΩ pro GND, dá uma tensão que sobe com a força, rápido no começo e depois mais devagar, e um pino analógico lê de 0 a 1023. Mantenha a corrente perto de 1 mA: 10 mA estragam ele."
+  ],
+  "here": [
+    "Here, the force is set above, in newtons: 10 N is about the weight of 1 kg.",
+    "Aqui, a força se ajusta ali em cima, em newtons: 10 N é mais ou menos o peso de 1 kg."
+  ],
+  "note": "an FSR 402. `newtons` is how hard it is pressed: 10 MΩ at 0, 21 kΩ at 0.2, 6 kΩ at 1, 1 kΩ at 10. Needs a resistor of 10 kΩ in line to be read by an analog pin. Two real ones differ by up to a quarter: compare readings, do not convert them to grams",
+  "facts": [
+    "FSR 402",
+    ["At rest: 10 MΩ", "Em repouso: 10 MΩ"],
+    ["1 kg on it: 1 kΩ", "Com 1 kg: 1 kΩ"],
+    ["1 analog pin", "1 pino analógico"]
+  ],
+  "needs": [
+    [
+      "A resistor of 10 kΩ in line, for an analog pin to read it",
+      "Um resistor de 10 kΩ em série, pra um pino analógico ler"
+    ]
+  ],
+  "reading": {"says": "{newtons} N"},
+  "practice": [
+    "Tells on the serial monitor a light touch from a hard one.",
+    "Diz no monitor serial se o toque foi leve ou forte."
+  ],
+  "wiring": {"rows": [{"pin": "5V", "legs": [1]}, {"pin": "A0", "legs": [2], "to_next": "10 kΩ"}, {"pin": "GND"}]},
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 10000}, "tie": "needs", "why": ["Lets an analog pin read it", "Permite que um pino analógico leia"]},
+    {"part": "button", "tie": "instead", "why": ["Only says pressed or not", "Só diz se está apertado ou não"]},
+    {"part": "buzzer", "tie": "with", "why": ["Makes a drum pad of it", "Faz dele um pad de bateria"]}
+  ]
+}

@@ -1,27 +1,91 @@
-//! A part alone on a bench, each of its legs on a net of its own: voltages held
-//! on some of them, and resistors between others.
+//! A part alone on a bench, each of its legs on a net of its own: a supply, and
+//! pins that go where a test says and when, as those of a board do.
 
 // Not every test that has it uses all of it.
 #![allow(dead_code)]
 
+use std::collections::BTreeMap;
+
 use behaviour::{Coded, Dial, package, resistances};
-use protobench_contracts::{Element, NodeId, Ohm, PinId, Span, Time, Volt};
+use protobench_contracts::{
+    Descriptor, Drive, Element, Engine, EngineError, Fidelity, Input, NodeId, Ohm, Output, PinId,
+    PinInfo, Span, Stop, Time, Volt,
+};
 use protobench_core::{Bench, EngineId, NetId};
 use protobench_parts::Load;
 
+/// The legs that a supply is on, and not a pin.
+const FED: [&str; 7] = ["GND", "VCC", "VEE", "VMOT", "VM", "12V", "5V"];
 /// What a pin of a board is like to pull at, in ohms.
 const PIN: f64 = 25.0;
+/// How long a pin is left where it is before the next thing is done.
+const REST: Span = Span::from_us(1);
+
+/// The pins of a board, one for each leg of the part, that do what they were
+/// told beforehand.
+#[derive(Debug)]
+struct Hand {
+    descriptor: Descriptor,
+    /// What is left to do, in order of when: which pin, and where it goes.
+    todo: BTreeMap<(Time, u16), Option<f64>>,
+    now: Time,
+}
+
+impl Engine for Hand {
+    fn descriptor(&self) -> &Descriptor {
+        &self.descriptor
+    }
+
+    fn now(&self) -> Time {
+        self.now
+    }
+
+    fn next_event(&self) -> Option<Time> {
+        self.todo.keys().next().map(|(at, _)| *at)
+    }
+
+    fn advance(&mut self, deadline: Time, out: &mut Vec<Output>) -> Result<Stop, EngineError> {
+        let first = self.todo.first_entry();
+        let Some(first) = first.filter(|first| first.key().0 <= deadline) else {
+            self.now = deadline;
+            return Ok(Stop::Deadline);
+        };
+        let ((at, pin), volts) = first.remove_entry();
+        self.now = at;
+        let drive = volts.map_or(Drive::HighZ, |volts| Drive::Source {
+            voltage: Volt(volts),
+            resistance: Ohm(PIN),
+        });
+        out.push(Output::Drive {
+            pin: PinId(pin),
+            drive,
+        });
+        Ok(Stop::Output)
+    }
+
+    fn apply(&mut self, at: Time, _: Input) -> Result<(), EngineError> {
+        self.now = at;
+        Ok(())
+    }
+
+    fn reset(&mut self) {
+        self.todo.clear();
+        self.now = Time::ZERO;
+    }
+}
 
 pub struct Rig {
     pub bench: Bench,
-    pub part: EngineId,
-    nets: Vec<NetId>,
+    part: EngineId,
+    hand: EngineId,
+    names: &'static [&'static str],
+    at: Time,
 }
 
 impl Rig {
     /// The part `id` with these settings, so many volts on each of these legs,
     /// by the name it has, and so many ohms between these two. Legs that are
-    /// called the same are all joined.
+    /// called the same are all joined. Five milliseconds later.
     pub fn new(
         id: &str,
         settings: &[(&str, Dial)],
@@ -30,24 +94,37 @@ impl Rig {
     ) -> Self {
         let mut bench = Bench::new();
         let part = bench.add(Coded::new(id, settings));
-        let names = &package(id).names;
-        let nets: Vec<_> = names.iter().map(|name| bench.net(*name)).collect();
-        for (pin, net) in (0..).map(PinId).zip(&nets) {
-            bench.connect(*net, part, pin).unwrap();
+        let names = package(id).names.as_slice();
+        let pins = names.iter().map(|name| PinInfo {
+            name: (*name).into(),
+        });
+        let hand = bench.add(Hand {
+            descriptor: Descriptor {
+                name: "hand".into(),
+                fidelity: Fidelity::Behaviour,
+                capabilities: Vec::new(),
+                pins: pins.collect(),
+            },
+            todo: BTreeMap::new(),
+            now: Time::ZERO,
+        });
+        for (pin, name) in (0..).map(PinId).zip(names) {
+            let net = bench.net(*name);
+            bench.connect(net, part, pin).unwrap();
+            if names.iter().position(|other| other == name) == Some(pin.0.into()) {
+                bench.connect(net, hand, pin).unwrap();
+            }
         }
-        for (leg, volts) in volts {
-            let inner = if matches!(*leg, "GND" | "VCC" | "VMOT" | "VM" | "12V") {
-                0.01
-            } else {
-                PIN
-            };
-            let load = bench.add(Load::new(Volt(*volts), Ohm(inner)));
+        let is_fed = |leg: &str| FED.contains(&leg);
+        for (leg, volts) in volts.iter().filter(|(leg, _)| is_fed(leg)) {
+            let load = bench.add(Load::new(Volt(*volts), Ohm(0.01)));
             let net = bench.net(*leg);
             bench.connect(net, load, Load::PIN).unwrap();
         }
         let own = resistances(id, &[]).into_iter();
         let own = own.map(|([a, b], ohms)| (names[a], names[b], ohms));
-        for (a, b, ohms) in own.chain(ohms.iter().copied()).filter(|(a, b, _)| a != b) {
+        let all = own.chain(ohms.iter().copied());
+        for (a, b, ohms) in all.filter(|(a, b, _)| a != b) {
             let resistor = Element::Resistor {
                 a: NodeId(0),
                 b: NodeId(0),
@@ -56,19 +133,75 @@ impl Rig {
             let (a, b) = (bench.net(a), bench.net(b));
             bench.part(resistor, a, b).unwrap();
         }
-        let mut rig = Self { bench, part, nets };
-        rig.until(Span::from_ms(5));
+        let mut rig = Self {
+            bench,
+            part,
+            hand,
+            names,
+            at: Time::ZERO,
+        };
+        for (leg, volts) in volts.iter().filter(|(leg, _)| !is_fed(leg)) {
+            rig.sets(Time::ZERO, leg, Some(*volts));
+        }
+        rig.wait(Span::from_ms(5));
         rig
     }
 
-    pub fn until(&mut self, after: Span) {
-        self.bench.run_until(Time::ZERO + after).unwrap();
+    fn sets(&mut self, at: Time, leg: &str, volts: Option<f64>) {
+        let pin = self.names.iter().position(|name| *name == leg);
+        let pin = u16::try_from(pin.unwrap()).unwrap();
+        let hand = self.bench.engine_mut::<Hand>(self.hand).unwrap();
+        hand.todo.insert((at, pin), volts);
+    }
+
+    /// Goes on for a while.
+    pub fn wait(&mut self, span: Span) {
+        self.at = self.at + span;
+        self.bench.run_until(self.at).unwrap();
+    }
+
+    /// A pin goes to so many volts, or lets go, and what follows is over.
+    pub fn puts(&mut self, leg: &str, volts: Option<f64>) {
+        self.sets(self.at, leg, volts);
+        self.wait(REST);
+    }
+
+    /// A pin goes high or low.
+    pub fn set(&mut self, leg: &str, high: bool) {
+        self.puts(leg, Some(if high { 5.0 } else { 0.0 }));
+    }
+
+    /// A pin goes up, and down again.
+    pub fn pulse(&mut self, leg: &str) {
+        self.set(leg, true);
+        self.set(leg, false);
+    }
+
+    /// A pin goes up and down for the next 50 ms, this long each.
+    pub fn beat(&mut self, leg: &str, half: Span) {
+        let end = self.at + Span::from_ms(50);
+        let (mut at, mut high) = (self.at, true);
+        while at < end {
+            self.sets(at, leg, Some(if high { 5.0 } else { 0.0 }));
+            (at, high) = (at + half, !high);
+        }
     }
 
     /// What one of its legs is at.
     pub fn volts(&mut self, leg: &str) -> f64 {
-        let net = self.bench.net(leg);
+        let net: NetId = self.bench.net(leg);
         self.bench.voltage(net).map_or(0.0, |volts| volts.0)
+    }
+
+    pub fn is_high(&mut self, leg: &str) -> bool {
+        self.volts(leg) > 2.5
+    }
+
+    /// Which of these are high, a 1 for each, the last one first: as a number
+    /// is written.
+    pub fn bits(&mut self, legs: &[&str]) -> u32 {
+        let all = legs.iter().rev();
+        all.fold(0, |bits, leg| bits << 1 | u32::from(self.is_high(leg)))
     }
 
     /// What it is between two of them.
@@ -76,11 +209,10 @@ impl Rig {
         self.volts(a) - self.volts(b)
     }
 
-    /// Whether it drives this leg.
-    pub fn drives(&self, leg: usize) -> bool {
+    /// Whether it drives this leg, by its place.
+    pub fn drives(&self, leg: u16) -> bool {
         let part: &Coded = self.bench.engine(self.part).unwrap();
-        let pin = PinId(u16::try_from(leg).unwrap());
-        part.drives(pin) != protobench_contracts::Drive::HighZ
+        part.drives(PinId(leg)) != Drive::HighZ
     }
 
     /// What its first branch takes at so many volts, in amperes.

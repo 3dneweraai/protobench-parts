@@ -31,7 +31,7 @@
     {"when": ["OUT4"], "all": ["IN4"]},
     {"when": ["OUT3", "OUT4"], "all": ["EN2"]}
   ],
-  "code": {"interface": 1, "fed": {"by": "VCC", "against": 4, "volts": 4.5}, "after": 8e-07, "passes": true, "hears": [
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": 4, "volts": 4.5}, "passes": true, "hears": [
     {"level": {"leg": "EN1", "volts": [1.5, 2.3]}},
     {"level": {"leg": "EN2", "volts": [1.5, 2.3]}},
     {"level": {"leg": "IN1", "volts": [1.5, 2.3]}},

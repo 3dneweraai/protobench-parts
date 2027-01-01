@@ -1,0 +1,10 @@
+name: The servo bends as far as the finger
+always: { dangers: none }
+steps:
+  - expect: { pin A0: { voltage: about 3.26 V ± 1% }, M1: { angle: about 0° ± 3 } }
+    within: 2 s
+  - set: R1
+    bend: 90
+    over: 500 ms
+  - expect: { pin A0: { voltage: about 2.15 V ± 1% }, M1: { angle: about 90° ± 3 } }
+    within: 1 s

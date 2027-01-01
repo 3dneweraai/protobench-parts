@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "name": "A box that is moved rings",
+  "license": "MIT",
+  "firmware": "box_alarm.hex",
+  "parts": [
+    {"id": "S1", "kind": "tilt_switch", "tilted": false, "legs": ["d10", "d11"]},
+    {"id": "B1", "kind": "buzzer", "legs": ["c18", "c21"]}
+  ],
+  "wires": [
+    {"from": "D2", "to": "a10", "color": "#e0a526"},
+    {"from": "a11", "to": "B-11", "color": "#2b2d31"},
+    {"from": "D8", "to": "a18", "color": "#e8752f"},
+    {"from": "a21", "to": "B-21", "color": "#2b2d31"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"}
+  ]
+}

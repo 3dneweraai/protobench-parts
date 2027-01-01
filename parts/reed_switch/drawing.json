@@ -1,0 +1,32 @@
+{
+  "tilts": true,
+  "body": {"at": [0, 0, "2.3 * magnet"], "half": [8.9, "1.3 + 2.8 * magnet"], "tall": [0, "4 + 1.2 * magnet"]},
+  "paints": {
+    "glass": {"color": "b9cdbf", "rough": 0.08},
+    "bead": {"color": "9fb7a8", "rough": 0.12},
+    "blade": {"color": "6f7a76", "rough": 0.35},
+    "lead": {"color": "c9cbcd", "rough": 0.3, "metal": true},
+    "north": {"color": "c8322b", "rough": 0.4},
+    "south": {"color": "2c5fb3", "rough": 0.4}
+  },
+  "shapes": [
+    {"tube": {"path": [{"leg": 1, "by": [0, -2.5, 0]}, {"leg": 1, "by": [0, 2, 0]}, {"leg": 1, "by": [0.5, 2.7, 0], "level": true}, [-6.8, 2.7, 0]], "radius": 0.28, "sides": 8, "paint": "lead"}},
+    {"tube": {"path": [{"leg": 2, "by": [0, -2.5, 0]}, {"leg": 2, "by": [0, 2, 0]}, {"leg": 2, "by": [-0.5, 2.7, 0], "level": true}, [6.8, 2.7, 0]], "radius": 0.28, "sides": 8, "paint": "lead"}},
+    {"lathe": {"at": [-7, 2.7, 0], "toward": "right", "profile": [[0, 0.3], [0.3, 0.8], [1, 1.1], [13, 1.1], [13.7, 0.8], [14, 0.3]], "sides": 24, "paint": "glass"}},
+    {"lathe": {"at": [-7, 2.7, 0], "toward": "right", "profile": [[0, 0.32], [0.3, 0.84], [1.2, 1.14], [2.2, 1.12], [2.3, 1]], "sides": 24, "paint": "bead"}},
+    {"lathe": {"at": [4.7, 2.7, 0], "toward": "right", "profile": [[0, 1], [0.1, 1.12], [1.1, 1.14], [2, 0.84], [2.3, 0.32]], "sides": 24, "paint": "bead"}},
+    {"block": {"at": [-2.1, 3.72, 0.16], "half": [2.9, 0.09, 0.3], "paint": "blade"}},
+    {"block": {"at": [2.1, 3.72, "-0.16 + 0.1 * magnet"], "half": [2.9, 0.09, 0.3], "paint": "blade"}},
+    {"block": {"at": [-2.5, 2.7, 4.3], "half": ["2.5 * magnet", "2.4 * magnet", "1.5 * magnet"], "paint": "north", "bevel": 0.15}},
+    {"block": {"at": [2.5, 2.7, 4.3], "half": ["2.5 * magnet", "2.4 * magnet", "1.5 * magnet"], "paint": "south", "bevel": 0.15}}
+  ],
+  "above": {
+    "lies": true,
+    "marks": [
+      {"line": {"path": [[-8.89, 0], [8.89, 0]], "width": 0.5, "ink": "9a9da1"}},
+      {"box": {"from": [-7, -1.1], "to": [7, 1.1], "fill": "cfe0d5", "round": 1, "edge": "7e9488"}},
+      {"line": {"path": [[-5, 0.15], [0.7, 0.15]], "width": 0.45, "ink": "6f7a76"}},
+      {"line": {"path": [[-0.7, -0.2], [5, -0.2]], "width": 0.45, "ink": "6f7a76"}}
+    ]
+  }
+}

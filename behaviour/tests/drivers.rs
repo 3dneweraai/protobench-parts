@@ -50,6 +50,20 @@ fn what_a_motor_takes_comes_out_of_its_supply() {
 }
 
 #[test]
+fn half_of_the_time_on_it_takes_half() {
+    let mut rig = l293d(0.0, 5.0, 0.0);
+    rig.beat("EN1", Span::from_us(500));
+    let whole = (9.0 - 1.6) / (MOTOR + 1.66);
+    rig.wait(Span::from_ms(2));
+    // However the beat falls on the milliseconds it is counted by.
+    for ms in 0..30 {
+        rig.wait(Span::from_ms(1));
+        let takes = rig.amperes(9.0);
+        assert!(is_near(takes, 0.5 * whole, 0.03 * whole), "{ms}: {takes}");
+    }
+}
+
+#[test]
 fn an_output_that_is_low_is_no_source() {
     // A motor from an output to ground: with that output low it gets nothing,
     // and not the volt the output keeps for what goes into it.
@@ -144,7 +158,7 @@ fn a_tb6612_holds_a_motor_back_or_lets_it_run_on() {
         ([0.0, 0.0, 5.0], false),
     ] {
         let mut rig = tb6612(5.0, inputs);
-        rig.until(Span::from_ms(6));
+        rig.wait(Span::from_ms(1));
         assert_eq!([3, 4].map(|leg| rig.drives(leg)), [holds; 2], "{inputs:?}");
         assert!(is_near(rig.across("AO1", "AO2"), 0.0, 1e-3));
     }

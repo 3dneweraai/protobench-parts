@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": "A trimmer in line with an LED",
+  "license": "MIT",
+  "firmware": "too_far.hex",
+  "parts": [
+    {"id": "R1", "kind": "trimmer", "ohms": 1000, "turn": 1, "legs": ["b5", "b6", "b7"]},
+    {"id": "D1", "kind": "led", "color": "red", "legs": ["b12", "b13"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "a6", "color": "#d83a34"},
+    {"from": "a5", "to": "a12", "color": "#e0a526"},
+    {"from": "a13", "to": "GND", "color": "#2b2d31"}
+  ]
+}

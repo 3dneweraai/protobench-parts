@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "flex_sensor",
+  "letter": "R",
+  "shopping": {"name": ["Flex sensor of 2.2 inches, 56 mm", "Sensor de flexão de 2,2 polegadas, 56 mm"]},
+  "alike": true,
+  "unsigned": true,
+  "settings": [
+    {"name": "bend", "from": 0, "to": 180, "rest": 0, "new": 0, "hand": {"name": ["Bent, in degrees", "Dobrado, em graus"], "step": 5, "ends": [["Straight", "Reto"], ["Folded back", "Dobrado de volta"]], "when": ["when I bend it", "quando dobro"]}}
+  ],
+  "legs": [
+    {},
+    {}
+  ],
+  "branches": [
+    {"between": [1, 2], "how": "resists", "ohms": "25000 * (1 + bend / 60)"}
+  ],
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"divides": null}]}
+  ],
+  "words": {
+    "untried": ["Nobody bent {part}.", "Ninguém dobrou {part}."],
+    "try_it": ["Bend it, and look again.", "Dobre, e olhe de novo."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "clip"},
+  "assembly": [
+    {"note": ["Either way round.", "De qualquer lado."]},
+    {"care": ["Hold it firm by the end with the legs: bent there, it breaks. Bend it with the stripes outside.", "Prenda firme a ponta das pernas: dobrado ali, ele quebra. Dobre com as listras pra fora."]}
+  ]
+}

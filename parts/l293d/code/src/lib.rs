@@ -37,7 +37,7 @@ pub struct L293d {
 }
 
 impl L293d {
-    fn goes(&mut self, bench: &mut Bench) {
+    fn goes(&mut self, bench: &mut Bench, at: Time) {
         let is_on = self.is_fed && bench.is_high(MOTORS);
         let to = std::array::from_fn(|n| {
             if !is_on || !bench.is_high(ENABLES[n / 2]) {
@@ -48,7 +48,7 @@ impl L293d {
                 To::Low
             }
         });
-        self.bridge.go(bench, to);
+        self.bridge.go(bench, at, to);
     }
 }
 
@@ -60,21 +60,21 @@ impl Part for L293d {
         }
     }
 
-    fn fed(&mut self, bench: &mut Bench, _: Time, is_fed: bool) {
+    fn fed(&mut self, bench: &mut Bench, at: Time, is_fed: bool) {
         self.is_fed = is_fed;
-        self.goes(bench);
+        self.goes(bench, at);
     }
 
-    fn heard(&mut self, bench: &mut Bench, _: Time) {
-        self.goes(bench);
+    fn heard(&mut self, bench: &mut Bench, at: Time) {
+        self.goes(bench, at);
     }
 
-    fn wake(&mut self, bench: &mut Bench, _: Time) {
-        self.bridge.wake(bench);
+    fn wake(&mut self, bench: &mut Bench, at: Time) {
+        self.bridge.wake(bench, at);
     }
 
-    fn pass(&mut self, bench: &mut Bench, _: Span, volts: f64) {
-        self.bridge.take(bench, 0.002, volts);
+    fn pass(&mut self, bench: &mut Bench, span: Span, volts: f64) {
+        self.bridge.pass(bench, span, volts, 0.002);
     }
 }
 

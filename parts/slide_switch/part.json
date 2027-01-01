@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "slide_switch",
+  "letter": "S",
+  "shopping": {"name": ["Slide switch with three legs, SS12D00", "Chave deslizante de três pernas, SS12D00"]},
+  "unsigned": true,
+  "settings": [
+    {"name": "to_b", "rest": 0, "unit": "yes_or_no", "new": 0, "hand": {"name": ["Lever", "Alavanca"], "ends": [["At A", "No A"], ["At B", "No B"]], "when": ["when I slide", "quando deslizo"], "by_click": true}}
+  ],
+  "legs": [
+    {"name": "A", "told": ["at one end", "numa ponta"]},
+    {"name": "COM", "told": ["in the middle", "no meio"]},
+    {"name": "B", "told": ["at the other end", "na outra ponta"]}
+  ],
+  "must_join": [
+    {"all": ["COM"]},
+    {"any": ["A", "B"]}
+  ],
+  "branches": [
+    {"between": ["COM", "A"], "how": "contact", "ohms": 0.03, "closed": "1 - to_b", "strong": true},
+    {"between": ["COM", "B"], "how": "contact", "ohms": 0.03, "closed": "to_b", "strong": true}
+  ],
+  "limits": {"amperes": 0.5, "by_heat": true},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", "contact"]},
+    {"does": "lets-through", "needs": ["joined", "closes", {"current": {"ways": 2, "least": 1e-05}}]}
+  ],
+  "words": {
+    "untried": ["Nobody slid {part}.", "Ninguém deslizou {part}."],
+    "try_it": ["Slide its lever to the other end, and look again.", "Deslize a alavanca pra outra ponta, e olhe de novo."]
+  },
+  "stands": {"holes": "row", "placed": 1},
+  "assembly": [
+    {"note": ["The leg in the middle is the one that goes from one end to the other.", "A perna do meio é a que troca de uma ponta pra outra."]}
+  ]
+}

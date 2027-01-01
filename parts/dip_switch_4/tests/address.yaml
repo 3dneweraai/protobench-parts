@@ -1,0 +1,17 @@
+name: The switches make a number, the first counting one and the last eight
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: address 0 } }
+    within: 200 ms
+  - set: S1
+    way1: yes
+  - expect: { serial: { prints: address 1 }, pin 2: low, pin 3: high }
+    within: 100 ms
+  - set: S1
+    way4: yes
+  - expect: { serial: { prints: address 9 } }
+    within: 100 ms
+  - set: S1
+    way1: no
+  - expect: { serial: { prints: address 8 } }
+    within: 100 ms

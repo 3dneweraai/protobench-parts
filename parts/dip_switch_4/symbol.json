@@ -1,0 +1,7 @@
+{
+  "value": "DIP 4",
+  "reads": ["1A", "2A", "3A", "4A", "1B", "2B", "3B", "4B"],
+  "kicad": [
+    {"library": "Protobench", "name": "dip_switch_4", "footprint": "Protobench:dip_switch_4"}
+  ]
+}

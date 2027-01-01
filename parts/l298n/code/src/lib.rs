@@ -84,7 +84,7 @@ impl L298n {
         }
     }
 
-    fn goes(&mut self, bench: &mut Bench) {
+    fn goes(&mut self, bench: &mut Bench, at: Time) {
         let is_on = bench.is_high(MOTORS) && bench.is_high(FIVE);
         let to = std::array::from_fn(|n| {
             if !is_on || !bench.is_high(ENABLES[n / 2]) {
@@ -95,7 +95,7 @@ impl L298n {
                 To::Low
             }
         });
-        self.bridge.go(bench, to);
+        self.bridge.go(bench, at, to);
     }
 
     /// What the regulator gives out, in amperes.
@@ -121,18 +121,18 @@ impl Part for L298n {
         }
     }
 
-    fn heard(&mut self, bench: &mut Bench, _: Time) {
-        self.goes(bench);
+    fn heard(&mut self, bench: &mut Bench, at: Time) {
+        self.goes(bench, at);
     }
 
-    fn wake(&mut self, bench: &mut Bench, _: Time) {
+    fn wake(&mut self, bench: &mut Bench, at: Time) {
         self.regulates(bench);
-        self.bridge.wake(bench);
+        self.bridge.wake(bench, at);
     }
 
-    fn pass(&mut self, bench: &mut Bench, _: Span, volts: f64) {
+    fn pass(&mut self, bench: &mut Bench, span: Span, volts: f64) {
         let more = IDLE + self.regulated(bench);
-        self.bridge.take(bench, more, volts);
+        self.bridge.pass(bench, span, volts, more);
     }
 }
 

@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "name": "A servo follows a finger",
+  "license": "MIT",
+  "firmware": "finger.hex",
+  "parts": [
+    {"id": "R1", "kind": "flex_sensor", "bend": 0, "legs": ["b3", "b4"]},
+    {"id": "R2", "kind": "resistor", "ohms": 47000, "legs": ["c4", "c8"]},
+    {"id": "M1", "kind": "servo", "legs": ["b14", "b15", "b16"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "a3", "color": "#d83a34"},
+    {"from": "A0", "to": "a4", "color": "#e0a526"},
+    {"from": "a8", "to": "GND", "color": "#2b2d31"},
+    {"from": "GND", "to": "a14", "color": "#2b2d31"},
+    {"from": "5V", "to": "a15", "color": "#d83a34"},
+    {"from": "D9", "to": "a16", "color": "#e8752f"}
+  ]
+}

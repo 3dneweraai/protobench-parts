@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "force_sensor",
+  "letter": "R",
+  "shopping": {"name": ["Force sensor FSR 402, round, 18 mm", "Sensor de força FSR 402, redondo, 18 mm"]},
+  "alike": true,
+  "unsigned": true,
+  "settings": [
+    {"name": "newtons", "from": 0, "to": 100, "rest": 0, "new": 0, "decimals": 1, "hand": {"name": ["Force, in newtons", "Força, em newtons"], "reach": [0, 20], "step": 0.1, "ends": [["Nothing on it", "Nada em cima"], ["2 kg on it", "2 kg em cima"]], "when": ["when I press it", "quando aperto"]}}
+  ],
+  "legs": [
+    {},
+    {}
+  ],
+  "branches": [
+    {"between": [1, 2], "how": "resists", "ohms": "min(1e7, 6000 * pow(max(newtons, 0.02), -0.78) * pow(max(0.2 / max(newtons, 0.02), 1), 2.7))"}
+  ],
+  "limits": {"amperes": 0.01, "by_heat": true},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"divides": null}]}
+  ],
+  "words": {
+    "untried": ["Nobody pressed {part}.", "Ninguém apertou {part}."],
+    "try_it": ["Press it, and look again.", "Aperte, e olhe de novo."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "clip"},
+  "assembly": [
+    {"note": ["Either way round.", "De qualquer lado."]},
+    {"care": ["Do not solder on its tail: the heat melts it. Use clips or a connector.", "Não solde na cauda dele: o calor derrete. Use garras ou um conector."]}
+  ]
+}

@@ -19,14 +19,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "arraydeque"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7d902e3d592a523def97af8f317b08ce16b7ab854c1985a0c671e6f15cebc236"
+
+[[package]]
 name = "behaviour"
 version = "0.1.0"
 dependencies = [
  "protobench-conformance",
  "protobench-contracts",
  "protobench-core",
+ "protobench-engine-avr",
  "protobench-library",
  "protobench-parts",
+ "protobench-project",
+ "protobench-scenario",
+ "serde_json",
 ]
 
 [[package]]
@@ -51,6 +61,12 @@ dependencies = [
  "protobench-part",
  "rotor",
 ]
+
+[[package]]
+name = "bumpalo"
+version = "3.20.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
 
 [[package]]
 name = "cfg-if"
@@ -153,6 +169,30 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
 
 [[package]]
+name = "futures-core"
+version = "0.3.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
+
+[[package]]
+name = "futures-task"
+version = "0.3.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd"
+
+[[package]]
+name = "futures-util"
+version = "0.3.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc"
+dependencies = [
+ "futures-core",
+ "futures-task",
+ "pin-project-lite",
+ "slab",
+]
+
+[[package]]
 name = "generic-array"
 version = "0.14.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -160,6 +200,13 @@ checksum = "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
 dependencies = [
  "typenum",
  "version_check",
+]
+
+[[package]]
+name = "hall_switch"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
 ]
 
 [[package]]
@@ -207,6 +254,18 @@ name = "itoa"
 version = "1.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
+
+[[package]]
+name = "js-sys"
+version = "0.3.109"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a1480b4ad6df5021934febb2496e2df2c0eaf8e9ae156d6abdf92aea7f95a111"
+dependencies = [
+ "cfg-if",
+ "futures-util",
+ "tokio",
+ "wasm-bindgen",
+]
 
 [[package]]
 name = "l293d"
@@ -293,6 +352,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "pin-project-lite"
+version = "0.2.19"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+
+[[package]]
 name = "proc-macro2"
 version = "1.0.113"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -302,9 +367,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "protobench-air"
+version = "0.1.0"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
+dependencies = [
+ "protobench-contracts",
+]
+
+[[package]]
 name = "protobench-conformance"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 dependencies = [
  "protobench-contracts",
 ]
@@ -312,21 +385,49 @@ dependencies = [
 [[package]]
 name = "protobench-contracts"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 
 [[package]]
 name = "protobench-core"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 dependencies = [
  "libm",
  "protobench-contracts",
 ]
 
 [[package]]
+name = "protobench-engine-avr"
+version = "0.1.0"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
+dependencies = [
+ "protobench-contracts",
+]
+
+[[package]]
+name = "protobench-engine-esp"
+version = "0.1.0"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
+dependencies = [
+ "protobench-air",
+ "protobench-contracts",
+]
+
+[[package]]
+name = "protobench-instruments"
+version = "0.1.0"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
+dependencies = [
+ "libm",
+ "protobench-contracts",
+ "protobench-core",
+ "serde",
+]
+
+[[package]]
 name = "protobench-library"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 dependencies = [
  "libm",
  "serde",
@@ -341,12 +442,44 @@ version = "0.1.0"
 [[package]]
 name = "protobench-parts"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=68853c588c4a66f2e8ed309e1977ab19d121d854#68853c588c4a66f2e8ed309e1977ab19d121d854"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
 dependencies = [
  "libm",
  "protobench-contracts",
  "protobench-library",
  "wasmi",
+]
+
+[[package]]
+name = "protobench-project"
+version = "0.1.0"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
+dependencies = [
+ "libm",
+ "protobench-contracts",
+ "protobench-core",
+ "protobench-engine-avr",
+ "protobench-engine-esp",
+ "protobench-instruments",
+ "protobench-library",
+ "protobench-parts",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "protobench-scenario"
+version = "0.1.0"
+source = "git+https://github.com/3dneweraai/protobench?rev=d7698d45fc3bdbd1083b7970aea757efa337f686#d7698d45fc3bdbd1083b7970aea757efa337f686"
+dependencies = [
+ "protobench-contracts",
+ "protobench-core",
+ "protobench-instruments",
+ "protobench-library",
+ "protobench-project",
+ "saphyr-parser",
+ "serde_json",
+ "web-time",
 ]
 
 [[package]]
@@ -371,6 +504,22 @@ version = "0.1.0"
 dependencies = [
  "libm",
  "protobench-part",
+]
+
+[[package]]
+name = "rustversion"
+version = "1.0.23"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+
+[[package]]
+name = "saphyr-parser"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "27fbff2b37a9ac0b496eff9046f702203a77d64c5364f7ada7191ed0d02d9b07"
+dependencies = [
+ "arraydeque",
+ "thiserror",
 ]
 
 [[package]]
@@ -442,6 +591,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "slab"
+version = "0.4.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
+
+[[package]]
 name = "spin"
 version = "0.9.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -492,6 +647,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "thiserror"
+version = "2.0.30"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e72bd5725cd8a3a56d81a92de131c7ee547b4197a9936e3002faa58f2ab4fbf9"
+dependencies = [
+ "thiserror-impl",
+]
+
+[[package]]
+name = "thiserror-impl"
+version = "2.0.30"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8ae202eebd806adbad2b4f062a93543f8994f95f6fb710b3a6a57b4b1a3f6b38"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn",
+ "unicode-ident",
+]
+
+[[package]]
+name = "tokio"
+version = "1.55.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a24fcb985fb3225094813ef0a31bf46ac93c9cae3c875f0930cf111b55c347ec"
+dependencies = [
+ "pin-project-lite",
+]
+
+[[package]]
 name = "typenum"
 version = "1.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -508,6 +693,50 @@ name = "version_check"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+
+[[package]]
+name = "wasm-bindgen"
+version = "0.2.132"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "45cc1476b9a4c61ec1b19912bdf1ccd03c8a8e4484e12ee90bc00f2cff4c3cbb"
+dependencies = [
+ "cfg-if",
+ "rustversion",
+ "wasm-bindgen-macro",
+ "wasm-bindgen-shared",
+]
+
+[[package]]
+name = "wasm-bindgen-macro"
+version = "0.2.132"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "442b7d8178db108ec5dda5f8e685c98e3b424dd1117af8e63273b572d6e8234c"
+dependencies = [
+ "quote",
+ "wasm-bindgen-macro-support",
+]
+
+[[package]]
+name = "wasm-bindgen-macro-support"
+version = "0.2.132"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5ba427587579bf98179c14059d8e1d2e5812770a37f20a65aeda29b9df624922"
+dependencies = [
+ "bumpalo",
+ "proc-macro2",
+ "quote",
+ "syn",
+ "wasm-bindgen-shared",
+]
+
+[[package]]
+name = "wasm-bindgen-shared"
+version = "0.2.132"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c9813275f14911f6a1794500ec1287dae4bfc2943f50e85aa6b1e9db1af7ed60"
+dependencies = [
+ "unicode-ident",
+]
 
 [[package]]
 name = "wasmi"
@@ -557,6 +786,16 @@ checksum = "4abf1132c1fdf747d56bbc1bb52152400c70f336870f968b85e89ea422198ae3"
 dependencies = [
  "bitflags",
  "indexmap",
+]
+
+[[package]]
+name = "web-time"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5a6580f308b1fad9207618087a65c04e7a10bc77e02c8e84e9b00dd4b12fa0bb"
+dependencies = [
+ "js-sys",
+ "wasm-bindgen",
 ]
 
 [[package]]
