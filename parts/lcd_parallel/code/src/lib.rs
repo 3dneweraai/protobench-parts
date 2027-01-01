@@ -90,7 +90,9 @@ impl Part for Lcd {
         } else {
             Hd44780::off()
         };
-        (self.was_up, self.gives) = (is_fed && bench.is_high(E), None);
+        // A pulse of E is one that rose with the display on: until a program
+        // drives it, where it was before is nobody's word.
+        (self.was_up, self.gives) = (false, None);
         self.display.is_seen(!bench.is_high(V0));
         self.display.show(bench, at, self.is_lit);
     }

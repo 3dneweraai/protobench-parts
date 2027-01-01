@@ -24,6 +24,13 @@ struct Alone {
 impl Alone {
     /// Fed with 5 V and started, its contrast at GND and ready to be written to.
     fn fed() -> Self {
+        let mut alone = Self::turned_on(0.0);
+        alone.wait(Span::from_ms(20));
+        alone
+    }
+
+    /// Fed with 5 V this moment, with E at so many volts before that.
+    fn turned_on(enable: f64) -> Self {
         let screen = Screen::new();
         let mut alone = Self {
             lcd: Lcd::new(&screen),
@@ -37,12 +44,11 @@ impl Alone {
             (Lcd::V0, 0.0),
             (Lcd::RS, 0.0),
             (Lcd::RW, 0.0),
-            (Lcd::E, 0.0),
+            (Lcd::E, enable),
             (Lcd::VDD, 5.0),
         ] {
             alone.set(pin, volts).unwrap();
         }
-        alone.wait(Span::from_ms(20));
         alone
     }
 
@@ -147,6 +153,14 @@ fn it_shows_what_comes_by_four_lines_and_by_eight() {
         eight.wait(Span::from_us(50));
     }
     assert_eq!(eight.lines(), ["Hi", ""]);
+}
+
+#[test]
+fn an_e_that_floated_high_as_power_came_is_no_write() {
+    let mut lcd = Alone::turned_on(5.0);
+    lcd.set(Lcd::E, 0.0).unwrap();
+    lcd.wait(Span::from_ms(20));
+    lcd.pulse(4, 0x3, false).unwrap();
 }
 
 #[test]
