@@ -1,0 +1,7 @@
+name: Less is lost on the Schottky
+always: { dangers: none }
+steps:
+  - expect:
+      pin A0: { voltage: about 4.77 V ± 1% }
+      pin A1: { voltage: about 4.25 V ± 2% }
+    within: 1 s
