@@ -1,0 +1,11 @@
+name: It tells how high it is by the pressure
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - expect: { serial: { prints: "<24.95 to 25.05> C, <49.8 to 50.2> %, <-1 to 2>" } }
+    within: 1 s
+  - set: U1
+    hectopascals: 900
+  - expect: { serial: { prints: "* %, <985 to 992>" } }
+    within: 2 s
