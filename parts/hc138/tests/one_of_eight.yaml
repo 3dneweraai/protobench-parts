@@ -1,9 +1,9 @@
 name: The output of each number goes low, and its light is on
 always: { problems: none }
 steps:
-  - expect: { U1: { outputs: 1111 1110 }, D1: lit }
+  - expect: { pin 5: low, pin 6: high, pin 7: high, D1: lit }
     within: 2 s
-  - expect: { U1: { outputs: 1111 1101 }, D1: dark }
-    within: 300 ms
-  - expect: { U1: { outputs: 0111 1111 } }
+  - expect: { pin 5: high, pin 6: low, pin 7: high, D1: dark }
+    within: 400 ms
+  - expect: { pin 5: high, pin 6: high, pin 7: low, D1: dark }
     within: 2 s

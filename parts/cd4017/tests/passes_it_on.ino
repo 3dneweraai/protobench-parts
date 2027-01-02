@@ -12,5 +12,5 @@ void setup() {
 void loop() {
   digitalWrite(CLOCK, HIGH);
   digitalWrite(CLOCK, LOW);
-  delay(100);
+  delay(250);
 }

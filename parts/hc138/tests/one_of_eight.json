@@ -21,6 +21,9 @@
     {"from": "D2", "to": "b8", "color": "#8a5fc4"},
     {"from": "D3", "to": "b9", "color": "#f0883a"},
     {"from": "D4", "to": "b10", "color": "#3f7fd9"},
+    {"from": "D5", "to": "h9", "color": "#e0a526"},
+    {"from": "D6", "to": "h10", "color": "#3aa861"},
+    {"from": "D7", "to": "b14", "color": "#8a5fc4"},
     {"from": "i9", "to": "i16", "color": "#e0a526"},
     {"from": "h20", "to": "h23", "color": "#e0a526"},
     {"from": "j24", "to": "T+24", "color": "#d83a34"}

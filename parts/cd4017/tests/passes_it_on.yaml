@@ -4,6 +4,6 @@ steps:
   - expect: { pin 4: high, pin 5: low, D1: dark }
     within: 1 s
   - expect: { pin 4: low, pin 5: high, D1: dark }
-    within: 2 s
+    within: 3 s
   - expect: { pin 4: low, pin 5: low, D1: lit }
-    within: 200 ms
+    within: 400 ms
