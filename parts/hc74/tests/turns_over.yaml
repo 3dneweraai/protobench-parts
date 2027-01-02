@@ -1,5 +1,0 @@
-name: Each pulse turns it over
-always: { problems: none }
-steps:
-  - expect: { serial: { prints: ["1", "0", "1", "0"] } }
-    within: 3 s

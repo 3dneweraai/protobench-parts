@@ -416,14 +416,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "hc74"
-version = "0.1.0"
-dependencies = [
- "logic",
- "protobench-part",
-]
-
-[[package]]
 name = "hc86"
 version = "0.1.0"
 dependencies = [
