@@ -43,7 +43,7 @@
   },
   "goes_with": [
     {"part": "speaker", "tie": "with", "why": ["Is what it was made to drive", "É o que ele foi feito pra tocar"]},
-    {"part": "electrolytic", "at": {"farads": 0.00022}, "tie": "needs", "why": ["Keeps the half of the supply out of the speaker", "Deixa a metade da alimentação fora do alto-falante"]},
+    {"part": "electrolytic", "at": {"farads": 0.00022}, "tie": "needs", "why": ["Keeps half of the supply off the speaker", "Tira meia alimentação do alto-falante"]},
     {"part": "max4466", "tie": "with", "why": ["Hears what it makes louder", "Ouve o que ele deixa mais alto"]},
     {"part": "potentiometer", "tie": "with", "why": ["Before +IN, is the volume", "Antes do +IN, é o volume"]}
   ]

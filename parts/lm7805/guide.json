@@ -42,7 +42,7 @@
   },
   "goes_with": [
     {"part": "supply", "at": {"volts": 12}, "tie": "with", "why": ["Feeds it with more than it gives", "Alimenta com mais do que ele dá"]},
-    {"part": "electrolytic", "at": {"farads": 1e-05}, "tie": "with", "why": ["From OUT to GND, holds the voltage while the load changes", "Do OUT pro GND, segura a tensão enquanto o consumo muda"]},
+    {"part": "electrolytic", "at": {"farads": 1e-05}, "tie": "with", "why": ["From OUT to GND, steadies what it gives", "Do OUT pro GND, firma a tensão que ele dá"]},
     {"part": "capacitor", "at": {"farads": 1e-07}, "tie": "with", "why": ["Next to its IN, keeps it from ringing", "Perto do IN, evita que ele oscile"]},
     {"part": "ams1117_33", "tie": "instead", "why": ["Gives 3.3 V", "Dá 3,3 V"]}
   ]

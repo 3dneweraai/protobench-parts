@@ -10,8 +10,8 @@
     "Diz qual de duas tensões é maior"
   ],
   "what": [
-    "Two comparators in one chip. Each looks at two voltages and says which is higher, with an output that is on or off. Use it to turn light, heat or sound into a yes or no at the level you choose.",
-    "Dois comparadores num chip só. Cada um olha duas tensões e diz qual é maior, com uma saída que está ligada ou desligada. Use pra transformar luz, calor ou som num sim ou não, no nível que você escolher."
+    "Two comparators in one chip: each says which of two voltages is higher, with an output that is on or off. Use it to turn light, heat or sound into a yes or no at the level you choose.",
+    "Dois comparadores num chip só: cada um diz qual de duas tensões é maior, com uma saída ligada ou desligada. Use pra transformar luz, calor ou som num sim ou não, no nível que você escolher."
   ],
   "how": [
     "With IN− higher than IN+, it joins OUT to GND. With IN+ higher it lets go of OUT, and never pushes it up: a resistor of 10 kΩ from OUT to 5 V does that, or nothing is ever high. It takes up to 16 mA on OUT. Near the level where it changes, any noise makes it change back and forth: 100 kΩ or more from OUT to IN+ puts some distance between coming and going.",

@@ -42,7 +42,7 @@
   },
   "goes_with": [
     {"part": "resistor", "at": {"ohms": 220}, "tie": "needs", "why": ["Two of them say how many volts", "Dois deles dizem quantos volts"]},
-    {"part": "potentiometer", "tie": "with", "why": ["In the place of R2, changes the voltage by hand", "No lugar do R2, muda a tensão com a mão"]},
+    {"part": "potentiometer", "tie": "with", "why": ["In place of R2, changes the voltage by hand", "No lugar do R2, muda a tensão na mão"]},
     {"part": "supply", "at": {"volts": 12}, "tie": "with", "why": ["Feeds it with more than it gives", "Alimenta com mais do que ele dá"]},
     {"part": "lm7805", "tie": "instead", "why": ["Gives 5 V with no resistor", "Dá 5 V sem nenhum resistor"]}
   ]

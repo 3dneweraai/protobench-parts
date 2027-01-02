@@ -9,8 +9,8 @@
     "Transforma som em tensão"
   ],
   "what": [
-    "An electret microphone with an amplifier behind it, on a small board. Its output goes up and down with the sound. Use it to hear a clap, to light LEDs with music, or to measure how loud a place is.",
-    "Um microfone de eletreto com um amplificador atrás, numa plaquinha. A saída sobe e desce com o som. Use pra ouvir uma palma, acender LEDs com a música ou medir o barulho de um lugar."
+    "An electret microphone with its amplifier on a small board, and an output that goes up and down with the sound. Use it to hear a clap, to light LEDs with music, or to measure how loud a place is.",
+    "Um microfone de eletreto com o amplificador dele numa plaquinha, e uma saída que sobe e desce com o som. Use pra ouvir uma palma, acender LEDs com a música ou medir o barulho de um lugar."
   ],
   "how": [
     "In silence OUT rests at half the supply, 2.5 V or 1.65 V, and sound takes it up and down about that, more the louder it is. So one reading says little: take many for some 50 ms, and the highest less the lowest is how loud it was. A screw on its back sets how much it amplifies, from 25 to 125 times. It is fed with 2.4 to 5.5 V; the 3V3 is cleaner than the 5V.",

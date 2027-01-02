@@ -38,7 +38,7 @@
     "note": ["10 µF go from OUT to GND, the + on OUT.", "10 µF vão do OUT pro GND, com o + no OUT."]
   },
   "goes_with": [
-    {"part": "electrolytic", "at": {"farads": 1e-05}, "tie": "with", "why": ["From OUT to GND, holds the voltage while the load changes", "Do OUT pro GND, segura a tensão enquanto o consumo muda"]},
+    {"part": "electrolytic", "at": {"farads": 1e-05}, "tie": "with", "why": ["From OUT to GND, steadies what it gives", "Do OUT pro GND, firma a tensão que ele dá"]},
     {"part": "capacitor", "at": {"farads": 1e-07}, "tie": "with", "why": ["Next to its IN, keeps it from ringing", "Perto do IN, evita que ele oscile"]},
     {"part": "lm7805", "tie": "instead", "why": ["Gives 5 V", "Dá 5 V"]}
   ]

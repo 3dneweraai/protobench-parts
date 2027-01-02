@@ -10,8 +10,8 @@
     "Aumenta uma tensão pequena, ou dá força a uma fraca"
   ],
   "what": [
-    "Two amplifiers in one chip. Each moves its output until its two inputs are at the same voltage, and two resistors say how many times larger the output is. Use it to read a signal too small for the Arduino, or to take current from a divider without pulling it down.",
-    "Dois amplificadores num chip só. Cada um mexe na saída até as duas entradas ficarem na mesma tensão, e dois resistores dizem quantas vezes a saída é maior. Use pra ler um sinal pequeno demais pro Arduino, ou pra tirar corrente de um divisor sem derrubar a tensão dele."
+    "Two amplifiers in one chip, each with a gain that two resistors set. Use it to read a signal too small for the Arduino, or to take current from a divider without pulling it down.",
+    "Dois amplificadores num chip só, cada um com um ganho que dois resistores definem. Use pra ler um sinal pequeno demais pro Arduino, ou pra tirar corrente de um divisor sem derrubar a tensão dele."
   ],
   "how": [
     "With OUT joined to IN−, OUT follows IN+. With 10 kΩ from OUT to IN− and 1 kΩ from IN− to GND, OUT is 11 times IN+. It works from 3 to 32 V and gets down to GND, but only up to 1.5 V below its supply: fed by 5 V, its most is 3.5 V. It gives up to 40 mA, and slows down with the gain: 1 MHz with a gain of 1, 100 kHz with 10.",

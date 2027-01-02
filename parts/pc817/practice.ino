@@ -6,5 +6,6 @@ void setup() {
 void loop() {
   digitalWrite(8, !digitalRead(8));
   delay(500);
-  Serial.println(digitalRead(2) ? "no" : "ok");
+  bool dark = digitalRead(2);
+  Serial.println(dark ? "no" : "ok");
 }

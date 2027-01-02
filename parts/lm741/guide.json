@@ -10,8 +10,8 @@
     "O amplificador operacional dos livros, pra duas fontes"
   ],
   "what": [
-    "The amplifier that textbooks draw. It moves its output until its two inputs are at the same voltage. It was made for two supplies, one above ground and one below: use it to follow a book, and an LM358 for what goes with an Arduino.",
-    "O amplificador que os livros desenham. Ele mexe na saída até as duas entradas ficarem na mesma tensão. Foi feito pra duas fontes, uma acima do terra e outra abaixo: use pra acompanhar um livro, e um LM358 pro que vai com um Arduino."
+    "The amplifier that textbooks draw, made for two supplies, one above ground and one below. Use it to follow a book, and an LM358 for what goes with an Arduino.",
+    "O amplificador que os livros desenham, feito pra duas fontes, uma acima do terra e outra abaixo. Use pra acompanhar um livro, e um LM358 pro que vai com um Arduino."
   ],
   "how": [
     "With 10 kΩ from OUT to IN−, and the signal through 1 kΩ on IN−, OUT is the signal 10 times larger and upside down, with IN+ on ground. It wants 10 to 36 V between V+ and V−, and its output stays 1 V or more away from both: with a single supply it never gets to ground. It gives up to 25 mA and goes at most half a volt in each microsecond.",
