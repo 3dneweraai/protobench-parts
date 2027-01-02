@@ -116,6 +116,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "bridge"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "rotor",
+]
+
+[[package]]
 name = "bumpalo"
 version = "3.20.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -367,6 +375,22 @@ dependencies = [
  "futures-util",
  "tokio",
  "wasm-bindgen",
+]
+
+[[package]]
+name = "l293d"
+version = "0.1.0"
+dependencies = [
+ "bridge",
+ "protobench-part",
+]
+
+[[package]]
+name = "l298n"
+version = "0.1.0"
+dependencies = [
+ "bridge",
+ "protobench-part",
 ]
 
 [[package]]
@@ -782,6 +806,14 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "tb6612"
+version = "0.1.0"
+dependencies = [
+ "bridge",
+ "protobench-part",
 ]
 
 [[package]]
