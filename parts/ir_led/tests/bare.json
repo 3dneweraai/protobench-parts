@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": "An infrared LED with no resistor",
+  "license": "MIT",
+  "firmware": "bare.hex",
+  "parts": [
+    {"id": "D1", "kind": "ir_led", "legs": ["d8", "d9"]}
+  ],
+  "wires": [
+    {"from": "D3", "to": "a8", "color": "#e0a526"},
+    {"from": "GND", "to": "a9", "color": "#2b2d31"}
+  ]
+}

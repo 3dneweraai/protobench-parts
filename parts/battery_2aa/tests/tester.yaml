@@ -1,0 +1,13 @@
+name: It reads new cells, half used and done
+always: { dangers: none }
+steps:
+  - expect: { pin A0: { voltage: about 3.2 V ± 2% }, serial: { prints: "3." } }
+    within: 1 s
+  - set: BT1
+    charge: 50%
+  - expect: { pin A0: { voltage: about 2.58 V ± 2% } }
+    within: 1 s
+  - set: BT1
+    charge: 5%
+  - expect: { pin A0: { voltage: about 1.93 V ± 2% }, serial: { prints: "low" } }
+    within: 1 s

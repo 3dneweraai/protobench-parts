@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": "Two servos on four AA cells",
+  "license": "MIT",
+  "firmware": "arm.hex",
+  "parts": [
+    {"id": "BT1", "kind": "battery_4aa", "charge": 1, "legs": ["a3", "a4"]},
+    {"id": "M1", "kind": "servo", "legs": ["a12", "a13", "a14"]},
+    {"id": "M2", "kind": "servo", "legs": ["a22", "a23", "a24"]}
+  ],
+  "wires": [
+    {"from": "b3", "to": "B+3", "color": "#d83a34"},
+    {"from": "b4", "to": "B-4", "color": "#2b2d31"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "B-12", "to": "b12", "color": "#2b2d31"},
+    {"from": "B+13", "to": "b13", "color": "#d83a34"},
+    {"from": "D9", "to": "b14", "color": "#e0a526"},
+    {"from": "B-22", "to": "b22", "color": "#2b2d31"},
+    {"from": "B+23", "to": "b23", "color": "#d83a34"},
+    {"from": "D10", "to": "b24", "color": "#e0a526"}
+  ]
+}

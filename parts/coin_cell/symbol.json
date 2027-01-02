@@ -1,0 +1,15 @@
+{
+  "value": "CR2032",
+  "lies": {
+    "leads": [2.1, 3.9],
+    "girth": [1.2, 1],
+    "strokes": [
+      {"wide": [[2.1, 1], [2.1, -1]]},
+      {"wide": [[3.9, 0.5], [3.9, -0.5]]},
+      {"plus": [1.3, 0.7]}
+    ]
+  },
+  "kicad": [
+    {"library": "Device", "name": "Battery", "footprint": "Battery:BatteryHolder_Keystone_3034_1x20mm"}
+  ]
+}

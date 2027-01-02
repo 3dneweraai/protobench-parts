@@ -1,6 +1,6 @@
 {
   "name": {"name": ["DIP switch, 8 ways", "Chave DIP de 8 vias"]},
-  "short": ["DIP switch, 8", "Chave DIP de 8"],
+  "short": "DIP 8",
   "tag": ["DIP switch", "chave DIP"],
   "tag_by_leg": true,
   "search": "dip switch chave dip 8 ways vias eight oito address endereco configuracao setting binary binario entrada input",

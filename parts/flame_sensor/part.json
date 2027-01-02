@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "flame_sensor",
+  "letter": "U",
+  "shopping": {"name": ["Flame sensor module, 4 pins, with LM393", "Módulo sensor de chama, 4 pinos, com LM393"]},
+  "shows": ["light"],
+  "settings": [
+    {"name": "distance", "from": 5, "to": 300, "rest": 300, "unit": "centimeters", "new": 300, "hand": {"name": ["Distance to a flame", "Distância de uma chama"], "reach": [5, 150], "step": 1, "when": ["when I bring a flame", "quando aproximo uma chama"]}},
+    {"name": "trimmer", "from": 0, "to": 1, "rest": 0, "unit": "share", "new": 0.5, "hand": {"name": ["Trimmer on the board", "Trimpot da plaquinha"], "step": 0.01}}
+  ],
+  "legs": [
+    {"name": "VCC"},
+    {"name": "GND"},
+    {"name": "DO", "pushes": true},
+    {"name": "AO"}
+  ],
+  "must_join": [
+    {"all": ["VCC", "GND"]},
+    {"any": ["DO", "AO"]}
+  ],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VCC", "against": "GND", "volts": 2.7},
+    "hears": [
+      {"leaves": {"leg": "AO"}},
+      {"leaves": {"leg": "VCC"}}
+    ]
+  },
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 5000},
+    {"between": ["VCC", "GND"], "how": "light", "junction": {"saturation": 2.2e-18, "emission": 2, "ohms": 1000}},
+    {"between": ["VCC", "DO"], "how": "light", "junction": {"saturation": 2.2e-18, "emission": 2, "ohms": 1000}},
+    {"between": ["VCC", "DO"], "how": "resists", "ohms": 10000},
+    {"between": ["VCC", "AO"], "how": "resists", "ohms": 10000},
+    {"between": ["AO", "GND"], "how": "resists", "ohms": "max(10000 * pow(distance / 30, 2), 200)"},
+    {"between": ["DO", "GND"], "how": "pushes"}
+  ],
+  "limits": {"volts": 5.5},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 3}]}
+  ],
+  "words": {
+    "untried": ["No flame came near {part}.", "Nenhuma chama chegou perto de {part}."],
+    "try_it": ["Bring a flame near it, and look again.", "Aproxime uma chama, e olhe de novo."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket"},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]},
+    {"care": ["Point it away from the sun, and keep the flame 20 cm from it at least.", "Aponte pra longe do sol, e deixe a chama a pelo menos 20 cm."]}
+  ]
+}

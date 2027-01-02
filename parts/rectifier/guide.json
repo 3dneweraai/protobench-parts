@@ -1,0 +1,41 @@
+{
+  "name": {"name": ["Rectifier diode", "Diodo retificador"]},
+  "short": "1N4007",
+  "tag": ["rectifier", "retificador"],
+  "search": "1n4007 1n4001 4007 rectifier retificador diode diodo flyback roda livre protection protecao polarity polaridade motor relay rele",
+  "shelf": "basics",
+  "hint": ["Lets current through one way only, up to 1 A", "Deixa a corrente passar num sentido só, até 1 A"],
+  "what": [
+    "The sturdy diode of power circuits. Put it across a motor, a relay or a solenoid, and it takes the kick they give back as they turn off. In line with a supply, it saves the circuit from wires put the wrong way round.",
+    "O diodo forte dos circuitos de potência. Ponha em paralelo com um motor, um relé ou um solenoide, e ele absorve o tranco que eles devolvem quando desligam. Em série com uma fonte, protege o circuito de fios trocados."
+  ],
+  "how": [
+    "Current goes in by the end with no band and out by the end with the band, which is the −. On the way it keeps 0.7 V at 10 mA, and 0.9 V at 1 A, the most it takes. It is slow to close: for signals that change thousands of times a second, use a 1N4148 or a 1N5819.",
+    "A corrente entra pela ponta sem faixa e sai pela ponta com a faixa, que é o −. No caminho ele fica com 0,7 V a 10 mA, e 0,9 V a 1 A, o máximo que aguenta. Ele demora pra fechar: pra sinais que mudam milhares de vezes por segundo, use um 1N4148 ou um 1N5819."
+  ],
+  "note": "a 1N4007: 0.7 V at 10 mA and 0.9 V at 1 A, its most. Its - is the leg by the band. Across a motor or a relay, its - goes to the side of the supply",
+  "facts": [
+    "1N4007",
+    ["1 A at most", "Até 1 A"],
+    ["Keeps 0.7 to 0.9 V", "Fica com 0,7 a 0,9 V"],
+    ["Has polarity", "Tem polaridade"]
+  ],
+  "needs": [
+    ["The band to the side of GND, where it is in line", "A faixa pro lado do GND, quando está em série"],
+    [
+      "The band to the side of the +, across a motor or a relay",
+      "A faixa pro lado do +, em paralelo com um motor ou um relé"
+    ]
+  ],
+  "practice": [
+    "Turns a light on through it, to measure the 0.7 V it keeps.",
+    "Acende uma luz através dele, pra medir os 0,7 V que ele fica."
+  ],
+  "wiring": {"rows": [{"pin": "8", "legs": ["+"]}, {"pin": "GND", "legs": ["-"], "through": ["led", "220 Ω"]}]},
+  "goes_with": [
+    {"part": "diode", "tie": "instead", "why": ["For small, fast signals", "Pra sinais pequenos e rápidos"]},
+    {"part": "schottky", "tie": "instead", "why": ["Keeps half the voltage, and closes at once", "Fica com metade da tensão, e fecha na hora"]},
+    {"part": "motor", "tie": "with", "why": ["Takes the kick it gives as it stops", "Absorve o tranco que ele dá ao parar"]},
+    {"part": "relay", "tie": "with", "why": ["Takes the kick of its coil", "Absorve o tranco da bobina"]}
+  ]
+}

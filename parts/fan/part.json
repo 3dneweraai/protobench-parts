@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "fan",
+  "letter": "M",
+  "shopping": {"name": ["Fan, 40 × 40 × 10 mm, 5 V, two wires", "Cooler de 40 × 40 × 10 mm, 5 V, dois fios"]},
+  "shows": ["speed"],
+  "legs": [
+    {"name": "+", "heavy": true, "told": ["red wire", "fio vermelho"]},
+    {"name": "-", "heavy": true, "told": ["black wire", "fio preto"]}
+  ],
+  "coil": ["+", "-"],
+  "code": {"interface": 1, "passes": true},
+  "branches": [
+    {"between": ["+", "-"], "how": "resists", "ohms": 1000, "strong": true}
+  ],
+  "limits": {"amperes": 0.35, "by_heat": true},
+  "deeds": [
+    {"does": "turns", "needs": ["joined", {"current": {"least": 0.02}}, "does"]}
+  ],
+  "words": {
+    "does_it": ["{part} turns, and blows.", "{part} gira, e sopra."],
+    "turn_it": ["Swap its two wires: the red one is the +.", "Troque os dois fios: o vermelho é o +."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5},
+  "assembly": [
+    {"care": ["The red wire is the +. The wrong way round it does not turn, and it may not come back from it.", "O fio vermelho é o +. Ao contrário ele não gira, e pode não voltar disso."]}
+  ]
+}
