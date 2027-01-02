@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "bmp280",
+  "letter": "U",
+  "shopping": {
+    "name": ["Temperature and air pressure sensor BMP280 (GY-BMP280-3.3, 3.3 V, 6 pins)", "Sensor de temperatura e pressão BMP280 (GY-BMP280-3.3, 3,3 V, 6 pinos)"]
+  },
+  "settings": [
+    {"name": "celsius", "from": -40, "to": 85, "rest": 25, "unit": "celsius", "new": 25, "decimals": 1, "hand": {"name": ["Temperature", "Temperatura"], "step": 0.5}},
+    {"name": "hectopascals", "from": 300, "to": 1100, "rest": 1013.2, "new": 1013.2, "decimals": 1, "hand": {"name": ["Air pressure, in hPa", "Pressão do ar, em hPa"], "step": 1, "reach": [850, 1050]}}
+  ],
+  "legs": [
+    {"name": "VCC"},
+    {"name": "GND"},
+    {"name": "SCL"},
+    {"name": "SDA"},
+    {"name": "CSB"},
+    {"name": "SDO"}
+  ],
+  "must_join": [{"all": ["VCC", "GND", "SCL", "SDA"]}],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VCC", "against": "GND", "volts": 1.7},
+    "shows": "asked",
+    "hears": [{"i2c": {}}, {"level": {"leg": "CSB", "share": 0.5}}]
+  },
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 20000},
+    {"between": ["VCC", "SCL"], "how": "resists", "ohms": 10000},
+    {"between": ["VCC", "SDA"], "how": "resists", "ohms": 10000},
+    {"between": ["VCC", "CSB"], "how": "resists", "ohms": 10000},
+    {"between": ["SDO", "GND"], "how": "resists", "ohms": 10000}
+  ],
+  "limits": {"volts": 4.25},
+  "i2c": {"address": "0x76", "sda": "SDA", "scl": "SCL", "adds": {"SDO": 1}},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 1.7}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x76, or 0x77 with SDO on 3.3 V, and begin() of its library tries 0x77: see that the program uses the right one, as in begin(0x76), and reads it.", "O endereço dele é 0x76, ou 0x77 com o SDO em 3,3 V, e o begin() da biblioteca tenta o 0x77: veja se o programa usa o certo, como em begin(0x76), e se faz a leitura."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["Feed it from 3.3 V: this board has no regulator, and 5 V is more than the chip stands.", "Alimente com 3,3 V: esta placa não tem regulador, e 5 V é mais do que o chip aguenta."]},
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]}
+  ]
+}

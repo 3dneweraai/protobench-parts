@@ -10,7 +10,7 @@
 
 mod scale;
 
-use protobench_part::{Asked, Bench, Leg, Span, Time};
+use protobench_part::{Asked, Bench, Span, Time};
 use scale::{DAMP, OWN, SKIPPED, SKIPPED_DAMP};
 
 /// Its registers, by the names of its map.
@@ -297,13 +297,5 @@ impl Weather {
         let byte = self.read(at, self.pointer);
         self.pointer = self.pointer.wrapping_add(1);
         byte
-    }
-
-    /// Stops the run where it would talk another way, which is by SPI from the
-    /// moment this leg of it is low.
-    pub fn speaks(&self, bench: &mut Bench, chosen: Leg, ground: Leg) {
-        if bench.volts(chosen) - bench.volts(ground) < 1.0 {
-            bench.refuse("a pressure sensor whose CSB is low, which has it speak SPI");
-        }
     }
 }

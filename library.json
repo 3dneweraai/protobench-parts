@@ -52,6 +52,7 @@
     "hx711",
     "load_cell",
     "bme280",
+    "bmp280",
     "aht20",
     "sht31",
     "htu21d",
