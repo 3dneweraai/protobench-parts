@@ -531,6 +531,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "mcp23017"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "mcp4725"
 version = "0.1.0"
 dependencies = [
@@ -581,6 +588,13 @@ dependencies = [
 
 [[package]]
 name = "passive_buzzer"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "pcf8574"
 version = "0.1.0"
 dependencies = [
  "protobench-part",
