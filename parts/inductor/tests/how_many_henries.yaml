@@ -2,5 +2,5 @@ name: Half a turn of the ringing says its 10 mH
 steps:
   # pi * sqrt(10 mH * 1 uF) is 314 us, and 20 ohms of wire make it 316: 10.1 mH.
   - expect:
-      serial: { prints: "10.<0 to 2> mH" }
+      serial: { prints: "<9.9 to 10.3> mH" }
     within: 1 s

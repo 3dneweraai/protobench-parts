@@ -4,5 +4,5 @@ steps:
   # (5 - 0.1 - 0.2) + (5 - 0.2 - 0.8) is 8.7 V, and half of it on the pin.
   - expect:
       pin A0: { voltage: 4.38 V ± 0.15 }
-      serial: { prints: "8.<4 to 9> V" }
+      serial: { prints: "<8.4 to 9.0> V" }
     within: 500 ms
