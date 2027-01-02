@@ -1,17 +1,15 @@
-// LOW pulls a relay, and HIGH lets it go.
 const int RELAYS[] = {4};
 
 void setup() {
   for (int pin : RELAYS) {
-    // HIGH first, so that none clicks as the board starts.
-    digitalWrite(pin, HIGH);
+    digitalWrite(pin, HIGH);  // None clicks
     pinMode(pin, OUTPUT);
   }
 }
 
 void loop() {
   for (int pin : RELAYS) {
-    digitalWrite(pin, LOW);
+    digitalWrite(pin, LOW);  // LOW pulls it
     delay(1000);
     digitalWrite(pin, HIGH);
     delay(1000);

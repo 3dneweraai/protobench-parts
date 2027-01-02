@@ -1,6 +1,6 @@
 {
   "name": {"name": ["Relay module", "Módulo relé"]},
-  "short": ["Relay module", "Módulo relé"],
+  "short": ["1 relay", "1 relé"],
   "tag": ["relay module", "módulo relé"],
   "tag_by_leg": true,
   "search": "relay module modulo rele 1 canais canal channel channels srd optoacoplador optocoupler 5v",
@@ -10,8 +10,8 @@
     "Um relé que um pino move sozinho"
   ],
   "what": [
-    "A relay with all it takes already on the board, so that a pin is enough. Use it for a lamp of 12 V, a pump or a fan, each on a supply of its own.",
-    "Um relé com tudo o que precisa já na placa, então um pino basta. Use pra uma lâmpada de 12 V, uma bomba ou uma ventoinha, cada uma com a própria fonte."
+    "Moves a contact by one pin, with all that takes already on the board. Use it for a lamp of 12 V, a pump or a fan, each on a supply of its own.",
+    "Move um contato com um pino só, e já traz na placa tudo o que isso pede. Use pra uma lâmpada de 12 V, uma bomba ou uma ventoinha, cada uma com a própria fonte."
   ],
   "how": [
     "It works upside down: LOW on IN pulls the relay and lights its red light, and HIGH lets it go. Pulled, COM leaves NC and joins NO. Each relay takes some 70 mA from VCC, and only 2 mA from the pin.",

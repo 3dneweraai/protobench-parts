@@ -1,6 +1,6 @@
 {
   "name": {"name": ["Traffic light", "Semáforo"]},
-  "short": ["Traffic light", "Semáforo"],
+  "short": ["Traffic", "Semáforo"],
   "tag": ["traffic light", "semáforo"],
   "search": "traffic light semaforo sinal sinaleira farol red yellow green vermelho amarelo verde led modulo module transito",
   "shelf": "shows",
@@ -18,7 +18,7 @@
   ],
   "note": "three LEDs with a 220 ohm resistor each on the board: R, Y and G straight to pins, HIGH lights, GND to GND. 14 mA each at 5 V",
   "facts": [
-    ["3 lights: red, yellow, green", "3 luzes: vermelha, amarela, verde"],
+    ["Red, yellow and green", "Vermelha, amarela e verde"],
     ["Resistors on the board", "Resistores na placa"],
     ["14 mA each at 5 V", "14 mA cada em 5 V"]
   ],

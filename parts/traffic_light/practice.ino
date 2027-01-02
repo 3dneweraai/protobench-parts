@@ -1,22 +1,15 @@
-const int GREEN = 9;
-const int YELLOW = 10;
-const int RED = 11;
+// Green, yellow and red, and for how long.
+const int LIGHTS[] = {9, 10, 11};
+const int TIMES[] = {3000, 1000, 3000};
 
 void setup() {
-  pinMode(GREEN, OUTPUT);
-  pinMode(YELLOW, OUTPUT);
-  pinMode(RED, OUTPUT);
-}
-
-// Only this one, for so long.
-void show(int light, int ms) {
-  digitalWrite(light, HIGH);
-  delay(ms);
-  digitalWrite(light, LOW);
+  for (int pin : LIGHTS) pinMode(pin, OUTPUT);
 }
 
 void loop() {
-  show(GREEN, 3000);
-  show(YELLOW, 1000);
-  show(RED, 3000);
+  for (int n = 0; n < 3; n++) {
+    digitalWrite(LIGHTS[n], HIGH);
+    delay(TIMES[n]);
+    digitalWrite(LIGHTS[n], LOW);
+  }
 }
