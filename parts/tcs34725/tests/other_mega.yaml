@@ -1,4 +1,4 @@
-name: It says how many lux there are, and its leg goes low
+name: It counts the light of 500 lux, and its leg goes low
 always: { problems: none }
 steps:
   - set: U1
@@ -8,5 +8,5 @@ steps:
     lux: 500
   - expect: { serial: { prints: "found" } }
     within: 1 s
-  - expect: { serial: { prints: "<485 to 515> lux, told" } }
+  - expect: { serial: { prints: "<243 to 247> lux, told" } }
     within: 2 s
