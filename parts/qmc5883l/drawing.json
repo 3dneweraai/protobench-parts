@@ -1,0 +1,46 @@
+{
+  "cable": {
+    "colors": ["d83a34", "2b2d31", "3aa861", "3f7fd9", "8a8d93"],
+    "reach": 15.2,
+    "room": [7.3, 5.2, 15.2],
+    "turns_back": [0, 3.87, -8.7]
+  },
+  "body": {"at": [0, 0, -4.25], "half": [7.3, 10.95], "tall": [0, 5.2]},
+  "paints": {
+    "board": {"color": "17508c", "rough": 0.4},
+    "black": {"color": "1d1e20", "rough": 0.55},
+    "steel": {"color": "c9cbcd", "rough": 0.35, "metal": true},
+    "gold": {"color": "d2a94a", "rough": 0.4, "metal": true},
+    "tan": {"color": "b08a5e", "rough": 0.6},
+    "print": {"color": "f1efe9", "rough": 0.5},
+    "amber": {"color": "c98a35", "rough": 0.5},
+    "stripe": {"color": "7a4a1a", "rough": 0.5}
+  },
+  "labels": {
+    "names": {"size": [12.7, 1.3], "ground": "17508c", "marks": [{"text": {"text": "VCC", "at": [1.27, 0.65], "tall": 0.85, "color": "f1efe9"}}, {"text": {"text": "GND", "at": [3.81, 0.65], "tall": 0.85, "color": "f1efe9"}}, {"text": {"text": "SCL", "at": [6.35, 0.65], "tall": 0.85, "color": "f1efe9"}}, {"text": {"text": "SDA", "at": [8.89, 0.65], "tall": 0.85, "color": "f1efe9"}}, {"text": {"text": "DRDY", "at": [11.43, 0.65], "tall": 0.85, "color": "f1efe9"}}]},
+    "x": {"size": [1.2, 1.3], "ground": "17508c", "marks": [{"text": {"text": "X", "at": [0.6, 0.65], "tall": 1.1, "color": "f1efe9"}}]},
+    "y": {"size": [1.2, 1.3], "ground": "17508c", "marks": [{"text": {"text": "Y", "at": [0.6, 0.65], "tall": 1.1, "color": "f1efe9"}}]}
+  },
+  "shapes": [
+    {"block": {"at": [0, 1.8, 0], "half": [7.3, 0.8, 6.7], "paint": "board", "bevel": 0.1}},
+    {"each": {"at": [[-5.08, 2.6, -5.3], [-2.54, 2.6, -5.3], [0, 2.6, -5.3], [2.54, 2.6, -5.3], [5.08, 2.6, -5.3]], "shapes": [{"post": {"at": [0, 0, 0], "radius": 0.95, "height": 0.04, "paint": "steel"}}, {"block": {"at": [0, 0.55, -0.1], "half": [0.32, 0.55, 0.32], "paint": "gold", "bevel": 0.05}}, {"block": {"at": [0, 1.27, -0.9], "half": [0.32, 0.32, 1.1], "paint": "gold", "bevel": 0.05}}]}},
+    {"block": {"at": [0, 3.87, -7.25], "half": [6.35, 1.25, 1.1], "paint": "black", "bevel": 0.1}},
+    {"each": {"at": [[-5.08, 3.87, -11.8], [-2.54, 3.87, -11.8], [0, 3.87, -11.8], [2.54, 3.87, -11.8], [5.08, 3.87, -11.8]], "shapes": [{"block": {"at": [0, 0, 0], "half": [1.22, 1.25, 3.4], "paint": "black", "bevel": 0.15}}]}},
+    {"label": {"at": [-6.35, 2.63, -4.2], "size": [12.7, 1.3], "print": "names", "rough": 0.4}},
+    {"block": {"at": [-2.4, 3.05, 1.6], "half": [1.5, 0.45, 1.5], "paint": "black", "bevel": 0.05}},
+    {"each": {"at": [[-3.15, 2.6, 0.05], [-3.15, 2.6, 3.15], [-2.65, 2.6, 0.05], [-2.65, 2.6, 3.15], [-2.15, 2.6, 0.05], [-2.15, 2.6, 3.15], [-1.65, 2.6, 0.05], [-1.65, 2.6, 3.15]], "shapes": [{"block": {"at": [0, 0.1, 0], "half": [0.13, 0.1, 0.12], "paint": "steel"}}]}},
+    {"each": {"at": [[1.65, 2.6, -2.525], [2.6, 2.6, -2.525], [3.55, 2.6, -2.525], [1.65, 2.6, -0.675], [3.55, 2.6, -0.675]], "shapes": [{"block": {"at": [0, 0.12, 0], "half": [0.162, 0.12, 0.325], "paint": "steel"}}]}},
+    {"block": {"at": [2.6, 3.2, -1.6], "half": [1.45, 0.5, 0.65], "paint": "black", "bevel": 0.08}},
+    {"each": {"at": [[-5.6, 2.6, 0.4], [-5.6, 2.6, 2.8]], "shapes": [{"block": {"at": [0, 0.22, 0], "half": [0.38, 0.22, 0.5], "paint": "black"}}, {"block": {"at": [0, 0.24, -0.62], "half": [0.4, 0.24, 0.17], "paint": "steel"}}, {"block": {"at": [0, 0.24, 0.62], "half": [0.4, 0.24, 0.17], "paint": "steel"}}]}},
+    {"each": {"at": [[-0.2, 2.6, -1.8], [-2.4, 2.6, 5]], "shapes": [{"block": {"at": [0, 0.38, 0], "half": [0.5, 0.38, 0.38], "paint": "tan"}}, {"block": {"at": [-0.62, 0.4, 0], "half": [0.17, 0.4, 0.4], "paint": "steel"}}, {"block": {"at": [0.62, 0.4, 0], "half": [0.17, 0.4, 0.4], "paint": "steel"}}]}},
+    {"each": {"at": [[5.6, 2.6, -1.4], [0.4, 2.6, 2.4]], "shapes": [{"block": {"at": [0, 0.38, 0], "half": [0.38, 0.38, 0.5], "paint": "tan"}}, {"block": {"at": [0, 0.4, -0.62], "half": [0.4, 0.4, 0.17], "paint": "steel"}}, {"block": {"at": [0, 0.4, 0.62], "half": [0.4, 0.4, 0.17], "paint": "steel"}}]}},
+    {"block": {"at": [4.9, 3.4, 4.3], "half": [1.75, 0.8, 0.95], "paint": "amber", "bevel": 0.1}},
+    {"block": {"at": [6.2, 3.41, 4.3], "half": [0.25, 0.8, 0.96], "paint": "stripe"}},
+    {"block": {"at": [3.3, 2.63, 1], "half": [1.3, 0.03, 0.1], "paint": "print"}},
+    {"block": {"at": [4.6, 2.63, 2], "half": [0.1, 0.03, 1], "paint": "print"}},
+    {"block": {"at": [2.3, 2.63, 1], "half": [0.1, 0.03, 0.45], "paint": "print"}},
+    {"label": {"at": [0.5, 2.63, 0.35], "size": [1.2, 1.3], "print": "x", "rough": 0.4}},
+    {"label": {"at": [5.1, 2.63, 2.05], "size": [1.2, 1.3], "print": "y", "rough": 0.4}}
+  ],
+  "above": {"case": {"fill": "174a80", "ink": "ffffff", "name": "QMC5883L"}}
+}

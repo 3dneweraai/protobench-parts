@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "vl53l0x",
+  "letter": "U",
+  "shopping": {
+    "name": ["Laser distance sensor VL53L0X (GY-VL53L0XV2)", "Sensor de distância a laser VL53L0X (GY-VL53L0XV2)"]
+  },
+  "settings": [
+    {"name": "millimeters", "from": 0, "to": 4000, "rest": 200, "new": 200, "hand": {"name": ["Distance, in millimeters", "Distância, em milímetros"], "step": 10, "reach": [0, 2000]}}
+  ],
+  "legs": [
+    {"name": "XSHUT"},
+    {"name": "GPIO1"},
+    {"name": "SDA"},
+    {"name": "SCL"},
+    {"name": "GND"},
+    {"name": "VIN"}
+  ],
+  "must_join": [{"all": ["SDA", "SCL", "GND", "VIN"]}],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VIN", "against": "GND", "volts": 2.6},
+    "shows": "asked",
+    "hears": [{"i2c": {}}, {"level": {"leg": "XSHUT", "share": 0.5}}]
+  },
+  "branches": [
+    {"between": ["VIN", "GND"], "how": "supply", "ohms": 260},
+    {"between": ["VIN", "SCL"], "how": "resists", "ohms": 10000},
+    {"between": ["VIN", "SDA"], "how": "resists", "ohms": 10000},
+    {"between": ["VIN", "XSHUT"], "how": "resists", "ohms": 10000},
+    {"between": ["VIN", "GPIO1"], "how": "resists", "ohms": 10000}
+  ],
+  "limits": {"volts": 5.5},
+  "i2c": {"address": "0x29", "sda": "SDA", "scl": "SCL"},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2.6}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x29: see that the program starts it with begin() or init(), and asks it to measure.", "O endereço dele é 0x29: veja se o programa liga o sensor com begin() ou init() e pede a medida."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["Peel off the film over its two little windows, and keep them clean.", "Tire a película que cobre as duas janelinhas dele, e mantenha as duas limpas."]}
+  ]
+}
