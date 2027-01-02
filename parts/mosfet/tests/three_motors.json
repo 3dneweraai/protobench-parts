@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "name": "Three motors on one pin",
+  "license": "MIT",
+  "firmware": "three_motors.hex",
+  "parts": [
+    {"id": "Q1", "kind": "mosfet", "legs": ["c12", "c13", "c14"]},
+    {"id": "M1", "kind": "motor", "legs": ["a13", "a16"]},
+    {"id": "M2", "kind": "motor", "legs": ["b13", "b16"]},
+    {"id": "M3", "kind": "motor", "legs": ["d13", "d16"]},
+    {"id": "D1", "kind": "schottky", "legs": ["e13", "e16"]},
+    {"id": "PS1", "kind": "supply", "volts": 5, "legs": ["c16", "a14"]},
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["d12", "d7"]},
+    {"id": "R2", "kind": "resistor", "ohms": 10000, "legs": ["b12", "b8"]},
+    {"id": "S1", "kind": "button", "legs": ["e22", "f24"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "b14", "color": "#2b2d31"},
+    {"from": "D2", "to": "a22", "color": "#3aa861"},
+    {"from": "GND", "to": "j24", "color": "#2b2d31"},
+    {"from": "D3", "to": "a7", "color": "#e0a526"},
+    {"from": "GND", "to": "a8", "color": "#2b2d31"}
+  ]
+}

@@ -18,6 +18,7 @@
     "schottky",
     "zener",
     "transistor",
+    "mosfet",
     "button",
     "switch",
     "slide_switch",

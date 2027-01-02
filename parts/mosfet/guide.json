@@ -1,0 +1,53 @@
+{
+  "name": {"name": ["N-channel MOSFET", "MOSFET canal N"]},
+  "short": "MOSFET N",
+  "tag": "mosfet",
+  "search": "mosfet irlz44n irlz44 irl540n irlb8721 fqp30n06l irf520 logic level nivel logico transistor canal n channel fet gate",
+  "shelf": "basics",
+  "hint": ["Switches amperes, and takes none from the pin", "Liga vários ampères sem puxar nada do pino"],
+  "what": [
+    "A switch turned on by a voltage and not by a current: the pin gives it nothing. Use it for what takes amperes, such as a strip of LEDs, a big motor or a heater.",
+    "Uma chave que liga por tensão, e não por corrente: o pino não gasta nada com ela. Use pro que puxa vários ampères, como uma fita de LED, um motor grande ou uma resistência."
+  ],
+  "how": [
+    "With 5 V on the gate (G) it conducts from the drain (D) to the source (S), and is then 0.025 Ω. The load goes between its + and D, and S goes to GND. Put 10 kΩ from G to GND: a gate that nothing holds stays as it was. Take a logic level one, as this IRLZ44N: an IRF520 wants 10 V. Turned around it always conducts, by a diode it has inside.",
+    "Com 5 V no gate (G) ele conduz do dreno (D) pra fonte (S), e fica com 0,025 Ω. A carga vai entre o + dela e o D, e o S vai no GND. Ponha 10 kΩ do G pro GND: um gate solto fica como estava. Compre um de nível lógico, como este IRLZ44N: um IRF520 pede 10 V. Ao contrário ele conduz sempre, por um diodo que tem dentro."
+  ],
+  "note": "N-channel MOSFET IRLZ44N, logic level: with 5 V from a pin on G it conducts from D to S, 0.025 Ω. S to GND, the load between + and D, 10 kΩ from G to GND. 2 W with no heat sink, 55 V at most",
+  "facts": [
+    "IRLZ44N",
+    ["Fully on with 5 V", "Liga por inteiro com 5 V"],
+    ["0.025 Ω when on", "0,025 Ω ligado"],
+    ["55 V at most", "Até 55 V"],
+    ["2 W with no heat sink", "2 W sem dissipador"]
+  ],
+  "needs": [
+    ["A resistor of 10 kΩ from G to GND, which keeps it off while the board starts", "Um resistor de 10 kΩ do G pro GND, que mantém ele desligado enquanto a placa inicia"],
+    ["A diode across a motor or a coil", "Um diodo junto de um motor ou de uma bobina"]
+  ],
+  "now": [
+    {"amps": {"branch": 1, "told": ["Drain", "Dreno"], "brief": "drain"}},
+    {"volts": {"told": ["From D to S", "De D a S"]}}
+  ],
+  "practice": [
+    "A motor gathers speed for 3.5 seconds, and then stops for 2.",
+    "Um motor ganha velocidade por 3,5 segundos, e depois para por 2."
+  ],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "through": ["load"], "legs": ["D"]},
+      {"pin": "3", "through": ["220 Ω"], "legs": ["G"]},
+      {"pin": "GND", "legs": ["S"]}
+    ],
+    "note": [
+      "What it controls goes between its + and D. Here, a motor with its diode.",
+      "O que ele controla vai entre o + e o D. Aqui, um motor com o diodo dele."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 10000}, "tie": "needs", "why": ["Holds the gate while the pin does not", "Segura o gate enquanto o pino não segura"]},
+    {"part": "schottky", "tie": "with", "why": ["Across a motor: takes its kick", "Junto de um motor: absorve o tranco"]},
+    {"part": "supply", "tie": "with", "why": ["Feeds a load the USB cannot", "Alimenta o que a USB não consegue"]},
+    {"part": "transistor", "tie": "instead", "why": ["Enough for up to 0.6 A, and cheaper", "Basta até 0,6 A, e é mais barato"]}
+  ]
+}
