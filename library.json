@@ -13,6 +13,7 @@
     "trimmer",
     "capacitor",
     "electrolytic",
+    "inductor",
     "diode",
     "transistor",
     "lm358",
