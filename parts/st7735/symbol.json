@@ -1,0 +1,6 @@
+{
+  "value": "ST7735S 128 × 160",
+  "kicad": [
+    {"library": "Protobench", "name": "st7735", "footprint": "Protobench:st7735"}
+  ]
+}

@@ -1,0 +1,18 @@
+[package]
+name = "st7735"
+description = "A display in colours of 128 by 160 dots, on an SPI bus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+tft.workspace = true
+
+[lints]
+workspace = true

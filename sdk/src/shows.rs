@@ -1,6 +1,6 @@
 //! What there is of a part to look at or to listen to.
 
-use crate::Time;
+use crate::{Time, bench::address};
 
 /// Something the bench knows how to draw, to sound or to tell of: the `shows`
 /// of the `code` of a `part.json`.
@@ -180,5 +180,68 @@ impl Shows for Hours {
         let mut at = 0;
         put(to, &mut at, &self.at.unwrap_or(-1.0).to_le_bytes());
         self.asked.write(&mut to[at..]);
+    }
+}
+
+/// `picture`: a glass of dots of any color with a light behind it. The part
+/// keeps it, and paints on it: see [`Bench::hangs`](crate::Bench::hangs).
+#[derive(Debug, Clone)]
+pub struct Picture {
+    /// How bright the light is and how the dots are shown, a `u32` each, and
+    /// then the dots. It does not move, wherever the part does.
+    words: Box<[u16]>,
+}
+
+/// How the dots of a [`Picture`] are shown, without one of them being painted
+/// again.
+#[allow(clippy::struct_excessive_bools)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Looks {
+    /// Whether they are: if not, the glass lets all of the light through.
+    pub is_on: bool,
+    /// Each color as its opposite.
+    pub is_opposite: bool,
+    /// Red and blue in each other's place.
+    pub is_swapped: bool,
+    /// All or nothing of each of the three.
+    pub is_coarse: bool,
+}
+
+impl Picture {
+    const BEFORE: usize = 4;
+
+    /// One of so many dots, in the dark.
+    #[must_use]
+    pub fn new(across: usize, down: usize) -> Self {
+        Self {
+            words: vec![0; Self::BEFORE + across * down].into(),
+        }
+    }
+
+    /// How bright the light behind it is, from 0 to 256.
+    pub fn lights(&mut self, light: u16) {
+        self.words[0] = light;
+    }
+
+    /// How its dots are shown from now on.
+    pub fn looks(&mut self, looks: Looks) {
+        let bits = [
+            looks.is_on,
+            looks.is_opposite,
+            looks.is_swapped,
+            looks.is_coarse,
+        ];
+        let bits = bits.into_iter().enumerate();
+        self.words[2] = bits.map(|(n, is_set)| u16::from(is_set) << n).sum();
+    }
+
+    /// The dots, row after row from the top left: five bits of red, six of
+    /// green and five of blue.
+    pub fn dots(&mut self) -> &mut [u16] {
+        &mut self.words[Self::BEFORE..]
+    }
+
+    pub(crate) fn address(&self) -> i32 {
+        address(&self.words[0])
     }
 }

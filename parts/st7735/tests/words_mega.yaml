@@ -1,0 +1,9 @@
+name: What the library writes is on the glass, whichever way it is turned
+always: { problems: none }
+steps:
+  - expect:
+      TFT1: { color: blue, dots: 276 }
+    within: 3 s
+  - expect:
+      TFT1: { color: red, dots: 200 }
+    within: 3 s
