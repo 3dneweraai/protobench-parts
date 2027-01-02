@@ -1,0 +1,15 @@
+name: It says how far it is, and that it is too far
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 3 s
+  - expect: { serial: { prints: "200 mm" } }
+    within: 1 s
+  - set: U1
+    millimeters: 1234
+  - expect: { serial: { prints: "1234 mm" } }
+    within: 1 s
+  - set: U1
+    millimeters: 3500
+  - expect: { serial: { prints: "too far" } }
+    within: 1 s

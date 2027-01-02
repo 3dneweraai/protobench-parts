@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "tcs34725",
+  "letter": "U",
+  "shopping": {"name": ["Color sensor TCS34725, with its LED", "Sensor de cor TCS34725, com LED"]},
+  "settings": [
+    {"name": "red", "from": 0, "to": 255, "rest": 200, "new": 200, "hand": {"name": ["Red of what is in front", "Vermelho do que está na frente"], "step": 5}},
+    {"name": "green", "from": 0, "to": 255, "rest": 60, "new": 60, "hand": {"name": ["Green of what is in front", "Verde do que está na frente"], "step": 5}},
+    {"name": "blue", "from": 0, "to": 255, "rest": 40, "new": 40, "hand": {"name": ["Blue of what is in front", "Azul do que está na frente"], "step": 5}},
+    {"name": "lux", "from": 0, "to": 20000, "rest": 0, "new": 0, "hand": {"name": ["Light of the room, in lux", "Luz do lugar, em lux"], "step": 10, "reach": [0, 1000]}}
+  ],
+  "legs": [
+    {"name": "VIN"},
+    {"name": "GND"},
+    {"name": "3V3", "pushes": true},
+    {"name": "SCL"},
+    {"name": "SDA"},
+    {"name": "INT"},
+    {"name": "LED"}
+  ],
+  "must_join": [{"all": ["VIN", "GND", "SCL", "SDA"]}],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VIN", "against": "GND", "volts": 2.9},
+    "shows": "asked",
+    "hears": [{"i2c": {}}, {"level": {"leg": "LED", "share": 0.5}}]
+  },
+  "branches": [
+    {"between": ["VIN", "GND"], "how": "supply", "ohms": 270},
+    {"between": ["VIN", "SCL"], "how": "resists", "ohms": 10000},
+    {"between": ["VIN", "SDA"], "how": "resists", "ohms": 10000},
+    {"between": ["VIN", "LED"], "how": "resists", "ohms": 10000},
+    {"between": ["VIN", "3V3"], "how": "pushes"},
+    {"between": ["3V3", "GND"], "how": "pushes"}
+  ],
+  "limits": {"volts": 6},
+  "i2c": {"address": "0x29", "sda": "SDA", "scl": "SCL"},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2.9}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x29: see that the program starts it with begin() and reads it, as in getRGB().", "O endereço dele é 0x29: veja se o programa liga o sensor com begin() e faz a leitura, como em getRGB()."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["3V3 is an output: it gives 3.3 V, and the supply goes on VIN.", "O 3V3 é uma saída: ele fornece 3,3 V, e a alimentação vai no VIN."]},
+    {"care": ["Keep what it looks at some 5 mm away, out of other light.", "Deixe o que ele vai olhar a uns 5 mm, longe de outra luz."]}
+  ]
+}

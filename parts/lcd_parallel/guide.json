@@ -1,0 +1,56 @@
+{
+  "name": {"name": ["LCD display, no adapter", "Display LCD sem adaptador"]},
+  "short": "LCD",
+  "tag": "LCD",
+  "search": "lcd display tela texto text 16x2 1602 hd44780 paralelo parallel liquidcrystal visor",
+  "shelf": "shows",
+  "hint": [
+    "Shows two lines, by 6 pins",
+    "Mostra duas linhas, por 6 pinos"
+  ],
+  "what": [
+    "A screen that shows two lines of 16 characters each, as it comes, with no adapter on its back. It is the one of the Arduino Starter Kit.",
+    "Uma tela que mostra duas linhas de 16 caracteres cada, como ela vem, sem adaptador atrás. É a do Arduino Starter Kit."
+  ],
+  "how": [
+    "It takes six pins: RS, E and D4 to D7. RW goes to GND. V0 is the contrast: it goes to the middle of a 10 kΩ potentiometer between 5 V and GND, and until that is turned near to GND nothing is seen. A and K are the light behind it, with a 220 Ω resistor. The LiquidCrystal library writes the text, with print().",
+    "Ela usa seis pinos: RS, E e D4 a D7. O RW vai no GND. O V0 é o contraste: vai no meio de um potenciômetro de 10 kΩ entre 5 V e GND, e enquanto ele não está perto do GND nada se vê. A e K são a luz de fundo, com um resistor de 220 Ω. A biblioteca LiquidCrystal escreve o texto, com print()."
+  ],
+  "note": "16 x 2 characters (HD44780) with its own 16 pins: VSS GND, VDD 5V, V0 the contrast, from the wiper of a 10k potentiometer between 5V and GND and seen only below 1.5 V, so set it to 10 %, or wire V0 to GND; RW to GND; RS, E, D4 to D7 to any six pins; D0 to D3 are left alone; the light is A to 5V by 220 ohm and K to GND. In a sketch: LiquidCrystal lcd(rs, e, d4, d5, d6, d7), with lcd.begin(16, 2). `run` tells what it shows",
+  "facts": [
+    "16 × 2",
+    "HD44780",
+    "5 V",
+    ["6 digital pins", "6 pinos digitais"]
+  ],
+  "needs": [
+    ["5 V on VDD, and GND on VSS and RW", "5 V no VDD, e GND no VSS e no RW"],
+    ["Six pins, for RS, E and D4 to D7", "Seis pinos, pro RS, E e D4 a D7"],
+    ["A 10 kΩ potentiometer on V0, and 220 Ω on A", "Um potenciômetro de 10 kΩ no V0, e 220 Ω no A"]
+  ],
+  "now": ["lines"],
+  "practice": ["Writes a word on the first line.", "Escreve uma palavra na primeira linha."],
+  "wiring": {
+    "rows": [
+      {"pin": "12", "legs": ["RS"]},
+      {"pin": "11", "legs": ["E"]},
+      {"pin": "5", "legs": ["D4"]},
+      {"pin": "4", "legs": ["D5"]},
+      {"pin": "3", "legs": ["D6"]},
+      {"pin": "2", "legs": ["D7"]},
+      {"pin": "5V", "legs": ["VDD"]},
+      {"pin": "GND", "legs": ["VSS", "RW", "V0", "K"]},
+      {"pin": "5V", "through": ["220 Ω"], "legs": ["A"]}
+    ],
+    "note": [
+      "With V0 on GND the letters are at their darkest. A 10 kΩ potentiometer there sets how dark.",
+      "Com o V0 no GND as letras ficam no mais escuro. Um potenciômetro de 10 kΩ ali regula o quanto."
+    ]
+  },
+  "goes_with": [
+    {"part": "potentiometer", "tie": "needs", "why": ["Sets how dark its letters are", "Regula o escuro das letras"]},
+    {"part": "resistor", "at": {"ohms": 220}, "tie": "needs", "why": ["For the light behind it", "Pra luz de fundo"]},
+    {"part": "lcd", "tie": "instead", "why": ["The same, by two wires", "O mesmo, por dois fios"]},
+    {"part": "temperature_sensor", "tie": "with", "why": ["Makes a thermometer with it", "Faz um termômetro com ele"]}
+  ]
+}

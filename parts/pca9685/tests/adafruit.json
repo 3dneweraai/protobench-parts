@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "name": "The library of Adafruit moves a servo with a PCA9685",
+  "license": "MIT",
+  "firmware": "adafruit.hex",
+  "parts": [
+    {"id": "U1", "kind": "pca9685", "legs": ["c2", "c3", "c4", "c5", "c6", "c7", "h2", "h3", "h4", "h5", "h6", "h7", "h8", "h9", "h10", "h11", "h12", "h13", "h14", "h15", "h16", "h17"]},
+    {"id": "M1", "kind": "servo", "legs": ["h19", "h20", "h21"]},
+    {"id": "PS1", "kind": "supply", "volts": 5, "legs": ["h23", "h24"]},
+    {"id": "D1", "kind": "led", "color": "blue", "legs": ["h26", "h27"]},
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["c20", "c24"]}
+  ],
+  "wires": [
+    {"from": "a2", "to": "B-2", "color": "#2b2d31"},
+    {"from": "A5", "to": "a4", "color": "#3aa861"},
+    {"from": "A4", "to": "a5", "color": "#3f7fd9"},
+    {"from": "a6", "to": "B+6", "color": "#d83a34"},
+    {"from": "j21", "to": "j2", "color": "#e0a526"},
+    {"from": "a20", "to": "j17", "color": "#e0a526"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "5V", "to": "B+2", "color": "#d83a34"},
+    {"from": "a24", "to": "j26", "color": "#e0a526"},
+    {"from": "j23", "to": "T+23", "color": "#d83a34"},
+    {"from": "a7", "to": "T+7", "color": "#d83a34"},
+    {"from": "j20", "to": "T+20", "color": "#d83a34"},
+    {"from": "j24", "to": "T-24", "color": "#2b2d31"},
+    {"from": "j19", "to": "T-19", "color": "#2b2d31"},
+    {"from": "j27", "to": "T-27", "color": "#2b2d31"},
+    {"from": "B-30", "to": "T-30", "color": "#2b2d31"}
+  ]
+}

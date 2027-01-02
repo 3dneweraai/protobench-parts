@@ -1,0 +1,7 @@
+name: It shows a box at its left edge, and then goes to sleep
+always: { problems: none }
+steps:
+  - expect: { U1: { dots: 299 to 301 } }
+    within: 1 s
+  - expect: { U1: dark }
+    within: 1 s
