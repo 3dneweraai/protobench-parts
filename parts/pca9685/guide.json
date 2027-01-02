@@ -3,7 +3,7 @@
   "short": "PCA9685",
   "tag": "PCA9685",
   "search": "pca9685 servo driver pwm 16 channel channels canais robot robo arm braco led dimmer pulse pulso i2c shield placa controladora",
-  "shelf": "outputs",
+  "shelf": "power",
   "hint": ["Moves up to 16 servos on two pins, by itself", "Move até 16 servos com dois pinos, sozinha"],
   "what": [
     "Moves up to sixteen servos, or dims as many LEDs, and takes only the two pins of I²C. Once told, it goes on by itself, and the program is free. Use it for a robot arm or a walking robot.",
