@@ -37,8 +37,8 @@
       {"other": ["+ of 220 µF", "+ de 220 µF"], "legs": ["OUT"]}
     ],
     "note": [
-      "The − of the 220 µF goes to the speaker, and the speaker to GND.",
-      "O − dos 220 µF vai no alto-falante, e o alto-falante no GND."
+      "The − of the 220 µF goes to the speaker, and the speaker to GND. With GAIN1 and GAIN8 free, it amplifies 20 times.",
+      "O − dos 220 µF vai no alto-falante, e o alto-falante no GND. Com o GAIN1 e o GAIN8 livres, ele amplifica 20 vezes."
     ]
   },
   "goes_with": [

@@ -39,8 +39,8 @@
       {"other": ["Middle leg of a potentiometer", "Perna do meio de um potenciômetro"], "legs": ["IN1+"]}
     ],
     "note": [
-      "INPUT_PULLUP is the resistor that holds OUT1 up. The ends of the potentiometer go on 5V and GND.",
-      "O INPUT_PULLUP é o resistor que segura o OUT1 em cima. As pontas do potenciômetro vão no 5V e no GND."
+      "INPUT_PULLUP is the resistor that holds OUT1 up. The ends of the potentiometer go on 5V and GND. IN2+ and IN2- may stay free.",
+      "O INPUT_PULLUP é o resistor que segura o OUT1 em cima. As pontas do potenciômetro vão no 5V e no GND. O IN2+ e o IN2- podem ficar livres."
     ]
   },
   "goes_with": [

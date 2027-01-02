@@ -39,8 +39,8 @@
       {"other": ["OUT", "OUT"], "legs": ["IN-"]}
     ],
     "note": [
-      "Its output can go up to 11 V, and a pin burns above 5.5 V: here it follows 2.5 V and stays there.",
-      "A saída pode chegar a 11 V, e um pino queima acima de 5,5 V: aqui ela segue 2,5 V e fica ali."
+      "Its output can go up to 11 V, and a pin burns above 5.5 V: here it follows 2.5 V and stays there. NULL1, NULL2 and NC stay free.",
+      "A saída pode chegar a 11 V, e um pino queima acima de 5,5 V: aqui ela segue 2,5 V e fica ali. NULL1, NULL2 e NC ficam livres."
     ]
   },
   "goes_with": [
