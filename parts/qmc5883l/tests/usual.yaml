@@ -1,0 +1,12 @@
+name: It says which way it points, as it is turned
+always: { problems: none }
+steps:
+  - wait: 200 ms
+  - set: U1
+    heading: 90
+  - expect: { serial: { prints: "90 degrees" } }
+    within: 1 s
+  - set: U1
+    heading: 225
+  - expect: { serial: { prints: "225 degrees" } }
+    within: 1 s

@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "name": "On a Mega, the library of Pololu reads a VL53L0X that a pin turned on",
+  "license": "MIT",
+  "board": "mega",
+  "firmware": "other_mega.hex",
+  "parts": [
+    {"id": "U1", "kind": "vl53l0x", "millimeters": 200, "legs": ["c8", "c9", "c10", "c11", "c12", "c13"]}
+  ],
+  "wires": [
+    {"from": "D4", "to": "a8", "color": "#e0a526"},
+    {"from": "D20", "to": "a10", "color": "#3f7fd9"},
+    {"from": "D21", "to": "a11", "color": "#3aa861"},
+    {"from": "a12", "to": "B-12", "color": "#2b2d31"},
+    {"from": "a13", "to": "B+13", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "5V", "to": "B+2", "color": "#d83a34"}
+  ]
+}

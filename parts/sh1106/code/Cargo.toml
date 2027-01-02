@@ -1,0 +1,18 @@
+[package]
+name = "sh1106"
+description = "A glass of 128 by 64 dots that shine, with an SH1106, on an I²C bus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+shines.workspace = true
+
+[lints]
+workspace = true
