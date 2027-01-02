@@ -1,0 +1,21 @@
+{
+  "along": [1, 4],
+  "middle": [1, 5],
+  "body": {"half": [4.58, 4], "tall": [0, 3.9]},
+  "paints": {
+    "black": {"color": "2a2b2e", "rough": 0.62},
+    "lead": {"color": "c9cbcd", "rough": 0.32, "metal": true}
+  },
+  "labels": {
+    "name": {"size": [8.56, 6], "ground": "2a2b2e", "marks": [{"disc": {"at": [0, 3], "radius": 1, "color": "161719"}}, {"disc": {"at": [1.7, 5], "radius": 0.4, "color": "18191b"}}, {"text": {"text": "24C256", "at": [4.88, 2.1], "tall": 1.6, "color": "9c9ea2"}}, {"text": {"text": "2-WIRE EEPROM", "at": [4.88, 4.4], "tall": 0.85, "color": "9c9ea2"}}]}
+  },
+  "shapes": [
+    {"block": {"at": [0, 2.85, 0], "half": [4.58, 1.05, 3.3], "paint": "black", "bevel": 0.3}},
+    {"block": {"at": [0, 1.3, 0], "half": [4.58, 0.8, 3.3], "paint": "black", "bevel": 0.3}},
+    {"block": {"at": [0, 2, 0], "half": [4.7, 0.3, 3.42], "paint": "black", "bevel": 0.05}},
+    {"label": {"at": [-4.28, 3.912, -3], "size": [8.56, 6], "print": "name", "rough": 0.6}},
+    {"legs": {"of": [1, 2, 3, 4], "shapes": [{"block": {"at": [0, 2, -0.3], "half": [0.7, 0.13, 0.42], "paint": "lead", "bevel": 0.05}}, {"block": {"at": [0, 1, 0], "half": [0.7, 1, 0.13], "paint": "lead", "bevel": 0.05}}, {"block": {"at": [0, -1.2, 0], "half": [0.24, 1.3, 0.12], "paint": "lead", "bevel": 0.03}}]}},
+    {"legs": {"of": [5, 6, 7, 8], "shapes": [{"block": {"at": [0, 2, 0.3], "half": [0.7, 0.13, 0.42], "paint": "lead", "bevel": 0.05}}, {"block": {"at": [0, 1, 0], "half": [0.7, 1, 0.13], "paint": "lead", "bevel": 0.05}}, {"block": {"at": [0, -1.2, 0], "half": [0.24, 1.3, 0.12], "paint": "lead", "bevel": 0.03}}]}}
+  ],
+  "above": {"case": {"fill": "25262b", "ink": "ffffff", "name": "AT24C256", "grown": 0.4, "notch": true}}
+}

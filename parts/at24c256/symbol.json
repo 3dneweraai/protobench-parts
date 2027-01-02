@@ -1,0 +1,5 @@
+{
+  "value": "AT24C256",
+  "reads": ["A0", "A1", "A2", "GND", "SDA", "SCL", "WP", "VCC"],
+  "kicad": [{"library": "Protobench", "name": "at24c256", "footprint": "Protobench:at24c256"}]
+}

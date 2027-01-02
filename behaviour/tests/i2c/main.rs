@@ -6,9 +6,11 @@ mod wires;
 
 mod ads1115;
 mod aht20;
+mod at24c256;
 mod bh1750;
 mod bme280;
 mod hmc5883l;
+mod htu21d;
 mod ina219;
 mod lm75a;
 mod mcp23017;

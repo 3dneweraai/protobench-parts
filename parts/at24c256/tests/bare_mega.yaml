@@ -1,0 +1,9 @@
+name: It does not answer while it writes, and writes nothing with WP high
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "<4 to 5> ms, asked again" } }
+    within: 1 s
+  - expect: { serial: { prints: "77" } }
+    within: 1 s
+  - expect: { serial: { prints: "still 77" } }
+    within: 1 s

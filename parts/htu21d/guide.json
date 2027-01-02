@@ -1,0 +1,46 @@
+{
+  "name": {"name": ["HTU21D sensor", "Sensor HTU21D"]},
+  "short": "HTU21D",
+  "tag": "HTU21D",
+  "search": "htu21d htu21 htu21df sht21 si7021 gy-21 gy21 temperature temperatura humidity umidade weather clima ar air i2c",
+  "shelf": "inputs",
+  "hint": ["Temperature and humidity on a very small board", "Temperatura e umidade numa placa bem pequena"],
+  "what": [
+    "Measures how warm and how damp the air is, and takes next to no power between one measure and the next. Use it in something that runs on batteries, or where there is little room.",
+    "Mede a temperatura e a umidade do ar, e quase não gasta energia entre uma medida e outra. Use em algo que funciona com pilhas ou onde há pouco espaço."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x40. It measures one thing at a time, when it is told to: 44 ms for the temperature, 14 ms for the humidity. Until it is done it does not answer, and the library waits or asks again.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x40. Ele mede uma coisa por vez, quando o programa manda: 44 ms pra temperatura e 14 ms pra umidade. Enquanto não termina, não responde, e a biblioteca espera ou pergunta de novo."
+  ],
+  "here": [
+    "Here, change the temperature and the humidity above. Its heater turns on and heats nothing.",
+    "Aqui, mude a temperatura e a umidade ali em cima. O aquecedor dele liga, mas não esquenta nada."
+  ],
+  "note": "an HTU21D on a GY-21, on I2C at 0x40, the address of an INA219 and of a PCA9685 too. SDA to A4, SCL to A5 (on a Mega, D20 and D21); the board has a regulator and pulls both up. It is told with one byte: 0xF3 measures the temperature, in 44 ms, and 0xF5 the humidity, in 14 ms, and it does not answer its address until it is done; 0xE3 and 0xE5 are the same with the clock held, which is not simulated: they answer at once. Three bytes come: 16 bits, the last two of them not of the number, and a check. Degrees are x 175.72 / 65536 - 46.85 and percent x 125 / 65536 - 6. 0xE6 writes and 0xE7 reads its register, by which it measures faster and less finely; 0xFE begins again, in 15 ms. `celsius` -40 to 125, `humidity` 0 to 100. In a sketch: Adafruit_HTU21DF htu; htu.begin(); htu.readTemperature(), htu.readHumidity()",
+  "facts": [
+    ["-40 to 125 °C", "-40 a 125 °C"],
+    ["0–100% humidity", "0–100% de umidade"],
+    ["Out by 0.3 °C", "Erro de 0,3 °C"],
+    "I²C 0x40",
+    "3–5 V"
+  ],
+  "needs": [
+    ["5 V on VIN, and GND", "5 V no VIN, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
+  ],
+  "reading": {"says": "{celsius} · {humidity}"},
+  "practice": [
+    "Writes the temperature and the humidity once a second.",
+    "Escreve a temperatura e a umidade uma vez por segundo."
+  ],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VIN"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}],
+    "note": ["No resistors: the board has its own.", "Sem resistores: a placa já tem os dela."]
+  },
+  "goes_with": [
+    {"part": "oled", "tie": "with", "why": ["Draws both on the same two wires", "Desenha os dois nos mesmos dois fios"]},
+    {"part": "sht31", "tie": "instead", "why": ["Measures ten times a second by itself", "Mede sozinho dez vezes por segundo"]},
+    {"part": "aht20", "tie": "instead", "why": ["Cheaper, both at once", "Mais barato, os dois de uma vez"]}
+  ]
+}

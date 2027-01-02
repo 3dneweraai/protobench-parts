@@ -1,0 +1,43 @@
+{
+  "name": {"name": ["32 KB memory", "Memória de 32 KB"]},
+  "short": "AT24C256",
+  "tag": "24C256",
+  "search": "at24c256 24c256 24lc256 eeprom memory memoria storage armazenamento save salvar keep guardar log data dados 32 kb 256k i2c chip",
+  "shelf": "chips",
+  "hint": ["Keeps 32 KB with the power off, on two wires", "Guarda 32 KB mesmo sem energia, com dois fios"],
+  "what": [
+    "Keeps 32,768 bytes, and still has them after the power goes. Use it for what a project measured or was set to, when the 1 KB inside the Uno is not enough. It lasts a million writes in each place.",
+    "Guarda 32.768 bytes, que continuam lá depois que a energia acaba. Use pro que o projeto mediu ou pra como foi ajustado, quando o 1 KB de dentro do Uno não basta. Aguenta um milhão de gravações em cada posição."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address goes from 0x50, with A0, A1 and A2 on GND, to 0x57: up to eight on the same two wires. First go the two bytes of the place, and then the data, up to 64 bytes of one page at a time. It takes 5 ms to write them, and answers nobody meanwhile. WP on 5 V keeps it from being written.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço vai do 0x50, com A0, A1 e A2 no GND, ao 0x57: até oito nos mesmos dois fios. Primeiro vão os dois bytes da posição e depois os dados, até 64 bytes de uma página por vez. Ele leva 5 ms pra gravar e, enquanto isso, não responde a ninguém. O WP no 5 V impede a gravação."
+  ],
+  "here": [
+    "Here it starts empty, all at 255, each time the circuit is turned on again. While it runs, it keeps what it has even if its supply goes.",
+    "Aqui ele começa vazio, tudo em 255, cada vez que o circuito é ligado de novo. Enquanto roda, guarda o que tem mesmo se a alimentação dele cair."
+  ],
+  "note": "an AT24C256 on I2C at 0x50 to 0x57: A0 adds 1, A1 2 and A2 4 when at 5 V; loose, they are low. SDA to A4, SCL to A5 (on a Mega, D20 and D21), each with 4.7k to 5 V: the bare chip has none. VCC 5 V, WP to GND: at 5 V it takes what is written and keeps nothing. 32768 bytes, all 0xFF as the bench starts. Two bytes of the place, the high one first, and then up to 64 bytes: past the end of a page of 64 they go on at its beginning. After the STOP it writes for 5 ms and does not answer its address: wait, or call until it answers. To read, write the place, then requestFrom; it goes on by itself. Wire takes 32 bytes at once, 30 of data. In a sketch: I2C_eeprom memory(0x50, I2C_DEVICESIZE_24LC256); memory.begin(); memory.writeBlock(place, bytes, count), readBlock, updateByte",
+  "facts": [
+    ["32,768 bytes", "32.768 bytes"],
+    ["Writes in 5 ms", "Grava em 5 ms"],
+    ["Pages of 64", "Páginas de 64"],
+    "I²C 0x50–0x57",
+    "1.7–5.5 V"
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["A0, A1, A2 and WP on GND", "A0, A1, A2 e WP no GND"],
+    ["SDA and SCL on the pins of I²C, with two resistors of 4.7 kΩ to 5 V", "SDA e SCL nos pinos do I²C, com dois resistores de 4,7 kΩ pro 5 V"]
+  ],
+  "practice": ["Counts how many times the board was started.", "Conta quantas vezes a placa foi ligada."],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND", "A0", "A1", "A2", "WP"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}, {"pin": "5V", "through": ["4.7 kΩ"], "legs": ["SCL", "SDA"]}],
+    "note": ["A resistor for each of SDA and SCL.", "Um resistor pra cada um, SDA e SCL."]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 4700}, "tie": "needs", "why": ["Two, from SDA and SCL to 5 V", "Dois, do SDA e do SCL pro 5 V"]},
+    {"part": "ds3231", "tie": "with", "why": ["Says when each thing was measured", "Diz quando cada coisa foi medida"]},
+    {"part": "bme280", "tie": "with", "why": ["A log of the weather on two pins", "Um registro do clima em dois pinos"]}
+  ]
+}

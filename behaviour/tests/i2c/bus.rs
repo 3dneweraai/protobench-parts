@@ -175,6 +175,21 @@ impl Desk {
         Ok(!self.bit(false)?)
     }
 
+    /// Calls it, to read from it or to write, and answers whether it is there.
+    pub(crate) fn is_there(&mut self, reads: bool) -> bool {
+        self.begin().unwrap();
+        let is_there = self.send(self.address << 1 | u8::from(reads)).unwrap();
+        if is_there && reads {
+            // One byte, and no more, or it would hold the wire.
+            for _ in 0..8 {
+                self.bit(false).unwrap();
+            }
+            self.bit(false).unwrap();
+        }
+        self.end().unwrap();
+        is_there
+    }
+
     /// Sends it these, and answers how the bench takes it.
     pub(crate) fn tries(&mut self, bytes: &[u8]) -> Result<(), EngineError> {
         self.begin()?;

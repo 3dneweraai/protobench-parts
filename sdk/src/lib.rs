@@ -99,6 +99,14 @@ pub trait Part {
         let _ = (bench, at, pulses, rests);
     }
 
+    /// Whether it answers now at its own address on the I²C bus: one that is
+    /// busy may not, and to whoever calls it is as if it were not there. Only
+    /// one of [`part!`] with `answers` is asked.
+    fn answers(&mut self, bench: &mut Bench, at: Time, reads: bool) -> bool {
+        let _ = (bench, at, reads);
+        true
+    }
+
     /// Somebody called its address on the I²C bus, to read from it or to
     /// write.
     fn called(&mut self, bench: &mut Bench, at: Time, reads: bool) {
@@ -153,7 +161,7 @@ macro_rules! part {
             // only ever held once.
             static mut RUNNING: Running<$part> = Running::new();
 
-            fn running() -> &'static mut Running<$part> {
+            pub(super) fn running() -> &'static mut Running<$part> {
                 unsafe { &mut RUNNING }
             }
 
@@ -218,6 +226,26 @@ macro_rules! part {
             #[unsafe(no_mangle)]
             pub extern "C" fn pass(span: Span, volts: f64) {
                 running().pass(span, volts);
+            }
+        }
+    };
+    ($part:ty, answers) => {
+        $crate::part!($part);
+
+        #[cfg(target_arch = "wasm32")]
+        #[allow(missing_docs, unsafe_code)]
+        mod protobench_answers {
+            #[allow(unused_imports)]
+            use super::*;
+            use $crate::{Part, Time};
+
+            #[unsafe(no_mangle)]
+            pub extern "C" fn answers(at: Time, reads: i32) -> i32 {
+                let running = super::protobench_module::running();
+                i32::from(
+                    running
+                        .with(|part, bench| <$part as Part>::answers(part, bench, at, reads != 0)),
+                )
             }
         }
     };
