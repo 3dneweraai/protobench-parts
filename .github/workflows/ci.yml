@@ -31,6 +31,13 @@ jobs:
       # not for each change, which would all meet in it. Of a version, it has to
       # be made of these folders.
       - run: ./pack.sh ${{ startsWith(github.ref, 'refs/tags/v') && 'check' || 'pack' }}
+      # A new version is committed from here, with no need to build it again.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: protobench.library
+          path: protobench.library
+          if-no-files-found: error
+          retention-days: 7
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked --no-fail-fast
 

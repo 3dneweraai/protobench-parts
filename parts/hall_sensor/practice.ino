@@ -3,7 +3,7 @@ void setup() {
 }
 
 void loop() {
-  // 2.5 V is no magnet, and each millitesla is 18 mV.
+  // 2.5 V is no magnet; 18 mV a millitesla.
   float volts = analogRead(A0) * 5.0 / 1023;
   float field = (volts - 2.5) / 0.018;
 

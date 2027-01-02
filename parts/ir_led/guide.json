@@ -6,8 +6,8 @@
   "shelf": "shows",
   "hint": ["A light nobody sees, for a remote control", "Uma luz que ninguém vê, pra um controle remoto"],
   "what": [
-    "The light at the tip of a remote control. The eye does not see it, but the camera of most phones does, as a faint purple. Use it to turn on a TV or an air conditioner from a program, or to light up something that a sensor has to see in the dark.",
-    "A luz da ponta de um controle remoto. O olho não vê, mas a câmera da maioria dos celulares vê, num roxo fraco. Use pra ligar uma TV ou um ar-condicionado por um programa, ou pra iluminar algo que um sensor precise ver no escuro."
+    "The light at the tip of a remote control. The eye does not see it, but the camera of most phones does, as a faint purple. Use it to turn on a TV or a fan from a program, or to light what a sensor has to see in the dark.",
+    "A luz da ponta de um controle remoto. O olho não vê, mas a câmera da maioria dos celulares vê, num roxo fraco. Use pra ligar uma TV ou um ar-condicionado por um programa, ou pra iluminar o que um sensor vê no escuro."
   ],
   "how": [
     "Current goes in by the longer leg and out by the shorter one, as in any LED. It keeps only 1.2 V, less than a red one, so with the same resistor it takes more: with 220 Ω at 5 V, 17 mA. It stands 100 mA, but a pin of the Arduino does not: to reach across a room, put a transistor in between. A remote does not just turn it on: it blinks it 38,000 times a second, which is what the receiver listens for.",
@@ -37,7 +37,7 @@
   },
   "goes_with": [
     {"part": "resistor", "tie": "needs", "why": ["In line, so it does not burn out", "Em série, pra ele não queimar"]},
-    {"part": "transistor", "tie": "with", "why": ["Gives it what a pin cannot, and it reaches farther", "Dá o que um pino não dá, e ele alcança mais longe"]},
+    {"part": "transistor", "tie": "with", "why": ["Drives it harder, and it reaches farther", "Dá mais corrente, e ele alcança mais longe"]},
     {"part": "led", "tie": "instead", "why": ["A light that is seen", "Uma luz que se vê"]}
   ]
 }

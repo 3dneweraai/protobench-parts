@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "infrared",
+  "letter": "U",
+  "shopping": {"name": ["Infrared receiver VS1838B with remote control", "Receptor infravermelho VS1838B com controle remoto"]},
+  "keys": {"names": ["CH-", "CH", "CH+", "|<<", ">>|", ">||", "-", "+", "EQ", "0", "100+", "200+", "1", "2", "3", "4", "5", "6", "7", "8", "9"], "across": 3},
+  "legs": [
+    {"name": "OUT", "pushes": true},
+    {"name": "GND"},
+    {"name": "VCC"}
+  ],
+  "must_join": [
+    {"all": ["OUT", "GND", "VCC"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2.7}, "hears": []},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 8000}
+  ],
+  "limits": {"volts": 6},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2.7}, {"pin": "OUT"}, {"read": "OUT"}, {"answers": "OUT"}]}
+  ],
+  "words": {
+    "untried": ["Nobody pressed a button of the remote of {part}.", "Ninguém apertou um botão do controle de {part}."],
+    "try_it": ["Press one of its buttons, and look again.", "Aperte um dos botões dele, e olhe de novo."]
+  },
+  "stands": {"holes": "row", "placed": 3, "front": true},
+  "assembly": [
+    {"care": ["Others of the same look have VCC and GND swapped: see the data sheet of yours.", "Outros com a mesma cara têm VCC e GND trocados: veja a folha de dados do seu."]}
+  ]
+}

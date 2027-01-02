@@ -46,8 +46,8 @@
       {"other": ["its green wire", "o fio verde dela"], "legs": ["A+"]}
     ],
     "note": [
-      "If the weight comes out negative, swap the white wire and the green one.",
-      "Se o peso sair negativo, troque o fio branco com o verde."
+      "If the weight comes out negative, swap the white wire and the green one. B+ and B- are for a second cell.",
+      "Se o peso sair negativo, troque o fio branco com o verde. B+ e B- são de uma segunda célula."
     ]
   },
   "goes_with": [

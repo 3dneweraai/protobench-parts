@@ -7,8 +7,8 @@
   "shelf": "inputs",
   "hint": ["Feels a magnet go by, with nothing to wear out", "Sente um ímã passar, sem nada que se gaste"],
   "what": [
-    "A switch with nothing that moves, closed by a magnet. It counts the turns of a wheel, a fan or a motor with a magnet on it, thousands a second, and never bounces or wears out.",
-    "Uma chave sem nada que se mova, fechada por um ímã. Conta as voltas de uma roda, de um cooler ou de um motor com um ímã preso, milhares por segundo, sem trepidar nem se gastar."
+    "Closes when a magnet comes near, with nothing in it that moves. It counts the turns of a wheel, a fan or a motor with a magnet on it, thousands a second, and never bounces or wears out.",
+    "Fecha quando um ímã chega perto, sem nada que se mova dentro. Conta as voltas de uma roda, de um cooler ou de um motor com um ímã preso, milhares por segundo, sem trepidar nem se gastar."
   ],
   "how": [
     "With the south pole of a magnet in front of its print, OUT goes to GND: it closes at 20 mT and opens again below 15. It only pulls down, and never up, so the pin needs INPUT_PULLUP: LOW is magnet, HIGH is none. It takes from 4.5 V, so it does not work at 3.3 V, and its OUT stands 25 mA.",

@@ -1,14 +1,12 @@
-const int MOTOR_PIN = 3;
-
 void buzz() {
-  digitalWrite(MOTOR_PIN, HIGH);
+  digitalWrite(3, HIGH);
   delay(150);
-  digitalWrite(MOTOR_PIN, LOW);
+  digitalWrite(3, LOW);
   delay(150);
 }
 
 void setup() {
-  pinMode(MOTOR_PIN, OUTPUT);
+  pinMode(3, OUTPUT);
 }
 
 void loop() {

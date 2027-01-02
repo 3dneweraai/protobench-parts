@@ -1,6 +1,5 @@
 #include <Adafruit_TCS34725.h>
-Adafruit_TCS34725 eye(TCS34725_INTEGRATIONTIME_50MS,
-                      TCS34725_GAIN_4X);
+Adafruit_TCS34725 eye;
 
 void setup() {
   Serial.begin(9600);
@@ -10,10 +9,7 @@ void setup() {
 void loop() {
   float red, green, blue;
   eye.getRGB(&red, &green, &blue);
-  Serial.print(red, 0);
-  Serial.print(" ");
-  Serial.print(green, 0);
-  Serial.print(" ");
-  Serial.println(blue, 0);
+  bool isRed = red > green && red > blue;
+  Serial.println(isRed ? "red" : "not red");
   delay(500);
 }
