@@ -1,6 +1,6 @@
 {
   "name": {"name": ["Water level sensor", "Sensor de nível de água"]},
-  "short": ["Water level", "Nível de água"],
+  "short": ["Water", "Água"],
   "tag": ["water", "água"],
   "tag_by_leg": true,
   "search": "water level depth sensor agua nivel caixa tanque aquario vazamento leak flood enchente k-0135 t1592 deteccao",

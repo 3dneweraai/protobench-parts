@@ -8,7 +8,7 @@
     }
   },
   "title": ["LED bar graph", "Barra de LEDs"],
-  "short": ["LED bar", "Barra de LEDs"],
+  "short": ["LED bar", "Barra"],
   "tag": ["LED bar", "barra"],
   "tag_by_leg": true,
   "search": "led bar graph bargraph barra de leds vu meter nivel level medidor 10 ten dez segments segmentos b10 display",
