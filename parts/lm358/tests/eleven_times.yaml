@@ -4,7 +4,7 @@ steps:
   - expect:
       pin A1: { voltage: 0.098 V ± 0.004 }
       pin A0: { voltage: 1.08 V ± 0.04 }
-      serial: { prints: "0.<09 to 10> V in, 1.<04 to 12> V out" }
+      serial: { prints: "<0.09 to 0.10> V in, <1.04 to 1.12> V out" }
   - set: RV1
     turn: 50%
   - wait: 300 ms

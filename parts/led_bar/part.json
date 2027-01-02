@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "id": "led_bar",
+  "letter": "D",
+  "shopping": {
+    "names": {
+      "red": ["LED bar graph of 10 segments, red", "Barra de LEDs de 10 segmentos, vermelha"],
+      "green": ["LED bar graph of 10 segments, green", "Barra de LEDs de 10 segmentos, verde"],
+      "yellow": ["LED bar graph of 10 segments, yellow", "Barra de LEDs de 10 segmentos, amarela"],
+      "blue": ["LED bar graph of 10 segments, blue", "Barra de LEDs de 10 segmentos, azul"]
+    }
+  },
+  "choices": [
+    {"name": "color", "of": [{"is": "red", "told": ["red", "vermelho"], "search": "red vermelho vermelha", "swatch": "ff453a"}, {"is": "green", "told": ["green", "verde"], "search": "green verde verde", "swatch": "30d158"}, {"is": "yellow", "told": ["yellow", "amarelo"], "search": "yellow amarelo amarela", "swatch": "ffcc00"}, {"is": "blue", "told": ["blue", "azul"], "search": "blue azul azul", "swatch": "286eff"}]}
+  ],
+  "shows": ["light"],
+  "legs": [
+    {"name": "1+", "told": ["pin 1, on the side of the print", "pino 1, do lado da escrita"]},
+    {"name": "2+", "told": ["pin 2, on the side of the print", "pino 2, do lado da escrita"]},
+    {"name": "3+", "told": ["pin 3, on the side of the print", "pino 3, do lado da escrita"]},
+    {"name": "4+", "told": ["pin 4, on the side of the print", "pino 4, do lado da escrita"]},
+    {"name": "5+", "told": ["pin 5, on the side of the print", "pino 5, do lado da escrita"]},
+    {"name": "6+", "told": ["pin 6, on the side of the print", "pino 6, do lado da escrita"]},
+    {"name": "7+", "told": ["pin 7, on the side of the print", "pino 7, do lado da escrita"]},
+    {"name": "8+", "told": ["pin 8, on the side of the print", "pino 8, do lado da escrita"]},
+    {"name": "9+", "told": ["pin 9, on the side of the print", "pino 9, do lado da escrita"]},
+    {"name": "10+", "told": ["pin 10, on the side of the print", "pino 10, do lado da escrita"]},
+    {"name": "10-", "told": ["pin 11, across from 10+", "pino 11, de frente pro 10+"]},
+    {"name": "9-", "told": ["pin 12, across from 9+", "pino 12, de frente pro 9+"]},
+    {"name": "8-", "told": ["pin 13, across from 8+", "pino 13, de frente pro 8+"]},
+    {"name": "7-", "told": ["pin 14, across from 7+", "pino 14, de frente pro 7+"]},
+    {"name": "6-", "told": ["pin 15, across from 6+", "pino 15, de frente pro 6+"]},
+    {"name": "5-", "told": ["pin 16, across from 5+", "pino 16, de frente pro 5+"]},
+    {"name": "4-", "told": ["pin 17, across from 4+", "pino 17, de frente pro 4+"]},
+    {"name": "3-", "told": ["pin 18, across from 3+", "pino 18, de frente pro 3+"]},
+    {"name": "2-", "told": ["pin 19, across from 2+", "pino 19, de frente pro 2+"]},
+    {"name": "1-", "told": ["pin 20, across from 1+", "pino 20, de frente pro 1+"]}
+  ],
+  "must_join": [
+    {"any": ["1+", "1-", "2+", "2-", "3+", "3-", "4+", "4-", "5+", "5-", "6+", "6-", "7+", "7-", "8+", "8-", "9+", "9-", "10+", "10-"]},
+    {"when": ["1+", "1-"], "all": ["1+", "1-"]},
+    {"when": ["2+", "2-"], "all": ["2+", "2-"]},
+    {"when": ["3+", "3-"], "all": ["3+", "3-"]},
+    {"when": ["4+", "4-"], "all": ["4+", "4-"]},
+    {"when": ["5+", "5-"], "all": ["5+", "5-"]},
+    {"when": ["6+", "6-"], "all": ["6+", "6-"]},
+    {"when": ["7+", "7-"], "all": ["7+", "7-"]},
+    {"when": ["8+", "8-"], "all": ["8+", "8-"]},
+    {"when": ["9+", "9-"], "all": ["9+", "9-"]},
+    {"when": ["10+", "10-"], "all": ["10+", "10-"]}
+  ],
+  "branches": [
+    {"between": ["1+", "1-"], "how": "light", "junction": {"by": "color", "is": {"red": {"volts": 1.9, "ohms": 6}, "green": {"volts": 2.1, "ohms": 7}, "yellow": {"volts": 2.0, "ohms": 6}, "blue": {"volts": 3.0, "ohms": 10}}}, "strong": true},
+    {"between": ["2+", "2-"], "how": "light", "junction": {"by": "color", "is": {"red": {"volts": 1.9, "ohms": 6}, "green": {"volts": 2.1, "ohms": 7}, "yellow": {"volts": 2.0, "ohms": 6}, "blue": {"volts": 3.0, "ohms": 10}}}, "strong": true},
+    {"between": ["3+", "3-"], "how": "light", "junction": {"by": "color", "is": {"red": {"volts": 1.9, "ohms": 6}, "green": {"volts": 2.1, "ohms": 7}, "yellow": {"volts": 2.0, "ohms": 6}, "blue": {"volts": 3.0, "ohms": 10}}}, "strong": true},
+    {"between": ["4+", "4-"], "how": "light", "junction": {"by": "color", "is": {"red": {"volts": 1.9, "ohms": 6}, "green": {"volts": 2.1, "ohms": 7}, "yellow": {"volts": 2.0, "ohms": 6}, "blue": {"volts": 3.0, "ohms": 10}}}, "strong": true},
+    {"between": ["5+", "5-"], "how": "light", "junction": {"by": "color", "is": {"red": {"volts": 1.9, "ohms": 6}, "green": {"volts": 2.1, "ohms": 7}, "yellow": {"volts": 2.0, "ohms": 6}, "blue": {"volts": 3.0, "ohms": 10}}}, "strong": true},
+    {"between": ["6+", "6-"], "how": "light", "junction": {"by": "color", "is": {"red": {"volts": 1.9, "ohms": 6}, "green": {"volts": 2.1, "ohms": 7}, "yellow": {"volts": 2.0, "ohms": 6}, "blue": {"volts": 3.0, "ohms": 10}}}, "strong": true},
+    {"between": ["7+", "7-"], "how": "light", "junction": {"by": "color", "is": {"red": {"volts": 1.9, "ohms": 6}, "green": {"volts": 2.1, "ohms": 7}, "yellow": {"volts": 2.0, "ohms": 6}, "blue": {"volts": 3.0, "ohms": 10}}}, "strong": true},
+    {"between": ["8+", "8-"], "how": "light", "junction": {"by": "color", "is": {"red": {"volts": 1.9, "ohms": 6}, "green": {"volts": 2.1, "ohms": 7}, "yellow": {"volts": 2.0, "ohms": 6}, "blue": {"volts": 3.0, "ohms": 10}}}, "strong": true},
+    {"between": ["9+", "9-"], "how": "light", "junction": {"by": "color", "is": {"red": {"volts": 1.9, "ohms": 6}, "green": {"volts": 2.1, "ohms": 7}, "yellow": {"volts": 2.0, "ohms": 6}, "blue": {"volts": 3.0, "ohms": 10}}}, "strong": true},
+    {"between": ["10+", "10-"], "how": "light", "junction": {"by": "color", "is": {"red": {"volts": 1.9, "ohms": 6}, "green": {"volts": 2.1, "ohms": 7}, "yellow": {"volts": 2.0, "ohms": 6}, "blue": {"volts": 3.0, "ohms": 10}}}, "strong": true}
+  ],
+  "reversed": "dark",
+  "limits": {"amperes": 0.03},
+  "deeds": [
+    {"does": "lights", "needs": ["joined", {"current": {"ways": 10, "least": 0.0005, "onwards": true}}]},
+    {"does": "blinks", "needs": ["joined", {"current": {"ways": 10, "least": 0.0005, "onwards": true}}, "does"]}
+  ],
+  "words": {
+    "resist_it": [
+      "Put a 220 Ω resistor in line with each of its segments.",
+      "Ponha um resistor de 220 Ω no caminho de cada segmento."
+    ],
+    "turn_it": [
+      "Turn it around: the side with the print is the +.",
+      "Vire ela ao contrário: o lado com a escrita é o +."
+    ]
+  },
+  "stands": {"holes": "chip", "placed": 0, "front": true, "read": true},
+  "assembly": [
+    {"front": ["the side with the print", "o lado com a escrita"]},
+    {"care": ["The side with the print, by the cut corner, is the +. The wrong way round it does not light.", "O lado com a escrita, do canto cortado, é o +. Ao contrário, ela não acende."]}
+  ]
+}

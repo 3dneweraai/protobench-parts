@@ -1,6 +1,8 @@
 name: Twenty times what goes in comes out, about the half of the supply
 steps:
-  - wait: 1 s
+  # The 10 uF on BYP brings its rest up in a second: with none, the speaker
+  # thumps at 0.4 A as the large capacitor charges.
+  - wait: 1.2 s
   # 5 V over 102.2 kOhm leave 0.11 V, from top to bottom: 2.1 V of it at OUT.
   - expect:
       SP1: { sounds: 440 Hz }

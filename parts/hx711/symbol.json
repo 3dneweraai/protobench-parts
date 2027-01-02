@@ -1,0 +1,7 @@
+{
+  "value": "HX711",
+  "reads": ["DT", "SCK", "VCC", "GND", "E+", "E-", "A-", "A+", "B-", "B+"],
+  "kicad": [
+    {"library": "Protobench", "name": "hx711", "footprint": "Protobench:hx711"}
+  ]
+}

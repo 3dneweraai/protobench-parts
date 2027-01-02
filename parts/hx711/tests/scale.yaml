@@ -1,0 +1,13 @@
+name: It starts from zero, and weighs what is put on it
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "0" } }
+    within: 5 s
+  - set: X1
+    grams: 1234
+  - expect: { serial: { prints: "<1230 to 1236>" } }
+    within: 3 s
+  - set: X1
+    grams: 20
+  - expect: { serial: { prints: "<19 to 21>" } }
+    within: 3 s

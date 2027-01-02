@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "water_level",
+  "letter": "U",
+  "shopping": {"name": ["Water level sensor, 3 pins, 40 mm", "Sensor de nível de água, 3 pinos, 40 mm"]},
+  "settings": [
+    {"name": "level", "from": 0, "to": 1, "rest": 0, "unit": "share", "new": 0, "hand": {"name": ["How deep in water", "Quanto está na água"], "step": 0.01, "when": ["when the water rises", "quando a água sobe"]}}
+  ],
+  "legs": [
+    {"name": "-"},
+    {"name": "+"},
+    {"name": "S"}
+  ],
+  "branches": [
+    {"between": ["+", "-"], "how": "supply", "ohms": 100000},
+    {"between": ["+", "S"], "how": "resists", "ohms": "min(120 + 47 / max(level, 0.00005), 1000000)"},
+    {"between": ["S", "-"], "how": "resists", "ohms": "100 + 130 * min(1, level * 8)"}
+  ],
+  "limits": {"volts": 5.5},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 3}, {"pin": "S"}, {"read": "S"}]}
+  ],
+  "words": {
+    "untried": ["No water came to {part}.", "Nenhuma água chegou em {part}."],
+    "try_it": ["Dip it in water, and look again.", "Mergulhe ele na água, e olhe de novo."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket"},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]},
+    {"care": ["Only the strips go in the water, up to the writing. The pins stay dry.", "Só as tiras vão na água, até a escrita. Os pinos ficam no seco."]}
+  ]
+}

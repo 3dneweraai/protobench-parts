@@ -8,6 +8,7 @@
     {"id": "R1", "kind": "resistor", "ohms": 100000, "legs": ["a12", "a20"]},
     {"id": "R2", "kind": "resistor", "ohms": 2200, "legs": ["b12", "b17"]},
     {"id": "C1", "kind": "electrolytic", "farads": 0.00022, "legs": ["j13", "j14"]},
+    {"id": "C2", "kind": "electrolytic", "farads": 1e-05, "legs": ["g18", "g19"]},
     {"id": "SP1", "kind": "speaker", "legs": ["h23", "h27"]}
   ],
   "wires": [
@@ -17,6 +18,8 @@
     {"from": "D9", "to": "b20", "color": "#e0a526"},
     {"from": "GND", "to": "a17", "color": "#2b2d31"},
     {"from": "i14", "to": "i23", "color": "#3f9d57"},
+    {"from": "h11", "to": "h18", "color": "#9a5fb5"},
+    {"from": "GND", "to": "h19", "color": "#2b2d31"},
     {"from": "GND", "to": "i27", "color": "#2b2d31"}
   ]
 }

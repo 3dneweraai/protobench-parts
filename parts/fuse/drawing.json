@@ -1,0 +1,35 @@
+{
+  "body": {"half": [13.2, 4.2], "tall": [0, 9.2]},
+  "current": 6,
+  "paints": {
+    "base": {"color": "1f2023", "rough": 0.55},
+    "clip": {"color": "c2b48c", "rough": 0.3, "metal": true},
+    "cap": {"color": "d2d4d7", "rough": 0.22, "metal": true},
+    "glass": {"color": "bccac8", "rough": 0.1},
+    "wire": {"color": "6d7376", "rough": 0.4}
+  },
+  "labels": {
+    "side": {
+      "size": [10, 1.9],
+      "ground": "1f2023",
+      "marks": [{"text": {"text": "5x20  250V", "at": [5, 0.95], "tall": 1.2, "color": "c9cacc"}}]
+    }
+  },
+  "shapes": [
+    {"pins": 0.6},
+    {"block": {"at": [0, 1.5, 0], "half": [13.2, 1.2, 3.6], "paint": "base", "bevel": 0.25}},
+    {"label": {"at": [-5, 2.5, 3.61], "size": [10, 1.9], "stands": true, "print": "side", "rough": 0.55}},
+    {"each": {"at": [[-9.4, 0, 0], [9.4, 0, 0]], "shapes": [{"block": {"at": [0, 2.85, 0], "half": [2.1, 0.2, 2.4], "paint": "clip"}}, {"block": {"at": [0, 5.3, -2.75], "half": [2.1, 2.5, 0.2], "paint": "clip", "bevel": 0.1}}, {"block": {"at": [0, 5.3, 2.75], "half": [2.1, 2.5, 0.2], "paint": "clip", "bevel": 0.1}}]}},
+    {"lathe": {"at": [0, 5.9, 0], "toward": "right", "profile": [[-5, 2.3], [5, 2.3]], "sides": 24, "paint": "glass"}},
+    {"each": {"at": [[-7.3, 5.9, 0], [7.3, 5.9, 0]], "shapes": [{"lathe": {"at": [0, 0, 0], "toward": "right", "profile": [[-2.7, 0], [-2.7, 2.35], [-2.5, 2.6], [2.5, 2.6], [2.7, 2.35], [2.7, 0]], "sides": 28, "paint": "cap"}}]}},
+    {"tube": {"path": [[-4.7, 5.9, 2.32], [0, 6.1, 2.33], [4.7, 5.9, 2.32]], "radius": 0.12, "paint": "wire"}}
+  ],
+  "above": {
+    "marks": [
+      {"box": {"from": [-13.2, -3.6], "to": [13.2, 3.6], "fill": "26272b", "round": 0.6}},
+      {"box": {"from": [-10, -2.5], "to": [10, 2.5], "fill": "cfd8d7", "round": 0.5, "edge": "8c9192"}},
+      {"box": {"from": [-10, -2.6], "to": [-4.8, 2.6], "fill": "d2d4d7", "edge": "8c9192"}},
+      {"box": {"from": [4.8, -2.6], "to": [10, 2.6], "fill": "d2d4d7", "edge": "8c9192"}}
+    ]
+  }
+}
