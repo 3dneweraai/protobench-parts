@@ -1,0 +1,58 @@
+{
+  "name": {"name": ["Motor driver", "Driver de motor"]},
+  "short": "L298N",
+  "tag": "L298N",
+  "tag_by_leg": true,
+  "search": "ponte h h-bridge motor driver dc robo robot carro car wheel roda l293 l298 l9110 tb6612 tt direction sentido speed velocidade pwm module modulo placa vermelha jumper",
+  "shelf": "power",
+  "hint": [
+    "Turns two motors of up to 2 A, either way",
+    "Gira dois motores de até 2 A, pros dois lados"
+  ],
+  "what": [
+    "The red board with a big heat sink that turns the wheels of most first robots: two motors, forwards and backwards, up to 2 A each.",
+    "A placa vermelha com o dissipador grande que gira as rodas de quase todo primeiro robô: dois motores, pra frente e pra trás, até 2 A cada um."
+  ],
+  "how": [
+    "IN1 and IN2 say which way the motor on OUT1 and OUT2 turns: one high, the other low. Both the same, it stops. IN3 and IN4 do that for OUT3 and OUT4. The caps on ENA and ENB leave both on: to say how fast, take them off and give those pins an analogWrite. It keeps some 2 V for itself, and more as more goes through it: 12 V for a 9 V motor is right. The cap by the screws makes 5 V come out of the 5V screw.",
+    "IN1 e IN2 dizem pra que lado gira o motor do OUT1 e OUT2: um em alto, o outro em baixo. Os dois iguais, ele para. IN3 e IN4 fazem isso pro OUT3 e OUT4. Os jumpers no ENA e no ENB deixam os dois ligados: pra dizer a velocidade, tire e dê um analogWrite nesses pinos. Ela fica com uns 2 V pra si, e mais quanto mais corrente passa: 12 V pra um motor de 9 V está certo. O jumper do lado dos bornes faz sair 5 V no borne 5V."
+  ],
+  "here": [
+    "Here it never gets hot, and it warns above 2 A. Choose above whether the caps are on.",
+    "Aqui ela nunca esquenta, e avisa acima de 2 A. Escolha ali em cima se os jumpers estão no lugar."
+  ],
+  "note": "an L298N board, two H-bridges for DC motors of up to 2 A. 12V and GND to a `supply` of 7 to 35 V, its GND to a GND of the board too. A `motor` between OUT1 and OUT2 is driven by IN1 and IN2, one between OUT3 and OUT4 by IN3 and IN4. With `enables` on, ENA and ENB have their caps, and both motors are on: leave those pins loose; for PWM set it to off and wire ENA. With `regulator` on, its 5V gives 5 V and takes none; off, it has to be fed 5 V there. Each output loses about 1 V on either side, some 2 V in all",
+  "facts": [
+    ["2 A for each motor", "2 A por motor"],
+    ["7 to 35 V for the motors", "7 a 35 V pros motores"],
+    ["Loses some 2 V", "Perde uns 2 V"],
+    ["2 or 3 pins for each motor", "2 ou 3 pinos por motor"]
+  ],
+  "needs": [
+    ["A supply of 7 to 12 V on its screws 12V and GND", "Uma fonte de 7 a 12 V nos bornes 12V e GND"],
+    ["Its GND joined to that of the board too", "O GND dela junto com o da placa também"],
+    ["Two pins for each motor, and one more with ~ for the speed", "Dois pinos por motor, e mais um com ~ pra velocidade"]
+  ],
+  "practice": ["Turns a motor one way, faster and faster, stops, and then the other way.", "Gira um motor pra um lado, cada vez mais rápido, para, e depois pro outro."],
+  "wiring": {
+    "rows": [
+      {"pin": "~5", "legs": ["ENA"]},
+      {"pin": "3", "legs": ["IN1"]},
+      {"pin": "4", "legs": ["IN2"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"other": ["+ of a 9 V supply", "+ de uma fonte de 9 V"], "legs": ["12V"]},
+      {"other": ["one wire of the motor", "um fio do motor"], "legs": ["OUT1"]},
+      {"other": ["its other wire", "o outro fio dele"], "legs": ["OUT2"]}
+    ],
+    "note": [
+      "Take the cap off ENA first. The - of the supply goes to the same GND screw.",
+      "Tire o jumper do ENA antes. O - da fonte vai no mesmo borne GND."
+    ]
+  },
+  "goes_with": [
+    {"part": "motor", "tie": "needs", "why": ["What it is there to turn", "É ele que o driver gira"]},
+    {"part": "supply", "tie": "needs", "why": ["Feeds the motors, which the board cannot", "Alimenta os motores, o que a placa não consegue"]},
+    {"part": "tb6612", "tie": "instead", "why": ["Small, and loses next to nothing", "Pequeno, e quase não perde tensão"]},
+    {"part": "l293d", "tie": "instead", "why": ["A chip, for motors of up to 0.6 A", "Um chip, pra motores de até 0,6 A"]}
+  ]
+}

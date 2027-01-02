@@ -1,0 +1,7 @@
+{
+  "value": "L298N",
+  "reads": ["ENA", "IN1", "IN2", "IN3", "IN4", "ENB", "OUT1", "OUT2", "OUT3", "OUT4", "12V", "5V", "GND"],
+  "kicad": [
+    {"library": "Protobench", "name": "l298n", "footprint": "Protobench:l298n"}
+  ]
+}
