@@ -23,6 +23,10 @@ like this one, and Protobench opens it by its name. See
 | `code/` | What it does in time, in Rust, for one that has a memory or a clock. Most have none. |
 | `tests/` | Circuits with the part, each with a real sketch and the [scenarios](https://github.com/3dneweraai/protobench/blob/main/docs/scenarios.md) that say what has to happen |
 
+What is told of a part has to fit where it shows: eight letters for `short`, 230
+for `what`, 460 for `how`, 30 for a fact, 46 for a reason, and eleven lines of 46
+letters for the sketch. `cargo test --test words` says which one does not.
+
 [Parts as packages](https://github.com/3dneweraai/protobench/blob/main/docs/part-packages.md)
 says why it is so, and
 [the code of a part](https://github.com/3dneweraai/protobench/blob/main/docs/part-code.md)

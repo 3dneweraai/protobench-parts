@@ -1,0 +1,22 @@
+{
+  "value": "PCF8574",
+  "reads": [
+    "A0",
+    "A1",
+    "A2",
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "GND",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "INT",
+    "SCL",
+    "SDA",
+    "VCC"
+  ],
+  "kicad": [{"library": "Protobench", "name": "pcf8574", "footprint": "Protobench:pcf8574"}]
+}

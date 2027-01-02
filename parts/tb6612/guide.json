@@ -1,0 +1,60 @@
+{
+  "name": {"name": ["Motor driver", "Driver de motor"]},
+  "short": "TB6612",
+  "tag": "TB6612",
+  "tag_by_leg": true,
+  "search": "ponte h h-bridge motor driver dc robo robot carro car wheel roda l293 l298 l9110 tb6612 tt direction sentido speed velocidade pwm fng sparkfun pololu mosfet",
+  "shelf": "power",
+  "hint": [
+    "Turns two motors, and loses next to nothing",
+    "Gira dois motores, quase sem perder tensão"
+  ],
+  "what": [
+    "Does what an L298N does with a board the size of a stamp: two motors, forwards and backwards, 1.2 A each. The motor gets almost all of the battery.",
+    "Faz o que um L298N faz numa plaquinha do tamanho de um selo: dois motores, pra frente e pra trás, 1,2 A cada um. O motor recebe quase toda a pilha."
+  ],
+  "how": [
+    "AIN1 and AIN2 say which way the motor on AO1 and AO2 turns: one high, the other low. Both high, it is held back, and both low it runs on until it stops. An analogWrite on PWMA says how fast. BIN1, BIN2 and PWMB do that for the other. STBY has to be high, or it sleeps.",
+    "AIN1 e AIN2 dizem pra que lado gira o motor do AO1 e AO2: um em alto, o outro em baixo. Os dois em alto, ele freia, e os dois em baixo, segue solto até parar. Um analogWrite no PWMA diz a velocidade. BIN1, BIN2 e PWMB fazem isso pro outro. O STBY tem que estar em alto, senão ele dorme."
+  ],
+  "here": [
+    "Here it does not get hot, and it warns above 1.2 A.",
+    "Aqui ele não esquenta, e avisa acima de 1,2 A."
+  ],
+  "note": "a TB6612FNG board, two H-bridges for DC motors of up to 1.2 A. VCC to 5V, VM to the motor supply of 4.5 to 13.5 V, GND to GND, STBY to 5V or to a pin held high. A `motor` between AO1 and AO2 is driven by AIN1, AIN2 and PWMA (high, or PWM), one between BO1 and BO2 by BIN1, BIN2 and PWMB. It loses only half an ohm. An input left loose is low",
+  "facts": [
+    ["1.2 A for each motor", "1,2 A por motor"],
+    ["4.5 to 13.5 V for the motors", "4,5 a 13,5 V pros motores"],
+    ["Loses half an ohm", "Perde meio ohm"],
+    ["3 pins for each motor", "3 pinos por motor"]
+  ],
+  "needs": [
+    ["A supply of 4.5 to 13.5 V on VM, and 5 V on VCC", "Uma fonte de 4,5 a 13,5 V no VM, e 5 V no VCC"],
+    ["STBY high", "STBY em alto"],
+    ["Two pins for the way, and one with ~ for the speed", "Dois pinos pro sentido, e um com ~ pra velocidade"]
+  ],
+  "practice": ["Turns a motor one way, faster and faster, stops, and then the other way.", "Gira um motor pra um lado, cada vez mais rápido, para, e depois pro outro."],
+  "wiring": {
+    "rows": [
+      {"pin": "~5", "legs": ["PWMA"]},
+      {"pin": "3", "legs": ["AIN1"]},
+      {"pin": "4", "legs": ["AIN2"]},
+      {"pin": "6", "legs": ["STBY"]},
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"other": ["+ of a 6 V supply", "+ de uma fonte de 6 V"], "legs": ["VM"]},
+      {"other": ["one wire of the motor", "um fio do motor"], "legs": ["AO1"]},
+      {"other": ["its other wire", "o outro fio dele"], "legs": ["AO2"]}
+    ],
+    "note": [
+      "The - of the supply goes to GND too.",
+      "O - da fonte também vai no GND."
+    ]
+  },
+  "goes_with": [
+    {"part": "motor", "tie": "needs", "why": ["What it is there to turn", "É ele que o driver gira"]},
+    {"part": "supply", "tie": "needs", "why": ["Feeds the motors, which the board cannot", "Alimenta os motores, o que a placa não consegue"]},
+    {"part": "l298n", "tie": "instead", "why": ["For motors of up to 2 A", "Pra motores de até 2 A"]},
+    {"part": "l293d", "tie": "instead", "why": ["A chip, with legs for the breadboard", "Um chip, com pernas pra protoboard"]}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "name": "An L293D and a motor",
+  "license": "MIT",
+  "firmware": "forwards_and_backwards_mega.hex",
+  "board": "mega",
+  "parts": [
+    {"id": "U1", "kind": "l293d", "legs": ["e10", "e11", "e12", "e13", "e14", "e15", "e16", "e17", "f17", "f16", "f15", "f14", "f13", "f12", "f11", "f10"]},
+    {"id": "M1", "kind": "motor", "legs": ["a24", "a25"]},
+    {"id": "PS1", "kind": "supply", "volts": 6, "legs": ["T+28", "T-28"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "5V", "to": "B+1", "color": "#d83a34"},
+    {"from": "B-20", "to": "T-20", "color": "#2b2d31"},
+    {"from": "D5", "to": "a10", "color": "#3aa861"},
+    {"from": "D3", "to": "a11", "color": "#f0883a"},
+    {"from": "D4", "to": "b16", "color": "#3f7fd9"},
+    {"from": "b12", "to": "b24", "color": "#e0a526"},
+    {"from": "b15", "to": "b25", "color": "#3f7fd9"},
+    {"from": "a13", "to": "B-13", "color": "#2b2d31"},
+    {"from": "a14", "to": "B-14", "color": "#2b2d31"},
+    {"from": "a17", "to": "T+17", "color": "#d83a34"},
+    {"from": "j10", "to": "B+10", "color": "#d83a34"}
+  ]
+}

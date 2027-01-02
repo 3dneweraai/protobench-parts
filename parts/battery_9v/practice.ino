@@ -1,11 +1,10 @@
-const int BATTERY = A0;
-
 void setup() {
   Serial.begin(9600);
 }
 
 void loop() {
-  float volts = analogRead(BATTERY) * 5.0 / 1023 * 2;
-  Serial.println(volts);
+  // Two equal resistors leave half of it.
+  float half = analogRead(A0) * 5.0 / 1023;
+  Serial.println(half * 2);
   delay(1000);
 }

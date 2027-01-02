@@ -57,6 +57,8 @@
     "sht31",
     "lm75a",
     "bh1750",
+    "ads1115",
+    "ina219",
     "rgb_led",
     "led_bar",
     "ir_led",
@@ -73,6 +75,9 @@
     "stepper",
     "nema17",
     "a4988",
+    "l293d",
+    "l298n",
+    "tb6612",
     "supply",
     "battery_9v",
     "battery_4aa",
@@ -86,6 +91,9 @@
     "solenoid",
     "relay",
     "shift_register",
+    "pcf8574",
+    "mcp23017",
+    "mcp4725",
     "led"
   ]
 }

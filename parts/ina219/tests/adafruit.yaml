@@ -1,0 +1,10 @@
+name: It says the volts, the current and the power of a load
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - expect: { serial: { prints: "<11.9 to 12.1> V, <11.8 to 12.2> mA, <140 to 148> mW" } }
+    within: 1 s
+  - press: S1
+  - expect: { serial: { prints: "<11.9 to 12.1> V, <23.7 to 24.3> mA, <282 to 294> mW" } }
+    within: 1 s

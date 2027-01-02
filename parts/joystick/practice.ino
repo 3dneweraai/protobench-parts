@@ -1,5 +1,3 @@
-const int X_PIN = A0;
-const int Y_PIN = A1;
 const int BUTTON_PIN = 2;
 
 void setup() {
@@ -8,15 +6,10 @@ void setup() {
 }
 
 void loop() {
-  int x = analogRead(X_PIN);
-  int y = analogRead(Y_PIN);
-
-  // Near the middle it is at rest.
-  if (x < 400) Serial.print("left ");
-  if (x > 624) Serial.print("right ");
-  if (y < 400) Serial.print("up ");
-  if (y > 624) Serial.print("down ");
-  if (digitalRead(BUTTON_PIN) == LOW) Serial.print("pressed");
-  Serial.println();
+  Serial.print(analogRead(A0));
+  Serial.print(" ");
+  Serial.print(analogRead(A1));
+  bool isUp = digitalRead(BUTTON_PIN) == HIGH;
+  Serial.println(isUp ? "" : " pressed");
   delay(200);
 }

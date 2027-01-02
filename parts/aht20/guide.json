@@ -9,8 +9,8 @@
     "Temperatura e umidade, pequeno e barato, em dois fios"
   ],
   "what": [
-    "Measures how warm and how damp the air is, better than a DHT22 and for less. Use it in a weather station, a greenhouse or a fan that turns on by itself.",
-    "Mede a temperatura e a umidade do ar, melhor que um DHT22 e por menos. Use numa estação do tempo, numa estufa ou num ventilador que liga sozinho."
+    "Measures how warm and how damp the air is, with little error and for little money. Use it in a weather station, a greenhouse or a fan that turns on by itself.",
+    "Mede a temperatura e a umidade do ar, com pouco erro e por pouco dinheiro. Use numa estação do tempo, numa estufa ou num ventilador que liga sozinho."
   ],
   "how": [
     "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is always 0x38, so there is only one on a bus. It measures when it is told to and takes 80 ms, which the library waits for.",

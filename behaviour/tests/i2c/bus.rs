@@ -23,6 +23,12 @@ pub(crate) fn leg(id: &str, name: &str) -> PinId {
     PinId(at.try_into().unwrap())
 }
 
+/// The leg that what feeds the part `id` is told from.
+fn ground(id: &str) -> PinId {
+    let fed = package(id).code.as_ref().unwrap().fed.as_ref().unwrap();
+    PinId(fed.against.try_into().unwrap())
+}
+
 /// The two wires, the data first, and the address, as the part says.
 fn wires(id: &str) -> ([PinId; 2], u8) {
     let on_bus = package(id).i2c.as_ref().unwrap();
@@ -238,7 +244,7 @@ pub(crate) fn conforms(
         let voltage = Some(Volt(volts));
         (at, Input::Pin { pin, voltage })
     };
-    let (vcc, gnd) = (leg(id, supply), leg(id, "GND"));
+    let (vcc, gnd) = (leg(id, supply), ground(id));
     let mut inputs = vec![
         volts(gnd, us(5), 0.0),
         volts(vcc, us(10), 5.0),
