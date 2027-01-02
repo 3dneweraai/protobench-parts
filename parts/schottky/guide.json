@@ -29,6 +29,6 @@
   "goes_with": [
     {"part": "rectifier", "tie": "instead", "why": ["Holds many more volts backwards", "Segura muito mais volts ao contrário"]},
     {"part": "diode", "tie": "instead", "why": ["For small signals", "Pra sinais pequenos"]},
-    {"part": "supply", "tie": "with", "why": ["Saves the circuit from wires put the wrong way round", "Protege o circuito de fios trocados"]}
+    {"part": "supply", "tie": "with", "why": ["Saves the circuit from swapped wires", "Protege o circuito de fios trocados"]}
   ]
 }

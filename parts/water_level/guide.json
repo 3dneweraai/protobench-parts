@@ -19,7 +19,7 @@
   "facts": [
     ["40 mm of strips", "40 mm de tiras"],
     ["S goes up with the water", "S sobe com a água"],
-    ["Rough: not for millimeters", "Aproximado: não mede milímetros"],
+    ["Rough: not for millimeters", "Aproximado: não vê milímetros"],
     ["3.3 or 5 V", "3,3 ou 5 V"]
   ],
   "needs": [["5 V on +, and GND on −", "5 V no +, e GND no −"], ["S on an analog pin", "S num pino analógico"]],
@@ -40,7 +40,7 @@
   },
   "goes_with": [
     {"part": "passive_buzzer", "tie": "with", "why": ["Warns that the floor is wet", "Avisa que o chão está molhado"]},
-    {"part": "distance_sensor", "tie": "instead", "why": ["Measures how full a tank is without touching the water", "Mede o quanto um tanque está cheio sem encostar na água"]},
+    {"part": "distance_sensor", "tie": "instead", "why": ["Sees how full a tank is, and stays dry", "Vê se o tanque está cheio sem se molhar"]},
     {"part": "rain_sensor", "tie": "instead", "why": ["For drops, and not for depth", "Pra pingos, e não pra altura"]}
   ]
 }

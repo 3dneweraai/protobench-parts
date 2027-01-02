@@ -11,8 +11,8 @@
     "Um ajuste fino, feito uma vez com chave de fenda"
   ],
   "what": [
-    "A tiny potentiometer set with a screwdriver: 25 turns of its screw go from one end to the other, so each turn changes very little. Use it for what is adjusted once and left alone, such as the contrast of a display or the point at which an alarm goes off.",
-    "Um potenciômetro pequeno, ajustado com chave de fenda: são 25 voltas do parafuso de uma ponta à outra, então cada volta muda bem pouco. Use pro que se ajusta uma vez e não se mexe mais, como o contraste de um display ou o ponto em que um alarme dispara."
+    "A tiny knob set with a screwdriver: 25 turns go from one end to the other, so each one changes very little. Use it for what is set once and left alone, such as the contrast of a display or the point where an alarm goes off.",
+    "Um parafuso que regula uma tensão: são 25 voltas de uma ponta à outra, então cada volta muda bem pouco. Use pro que se ajusta uma vez e não se mexe mais, como o contraste de um display ou o ponto em que um alarme dispara."
   ],
   "how": [
     "With leg 1 on GND and leg 3 on 5 V, the one in the middle, OUT, gives a voltage between the two, which an analog pin reads from 0 to 1023. Wire only the middle and one end, and it is a resistor whose value is set. Near an end little resistance is left, and too much current burns it: it takes 0.1 A at most, and half a watt in all.",

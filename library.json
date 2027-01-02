@@ -41,6 +41,7 @@
     "flex_sensor",
     "hall_sensor",
     "keypad",
+    "infrared",
     "light_sensor",
     "temperature_sensor",
     "lm35",

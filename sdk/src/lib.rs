@@ -122,6 +122,13 @@ pub trait Part {
         let _ = (bench, at);
     }
 
+    /// A hand holds down one of its `keys`, or lets go of it, told by its place
+    /// among them. What is held down is let go sooner or later, however short it
+    /// was.
+    fn pressed(&mut self, bench: &mut Bench, at: Time, key: usize, is_down: bool) {
+        let _ = (bench, at, key, is_down);
+    }
+
     /// The time it asked for came: see [`Bench::wake_at`]. Or a voltage it hears
     /// leave did before that: see [`Bench::leaves`]. What it asked for is over
     /// then too, and it asks again.
@@ -210,6 +217,12 @@ macro_rules! part {
             #[unsafe(no_mangle)]
             pub extern "C" fn released(at: Time) {
                 running().with(|part, bench| <$part as Part>::released(part, bench, at));
+            }
+            #[unsafe(no_mangle)]
+            pub extern "C" fn pressed(at: Time, key: i32, is_down: i32) {
+                running().with(|part, bench| {
+                    <$part as Part>::pressed(part, bench, at, key as usize, is_down != 0)
+                });
             }
             #[unsafe(no_mangle)]
             pub extern "C" fn wake(at: Time) {

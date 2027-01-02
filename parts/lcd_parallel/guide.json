@@ -43,8 +43,8 @@
       {"pin": "5V", "through": ["220 Ω"], "legs": ["A"]}
     ],
     "note": [
-      "With V0 on GND the letters are at their darkest. A 10 kΩ potentiometer there sets how dark.",
-      "Com o V0 no GND as letras ficam no mais escuro. Um potenciômetro de 10 kΩ ali regula o quanto."
+      "With V0 on GND the letters are at their darkest. A 10 kΩ potentiometer there sets how dark. D0 to D3 stay free: four wires carry the letters.",
+      "Com o V0 no GND as letras ficam no mais escuro. Um potenciômetro de 10 kΩ ali regula o quanto. D0 a D3 ficam soltos: quatro fios levam as letras."
     ]
   },
   "goes_with": [

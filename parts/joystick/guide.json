@@ -11,7 +11,7 @@
   ],
   "what": [
     "The stick of a game controller: it tells how far it is pushed sideways, and how far up or down, and it clicks when pressed. Let go, it comes back to the middle. Use it to drive a car, to aim something or to move through a menu.",
-    "A alavanca de um controle de videogame: diz quanto foi empurrada pros lados, e quanto pra cima ou pra baixo, e dá um clique quando apertada. Solta, ela volta pro meio. Use pra dirigir um carrinho, mirar alguma coisa ou andar num menu."
+    "A alavanca de um controle de videogame: diz quanto foi empurrada pros lados, e quanto pra cima ou pra baixo, e dá um clique quando apertada. Solta, ela volta pro meio. Use pra dirigir um carrinho, mirar algo ou andar num menu."
   ],
   "how": [
     "Inside there are two potentiometers of 10 kΩ, one for each direction. VRx and VRy each give a voltage from 0 to 5 V that an analog pin reads from 0 to 1023: near 512 at rest, 0 to the left or up, and 1023 to the right or down, with the pins of the module to the left. A real one rests a little off 512, so leave a gap around the middle where nothing happens. SW goes to GND while it is pressed, and needs INPUT_PULLUP.",

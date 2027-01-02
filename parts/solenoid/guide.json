@@ -46,7 +46,7 @@
   "goes_with": [
     {"part": "transistor", "tie": "needs", "why": ["Gives the current a pin cannot", "Dá a corrente que um pino não dá"]},
     {"part": "rectifier", "tie": "needs", "why": ["Takes the kick of its coil", "Absorve o tranco da bobina"]},
-    {"part": "servo", "tie": "instead", "why": ["Goes to any angle, and not only in and out", "Vai a qualquer ângulo, e não só pra dentro e pra fora"]},
+    {"part": "servo", "tie": "instead", "why": ["Goes to any angle, and not only in and out", "Para em qualquer ângulo, e não só nas pontas"]},
     {"part": "supply", "tie": "with", "why": ["Feeds it without loading the USB", "Alimenta ele sem pesar na USB"]}
   ]
 }

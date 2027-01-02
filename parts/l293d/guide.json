@@ -10,8 +10,8 @@
     "Gira dois motores pequenos, pros dois lados"
   ],
   "what": [
-    "A chip that turns two motors forwards and backwards, which a transistor alone cannot, and gives each up to 0.6 A. Use it in a small car or a robot.",
-    "Um chip que gira dois motores pra frente e pra trás, o que um transistor sozinho não faz, e dá até 0,6 A pra cada um. Use num carrinho ou num robô."
+    "A chip that turns two motors forwards and backwards, which a pin alone cannot, and gives each up to 0.6 A. Use it in a small car or a robot.",
+    "Um chip que gira dois motores pra frente e pra trás, o que um pino sozinho não faz, e dá até 0,6 A pra cada um. Use num carrinho ou num robô."
   ],
   "how": [
     "A motor goes between two outputs, and each output goes where its input is: with IN1 high and IN2 low it turns one way, and swapped the other. With both the same it stops. EN1 turns that pair on, and an analogWrite on it says how fast. It keeps some 2 V for itself: with 6 V on VMOT a motor gets 4 V, and with 5 V little more than half.",
@@ -52,7 +52,7 @@
   },
   "goes_with": [
     {"part": "motor", "tie": "needs", "why": ["What it is there to turn", "É ele que o driver gira"]},
-    {"part": "supply", "tie": "needs", "why": ["Feeds the motors, which the board cannot", "Alimenta os motores, o que a placa não consegue"]},
+    {"part": "supply", "tie": "needs", "why": ["Feeds the motors, which the board cannot", "Alimenta os motores, e a placa não consegue"]},
     {"part": "tb6612", "tie": "instead", "why": ["Small too, and loses next to nothing", "Pequeno também, e quase não perde tensão"]},
     {"part": "l298n", "tie": "instead", "why": ["For motors of up to 2 A", "Pra motores de até 2 A"]}
   ]
