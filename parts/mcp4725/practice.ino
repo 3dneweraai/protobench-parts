@@ -6,8 +6,8 @@ void setup() {
 }
 
 void loop() {
-  for (int level = 0; level < 4096; level += 32) {
-    dac.setVoltage(level, false);
+  for (int out = 0; out < 4096; out += 32) {
+    dac.setVoltage(out, false);
     delay(10);
   }
 }
