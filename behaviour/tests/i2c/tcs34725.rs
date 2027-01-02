@@ -25,6 +25,12 @@ fn desk() -> Desk {
     desk
 }
 
+/// Whether it says that there is a measure. What it has to tell of is in the
+/// same byte.
+fn is_ready(desk: &mut Desk) -> bool {
+    desk.from::<1>(0x93)[0] & 1 == 1
+}
+
 /// All of the light, and its red, green and blue.
 fn counts(desk: &mut Desk) -> [u16; 4] {
     let said: [u8; 8] = desk.from(0xb4);
@@ -35,7 +41,7 @@ fn counts(desk: &mut Desk) -> [u16; 4] {
 fn what_it_counts_is_the_color_of_what_is_in_front() {
     let mut desk = desk();
     assert_eq!(desk.from(0x92), [0x44]);
-    assert_eq!(desk.from(0x93), [1]);
+    assert!(is_ready(&mut desk));
     let [all, red, green, blue] = counts(&mut desk);
     assert_eq!([red, green, blue], [3_226, 1_619, 0]);
     assert_eq!(all, red + green + blue);
@@ -77,7 +83,7 @@ fn it_fills_up_and_forgets_as_it_is_told() {
     assert_eq!(desk.from(0x92), [0x44, 0x44, 0x44]);
     desk.write(&[0x80, 0x00]);
     desk.write(&[0x80, 0x03]);
-    assert_eq!(desk.from(0x93), [0]);
+    assert!(!is_ready(&mut desk));
 }
 
 #[test]

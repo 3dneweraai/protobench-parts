@@ -56,10 +56,10 @@ fn the_registers_of_a_port_can_be_together() {
     assert_eq!(desk.from(0x10), [0x0f]);
     assert_eq!(out(&desk, "GPB7"), LOW);
     desk.write(&[0x05, 0x20]);
-    // Told to stay with one register of both ports.
-    desk.write(&[0x14, 0xff]);
-    desk.write(&[0x12, 0x00, 0x80, 0x00]);
-    assert_eq!(out(&desk, "GPB7"), LOW);
+    // Told to stay with one register, it goes from a port to the other and back.
+    desk.write(&[0x12, 0x00, 0x80, 0x01]);
+    assert_eq!(out(&desk, "GPB7"), HIGH);
+    assert_eq!(desk.from(0x14), [0x01, 0x80, 0x01]);
     assert_eq!(desk.from(0x0a), [0x20, 0x20]);
 }
 
