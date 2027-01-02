@@ -1,0 +1,7 @@
+{
+  "value": "TB6612FNG",
+  "reads": ["PWMA", "AIN1", "AIN2", "STBY", "PWMB", "BIN1", "BIN2", "AO1", "AO2", "BO1", "BO2", "VM", "VCC", 3, 8, 9],
+  "kicad": [
+    {"library": "Protobench", "name": "tb6612", "footprint": "Protobench:tb6612"}
+  ]
+}
