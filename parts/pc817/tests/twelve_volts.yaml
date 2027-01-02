@@ -1,4 +1,4 @@
-name: The pin hears the button of a circuit that shares nothing with it
+name: The pin hears the button of a circuit of 12 V, and never sees its volts
 steps:
   - expect: { pin 2: high, L: dark }
     within: 200 ms

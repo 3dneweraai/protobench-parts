@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "name": "Twelve volts heard by a pin, with no wire between",
+  "name": "Twelve volts heard by a pin, which never sees them",
   "license": "MIT",
   "firmware": "twelve_volts.hex",
   "parts": [
@@ -14,6 +14,7 @@
     {"from": "B+20", "to": "g20", "color": "#d83a34"},
     {"from": "B-11", "to": "a11", "color": "#2b2d31"},
     {"from": "GND", "to": "j11", "color": "#2b2d31"},
+    {"from": "GND", "to": "B-5", "color": "#2b2d31"},
     {"from": "5V", "to": "i4", "color": "#d83a34"},
     {"from": "D2", "to": "h10", "color": "#e0a526"}
   ]

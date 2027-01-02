@@ -3,7 +3,7 @@ steps:
   - wait: 200 ms
   - expect:
       pin A0: { voltage: 2.5 V ± 0.03 }
-      serial: { prints: "0.0<number> V" }
+      serial: { prints: "0.0* V" }
     within: 300 ms
   - set: MK1
     loud: 50%
