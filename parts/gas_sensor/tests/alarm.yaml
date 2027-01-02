@@ -1,0 +1,17 @@
+name: Gas turns the fan on, and clean air turns it off
+always: { dangers: none }
+steps:
+  - expect: { pin A0: { voltage: about 0.46 V ± 3% }, pin 2: high, D1: dark, U1: { current: about 155 mA ± 5% } }
+    within: 300 ms
+  - set: U1
+    gas: 150
+  - expect: { D1: dark, pin 2: high }
+    for: 300 ms
+  - set: U1
+    gas: 2000
+  - expect: { pin A0: { voltage: about 3.18 V ± 3% }, pin 2: low, D1: lit, serial: { prints: "gas!" } }
+    within: 300 ms
+  - set: U1
+    gas: 0
+  - expect: { D1: dark, pin 2: high, serial: { prints: clean } }
+    within: 300 ms

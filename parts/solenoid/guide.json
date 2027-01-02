@@ -1,0 +1,52 @@
+{
+  "name": {"name": ["Solenoid", "Solenoide"]},
+  "short": ["Solenoid", "Solen."],
+  "tag": ["solenoid", "solenoide"],
+  "search": "solenoid solenoide jf-0530b 0530 push pull empurra puxa lock trava fechadura eletroima electromagnet plunger embolo valve",
+  "shelf": "shows",
+  "hint": ["Pulls a plunger in, all at once", "Puxa um êmbolo de uma vez só"],
+  "what": [
+    "A coil that pulls a steel plunger in, and a spring that puts it back. It makes a short, strong push: to open a latch, to strike a bell or to drop a grain of food in a fish tank.",
+    "Uma bobina que puxa um êmbolo de aço, e uma mola que devolve. Dá um empurrão curto e forte: pra abrir uma trava, tocar um sino ou soltar ração num aquário."
+  ],
+  "how": [
+    "Its coil is 20 Ω: 0.25 A at 5 V and 0.3 A at 6 V, what it is made for. It needs some 4 V to pull, and then stays pulled down to 1 V. Use a transistor and a diode across it, for its coil kicks back harder than a motor does. Left on it gets too hot to touch: a few seconds on, and as many off. The 5 V of the USB give for one of them and little else.",
+    "A bobina tem 20 Ω: 0,25 A em 5 V e 0,3 A em 6 V, pra que ele é feito. Precisa de uns 4 V pra puxar, e depois fica puxado até 1 V. Use um transistor e um diodo junto dele, porque a bobina devolve um tranco mais forte que o de um motor. Ligado direto ele esquenta a ponto de queimar a mão: poucos segundos ligado, e outros tantos desligado. Os 5 V da USB dão pra um deles e pouco mais."
+  ],
+  "note": "a JF-0530B: a coil of 20 Ω, 0.25 A at 5 V. Pulls from 4 V and lets go below 1 V. Through a transistor, with a diode across it, and for a few seconds at a time",
+  "facts": [
+    "JF-0530B",
+    ["0.25 A at 5 V", "0,25 A em 5 V"],
+    ["10 mm of travel", "10 mm de curso"],
+    ["No polarity", "Sem polaridade"]
+  ],
+  "needs": [
+    ["A transistor: a pin cannot give what it takes", "Um transistor: um pino não dá o que ele puxa"],
+    ["A diode across it", "Um diodo junto dele"]
+  ],
+  "now": [
+    {"pull": {"rest": ["at rest: the spring holds the plunger out", "solto: a mola deixa o êmbolo pra fora"], "pulled": ["pulled: the plunger is in", "puxado: o êmbolo está pra dentro"], "brief": ["not pulled", "pulled"]}}
+  ],
+  "practice": [
+    "Pulls for a fifth of a second, every two seconds.",
+    "Puxa por um quinto de segundo, a cada dois segundos."
+  ],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": [1], "to_next": "diode"},
+      {"way": "collector", "legs": [2]},
+      {"way": "base", "pin": "3", "through": ["1 kΩ"]},
+      {"way": "emitter", "pin": "GND"}
+    ],
+    "note": [
+      "The pin controls the transistor (NPN), and the transistor feeds it.",
+      "O pino controla o transistor (NPN), e o transistor alimenta ele."
+    ]
+  },
+  "goes_with": [
+    {"part": "transistor", "tie": "needs", "why": ["Gives the current a pin cannot", "Dá a corrente que um pino não dá"]},
+    {"part": "rectifier", "tie": "needs", "why": ["Takes the kick of its coil", "Absorve o tranco da bobina"]},
+    {"part": "servo", "tie": "instead", "why": ["Goes to any angle, and not only in and out", "Vai a qualquer ângulo, e não só pra dentro e pra fora"]},
+    {"part": "supply", "tie": "with", "why": ["Feeds it without loading the USB", "Alimenta ele sem pesar na USB"]}
+  ]
+}
