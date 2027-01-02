@@ -1,0 +1,15 @@
+{
+  "value": "3.7 V",
+  "lies": {
+    "leads": [2.1, 3.9],
+    "girth": [1.2, 1],
+    "strokes": [
+      {"wide": [[2.1, 1], [2.1, -1]]},
+      {"wide": [[3.9, 0.5], [3.9, -0.5]]},
+      {"plus": [1.3, 0.7]}
+    ]
+  },
+  "kicad": [
+    {"library": "Device", "name": "Battery", "footprint": "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"}
+  ]
+}

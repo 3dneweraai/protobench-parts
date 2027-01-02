@@ -1,0 +1,41 @@
+{
+  "name": {"name": ["LiPo cell 3.7 V", "Bateria LiPo de 3,7 V"]},
+  "short": "LiPo",
+  "tag": "LiPo",
+  "search": "lipo li-po li-ion lithium polymer battery cell bateria litio polimero 3.7v 3,7v 18650 recarregavel rechargeable 1s 503450 1000mah",
+  "shelf": "power",
+  "hint": ["Light, strong and charged again", "Leve, forte e recarregável"],
+  "what": [
+    "The flat battery of phones, drones and most boards that run on their own. It is light, gives plenty of current and is charged hundreds of times.",
+    "A bateria chata de celulares, drones e de quase toda placa que funciona sozinha. É leve, dá bastante corrente e se recarrega centenas de vezes."
+  ],
+  "how": [
+    "Full it gives 4.2 V, for most of the way some 3.7, and at 3 V it is over: below that it is ruined. So its voltage tells how much is left, and a pin of 5 V reads it with nothing in between. It gives 2 A with hardly any loss, and a short between its wires starts a fire: use one with a protection board, and charge it only with a charger made for it, such as a TP4056.",
+    "Cheia ela dá 4,2 V, pela maior parte do caminho uns 3,7, e com 3 V acabou: abaixo disso ela estraga. Por isso a tensão diz quanto resta, e um pino de 5 V lê ela sem nada no meio. Dá 2 A quase sem perda, e um curto entre os fios começa um incêndio: use uma com placa de proteção, e carregue só com um carregador feito pra ela, como o TP4056."
+  ],
+  "here": [
+    "Here the board always runs on its USB cable, and a battery feeds what is around it.",
+    "Aqui a placa sempre funciona pelo cabo USB, e a bateria alimenta o que está em volta."
+  ],
+  "note": "a LiPo cell of 1000 mAh: 4.2 V full, 3.8 V half way and 3 V used up, by `charge` from 1 to 0, behind 0.1 Ω; 2 A at most. The - goes to a GND of the board, and the + can be read by an analog pin of 5 V. It cannot feed the board here",
+  "facts": [
+    ["4.2 V full, 3 V empty", "4,2 V cheia, 3 V vazia"],
+    "1000 mAh",
+    ["2 A at most", "Até 2 A"],
+    ["Never pierced, never shorted", "Nunca furada, nunca em curto"]
+  ],
+  "needs": [
+    ["Its − on a GND of the board", "O − dela num GND da placa"],
+    ["A charger made for it", "Um carregador feito pra ela"]
+  ],
+  "practice": [
+    "Says how many volts it has, and when it is time to charge it.",
+    "Diz quantos volts ela tem, e quando é hora de carregar."
+  ],
+  "wiring": {"rows": [{"pin": "GND", "legs": ["-"]}, {"pin": "A0", "legs": ["+"]}]},
+  "goes_with": [
+    {"part": "servo", "tie": "with", "why": ["A small one turns on it, a little slower", "Um pequeno gira com ela, um pouco mais lento"]},
+    {"part": "battery_4aa", "tie": "instead", "why": ["Cells from any shop, and no charger", "Pilhas de qualquer loja, e sem carregador"]},
+    {"part": "fuse", "tie": "with", "why": ["Goes first, for when two wires touch", "Vai primeiro, pra quando dois fios se tocam"]}
+  ]
+}

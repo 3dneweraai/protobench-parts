@@ -1,0 +1,20 @@
+name: It blows while it is hot, and stops when it cooled
+always: { dangers: none }
+steps:
+  - expect: { M1: stopped }
+    for: 1 s
+  - set: R3
+    celsius: 35
+  - expect: { serial: { prints: "on" }, M1: turning }
+    within: 1 s
+  - wait: 2 s
+  - expect: { M1: { speed: above 85% } }
+    within: 1 s
+  - set: R3
+    celsius: 28
+  - expect: { M1: turning }
+    for: 1 s
+  - set: R3
+    celsius: 24
+  - expect: { serial: { prints: "off" }, M1: stopped }
+    within: 4 s

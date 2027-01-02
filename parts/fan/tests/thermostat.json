@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": "A fan that turns on when it is hot",
+  "license": "MIT",
+  "firmware": "thermostat.hex",
+  "parts": [
+    {"id": "M1", "kind": "fan", "legs": ["a11", "a12"]},
+    {"id": "D1", "kind": "diode", "legs": ["e12", "e15"]},
+    {"id": "Q1", "kind": "transistor", "legs": ["c12", "c13", "c14"]},
+    {"id": "R1", "kind": "resistor", "ohms": 470, "legs": ["d13", "d9"]},
+    {"id": "R2", "kind": "resistor", "ohms": 10000, "legs": ["d20", "d24"]},
+    {"id": "R3", "kind": "temperature_sensor", "celsius": 22, "legs": ["c24", "c25"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "b11", "color": "#d83a34"},
+    {"from": "5V", "to": "a15", "color": "#d83a34"},
+    {"from": "GND", "to": "a14", "color": "#2b2d31"},
+    {"from": "D3", "to": "a9", "color": "#e0a526"},
+    {"from": "5V", "to": "a20", "color": "#d83a34"},
+    {"from": "A0", "to": "a24", "color": "#3aa861"},
+    {"from": "GND", "to": "a25", "color": "#2b2d31"}
+  ]
+}

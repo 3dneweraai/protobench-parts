@@ -1,0 +1,20 @@
+name: It counts who cuts the beam, and the laser stays on
+always: { dangers: none }
+steps:
+  - expect: { D1: dark }
+    for: 150 ms
+  - expect:
+      serial: { prints: ready }
+      D1: { current: about 27 mA ± 10% }
+    within: 1 s
+  - set: R1
+    light: 0.02
+  - expect: { serial: { prints: "gone by: 1" } }
+    within: 200 ms
+  - set: R1
+    light: 0.9
+  - wait: 200 ms
+  - set: R1
+    light: 0.02
+  - expect: { serial: { prints: "gone by: 2" }, D1: lit }
+    within: 200 ms

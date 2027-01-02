@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "name": "A scale",
+  "license": "MIT",
+  "firmware": "scale.hex",
+  "parts": [
+    {"id": "U1", "kind": "hx711", "legs": ["d10", "d11", "d12", "d13", "d14", "d15", "d16", "d17", "d18", "d19"]},
+    {"id": "X1", "kind": "load_cell", "grams": 0, "legs": ["b14", "b15", "b16", "b17"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "B+1", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "a10", "to": "B-10", "color": "#2b2d31"},
+    {"from": "a13", "to": "B+13", "color": "#d83a34"},
+    {"from": "D2", "to": "a11", "color": "#8a5fc4"},
+    {"from": "D3", "to": "a12", "color": "#f0883a"}
+  ]
+}

@@ -1,0 +1,18 @@
+[package]
+name = "battery_9v"
+description = "A 9 V alkaline battery"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+battery.workspace = true
+protobench-part.workspace = true
+
+[lints]
+workspace = true
