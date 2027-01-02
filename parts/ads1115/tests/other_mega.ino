@@ -1,5 +1,5 @@
 #include <ADS1X15.h>
-ADS1115 ads(0x48);
+ADS1115 ads(0x49);
 volatile bool is_there = false;
 
 void measured() { is_there = true; }

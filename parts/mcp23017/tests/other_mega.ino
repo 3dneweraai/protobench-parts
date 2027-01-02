@@ -1,6 +1,6 @@
 #include <Wire.h>
 #include <MCP23017.h>
-MCP23017 more(0x20);
+MCP23017 more(0x27);
 
 void setup() {
   Serial.begin(115200);

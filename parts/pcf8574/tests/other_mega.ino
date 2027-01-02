@@ -1,6 +1,6 @@
 #include <Wire.h>
 #include <PCF8574.h>
-PCF8574 more(0x20);
+PCF8574 more(0x23);
 volatile bool has_moved = false;
 
 void moved() { has_moved = true; }

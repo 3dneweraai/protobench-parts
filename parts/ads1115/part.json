@@ -37,12 +37,12 @@
     {"between": ["A3", "GND"], "how": "resists", "ohms": 10000000}
   ],
   "limits": {"volts": 6},
-  "i2c": {"address": "0x48", "sda": "SDA", "scl": "SCL"},
+  "i2c": {"address": "0x48", "sda": "SDA", "scl": "SCL", "adds": {"ADDR": 1}},
   "deeds": [
     {"does": "is-heard", "needs": ["joined", {"power": 2}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
   ],
   "words": {
-    "write_it": ["Its address is 0x48: see that the program uses it, and reads one of its inputs, as in readADC_SingleEnded(0).", "O endereço dele é 0x48: veja se o programa usa esse e lê uma das entradas, como em readADC_SingleEnded(0)."]
+    "write_it": ["Its address is 0x48, or 0x49 with ADDR on 5 V: see that the program uses it, and reads one of its inputs, as in readADC_SingleEnded(0).", "O endereço dele é 0x48, ou 0x49 com o ADDR no 5 V: veja se o programa usa esse e lê uma das entradas, como em readADC_SingleEnded(0)."]
   },
   "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
   "assembly": [

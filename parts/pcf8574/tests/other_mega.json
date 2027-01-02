@@ -15,8 +15,8 @@
   "wires": [
     {"from": "GND", "to": "B-1", "color": "#2b2d31"},
     {"from": "5V", "to": "B+2", "color": "#d83a34"},
-    {"from": "a4", "to": "B-4", "color": "#2b2d31"},
-    {"from": "a5", "to": "B-5", "color": "#2b2d31"},
+    {"from": "a4", "to": "B+4", "color": "#d83a34"},
+    {"from": "a5", "to": "B+5", "color": "#d83a34"},
     {"from": "a6", "to": "B-6", "color": "#2b2d31"},
     {"from": "a11", "to": "B-11", "color": "#2b2d31"},
     {"from": "j4", "to": "T+4", "color": "#d83a34"},

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "name": "On a Mega, another library reads the sun with a BH1750",
+  "name": "On a Mega, another library reads the sun with a BH1750 at its other address",
   "license": "MIT",
   "board": "mega",
   "firmware": "other_mega.hex",
@@ -12,6 +12,7 @@
     {"from": "a9", "to": "B-9", "color": "#2b2d31"},
     {"from": "D21", "to": "a10", "color": "#3aa861"},
     {"from": "D20", "to": "a11", "color": "#3f7fd9"},
+    {"from": "a12", "to": "B+12", "color": "#d83a34"},
     {"from": "GND", "to": "B-1", "color": "#2b2d31"},
     {"from": "5V", "to": "B+2", "color": "#d83a34"}
   ]

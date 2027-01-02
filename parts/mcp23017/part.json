@@ -82,12 +82,12 @@
     {"between": ["INTB", "VSS"], "how": "pushes"}
   ],
   "limits": {"volts": 6, "amperes": 0.035},
-  "i2c": {"address": "0x20", "sda": "SDA", "scl": "SCL"},
+  "i2c": {"address": "0x20", "sda": "SDA", "scl": "SCL", "adds": {"A0": 1, "A1": 2, "A2": 4}},
   "deeds": [
     {"does": "is-heard", "needs": ["joined", {"power": 1.8}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
   ],
   "words": {
-    "write_it": ["Its address is 0x20 with A0, A1 and A2 on GND: see that the program uses it, and says which pins are outputs, as with pinMode.", "O endereço dele é 0x20 com A0, A1 e A2 no GND: veja se o programa usa esse e diz quais pinos são saídas, como com pinMode."]
+    "write_it": ["Its address is 0x20 with A0, A1 and A2 on GND, and another with any of them on 5 V: see that the program uses it, and says which pins are outputs, as with pinMode.", "O endereço dele é 0x20 com A0, A1 e A2 no GND, e outro com algum deles no 5 V: veja se o programa usa esse e diz quais pinos são saídas, como com pinMode."]
   },
   "stands": {"holes": "chip", "placed": 0, "front": true},
   "assembly": ["notch"]

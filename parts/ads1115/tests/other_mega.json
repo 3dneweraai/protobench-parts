@@ -11,6 +11,7 @@
   "wires": [
     {"from": "a26", "to": "a8", "color": "#e0a526"},
     {"from": "D2", "to": "a12", "color": "#e0a526"},
+    {"from": "a13", "to": "B+13", "color": "#d83a34"},
     {"from": "D20", "to": "a14", "color": "#3f7fd9"},
     {"from": "D21", "to": "a15", "color": "#3aa861"},
     {"from": "a16", "to": "B-16", "color": "#2b2d31"},
