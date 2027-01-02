@@ -63,6 +63,7 @@
     "qmc5883l",
     "hmc5883l",
     "rgb_led",
+    "traffic_light",
     "led_bar",
     "ir_led",
     "laser",
