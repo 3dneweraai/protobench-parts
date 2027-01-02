@@ -491,6 +491,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "pca9685"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "pcf8574"
 version = "0.1.0"
 dependencies = [
