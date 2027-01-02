@@ -20,6 +20,7 @@ checked = { path = "shared/checked" }
 compass = { path = "shared/compass" }
 hours = { path = "shared/hours" }
 rotor = { path = "shared/rotor" }
+shines = { path = "shared/shines" }
 weather = { path = "shared/weather" }
 libm = "0.2.16"
 protobench-conformance = { git = "https://github.com/3dneweraai/protobench", rev = "7efe59a6de4d760581dec3143ce06a2530cf1b2d" }

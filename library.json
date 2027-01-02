@@ -69,6 +69,7 @@
     "seven_segment",
     "lcd",
     "oled",
+    "sh1106",
     "ws2812",
     "buzzer",
     "passive_buzzer",

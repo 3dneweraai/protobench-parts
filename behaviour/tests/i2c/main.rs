@@ -16,6 +16,7 @@ mod mcp4725;
 mod pca9685;
 mod pcf8574;
 mod qmc5883l;
+mod sh1106;
 mod sht31;
 mod tcs34725;
 mod vl53l0x;
