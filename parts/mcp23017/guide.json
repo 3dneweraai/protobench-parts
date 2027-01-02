@@ -1,0 +1,50 @@
+{
+  "name": {"name": ["16 more pins", "Mais 16 pinos"]},
+  "short": "MCP23017",
+  "tag": "MCP23017",
+  "search": "mcp23017 mcp23x17 mcp23008 expander expansor port porta pins pinos gpio io i/o 16 bit bits button botao led relay rele interrupt interrupcao i2c chip",
+  "shelf": "chips",
+  "hint": [
+    "Sixteen pins like those of the board, on two wires",
+    "Dezesseis pinos como os da placa, com dois fios"
+  ],
+  "what": [
+    "Gives a board sixteen more pins that work as its own do: each is an input, with a pull-up if wanted, or an output. Use it for many buttons and LEDs at once, on two pins.",
+    "Dá à placa mais dezesseis pinos que funcionam como os dela: cada um é entrada, com pull-up se quiser, ou saída. Use com muitos botões e LEDs de uma vez, em dois pinos."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x20 with A0, A1 and A2 on GND. The pins are two ports: GPA0 to GPA7 are 0 to 7 in the library, and GPB0 to GPB7 are 8 to 15. Each gives or takes 25 mA, and the chip 125 mA in all. RESET goes to 5 V: loose, the chip may do nothing.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x20 com A0, A1 e A2 no GND. Os pinos são duas portas: GPA0 a GPA7 são 0 a 7 na biblioteca, e GPB0 a GPB7 são 8 a 15. Cada um fornece ou recebe 25 mA, e o chip 125 mA no total. O RESET vai no 5 V: solto, o chip pode não fazer nada."
+  ],
+  "here": [
+    "Here it is always at 0x20: keep A0, A1 and A2 on GND.",
+    "Aqui ele fica sempre no 0x20: deixe A0, A1 e A2 no GND."
+  ],
+  "note": "an MCP23017 on I2C at 0x20, with A0, A1 and A2 to VSS (the seven others are not simulated). SDA to A4, SCL to A5 (on a Mega, D20 and D21), each with 4.7k to 5 V: the bare chip has none. RESET must be at 5 V; VSS is GND; NC goes nowhere. In the library of Adafruit GPA0 to GPA7 are 0 to 7 and GPB0 to GPB7 are 8 to 15. Registers, A and then B: 0 which are inputs, all of them as it wakes, 2 turned around, 4, 6 and 8 which tell of a change and of what, 0x0A how it works, 0x0C pull-ups of 100k, 0x0E and 0x10 who told and how it was, 0x12 the pins, 0x14 the outputs. INTA and INTB tell of a change until the port is read. Each pin gives or takes 25 mA: an LED needs its resistor. In a sketch: Adafruit_MCP23X17 more; more.begin_I2C(0x20); more.pinMode(0, OUTPUT); more.digitalWrite(0, HIGH); more.digitalRead(8)",
+  "facts": [
+    ["16 pins", "16 pinos"],
+    ["25 mA each, both ways", "25 mA em cada, nos dois sentidos"],
+    ["Tells of a change", "Avisa quando algo muda"],
+    "I²C 0x20",
+    "1.8–5.5 V"
+  ],
+  "needs": [
+    ["5 V on VDD and RESET, and VSS on GND", "5 V no VDD e no RESET, e VSS no GND"],
+    ["A0, A1 and A2 on GND", "A0, A1 e A2 no GND"],
+    ["SDA and SCL on the pins of I²C, with two resistors of 4.7 kΩ to 5 V", "SDA e SCL nos pinos do I²C, com dois resistores de 4,7 kΩ pro 5 V"]
+  ],
+  "practice": [
+    "A button between GPB0 and GND lights an LED that goes from GPA0, with its resistor, to GND.",
+    "Um botão entre o GPB0 e o GND acende um LED que vai do GPA0, com o seu resistor, ao GND."
+  ],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VDD", "RESET"]}, {"pin": "GND", "legs": ["VSS", "A0", "A1", "A2"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}, {"pin": "5V", "through": ["4.7 kΩ"], "legs": ["SCL", "SDA"]}, {"pin": "GND", "through": ["470 Ω", "led"], "legs": ["GPA0"]}],
+    "note": ["A resistor for each of SDA and SCL. The button goes from GPB0 to GND. The two NC stay loose.", "Um resistor pra cada um, SDA e SCL. O botão vai do GPB0 ao GND. Os dois NC ficam soltos."]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 4700}, "tie": "needs", "why": ["Two, from SDA and SCL to 5 V", "Dois, do SDA e do SCL pro 5 V"]},
+    {"part": "button", "tie": "with", "why": ["Sixteen of them on 2 pins", "Dezesseis deles em 2 pinos"]},
+    {"part": "led", "tie": "with", "why": ["As on a pin of the board", "Como num pino da placa"]},
+    {"part": "pcf8574", "tie": "instead", "why": ["Eight, and no library needed", "Oito, e sem precisar de biblioteca"]}
+  ]
+}

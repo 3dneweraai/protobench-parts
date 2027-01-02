@@ -1,0 +1,9 @@
+name: A motor turns faster and faster, and stops
+always: { problems: none }
+steps:
+  - expect: { M1: { speed: above 70% } }
+    within: 3 s
+  - expect: { M1: stopped }
+    within: 2 s
+  - expect: { M1: turning }
+    within: 2 s

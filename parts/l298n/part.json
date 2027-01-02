@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "id": "l298n",
+  "letter": "U",
+  "shopping": {"name": ["Motor driver L298N, on its red board", "Driver de motor L298N, na placa vermelha"]},
+  "legs": [
+    {"name": "OUT4", "heavy": true, "pushes": true, "told": ["the screw of OUT4", "o borne do OUT4"]},
+    {"name": "OUT3", "heavy": true, "pushes": true, "told": ["the screw of OUT3", "o borne do OUT3"]},
+    {"name": "ENB"},
+    {"name": "IN4"},
+    {"name": "IN3"},
+    {"name": "IN2"},
+    {"name": "IN1"},
+    {"name": "ENA"},
+    {"name": "5V", "pushes": true, "told": ["the screw of the 5V", "o borne do 5V"]},
+    {"name": "GND", "heavy": true, "told": ["the screw of GND", "o borne do GND"]},
+    {"name": "12V", "heavy": true, "told": ["the screw of 12V", "o borne do 12V"]},
+    {"name": "OUT2", "heavy": true, "pushes": true, "told": ["the screw of OUT2", "o borne do OUT2"]},
+    {"name": "OUT1", "heavy": true, "pushes": true, "told": ["the screw of OUT1", "o borne do OUT1"]}
+  ],
+  "must_join": [
+    {"all": ["12V", "GND"]},
+    {"when": ["OUT1"], "all": ["IN1"]},
+    {"when": ["OUT2"], "all": ["IN2"]},
+    {"when": ["OUT3"], "all": ["IN3"]},
+    {"when": ["OUT4"], "all": ["IN4"]}
+  ],
+  "choices": [
+    {"name": "enables", "of": [{"is": "on", "told": ["ENA and ENB capped", "ENA e ENB com jumper"]}, {"is": "off", "told": ["ENA and ENB open", "ENA e ENB sem jumper"]}]},
+    {"name": "regulator", "of": [{"is": "on", "told": ["makes its 5 V", "faz os 5 V dela"]}, {"is": "off", "told": ["takes 5 V", "recebe 5 V"]}]}
+  ],
+  "code": {"interface": 1, "passes": true, "hears": [
+    {"level": {"leg": "ENA", "volts": [1.5, 2.3]}},
+    {"level": {"leg": "ENB", "volts": [1.5, 2.3]}},
+    {"level": {"leg": "IN1", "volts": [1.5, 2.3]}},
+    {"level": {"leg": "IN2", "volts": [1.5, 2.3]}},
+    {"level": {"leg": "IN3", "volts": [1.5, 2.3]}},
+    {"level": {"leg": "IN4", "volts": [1.5, 2.3]}},
+    {"level": {"leg": "12V", "volts": [3.5, 4]}},
+    {"level": {"leg": "5V", "volts": [4, 4.4]}},
+    {"leaves": {"pull": "OUT1"}},
+    {"leaves": {"pull": "OUT2"}},
+    {"leaves": {"pull": "OUT3"}},
+    {"leaves": {"pull": "OUT4"}},
+    {"leaves": {"between": ["12V", "GND"]}}
+  ]},
+  "branches": [
+    {"between": ["12V", "GND"], "how": "supply", "ohms": 100000, "strong": true},
+    {"between": ["5V", "GND"], "how": "supply", "ohms": 1000},
+    {"between": ["ENA", "5V"], "how": "resists", "ohms": 1000000},
+    {"between": ["ENB", "5V"], "how": "resists", "ohms": 1000000},
+    {"between": ["IN1", "5V"], "how": "resists", "ohms": 1000000},
+    {"between": ["IN2", "5V"], "how": "resists", "ohms": 1000000},
+    {"between": ["IN3", "5V"], "how": "resists", "ohms": 1000000},
+    {"between": ["IN4", "5V"], "how": "resists", "ohms": 1000000},
+    {"between": ["12V", "5V"], "how": "pushes"},
+    {"between": ["12V", "OUT1"], "how": "pushes"},
+    {"between": ["12V", "OUT2"], "how": "pushes"},
+    {"between": ["12V", "OUT3"], "how": "pushes"},
+    {"between": ["12V", "OUT4"], "how": "pushes"},
+    {"between": ["OUT1", "GND"], "how": "pushes"},
+    {"between": ["OUT2", "GND"], "how": "pushes"},
+    {"between": ["OUT3", "GND"], "how": "pushes"},
+    {"between": ["OUT4", "GND"], "how": "pushes"}
+  ],
+  "limits": {"amperes": 2, "by_heat": true, "volts": 35},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 4.5}, {"high": "5V"}, "does"]}
+  ],
+  "words": {
+    "feed_it": ["Take its 12V to the + of a supply of 7 to 35 V, and its GND to the - of it and to a GND of the board.", "Leve o 12V dela no + de uma fonte de 7 a 35 V, e o GND no - dela e num GND da placa."],
+    "does_it": ["{part} takes each output where its input is.", "{part} leva cada saída pra onde está a entrada dela."],
+    "write_it": ["Put IN1 HIGH and IN2 LOW for one way. To go slower take the cap off ENA and give that pin an analogWrite.", "Ponha o IN1 em HIGH e o IN2 em LOW pra um lado. Pra ir mais devagar, tire o jumper do ENA e dê um analogWrite nesse pino."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "pin"},
+  "assembly": [
+    {"care": ["The cap by the screws makes its 5V give 5 V. Above 12 V take it off, and bring 5 V to that screw: the regulator gets too hot.", "O jumper do lado dos bornes faz o 5V dela dar 5 V. Acima de 12 V, tire ele e leve 5 V nesse borne: o regulador esquenta demais."]},
+    {"note": ["The caps on ENA and ENB keep both motors on. To say how fast, take them off and wire the pin nearer the edge.", "Os jumpers no ENA e no ENB deixam os dois motores ligados. Pra dizer a velocidade, tire e ligue no pino mais perto da borda."]}
+  ]
+}

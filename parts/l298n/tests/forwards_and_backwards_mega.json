@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": "An L298N and a motor",
+  "license": "MIT",
+  "firmware": "forwards_and_backwards_mega.hex",
+  "board": "mega",
+  "parts": [
+    {"id": "U1", "kind": "l298n", "enables": "off", "regulator": "on", "legs": ["a8", "a9", "a10", "a11", "a12", "a13", "a14", "a15", "a16", "a17", "a18", "a19", "a20"]},
+    {"id": "M1", "kind": "motor", "legs": ["a24", "a25"]},
+    {"id": "PS1", "kind": "supply", "volts": 9, "legs": ["T+28", "T-28"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "T-1", "color": "#2b2d31"},
+    {"from": "c17", "to": "T-17", "color": "#2b2d31"},
+    {"from": "c18", "to": "T+18", "color": "#d83a34"},
+    {"from": "D5", "to": "d15", "color": "#3aa861"},
+    {"from": "D3", "to": "d14", "color": "#f0883a"},
+    {"from": "D4", "to": "d13", "color": "#3f7fd9"},
+    {"from": "c20", "to": "c24", "color": "#e0a526"},
+    {"from": "c19", "to": "c25", "color": "#3f7fd9"}
+  ]
+}

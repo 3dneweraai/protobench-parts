@@ -1,0 +1,12 @@
+name: It tells of the button, and lights the LED while it is held
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - wait: 50 ms
+  - press: S1
+  - expect: { serial: { prints: "pin 8" }, D1: lit }
+    within: 100 ms
+  - release: S1
+  - expect: { D1: dark }
+    within: 100 ms
