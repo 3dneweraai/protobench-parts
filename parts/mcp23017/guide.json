@@ -38,8 +38,8 @@
     "Um botão entre o GPB0 e o GND acende um LED que vai do GPA0, com o seu resistor, ao GND."
   ],
   "wiring": {
-    "rows": [{"pin": "5V", "legs": ["VDD", "RESET"]}, {"pin": "GND", "legs": ["VSS", "A0", "A1", "A2"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}, {"pin": "5V", "through": ["4.7 kΩ"], "legs": ["SCL", "SDA"]}, {"pin": "GND", "through": ["470 Ω", "led"], "legs": ["GPA0"]}, {"pin": "GND", "through": ["button"], "legs": ["GPB0"]}],
-    "note": ["A resistor for each of SDA and SCL. The two NC stay loose.", "Um resistor pra cada um, SDA e SCL. Os dois NC ficam soltos."]
+    "rows": [{"pin": "5V", "legs": ["VDD", "RESET"]}, {"pin": "GND", "legs": ["VSS", "A0", "A1", "A2"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}, {"pin": "5V", "through": ["4.7 kΩ"], "legs": ["SCL", "SDA"]}, {"pin": "GND", "through": ["470 Ω", "led"], "legs": ["GPA0"]}],
+    "note": ["A resistor for each of SDA and SCL. The button goes from GPB0 to GND. The two NC stay loose.", "Um resistor pra cada um, SDA e SCL. O botão vai do GPB0 ao GND. Os dois NC ficam soltos."]
   },
   "goes_with": [
     {"part": "resistor", "at": {"ohms": 4700}, "tie": "needs", "why": ["Two, from SDA and SCL to 5 V", "Dois, do SDA e do SCL pro 5 V"]},
