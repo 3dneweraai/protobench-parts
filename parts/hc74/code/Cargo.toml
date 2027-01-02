@@ -1,0 +1,18 @@
+[package]
+name = "hc74"
+description = "A 74HC74: two flip-flops"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+logic.workspace = true
+
+[lints]
+workspace = true

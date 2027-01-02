@@ -1,0 +1,9 @@
+name: It plays each note the pin gives
+steps:
+  - wait: 250 ms
+  - expect: { SP1: { sounds: 262 Hz } }
+  - wait: 500 ms
+  - expect: { SP1: { sounds: 294 Hz } }
+  - wait: 1500 ms
+  - expect: { SP1: silent }
+    within: 500 ms

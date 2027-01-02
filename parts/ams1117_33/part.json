@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "ams1117_33",
+  "letter": "U",
+  "shopping": {"name": ["Voltage regulator AMS1117-3.3, 3.3 V, TO-220", "Regulador de tensão AMS1117-3.3, 3,3 V, TO-220"]},
+  "legs": [
+    {"name": "GND"},
+    {"name": "OUT", "pushes": true},
+    {"name": "IN", "wants": "+"}
+  ],
+  "must_join": [
+    {"all": ["GND", "OUT", "IN"]}
+  ],
+  "branches": [
+    {"between": ["IN", "GND"], "how": "supply", "ohms": 1500},
+    {"between": ["IN", "OUT"], "how": "pushes", "drop": 1.1, "amperes": 1, "steered": {"from": "GND", "volts": 3.3, "ohms": 0.02}}
+  ],
+  "limits": {"amperes": 1, "volts": 15, "watts": 1.2},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 4.5}]}
+  ],
+  "words": {
+    "feed_it": ["{part} wants 4.5 V or more on its IN.", "{part} quer 4,5 V ou mais no IN."],
+    "does_it": [
+      "{part} holds its OUT, whatever it is fed with.",
+      "{part} segura o OUT, seja qual for a entrada."
+    ]
+  },
+  "stands": {"holes": "row", "placed": 3, "front": true},
+  "assembly": [
+    {"care": ["Count its legs with the writing facing you, and check them on the data sheet of yours: some come in another order.", "Conte as pernas com a escrita virada pra você, e confira na folha de dados do seu: alguns vêm em outra ordem."]}
+  ]
+}

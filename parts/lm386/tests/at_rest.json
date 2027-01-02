@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "name": "What its output rests at",
+  "license": "MIT",
+  "firmware": "at_rest.hex",
+  "parts": [
+    {"id": "U1", "kind": "lm386", "legs": ["e10", "e11", "e12", "e13", "f13", "f12", "f11", "f10"]},
+    {"id": "R1", "kind": "resistor", "ohms": 100000, "legs": ["a12", "a20"]},
+    {"id": "R2", "kind": "resistor", "ohms": 2200, "legs": ["b12", "b17"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "j12", "color": "#d83a34"},
+    {"from": "GND", "to": "a11", "color": "#2b2d31"},
+    {"from": "b11", "to": "a13", "color": "#2b2d31"},
+    {"from": "GND", "to": "a17", "color": "#2b2d31"},
+    {"from": "A0", "to": "j13", "color": "#e0a526"}
+  ]
+}

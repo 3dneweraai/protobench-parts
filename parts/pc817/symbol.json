@@ -1,0 +1,7 @@
+{
+  "value": "PC817",
+  "reads": ["A", "K", "C", "E"],
+  "kicad": [
+    {"library": "Protobench", "name": "pc817", "footprint": "Protobench:pc817"}
+  ]
+}

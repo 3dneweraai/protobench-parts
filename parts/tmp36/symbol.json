@@ -1,0 +1,7 @@
+{
+  "value": "TMP36",
+  "reads": ["VCC", "OUT", "GND"],
+  "kicad": [
+    {"library": "Protobench", "name": "tmp36", "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide"}
+  ]
+}

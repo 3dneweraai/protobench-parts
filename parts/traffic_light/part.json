@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "traffic_light",
+  "letter": "D",
+  "shopping": {"name": ["Traffic light module, 5 V", "Módulo semáforo, 5 V"]},
+  "shows": ["light", "color"],
+  "legs": [
+    {"name": "G", "wants": "+", "told": ["the one of the green light", "a da luz verde"]},
+    {"name": "Y", "wants": "+", "told": ["the one of the yellow light", "a da luz amarela"]},
+    {"name": "R", "wants": "+", "told": ["the one of the red light", "a da luz vermelha"]},
+    {"name": "GND"}
+  ],
+  "must_join": [
+    {"all": ["GND"]},
+    {"any": ["R", "Y", "G"]}
+  ],
+  "branches": [
+    {"between": ["R", "GND"], "how": "light", "junction": {"volts": 6.2, "ohms": 225}, "strong": true},
+    {"between": ["Y", "GND"], "how": "light", "junction": {"volts": 6.4, "ohms": 225}, "strong": true},
+    {"between": ["G", "GND"], "how": "light", "junction": {"volts": 6.5, "ohms": 226}, "strong": true}
+  ],
+  "reversed": "dark",
+  "limits": {"amperes": 0.03},
+  "deeds": [
+    {"does": "lights", "needs": ["joined", {"current": {"ways": 3, "least": 0.0005, "onwards": true}}]},
+    {"does": "blinks", "needs": ["joined", {"current": {"ways": 3, "least": 0.0005, "onwards": true}}, "does"]}
+  ],
+  "words": {
+    "turn_it": ["Take its GND to GND, and each of its other pins to one of the board: HIGH lights it.", "Leve o GND dele no GND, e cada um dos outros pinos num da placa: HIGH acende."]
+  },
+  "stands": {"holes": "row", "placed": 4, "front": true, "wire_ends_in": "socket"},
+  "assembly": [
+    {"note": ["Its resistors are on the back of it already: its pins go straight to the board.", "Os resistores já vêm atrás dele: os pinos vão direto na placa."]}
+  ]
+}

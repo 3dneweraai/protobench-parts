@@ -1,0 +1,7 @@
+name: What is 1 V below the middle comes out 2 V above it
+steps:
+  - wait: 300 ms
+  # 6 V + 2 * (6 V - 5 V) = 8 V, of which A0 sees a third.
+  - expect:
+      pin A0: { voltage: 2.667 V ± 0.05 }
+      R5: { voltage: 5.33 V ± 0.1 }

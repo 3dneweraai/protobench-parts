@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "name": "Five volts out of twelve, and out of six",
+  "license": "MIT",
+  "firmware": "five_volts.hex",
+  "parts": [
+    {"id": "PS1", "kind": "supply", "volts": 12, "legs": ["T+1", "T-2"]},
+    {"id": "PS2", "kind": "supply", "volts": 6, "legs": ["B+20", "B-21"]},
+    {"id": "U1", "kind": "lm7805", "legs": ["f10", "f11", "f12"]},
+    {"id": "C1", "kind": "electrolytic", "farads": 1e-05, "legs": ["g12", "g11"]},
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["h12", "h20"]},
+    {"id": "U2", "kind": "lm7805", "legs": ["e20", "e21", "e22"]},
+    {"id": "R2", "kind": "resistor", "ohms": 220, "legs": ["b22", "b30"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "T-5", "color": "#2b2d31"},
+    {"from": "T+10", "to": "j10", "color": "#d83a34"},
+    {"from": "T-11", "to": "j11", "color": "#2b2d31"},
+    {"from": "T-20", "to": "j20", "color": "#2b2d31"},
+    {"from": "A0", "to": "i12", "color": "#e0a526"},
+    {"from": "T-30", "to": "B-29", "color": "#2b2d31"},
+    {"from": "B+19", "to": "a20", "color": "#d9772b"},
+    {"from": "B-22", "to": "a21", "color": "#2b2d31"},
+    {"from": "B-30", "to": "a30", "color": "#2b2d31"},
+    {"from": "A1", "to": "c22", "color": "#3f9d57"}
+  ]
+}

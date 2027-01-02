@@ -1,0 +1,6 @@
+name: It holds 3.3 V with 33 mA going out
+steps:
+  - wait: 300 ms
+  - expect:
+      pin A0: { voltage: 3.3 V ± 0.01 }
+      R1: { current: 33 mA ± 0.3 }

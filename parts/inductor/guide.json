@@ -1,0 +1,49 @@
+{
+  "name": {"name": ["Inductor {henries}", "Indutor {henries}"]},
+  "title": ["Inductor", "Indutor"],
+  "short": ["Coil", "Bobina"],
+  "tag": "inductor",
+  "search": "inductor indutor coil bobina choke henry henries mh uh boost buck step up lc filter filtro tank tanque",
+  "shelf": "basics",
+  "hint": [
+    "Keeps a current going, as a capacitor keeps a voltage",
+    "Mantém uma corrente passando, como o capacitor mantém uma tensão"
+  ],
+  "what": [
+    "A wire wound around a core: its current takes time to grow and time to stop, and while it stops the coil pushes. Use it to raise or lower a voltage, to smooth a supply, or to ring with a capacitor.",
+    "Um fio enrolado num núcleo: a corrente demora pra crescer e pra parar, e enquanto para a bobina empurra. Use pra subir ou baixar uma tensão, alisar uma alimentação ou oscilar com um capacitor."
+  ],
+  "how": [
+    "Its current grows by voltage over inductance each second: 5 V on 10 mH is 0.5 A in a millisecond, were it not for the resistance of its wire, here some 2 Ω for each mH. Cut that current at once and the voltage jumps to whatever keeps it going, some hundreds of volts with nothing else: a diode across it, or after it, gives the current a way. Too much current and it also stops being a coil, which is not shown here.",
+    "A corrente cresce tensão dividida por indutância a cada segundo: 5 V em 10 mH dão 0,5 A num milissegundo, não fosse a resistência do fio, aqui uns 2 Ω por mH. Corte essa corrente de uma vez e a tensão salta até o que for preciso pra ela continuar, centenas de volts se não houver outro caminho: um diodo em paralelo, ou depois dela, dá esse caminho. Com corrente demais ela também deixa de ser bobina, o que não aparece aqui."
+  ],
+  "note": "an inductor, no sides. Its wire has about 2 ohms for each mH here. Never open a transistor or a pin on one without a diode for its current to go on through. It rings with a capacitor at 1 / (2 * pi * sqrt(L * C)): 10 mH and 1 uF, 1.6 kHz",
+  "facts": [
+    "10 mH",
+    ["10 µH to 10 mH", "10 µH a 10 mH"],
+    ["No polarity", "Sem polaridade"],
+    ["2 legs", "2 pernas"]
+  ],
+  "needs": [
+    ["A diode for its current, where it is cut", "Um diodo pra corrente dela, onde ela é cortada"],
+    ["Any way around: it has no sides", "Não tem lado certo"]
+  ],
+  "practice": ["Hits it, hears it ring with 1 µF, and tells its inductance: about 10 mH.", "Dá um toque nele, ouve ele oscilar com 1 µF, e diz a indutância: uns 10 mH."],
+  "wiring": {
+    "rows": [
+      {"pin": "8", "through": ["150 Ω"], "legs": [1]},
+      {"other": ["IN1+ of an LM393, whose OUT1 goes on pin 11", "IN1+ de um LM393, com o OUT1 dele no pino 11"], "legs": [1]},
+      {"pin": "GND", "legs": [2]}
+    ],
+    "note": [
+      "A 1N4148 goes after the 150 Ω, with its stripe to the inductor, and 1 µF from one leg to the other. IN1− of the LM393 is on GND, and 10 kΩ from OUT1 to 5V.",
+      "Um 1N4148 vai depois do 150 Ω, com a faixa pro lado do indutor, e 1 µF de uma perna à outra. O IN1− do LM393 fica no GND, e 10 kΩ do OUT1 ao 5V."
+    ]
+  },
+  "goes_with": [
+    {"part": "capacitor", "at": {"farads": 1e-06}, "tie": "with", "why": ["Together they ring at one frequency", "Juntos oscilam numa frequência"]},
+    {"part": "diode", "tie": "needs", "why": ["A way for its current when it is cut", "Um caminho pra corrente quando ela é cortada"]},
+    {"part": "transistor", "tie": "with", "why": ["Cuts its current thousands of times a second", "Corta a corrente milhares de vezes por segundo"]},
+    {"part": "lm393", "tie": "with", "why": ["Turns its ringing into what a pin can read", "Faz da oscilação algo que um pino lê"]}
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "ne555",
+  "letter": "U",
+  "shopping": {"name": ["Timer NE555, DIP-8", "Temporizador NE555, DIP-8"]},
+  "legs": [
+    {"name": "GND", "told": ["pin 1", "pino 1"]},
+    {"name": "TRIG", "told": ["pin 2", "pino 2"]},
+    {"name": "OUT", "pushes": true, "told": ["pin 3", "pino 3"]},
+    {"name": "RESET", "told": ["pin 4", "pino 4"]},
+    {"name": "CTRL", "told": ["pin 5", "pino 5"]},
+    {"name": "THR", "told": ["pin 6", "pino 6"]},
+    {"name": "DIS", "told": ["pin 7", "pino 7"]},
+    {"name": "VCC", "told": ["pin 8", "pino 8"]}
+  ],
+  "must_join": [
+    {"all": ["GND", "VCC", "TRIG"]},
+    {"any": ["OUT", "DIS"]}
+  ],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VCC", "against": "GND", "volts": 4},
+    "after": 1e-07,
+    "hair": 0.01,
+    "hears": [
+      {"level": {"leg": "RESET", "volts": 0.7}},
+      {"level": {"leg": "over", "share": 0.5}},
+      {"level": {"leg": "under", "share": 0.5}}
+    ]
+  },
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 2000},
+    {"between": ["VCC", "OUT"], "how": "pushes", "drop": 1.2, "amperes": 0.2, "steered": {"from": "GND", "of": ["on", "GND"], "volts": -1, "gain": 100000.0, "ohms": 7}},
+    {"between": ["OUT", "GND"], "how": "pushes", "drop": 0.05, "amperes": 0.2},
+    {"between": ["VCC", "DIS"], "how": "pushes", "drop": 1.2, "amperes": 0, "steered": {"leg": "DIS", "from": "GND", "of": ["on", "GND"], "volts": -1, "gain": 100000.0, "ohms": 10}},
+    {"between": ["DIS", "GND"], "how": "pushes", "drop": 0.02, "amperes": 0.2},
+    {"between": ["VCC", "CTRL"], "how": "resists", "ohms": 5000},
+    {"between": ["VCC", "RESET"], "how": "resists", "ohms": 50000}
+  ],
+  "inside": {
+    "points": ["third", "over", "under", "on"],
+    "branches": [
+      {"between": ["CTRL", "third"], "how": "resists", "ohms": 5000},
+      {"between": ["third", "GND"], "how": "resists", "ohms": 5000},
+      {"between": ["VCC", "over"], "how": "pushes", "amperes": 0.001, "steered": {"from": "GND", "of": ["THR", "CTRL"], "gain": 100000.0, "ohms": 1000}},
+      {"between": ["over", "GND"], "how": "pushes", "amperes": 0.001},
+      {"between": ["VCC", "under"], "how": "pushes", "amperes": 0.001, "steered": {"from": "GND", "of": ["third", "TRIG"], "gain": 100000.0, "ohms": 1000}},
+      {"between": ["under", "GND"], "how": "pushes", "amperes": 0.001}
+    ]
+  },
+  "limits": {"amperes": 0.2, "volts": 16, "watts": 0.6},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 4.5}, {"high": "RESET"}]}
+  ],
+  "words": {
+    "feed_it": [
+      "{part} wants 4.5 V or more between its VCC and its GND.",
+      "{part} quer 4,5 V ou mais entre o VCC e o GND."
+    ],
+    "does_it": [
+      "{part} takes its OUT up and down by what its capacitor is at.",
+      "{part} sobe e desce o OUT conforme a carga do capacitor."
+    ]
+  },
+  "stands": {"holes": "chip", "placed": 0, "front": true},
+  "assembly": ["notch"]
+}

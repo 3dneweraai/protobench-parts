@@ -1,0 +1,13 @@
+name: The pin hears the button of a circuit of 12 V, and never sees its volts
+steps:
+  - expect: { pin 2: high, L: dark }
+    within: 200 ms
+  - press: S1
+  - expect:
+      pin 2: { voltage: below 0.2 V }
+      U1: { current: 10.8 mA ± 0.3 }
+      L: lit
+    within: 300 ms
+  - release: S1
+  - expect: { pin 2: high, L: dark }
+    within: 300 ms

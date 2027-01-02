@@ -1,0 +1,14 @@
+{
+  "lies": {
+    "leads": [1.6, 4.4],
+    "girth": [1.6, 1.5],
+    "strokes": [
+      {"upright": {"at": [3, 0], "strokes": [{"shape": {"by": [[-1, -0.6], [-0.2, -0.6], [-0.2, 0.6], [-1, 0.6]], "fill": "body"}}, {"shape": {"by": [[-0.2, -0.6], [0.8, -1.4], [0.8, 1.4], [-0.2, 0.6]], "fill": "empty"}}]}},
+      {"line": [[1.6, 0], [2, 0]]},
+      {"line": [[3.8, 0], [4.4, 0]]}
+    ]
+  },
+  "kicad": [
+    {"library": "Protobench", "name": "speaker", "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"}
+  ]
+}

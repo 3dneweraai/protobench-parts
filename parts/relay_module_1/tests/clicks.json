@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": "A light that a relay turns on",
+  "license": "MIT",
+  "firmware": "clicks.hex",
+  "parts": [
+    {"id": "K1", "kind": "relay_module_1", "legs": ["a3", "a4", "a5", "a6", "a7", "a8"]},
+    {"id": "D1", "kind": "led", "color": "green", "legs": ["h25", "h26"]},
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["g26", "g30"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "5V", "to": "B+1", "color": "#d83a34"},
+    {"from": "b3", "to": "B-3", "color": "#2b2d31"},
+    {"from": "b5", "to": "B+5", "color": "#d83a34"},
+    {"from": "D4", "to": "b4", "color": "#3f7fd9"},
+    {"from": "b7", "to": "B+7", "color": "#d83a34"},
+    {"from": "c6", "to": "f25", "color": "#8a5fc4"},
+    {"from": "B-30", "to": "T-30", "color": "#2b2d31"},
+    {"from": "j30", "to": "T-28", "color": "#2b2d31"}
+  ]
+}

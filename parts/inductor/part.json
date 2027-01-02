@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "inductor",
+  "letter": "L",
+  "shopping": {"name": ["Inductor {henries}, radial, wound on a core", "Indutor {henries}, radial, enrolado num núcleo"]},
+  "alike": true,
+  "settings": [
+    {"name": "henries", "above": 0, "unit": "henry", "new": 0.01, "made": [1e-6, 0.1], "values": [1e-05, 0.0001, 0.001, 0.0022, 0.0047, 0.01]}
+  ],
+  "legs": [
+    {},
+    {}
+  ],
+  "branches": [
+    {"between": [1, 2], "how": "resists", "ohms": "0.05 + 2000 * henries", "henries": "henries", "strong": true},
+    {"between": [1, 2], "how": "resists", "ohms": 47000}
+  ],
+  "limits": {"amperes": "0.0142 / sqrt(henries)", "by_heat": true},
+  "deeds": [
+    {"does": "lets-through", "needs": ["joined", {"current": {"least": 1e-05}}]}
+  ],
+  "stands": {"holes": {"pair": 2}, "placed": 3},
+  "assembly": [
+    {"note": ["Either way round.", "De qualquer lado."]}
+  ]
+}

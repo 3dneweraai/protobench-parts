@@ -1,0 +1,52 @@
+{
+  "name": {"name": ["Op-amp LM358", "Amplificador operacional LM358"]},
+  "short": "LM358",
+  "tag": "LM358",
+  "tag_by_leg": true,
+  "search": "op amp opamp operational amplifier amplificador operacional lm358 lm324 follower buffer seguidor inverting inversor ganho gain chip ci analog analogico",
+  "shelf": "chips",
+  "hint": [
+    "Makes a small voltage larger, or a weak one strong",
+    "Aumenta uma tensão pequena, ou dá força a uma fraca"
+  ],
+  "what": [
+    "Two amplifiers in one chip, each with a gain that two resistors set. Use it to read a signal too small for the Arduino, or to take current from a divider without pulling it down.",
+    "Dois amplificadores num chip só, cada um com um ganho que dois resistores definem. Use pra ler um sinal pequeno demais pro Arduino, ou pra tirar corrente de um divisor sem derrubar a tensão dele."
+  ],
+  "how": [
+    "With OUT joined to IN−, OUT follows IN+. With 10 kΩ from OUT to IN− and 1 kΩ from IN− to GND, OUT is 11 times IN+. It works from 3 to 32 V and gets down to GND, but only up to 1.5 V below its supply: fed by 5 V, its most is 3.5 V. It gives up to 40 mA, and slows down with the gain: 1 MHz with a gain of 1, 100 kHz with 10.",
+    "Com OUT ligado no IN−, o OUT segue o IN+. Com 10 kΩ do OUT pro IN− e 1 kΩ do IN− pro GND, o OUT é 11 vezes o IN+. Funciona de 3 a 32 V e chega até o GND, mas só até 1,5 V abaixo da alimentação: em 5 V, o máximo dele é 3,5 V. Dá até 40 mA, e fica mais lento com o ganho: 1 MHz com ganho 1, 100 kHz com 10."
+  ],
+  "note": "an LM358, two op-amps, 3 to 32 V. Pins: 1 OUT1, 2 IN1-, 3 IN1+, 4 GND, 5 IN2+, 6 IN2-, 7 OUT2, 8 VCC. Its output goes from GND to 1.5 V below VCC, so at 5 V no more than 3.5 V; near GND it takes only some 50 uA, so a load that pulls the output up leaves it at about 0.7 V. An input never goes free: join IN- to OUT of an amplifier that is not used, and IN+ to GND",
+  "facts": [
+    "LM358",
+    ["2 amplifiers", "2 amplificadores"],
+    ["3 to 32 V", "3 a 32 V"],
+    ["40 mA at most", "40 mA no máximo"],
+    "1 MHz"
+  ],
+  "needs": [
+    ["3 to 32 V on VCC, and GND", "3 a 32 V no VCC, e GND"],
+    ["Something from OUT back to IN−", "Algo do OUT de volta pro IN−"]
+  ],
+  "practice": ["Prints the voltage that goes in and the one that comes out.", "Escreve a tensão que entra e a que sai."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"pin": "A1", "legs": ["IN1+"]},
+      {"pin": "A0", "legs": ["OUT1"]},
+      {"other": ["OUT1", "OUT1"], "legs": ["IN1-"]}
+    ],
+    "note": [
+      "The middle leg of a potentiometer goes on IN1+ too, with its ends on 5V and GND. Turn it: the two voltages are the same up to 3.5 V. IN2+ and IN2- may stay free.",
+      "A perna do meio de um potenciômetro também vai no IN1+, com as pontas no 5V e no GND. Gire: as duas tensões são iguais até 3,5 V. O IN2+ e o IN2- podem ficar livres."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 10000}, "tie": "with", "why": ["Two of them set the gain", "Dois deles definem o ganho"]},
+    {"part": "capacitor", "tie": "with", "why": ["Next to VCC, cleans its supply", "Perto do VCC, limpa a alimentação"]},
+    {"part": "lm741", "tie": "instead", "why": ["The one of the textbooks, for two supplies", "O dos livros, pra duas fontes"]},
+    {"part": "lm393", "tie": "instead", "why": ["Only says which of two voltages is higher", "Só diz qual de duas tensões é maior"]}
+  ]
+}

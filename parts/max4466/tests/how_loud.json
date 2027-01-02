@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "name": "How loud it is",
+  "license": "MIT",
+  "firmware": "how_loud.hex",
+  "parts": [
+    {"id": "MK1", "kind": "max4466", "loud": 0, "legs": ["a10", "a11", "a12"]}
+  ],
+  "wires": [
+    {"from": "A0", "to": "c10", "color": "#e0a526"},
+    {"from": "GND", "to": "c11", "color": "#2b2d31"},
+    {"from": "5V", "to": "c12", "color": "#d83a34"}
+  ]
+}

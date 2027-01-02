@@ -1,0 +1,7 @@
+{
+  "value": "4x RELAY",
+  "reads": ["IN1", "IN2", "IN3", "IN4", "NO1", "COM1", "NC1", "NO2", "COM2", "NC2", "NO3", "COM3", "NC3", "NO4", "COM4", "NC4", "VCC", "GND"],
+  "kicad": [
+    {"library": "Protobench", "name": "relay_module_4", "footprint": "Protobench:relay_module_4"}
+  ]
+}

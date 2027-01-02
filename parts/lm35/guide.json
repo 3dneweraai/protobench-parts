@@ -1,0 +1,48 @@
+{
+  "name": {"name": ["Temperature sensor LM35", "Sensor de temperatura LM35"]},
+  "short": "LM35",
+  "tag": "LM35",
+  "search": "lm35 temperature temperatura celsius sensor analog analogico termometro thermometer calor heat",
+  "shelf": "inputs",
+  "hint": [
+    "Gives 10 mV for each degree",
+    "Dá 10 mV por grau"
+  ],
+  "what": [
+    "Tells the temperature as a voltage that needs no formula: 10 mV for each °C. Use it in a thermometer, an alarm or to turn a fan on.",
+    "Diz a temperatura numa tensão que não pede fórmula: 10 mV por °C. Use num termômetro, num alarme ou pra ligar um ventilador."
+  ],
+  "how": [
+    "OUT is at 0.25 V at 25 °C and at 1 V at 100 °C. An analog pin sees steps of 5 mV, half a degree. Wired as here it goes from 2 to 150 °C: for less than that a TMP36 is simpler. It is fed with 4 to 30 V, and is within half a degree at room temperature.",
+    "O OUT fica em 0,25 V a 25 °C e em 1 V a 100 °C. Um pino analógico enxerga degraus de 5 mV, meio grau. Ligado assim, vai de 2 a 150 °C: pra menos que isso um TMP36 é mais simples. É alimentado com 4 a 30 V, e acerta em meio grau na temperatura ambiente."
+  ],
+  "here": [
+    "Here, change the temperature above.",
+    "Aqui, mude a temperatura ali em cima."
+  ],
+  "note": "an LM35: 10 mV for each degree, from 2 C up. Legs, with the flat side facing you: VCC (4 to 30 V), OUT, GND. In a sketch: analogRead(A0) * 500.0 / 1023. It does not work at 3.3 V",
+  "facts": [
+    "LM35",
+    ["10 mV for each °C", "10 mV por °C"],
+    ["2 to 150 °C", "2 a 150 °C"],
+    ["1 analog pin", "1 pino analógico"]
+  ],
+  "needs": [
+    ["4 V or more: the 5V of the board", "4 V ou mais: o 5V da placa"]
+  ],
+  "reading": {"says": "{celsius}"},
+  "practice": ["Shows the temperature on the serial monitor, in °C.", "Mostra a temperatura no monitor serial, em °C."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "A0", "legs": ["OUT"]},
+      {"pin": "GND", "legs": ["GND"]}
+    ],
+    "note": ["The flat side faces you.", "O lado plano fica virado pra você."]
+  },
+  "goes_with": [
+    {"part": "tmp36", "tie": "instead", "why": ["Goes below zero, and works at 3.3 V", "Vai abaixo de zero, e funciona com 3,3 V"]},
+    {"part": "temperature_sensor", "tie": "instead", "why": ["An NTC, which needs a resistor and a formula", "Um NTC, que pede um resistor e uma fórmula"]},
+    {"part": "lm393", "tie": "with", "why": ["Says when it is too hot, with no program", "Diz quando esquentou demais, sem programa"]}
+  ]
+}

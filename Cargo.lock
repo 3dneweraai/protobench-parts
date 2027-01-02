@@ -423,6 +423,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "hc74"
+version = "0.1.0"
+dependencies = [
+ "logic",
+ "protobench-part",
+]
+
+[[package]]
 name = "hc86"
 version = "0.1.0"
 dependencies = [
@@ -577,6 +585,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "max4466"
+version = "0.1.0"
+dependencies = [
+ "libm",
+ "protobench-part",
+]
+
+[[package]]
 name = "mcp23017"
 version = "0.1.0"
 dependencies = [
@@ -612,6 +628,13 @@ dependencies = [
 
 [[package]]
 name = "mpu6050"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "ne555"
 version = "0.1.0"
 dependencies = [
  "protobench-part",
@@ -818,6 +841,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "relay_module_1"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "relays",
+]
+
+[[package]]
+name = "relay_module_2"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "relays",
+]
+
+[[package]]
+name = "relay_module_4"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "relays",
+]
+
+[[package]]
+name = "relays"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "rotor"
 version = "0.1.0"
 dependencies = [
@@ -952,6 +1006,13 @@ dependencies = [
 
 [[package]]
 name = "sound_sensor"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "speaker"
 version = "0.1.0"
 dependencies = [
  "protobench-part",

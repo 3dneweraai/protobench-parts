@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "name": "A thermometer with no formula",
+  "license": "MIT",
+  "firmware": "degrees.hex",
+  "parts": [
+    {"id": "U1", "kind": "lm35", "celsius": 25, "legs": ["e10", "e11", "e12"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "a10", "color": "#d83a34"},
+    {"from": "A0", "to": "a11", "color": "#e0a526"},
+    {"from": "GND", "to": "a12", "color": "#2b2d31"}
+  ]
+}
