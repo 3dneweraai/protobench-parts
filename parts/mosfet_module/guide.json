@@ -43,8 +43,8 @@
       {"other": ["the other wire of the motor", "o outro fio do motor"], "legs": ["V-"]}
     ],
     "note": [
-      "The motor goes between V+ and V-, with its diode. VCC may stay free.",
-      "O motor vai entre o V+ e o V-, com o diodo dele. O VCC pode ficar livre."
+      "The motor goes between V+ and V-, with its diode. VCC and the screw of GND may stay free.",
+      "O motor vai entre o V+ e o V-, com o diodo dele. O VCC e o borne do GND podem ficar livres."
     ]
   },
   "goes_with": [
