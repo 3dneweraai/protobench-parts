@@ -1,0 +1,50 @@
+{
+  "name": {"name": ["Soil moisture sensor", "Sensor de umidade do solo"]},
+  "short": ["Soil", "Solo"],
+  "tag": ["soil", "solo"],
+  "tag_by_leg": true,
+  "search": "soil moisture humidity plant solo umidade terra planta horta irrigacao regar vaso yl-69 yl69 fc-28 fc28 hl-69 higrometro hygrometer lm393 garden",
+  "shelf": "inputs",
+  "hint": ["Says when a plant is thirsty", "Diz quando a planta está com sede"],
+  "what": [
+    "A fork that goes in the soil of a pot and says how wet it is. Use it to warn that a plant is thirsty, or to turn on a small pump.",
+    "Uma forquilha que se espeta na terra do vaso e diz o quanto ela está molhada. Use pra avisar que a planta está com sede, ou pra ligar uma bombinha."
+  ],
+  "how": [
+    "Water lets current go from one tooth to the other. AO is high when it is dry, near 5 V, and falls as it gets wet, to some 1.4 V in a glass of water. DO goes LOW when it is wetter than what the trimmer says. The current eats the teeth away in a few weeks: feed its VCC from a pin, and turn it on only to read. One that lasts is the capacitive kind.",
+    "A água deixa a corrente passar de um dente pro outro. O AO fica alto quando está seco, perto de 5 V, e cai conforme molha, até uns 1,4 V num copo d'água. O DO vai a LOW quando está mais molhado do que o trimpot marca. A corrente corrói os dentes em poucas semanas: alimente o VCC por um pino, e só ligue na hora de ler. O que dura é o do tipo capacitivo."
+  ],
+  "here": [
+    "Here, water the soil with the slider above, and turn the trimmer with the other.",
+    "Aqui, regue a terra com o controle ali em cima, e gire o trimpot com o outro."
+  ],
+  "note": "a resistive soil sensor with an LM393. `moisture` goes from 0, dry, to 1, in water: AO falls from VCC to 27 % of it, and is 65 % at 0.3. DO is LOW while AO is under `trimmer` × VCC: wet. It takes 8 mA at most, so a pin can feed its VCC only while it reads",
+  "facts": [
+    ["AO falls as it gets wet", "AO cai quando molha"],
+    ["DO: LOW when wet", "DO: LOW molhado"],
+    ["It wears out in the soil", "Se gasta na terra"],
+    ["3.3 or 5 V", "3,3 ou 5 V"]
+  ],
+  "needs": [["5 V on VCC, and GND", "5 V no VCC, e GND"], ["AO on an analog pin", "AO num pino analógico"]],
+  "now": ["lit"],
+  "practice": [
+    "Feeds the sensor only while it reads, and says when to water the plant.",
+    "Alimenta o sensor só enquanto lê, e diz quando regar a planta."
+  ],
+  "wiring": {
+    "rows": [
+      {"pin": "7", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"pin": "A0", "legs": ["AO"]}
+    ],
+    "note": [
+      "VCC on a pin, so that it is on only while it reads, and lasts longer.",
+      "O VCC num pino, pra ele só ficar ligado enquanto lê, e durar mais."
+    ]
+  },
+  "goes_with": [
+    {"part": "relay", "tie": "with", "why": ["Turns on the pump that waters", "Liga a bomba que rega"]},
+    {"part": "dht11", "tie": "with", "why": ["Says how hot and dry the air is", "Diz o calor e a umidade do ar"]},
+    {"part": "rain_sensor", "tie": "instead", "why": ["Says that it rains, and not that the soil is wet", "Diz que chove, e não que a terra está molhada"]}
+  ]
+}

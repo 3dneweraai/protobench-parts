@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": "A light on a coin cell, with no board",
+  "license": "MIT",
+  "firmware": "throwie.hex",
+  "parts": [
+    {"id": "BT1", "kind": "coin_cell", "charge": 1, "legs": ["a3", "a4"]},
+    {"id": "R1", "kind": "resistor", "ohms": 100, "legs": ["b3", "b7"]},
+    {"id": "D1", "kind": "led", "color": "red", "legs": ["c7", "c8"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "a8", "color": "#2b2d31"},
+    {"from": "GND", "to": "b4", "color": "#2b2d31"}
+  ]
+}

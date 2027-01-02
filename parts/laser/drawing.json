@@ -1,0 +1,47 @@
+{
+  "cable": {"colors": ["e0a526", "d83a34", "2b2d31"], "reach": 14, "room": [10, 20, 15]},
+  "body": {"at": [0, 0, 3], "half": [7.6, 14], "tall": [0, 11]},
+  "current": 7,
+  "paints": {
+    "board": {"color": "17181b", "rough": 0.45},
+    "black": {"color": "1d1e20", "rough": 0.55},
+    "brass": {"color": "c9a14a", "rough": 0.28, "metal": true},
+    "steel": {"color": "c9cbcd", "rough": 0.35, "metal": true},
+    "hole": {"color": "0a0a0b", "rough": 0.95},
+    "lens": {"color": "4a1414", "rough": 0.1, "lamps": [0, 1]},
+    "chip": {"color": "2a2b2f", "rough": 0.5},
+    "w0": {"color": "e0a526", "rough": 0.45},
+    "w1": {"color": "d83a34", "rough": 0.45},
+    "w2": {"color": "2b2d31", "rough": 0.45}
+  },
+  "labels": {
+    "names": {
+      "size": [7.6, 1.6],
+      "ground": "17181b",
+      "marks": [{"text": {"text": "S", "at": [1.26, 0.8], "tall": 1.3, "color": "e9eeee"}}, {"text": {"text": "-", "at": [6.34, 0.8], "tall": 1.3, "color": "e9eeee"}}]
+    },
+    "what": {
+      "size": [4, 1.5],
+      "ground": "17181b",
+      "marks": [{"text": {"text": "KY-008", "at": [2, 0.75], "tall": 0.9, "color": "e9eeee"}}]
+    }
+  },
+  "shapes": [
+    {"block": {"at": [0, 2.4, 0], "half": [7.5, 0.8, 9.25], "paint": "board", "bevel": 0.1}},
+    {"each": {"at": [[-5.6, 0, -3], [5.6, 0, -3]], "shapes": [{"post": {"at": [0, 0, 0], "radius": 1.3, "height": 1.6, "paint": "steel"}}, {"lathe": {"at": [0, 3.2, 0], "profile": [[0, 1.7], [0.03, 1.65], [0.03, 0]], "sides": 20, "paint": "steel"}}, {"lathe": {"at": [0, 3.23, 0], "profile": [[0, 1.2], [0.02, 1.15], [0.02, 0]], "sides": 20, "paint": "hole"}}]}},
+    {"block": {"at": [0, 4.45, -7.6], "half": [3.81, 1.25, 1.27], "paint": "black", "bevel": 0.15}},
+    {"each": {"at": [[-2.54, 4.45, -7.6], [0, 4.45, -7.6], [2.54, 4.45, -7.6]], "shapes": [{"tube": {"path": [[0, 0, 0], [0, 0, -3]], "radius": 0.32, "sides": 8, "paint": "steel"}}]}},
+    {"each": {"at": [[-2.54, 4.45, -11.6], [0, 4.45, -11.6], [2.54, 4.45, -11.6]], "shapes": [{"block": {"at": [0, 0, 0], "half": [1.2, 1.25, 2.6], "paint": "black", "bevel": 0.2}}]}},
+    {"label": {"at": [-3.8, 3.212, -5.9], "size": [7.6, 1.6], "print": "names", "rough": 0.45}},
+    {"label": {"at": [-7.3, 3.212, 6.6], "size": [4, 1.5], "print": "what", "rough": 0.45}},
+    {"block": {"at": [4.7, 3.5, 1.6], "half": [0.85, 0.35, 1.5], "paint": "chip"}},
+    {"lathe": {"at": [0, 6.5, 9], "toward": "front", "profile": [[-8.5, 0], [-8.5, 2.7], [-8.2, 3], [3.2, 3], [3.2, 3.25], [4.6, 3.25], [4.9, 3], [4.9, 1.6], [4.2, 1.5], [4.2, 0]], "sides": 32, "paint": "brass"}},
+    {"block": {"at": [0, 3.6, 5], "half": [2.2, 0.5, 3.6], "paint": "steel"}},
+    {"lathe": {"at": [0, 6.5, 13.3], "toward": "front", "profile": [[0, 1.45], [0.35, 1], [0.45, 0]], "sides": 24, "paint": "lens"}},
+    {"lamp": {"at": [0, 6.5, 15.5], "light": "red", "reach": 6, "times": 1.2}},
+    {"tube": {"path": [[-1.397, 3, -14.4], [-2.032, 3.9, -13.9], [-2.54, 4.45, -13.4]], "radius": 0.6, "paint": "w0"}},
+    {"tube": {"path": [[0.0, 3, -14.4], [0.0, 3.9, -13.9], [0, 4.45, -13.4]], "radius": 0.6, "paint": "w1"}},
+    {"tube": {"path": [[1.397, 3, -14.4], [2.032, 3.9, -13.9], [2.54, 4.45, -13.4]], "radius": 0.6, "paint": "w2"}}
+  ],
+  "above": {"case": {"fill": "25262b", "ink": "ffffff", "name": "KY-008"}}
+}

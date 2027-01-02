@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "name": "A 1N4007 saves a circuit from wires put the wrong way round",
+  "license": "MIT",
+  "firmware": "wrong_way.hex",
+  "parts": [
+    {"id": "D1", "kind": "rectifier", "legs": ["c5", "c8"]},
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["d8", "d12"]},
+    {"id": "D2", "kind": "rectifier", "legs": ["c21", "c18"]},
+    {"id": "R2", "kind": "resistor", "ohms": 220, "legs": ["d21", "d25"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "a5", "color": "#d83a34"},
+    {"from": "A0", "to": "a8", "color": "#e0a526"},
+    {"from": "GND", "to": "a12", "color": "#2b2d31"},
+    {"from": "5V", "to": "a18", "color": "#d83a34"},
+    {"from": "A1", "to": "a21", "color": "#3aa861"},
+    {"from": "GND", "to": "a25", "color": "#2b2d31"}
+  ]
+}

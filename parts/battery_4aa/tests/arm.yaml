@@ -1,0 +1,7 @@
+name: They go where they are told, and the board feeds neither
+always: { dangers: none }
+steps:
+  - expect: { M1: { angle: about 34° ± 6 }, M2: { angle: about 145° ± 6 } }
+    within: 800 ms
+  - expect: { M1: { angle: about 145° ± 6 }, M2: { angle: about 34° ± 6 } }
+    within: 1500 ms

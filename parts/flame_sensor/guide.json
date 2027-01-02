@@ -1,0 +1,51 @@
+{
+  "name": {"name": ["Flame sensor", "Sensor de chama"]},
+  "short": ["Flame", "Chama"],
+  "tag": ["flame", "chama"],
+  "tag_by_leg": true,
+  "search": "flame fire sensor chama fogo incendio ky-026 ky026 infrared infravermelho ir lm393 yg1006 alarm alarme vela isqueiro candle lighter",
+  "shelf": "inputs",
+  "hint": ["Sees a flame, from almost a meter", "Vê uma chama, a quase um metro"],
+  "what": [
+    "Sees the infrared light that a flame gives off. It tells a candle or a lighter some 80 cm away, and a bigger fire farther. Use it to put out a candle with a fan, or to sound an alarm.",
+    "Vê a luz infravermelha que uma chama solta. Percebe uma vela ou um isqueiro a uns 80 cm, e um fogo maior de mais longe. Use pra apagar uma vela com um cooler, ou pra tocar um alarme."
+  ],
+  "how": [
+    "AO falls as the flame comes near: almost 5 V with none, half of that at 30 cm and close to 0 by its side. DO is for when yes or no is enough: it goes LOW when AO falls under what the trimmer says, and the second light of the board comes on. It sees infrared, and not fire: the sun and an old light bulb fool it, and it is not a fire alarm to trust a house to.",
+    "O AO cai conforme a chama chega perto: quase 5 V sem nenhuma, metade disso a 30 cm e perto de 0 ao lado dela. O DO é pra quando basta sim ou não: vai a LOW quando o AO cai abaixo do que o trimpot marca, e a segunda luz da placa acende. Ele vê infravermelho, e não fogo: o sol e uma lâmpada incandescente enganam ele, e ele não é um alarme de incêndio a que se confie uma casa."
+  ],
+  "here": [
+    "Here, bring a flame near with the slider above, and turn the trimmer with the other.",
+    "Aqui, aproxime uma chama com o controle ali em cima, e gire o trimpot com o outro."
+  ],
+  "note": "a 4-pin flame sensor with an LM393. `distance` is how far a small flame is, 300 when there is none: AO is VCC × d² / (d² + 30²), so half at 30 cm and 88 % at 80 cm. DO is LOW while AO is under `trimmer` × VCC, and HIGH with no flame",
+  "facts": [
+    ["Up to some 80 cm", "Até uns 80 cm"],
+    ["AO falls as it comes near", "AO cai ao aproximar"],
+    ["DO: LOW with a flame", "DO: LOW com chama"],
+    ["3.3 or 5 V", "3,3 ou 5 V"]
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["DO on any pin, or AO on an analog one", "DO em qualquer pino, ou AO num analógico"]
+  ],
+  "reading": {"says": "{distance}"},
+  "now": ["lit"],
+  "practice": [
+    "Sounds the alarm on the serial monitor while there is a flame, and says how strong it is.",
+    "Dá o alarme no monitor serial enquanto há uma chama, e diz o quanto ela é forte."
+  ],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"pin": "2", "legs": ["DO"]},
+      {"pin": "A0", "legs": ["AO"]}
+    ]
+  },
+  "goes_with": [
+    {"part": "fan", "tie": "with", "why": ["Blows the candle out", "Apaga a vela"]},
+    {"part": "passive_buzzer", "tie": "with", "why": ["Sounds the alarm", "Toca o alarme"]},
+    {"part": "gas_sensor", "tie": "instead", "why": ["Smells smoke, where the flame is not seen", "Sente fumaça, onde a chama não se vê"]}
+  ]
+}

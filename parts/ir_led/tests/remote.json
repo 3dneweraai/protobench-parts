@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "name": "A remote control for a TV",
+  "license": "MIT",
+  "firmware": "remote.hex",
+  "parts": [
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["c4", "c8"]},
+    {"id": "D1", "kind": "ir_led", "legs": ["d8", "d9"]}
+  ],
+  "wires": [
+    {"from": "D3", "to": "a4", "color": "#e0a526"},
+    {"from": "GND", "to": "a9", "color": "#2b2d31"}
+  ]
+}

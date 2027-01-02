@@ -1,0 +1,40 @@
+{
+  "name": {"name": ["Sound sensor", "Sensor de som"]},
+  "short": ["Sound", "Som"],
+  "tag": ["sound", "som"],
+  "tag_by_leg": true,
+  "search": "sound sensor som microphone microfone mic clap palma barulho noise ruido ky-038 ky038 ky-037 ky037 fc-04 fc04 lm393 electret eletreto voz volume",
+  "shelf": "inputs",
+  "hint": ["Hears a clap", "Ouve uma palma"],
+  "what": [
+    "A small microphone that says when there is a loud sound. Use it to turn a light on with a clap. It does not record, nor tell one sound from another.",
+    "Um microfone pequeno que avisa quando há um som alto. Use pra acender uma luz com uma palma. Ele não grava, nem distingue um som do outro."
+  ],
+  "how": [
+    "OUT is HIGH in silence and goes LOW at each crest of a sound that is louder than what the trimmer says. Sound is a wave, so for one clap OUT goes up and down dozens of times: count the first, and look away for a while. On some boards, such as the KY-038, it is the other way round, and there is a fourth pin with the wave itself.",
+    "O OUT fica HIGH no silêncio e vai a LOW em cada crista de um som mais alto do que o trimpot marca. Som é uma onda, então numa palma só o OUT sobe e desce dezenas de vezes: conte a primeira, e ignore o resto por um tempo. Em algumas placas, como a KY-038, é o contrário, e há um quarto pino com a própria onda."
+  ],
+  "here": [
+    "Here, make a sound with the slider above. It is a whistle of 1 kHz for as long as it is loud.",
+    "Aqui, faça um som com o controle ali em cima. É um apito de 1 kHz enquanto estiver alto."
+  ],
+  "note": "a 3-pin sound sensor with an LM393. `loudness` is the sound in decibels, 40 for a quiet room and 90 or more for a clap; `trimmer` is from how many it hears. Over that, OUT goes LOW for part of each wave, 1,000 times a second, and is HIGH in between. A program takes the first LOW and waits",
+  "facts": [
+    ["OUT: LOW at each crest", "OUT: LOW em cada crista"],
+    ["Trimmer for how loud", "Trimpot pro volume"],
+    ["Does not record", "Não grava"],
+    ["3.3 or 5 V", "3,3 ou 5 V"]
+  ],
+  "needs": [["5 V on VCC, and GND", "5 V no VCC, e GND"], ["OUT on a digital pin", "OUT num pino digital"]],
+  "now": ["lit"],
+  "practice": [
+    "A clap turns the light of the board on, and another turns it off.",
+    "Uma palma acende a luz da placa, e outra apaga."
+  ],
+  "wiring": {"rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "2", "legs": ["OUT"]}]},
+  "goes_with": [
+    {"part": "relay", "tie": "with", "why": ["Turns on a lamp with a clap", "Acende uma lâmpada com uma palma"]},
+    {"part": "led", "tie": "with", "why": ["Shows that it heard", "Mostra que ele ouviu"]},
+    {"part": "motion_sensor", "tie": "instead", "why": ["Notices someone who makes no noise", "Percebe quem não faz barulho"]}
+  ]
+}
