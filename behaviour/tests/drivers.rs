@@ -55,6 +55,7 @@ fn half_of_the_time_on_it_takes_half() {
     rig.beat("EN1", Span::from_us(500));
     let whole = (9.0 - 1.6) / (MOTOR + 1.66);
     rig.wait(Span::from_ms(2));
+    rig.amperes(9.0);
     // However the beat falls on the milliseconds it is counted by.
     for ms in 0..30 {
         rig.wait(Span::from_ms(1));

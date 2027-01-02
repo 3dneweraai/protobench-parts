@@ -20,6 +20,8 @@ const FED: [&str; 7] = ["GND", "VCC", "VEE", "VMOT", "VM", "12V", "5V"];
 const PIN: f64 = 25.0;
 /// How long a pin is left where it is before the next thing is done.
 const REST: Span = Span::from_us(1);
+/// How often a part is told that time went by.
+const MS: Span = Span::from_ms(1);
 
 /// The pins of a board, one for each leg of the part, that do what they were
 /// told beforehand.
@@ -82,6 +84,8 @@ pub struct Rig {
     /// The net of each leg, one for all those called the same.
     nets: Vec<NetId>,
     at: Time,
+    /// Until when the part was told that time went by.
+    passed: Time,
 }
 
 impl Rig {
@@ -151,6 +155,7 @@ impl Rig {
             names,
             nets,
             at: Time::ZERO,
+            passed: Time::ZERO,
         };
         for (leg, volts) in volts.iter().filter(|(leg, _)| !is_fed(leg)) {
             rig.sets(Time::ZERO, leg, Some(*volts));
@@ -231,9 +236,16 @@ impl Rig {
         part.drives(PinId(leg)) != Drive::HighZ
     }
 
-    /// What its first branch takes at so many volts, in amperes.
+    /// What its first branch takes at so many volts, in amperes, over the last
+    /// whole millisecond. A part is told of each as it ends, so what was before
+    /// the first time this is asked counts as one.
     pub fn amperes(&mut self, volts: f64) -> f64 {
         let part: &mut Coded = self.bench.engine_mut(self.part).unwrap();
-        part.resists(volts).map_or(0.0, |ohms| volts / ohms)
+        let mut ohms = None;
+        while self.passed + MS <= self.at {
+            self.passed = self.passed + MS;
+            ohms = part.resists(volts);
+        }
+        ohms.map_or(0.0, |ohms| volts / ohms)
     }
 }
