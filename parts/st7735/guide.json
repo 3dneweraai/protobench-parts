@@ -35,7 +35,6 @@
     ["CS, A0 and RESET on three pins the program knows of", "CS, A0 e RESET em três pinos que o programa conheça"]
   ],
   "now": ["picture"],
-  "example": "Bricks",
   "practice": ["Writes a word on a blue screen.", "Escreve uma palavra numa tela azul."],
   "wiring": {
     "rows": [
