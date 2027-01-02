@@ -1,6 +1,7 @@
 name: Half a turn of the ringing says its 10 mH
 steps:
   # pi * sqrt(10 mH * 1 uF) is 314 us, and 20 ohms of wire make it 316: 10.1 mH.
+  # A pulse is counted by 4 us in 314, and the inductance goes by its square.
   - expect:
-      serial: { prints: "<9.9 to 10.3> mH" }
+      serial: { prints: "<9.6 to 10.4> mH" }
     within: 1 s
