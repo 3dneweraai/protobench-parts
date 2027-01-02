@@ -1,0 +1,49 @@
+{
+  "name": {"name": ["Infrared receiver and remote", "Receptor infravermelho e controle"]},
+  "short": ["Remote", "Controle"],
+  "tag": "IR",
+  "search": "infrared infravermelho ir remote control controle remoto receiver receptor vs1838b tsop nec irremote",
+  "shelf": "inputs",
+  "hint": [
+    "Turns things on and off from the sofa",
+    "Liga e desliga coisas de longe, com um controle"
+  ],
+  "what": [
+    "Sees the buttons of a remote control, like a TV does. Use it to turn things on from afar, with the little remote it comes with.",
+    "Enxerga os botões de um controle remoto, como uma TV faz. Use pra ligar coisas de longe, com o controlinho que vem junto."
+  ],
+  "how": [
+    "The remote blinks a light nobody sees, 38,000 times a second, and the receiver shows on OUT when that light is on: low with light, high without. Each button sends a number of its own, and, while it is held, a short word that says it still is. The IRremote library reads all that.",
+    "O controle pisca uma luz que ninguém vê, 38.000 vezes por segundo, e o receptor mostra no OUT quando essa luz está acesa: desligado com luz, ligado sem ela. Cada botão manda um número só dele e, enquanto fica apertado, uma palavra curta que diz que ele continua assim. A biblioteca IRremote lê tudo isso."
+  ],
+  "here": [
+    "Here, the buttons of the remote are in the inspector, beside the bench: press one, or hold it. It always sees them, as if the remote were close.",
+    "Aqui, os botões do controle ficam no inspetor, ao lado da bancada: aperte um, ou segure. Ele sempre enxerga, como se o controle estivesse perto."
+  ],
+  "note": "a VS1838B, seen from its round side OUT, GND, VCC, with the flat remote of 21 buttons of the kits. OUT is high at rest, through 30 kΩ, and low while the remote's light is on. NEC, at address 0x00, one word for each press and a `still` every 108 ms while it is held. The commands: CH- 0x45, CH 0x46, CH+ 0x47, |<< 0x44, >>| 0x40, >|| 0x43, - 0x07, + 0x15, EQ 0x09, 0 0x16, 100+ 0x19, 200+ 0x0D, 1 0x0C, 2 0x18, 3 0x5E, 4 0x08, 5 0x1C, 6 0x5A, 7 0x42, 8 0x52, 9 0x4A. Not simulated: how far the remote is, other lights, and other remotes. In a sketch: IRremote.hpp, IrReceiver.begin(2), then if (IrReceiver.decode()) { IrReceiver.decodedIRData.command; IrReceiver.resume(); }",
+  "facts": [
+    "VS1838B, 38 kHz",
+    "NEC",
+    ["21 buttons", "21 botões"],
+    "2.7–5.5 V"
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["A pin for OUT", "Um pino pro OUT"]
+  ],
+  "now": ["keys"],
+  "practice": ["Writes the number of each button you press.", "Escreve o número de cada botão que você aperta."],
+  "example": "Lamp with a remote",
+  "wiring": {
+    "rows": [
+      {"pin": "2", "legs": ["OUT"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"pin": "5V", "legs": ["VCC"]}
+    ]
+  },
+  "goes_with": [
+    {"part": "relay", "tie": "with", "why": ["Turns a lamp on from the sofa", "Acende uma lâmpada sem levantar"]},
+    {"part": "servo", "tie": "with", "why": ["Moves as you hold a button", "Mexe enquanto você segura um botão"]},
+    {"part": "keypad", "tie": "instead", "why": ["Keys on wires, with no remote to lose", "Teclas com fio, sem controle pra perder"]}
+  ]
+}

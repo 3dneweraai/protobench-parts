@@ -1,0 +1,9 @@
+name: Its leg tells of each measure, 10 a second
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "750 0 -1200" } }
+    within: 1 s
+  - set: U1
+    microteslas: 50
+  - expect: { serial: { prints: "1500 0 -1200" } }
+    within: 300 ms

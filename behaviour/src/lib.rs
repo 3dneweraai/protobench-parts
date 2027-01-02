@@ -121,6 +121,8 @@ pub struct Coded {
     drives: Vec<Drive>,
     /// What its first branch was last said to be, in ohms.
     resists: Option<f64>,
+    /// The key that is down as it begins, each time it does.
+    begins: Option<usize>,
 }
 
 impl Coded {
@@ -140,6 +142,7 @@ impl Coded {
         Self {
             drives: vec![Drive::HighZ; engine.descriptor().pins.len()],
             resists: None,
+            begins: None,
             engine,
             works,
             dials: dials.to_vec(),
@@ -192,6 +195,27 @@ impl Coded {
         self.works.moves().angle
     }
 
+    /// Holds down the key with this printed on it, or lets go of it.
+    ///
+    /// # Panics
+    ///
+    /// When it has none, or stops the run.
+    pub fn press(&mut self, id: &str, key: &str, is_down: bool) {
+        let key = package(id).keys.named(key);
+        let key = key.unwrap_or_else(|| panic!("`{id}` has no such key"));
+        let now = self.engine.now();
+        self.works.press(now, key, is_down).unwrap();
+    }
+
+    /// The same part with this key down from the start, and again from the start
+    /// when it is reset.
+    #[must_use]
+    pub fn holding(mut self, id: &str, key: &str) -> Self {
+        self.press(id, key, true);
+        self.begins = package(id).keys.named(key);
+        self
+    }
+
     /// Tells it of a dial that moved.
     #[allow(clippy::float_cmp)]
     fn hand(&mut self) -> Result<(), EngineError> {
@@ -239,6 +263,10 @@ impl Engine for Coded {
     fn reset(&mut self) {
         self.drives.fill(Drive::HighZ);
         self.engine.reset();
+        if let Some(key) = self.begins {
+            // What it says of it is heard by the next that is asked of it.
+            let _ = self.works.press(Time::ZERO, key, true);
+        }
     }
 
     fn snapshot(&self, to: &mut Vec<u8>) -> Result<(), EngineError> {
@@ -315,6 +343,12 @@ legs!(
     Lcd { GND = 0, VCC = 1, SDA = 2, SCL = 3 }
 );
 legs!(
+    /// The same display with its own sixteen pins.
+    BareLcd {
+        VSS = 0, VDD = 1, V0 = 2, RS = 3, RW = 4, E = 5, D0 = 6, A = 14, K = 15
+    }
+);
+legs!(
     /// A display of 128 by 64 dots.
     Oled { GND = 0, VCC = 1, SCL = 2, SDA = 3 }
 );
@@ -346,9 +380,9 @@ legs!(
 #[allow(clippy::new_ret_no_self)]
 mod made {
     use super::{
-        Adapter, BipolarStepper, Buzzer, Clock, Coded, Dht, Dial, GearedStepper, Lcd, Motion, Ohm,
-        Oled, Panel, PinId, Pixels, Ranger, Screen, Servo, ShiftRegister, Span, StepDriver, Strip,
-        Thermometer, Tone,
+        Adapter, BareLcd, BipolarStepper, Buzzer, Clock, Coded, Dht, Dial, GearedStepper, Lcd,
+        Motion, Ohm, Oled, Panel, PinId, Pixels, Ranger, Screen, Servo, ShiftRegister, Span,
+        StepDriver, Strip, Thermometer, Tone,
     };
 
     impl GearedStepper {
@@ -518,6 +552,16 @@ mod made {
         #[must_use]
         pub fn new(screen: &Screen) -> Coded {
             let coded = Coded::new("lcd", &[]);
+            screen.follow(coded.works().screen());
+            coded
+        }
+    }
+
+    impl BareLcd {
+        /// One that shows on `screen`.
+        #[must_use]
+        pub fn new(screen: &Screen) -> Coded {
+            let coded = Coded::new("lcd_parallel", &[]);
             screen.follow(coded.works().screen());
             coded
         }

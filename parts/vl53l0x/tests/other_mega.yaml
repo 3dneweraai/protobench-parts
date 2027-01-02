@@ -1,0 +1,13 @@
+name: It is off while its leg is low, and then goes on by itself
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "nobody" } }
+    within: 2 s
+  - expect: { serial: { prints: "found now" } }
+    within: 3 s
+  - expect: { serial: { prints: "200 mm" } }
+    within: 1 s
+  - set: U1
+    millimeters: 45
+  - expect: { serial: { prints: "45 mm" } }
+    within: 1 s

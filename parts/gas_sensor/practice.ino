@@ -1,4 +1,3 @@
-const int GAS_PIN = A0;
 const int TOO_MUCH = 400;
 
 void setup() {
@@ -6,8 +5,8 @@ void setup() {
 }
 
 void loop() {
-  int gas = analogRead(GAS_PIN);
-  Serial.print(gas);
-  Serial.println(gas > TOO_MUCH ? " Open the window!" : "");
+  int gas = analogRead(A0);
+  if (gas > TOO_MUCH) Serial.print("Gas! ");
+  Serial.println(gas);
   delay(500);
 }

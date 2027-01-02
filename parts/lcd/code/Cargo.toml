@@ -11,6 +11,7 @@ publish.workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+hd44780.workspace = true
 protobench-part.workspace = true
 
 [lints]

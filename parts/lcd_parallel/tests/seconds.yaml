@@ -1,0 +1,16 @@
+name: The letters are seen only once the contrast is turned down
+steps:
+  - expect: { LCD1: { shows: ["", ""] } }
+    within: 300 ms
+  - wait: 200 ms
+  - expect: { LCD1: { shows: ["", ""] } }
+  - expect: { LCD1: lit }
+  - set: P1
+    turn: 10%
+  - expect: { LCD1: { shows: "2 s" } }
+    within: 3 s
+  - expect: { LCD1: { shows: "Protobench" } }
+  - set: P1
+    turn: 60%
+  - expect: { LCD1: { shows: ["", ""] } }
+    within: 100 ms
