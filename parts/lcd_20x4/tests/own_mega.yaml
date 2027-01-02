@@ -1,0 +1,5 @@
+name: The last line fills up to its end
+always: { problems: none }
+steps:
+  - expect: { LCD1: { shows: "A*C*E*G*I*K*M*O*Q*S" } }
+    within: 1 s

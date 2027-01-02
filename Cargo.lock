@@ -251,6 +251,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
 
 [[package]]
+name = "hd44780"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "hours"
 version = "0.1.0"
 dependencies = [
@@ -297,6 +304,15 @@ dependencies = [
 name = "lcd"
 version = "0.1.0"
 dependencies = [
+ "hd44780",
+ "protobench-part",
+]
+
+[[package]]
+name = "lcd_20x4"
+version = "0.1.0"
+dependencies = [
+ "hd44780",
  "protobench-part",
 ]
 
@@ -359,6 +375,15 @@ name = "oled"
 version = "0.1.0"
 dependencies = [
  "protobench-part",
+ "ssd1306",
+]
+
+[[package]]
+name = "oled_128x32"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "ssd1306",
 ]
 
 [[package]]
@@ -645,6 +670,14 @@ name = "spin"
 version = "0.9.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3763264f6b73151db08c50ff20d7d8a0b8796e021cdea7ceedad07b80155fa0e"
+
+[[package]]
+name = "ssd1306"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "shines",
+]
 
 [[package]]
 name = "stepper"

@@ -1,0 +1,7 @@
+name: It writes each line, and what runs past the first goes on in the third
+always: { problems: none }
+steps:
+  - expect: { LCD1: { shows: ["This is line 1     <*>", "This is line 2     <*>", "This is line 3     <*>", "This is line 4     <*>"] } }
+    within: 1 s
+  - expect: { LCD1: { shows: ["One that runs past t", "", "he end", ""] } }
+    within: 1 s

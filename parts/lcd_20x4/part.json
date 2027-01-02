@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "lcd_20x4",
+  "letter": "LCD",
+  "shopping": {"name": ["LCD display 20 × 4, with I²C adapter", "Display LCD 20 × 4, com adaptador I²C"]},
+  "shows": ["text"],
+  "legs": [{"name": "GND"}, {"name": "VCC"}, {"name": "SDA"}, {"name": "SCL"}],
+  "code": {
+    "interface": 1,
+    "told_as": "lcd-i2c",
+    "fed": {"by": "VCC", "against": "GND", "volts": 4},
+    "passes": true,
+    "shows": "characters",
+    "size": [20, 4],
+    "hears": [{"i2c": {}}]
+  },
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 120},
+    {"between": ["VCC", "SDA"], "how": "resists", "ohms": 4700},
+    {"between": ["VCC", "SCL"], "how": "resists", "ohms": 4700}
+  ],
+  "limits": {"volts": 6},
+  "i2c": {"address": "0x27", "sda": "SDA", "scl": "SCL"},
+  "deeds": [{"does": "shows", "needs": ["joined", {"power": 4}, {"bus": ["SDA", "SCL"]}, "does"]}],
+  "words": {
+    "write_it": ["Its address is 0x27: see that the program uses it, says 20 by 4, starts it and prints.", "O endereço dele é 0x27: veja se o programa usa esse, diz 20 por 4, inicia e escreve."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]}
+  ]
+}

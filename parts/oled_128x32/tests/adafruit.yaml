@@ -1,0 +1,9 @@
+name: It shows every dot that was drawn, to the last row, and then all the others
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - expect: { OLED1: { dots: 1024 to 1026 } }
+    within: 1 s
+  - expect: { OLED1: { dots: 3070 to 3072 } }
+    within: 1 s

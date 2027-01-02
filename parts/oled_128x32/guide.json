@@ -1,0 +1,36 @@
+{
+  "name": {"name": ["OLED display, 128 × 32", "Display OLED 128 × 32"]},
+  "short": "OLED 128 × 32",
+  "tag": "OLED",
+  "search": "oled display tela ssd1306 128x32 0.91 i2c twi grafico graphic pixels pontos visor fino",
+  "shelf": "shows",
+  "hint": [
+    "A strip of 128 × 32 dots: a line or two, large",
+    "Uma faixa de 128 × 32 pontos: uma ou duas linhas grandes"
+  ],
+  "what": [
+    "A narrow screen of 128 × 32 dots, for a number or a couple of lines of text where there is little room.",
+    "Uma tela estreita de 128 × 32 pontos, pra um número ou umas linhas de texto onde há pouco espaço."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x3C and its chip is the SSD1306, as that of the 128 × 64 one. The program has to say 32 rows and not 64: the library then keeps the picture in 512 bytes of memory, half as much.",
+    "É ligada por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x3C e o chip é o SSD1306, como o da de 128 × 64. O programa precisa dizer 32 linhas, e não 64: aí a biblioteca guarda a imagem em 512 bytes de memória, a metade."
+  ],
+  "note": "128 x 32 dots that shine, an SSD1306 at I2C address 0x3C: SDA to A4, SCL to A5 (on a Mega, D20 and D21); it pulls both up itself. It works as `oled`, with the first 32 of the 64 rows of its memory on the glass: 0xA8 0x1F and 0xDA 0x02 say so, which the libraries send when told 128 by 32. Told 64, the run stops and says so. In a sketch: Adafruit_SSD1306 display(128, 32, &Wire, -1), with begin(SSD1306_SWITCHCAPVCC, 0x3C), which takes 512 bytes of memory; or U8g2, U8G2_SSD1306_128X32_UNIVISION_F_HW_I2C display(U8G2_R0). `run` tells how many dots are lit, and draws them at the end",
+  "facts": ["128 × 32", "I²C 0x3C", "3.3–5 V", ["One color", "Uma cor"], "SSD1306"],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
+  ],
+  "now": ["dots"],
+  "practice": ["Writes a word in large letters.", "Escreve uma palavra em letras grandes."],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}],
+    "note": ["No resistors: the module has its own on SDA and SCL.", "Sem resistores: o módulo já tem os dele no SDA e no SCL."]
+  },
+  "goes_with": [
+    {"part": "oled", "tie": "instead", "why": ["Twice the rows, with the same chip", "O dobro de linhas, com o mesmo chip"]},
+    {"part": "lcd", "tie": "instead", "why": ["Simpler, text only", "Mais simples, só texto"]},
+    {"part": "dht22", "tie": "with", "why": ["Gives it a number to show", "Dá um número pra mostrar"]}
+  ]
+}

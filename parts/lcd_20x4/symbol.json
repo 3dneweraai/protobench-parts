@@ -1,0 +1,4 @@
+{
+  "value": "LCD 20 × 4",
+  "kicad": [{"library": "Protobench", "name": "lcd_20x4", "footprint": "Protobench:lcd_20x4"}]
+}

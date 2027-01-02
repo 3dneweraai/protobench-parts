@@ -1,0 +1,18 @@
+[package]
+name = "lcd_20x4"
+description = "A display of four lines of twenty characters, on an I²C bus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hd44780.workspace = true
+protobench-part.workspace = true
+
+[lints]
+workspace = true

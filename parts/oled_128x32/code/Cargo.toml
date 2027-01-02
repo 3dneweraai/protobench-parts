@@ -1,0 +1,18 @@
+[package]
+name = "oled_128x32"
+description = "A display of 128 by 32 dots that shine, on an I²C bus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+ssd1306.workspace = true
+
+[lints]
+workspace = true

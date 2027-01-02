@@ -12,6 +12,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 protobench-part.workspace = true
+ssd1306.workspace = true
 
 [lints]
 workspace = true

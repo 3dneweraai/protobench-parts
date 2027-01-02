@@ -1,0 +1,39 @@
+{
+  "cable": {
+    "colors": ["3f7fd9", "3aa861", "d83a34", "2b2d31"],
+    "reach": 18,
+    "room": [35, 5.2, 18],
+    "turns_back": [0, 3.87, -8]
+  },
+  "body": {"half": [19, 6], "tall": [0, 4.2]},
+  "paints": {
+    "board": {"color": "1c4fa0", "rough": 0.4},
+    "black": {"color": "1d1e20", "rough": 0.55},
+    "steel": {"color": "c9cbcd", "rough": 0.35, "metal": true},
+    "gold": {"color": "d2a94a", "rough": 0.4, "metal": true},
+    "glass": {"color": "07080a", "rough": 0.12},
+    "tape": {"color": "7a4a1e", "rough": 0.4},
+    "dark": {"color": "2b2d31", "rough": 0.45},
+    "green": {"color": "3aa861", "rough": 0.45},
+    "blue": {"color": "3f7fd9", "rough": 0.45},
+    "red": {"color": "d83a34", "rough": 0.45}
+  },
+  "labels": {
+    "names": {"size": [3, 10.16], "ground": "1c4fa0", "marks": [{"text": {"text": "SDA", "at": [1.5, 8.89], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "SCL", "at": [1.5, 6.35], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "VCC", "at": [1.5, 3.81], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "GND", "at": [1.5, 1.27], "tall": 0.95, "color": "f1efe9"}}]}
+  },
+  "shapes": [
+    {"block": {"at": [0, 1.8, 0], "half": [19, 0.8, 6], "paint": "board", "bevel": 0.1}},
+    {"each": {"at": [[-17.5, 2.6, 3.81], [-17.5, 2.6, 1.27], [-17.5, 2.6, -1.27], [-17.5, 2.6, -3.81]], "shapes": [{"post": {"at": [0, 0, 0], "radius": 0.95, "height": 0.04, "paint": "steel"}}, {"block": {"at": [0, 0.55, 0], "half": [0.32, 0.55, 0.32], "paint": "gold", "bevel": 0.05}}, {"block": {"at": [-1.4, 1.27, 0], "half": [1.6, 0.32, 0.32], "paint": "gold", "bevel": 0.05}}]}},
+    {"block": {"at": [-19.9, 3.87, 0], "half": [1.2, 1.25, 5.08], "paint": "black", "bevel": 0.1}},
+    {"each": {"at": [[-24.6, 3.87, 3.81], [-24.6, 3.87, 1.27], [-24.6, 3.87, -1.27], [-24.6, 3.87, -3.81]], "shapes": [{"block": {"at": [0, 0, 0], "half": [3.5, 1.25, 1.22], "paint": "black", "bevel": 0.15}}]}},
+    {"tube": {"path": [[-28, 3.87, 3.81], [-32.5, 3.87, 3.81], [-34, 3.8, 1.81], [-33.5, 3.4, -10.6], [-18.155, 3, -13], [-3.81, 3, -18]], "radius": 0.6, "sides": 8, "paint": "blue"}},
+    {"tube": {"path": [[-28, 3.87, 1.27], [-31, 3.87, 1.27], [-32.5, 3.8, -0.73], [-32, 3.4, -9.4], [-16.135, 3, -13], [-1.27, 3, -18]], "radius": 0.6, "sides": 8, "paint": "green"}},
+    {"tube": {"path": [[-28, 3.87, -1.27], [-29.5, 3.87, -1.27], [-31, 3.8, -3.27], [-30.5, 3.4, -8.2], [-14.115, 3, -13], [1.27, 3, -18]], "radius": 0.6, "sides": 8, "paint": "red"}},
+    {"tube": {"path": [[-28, 3.87, -3.81], [-28, 3.87, -3.81], [-29.5, 3.8, -5.81], [-29, 3.4, -7], [-12.095, 3, -13], [3.81, 3, -18]], "radius": 0.6, "sides": 8, "paint": "dark"}},
+    {"label": {"at": [-16.4, 2.635, -5.08], "size": [3, 10.16], "print": "names", "rough": 0.4}},
+    {"block": {"at": [3.4, 3.35, 0], "half": [15, 0.75, 5.75], "paint": "glass", "bevel": 0.15}},
+    {"block": {"at": [18.5, 3.05, 0], "half": [0.8, 0.45, 3.6], "paint": "tape", "bevel": 0.2}},
+    {"screen": {"at": [1.2, 4.13, 0], "half": [11.19, 2.79], "shows": "dots", "paint": "glass"}}
+  ],
+  "above": {"case": {"fill": "1f3a78", "ink": "ffffff", "name": "OLED 0.91"}}
+}

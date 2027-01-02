@@ -1,0 +1,33 @@
+{
+  "name": {"name": ["LCD display, 20 × 4", "Display LCD 20 × 4"]},
+  "short": "LCD 20 × 4",
+  "tag": "LCD",
+  "search": "lcd display tela texto text 20x4 2004 i2c twi pcf8574 hd44780 visor quatro linhas four lines",
+  "shelf": "shows",
+  "hint": ["Shows four lines of 20 characters", "Mostra quatro linhas de 20 letras"],
+  "what": [
+    "A screen that shows four lines of 20 characters each: a menu, or several readings at once.",
+    "Uma tela que mostra quatro linhas de 20 caracteres cada: um menu, ou várias leituras de uma vez."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x27. The LiquidCrystal I2C library writes the text, with print(), and setCursor() says where. A text that runs past the end of the first line goes on in the third, here and on the real one: that is how its chip counts.",
+    "É ligada por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x27. A biblioteca LiquidCrystal I2C escreve o texto, com print(), e o setCursor() diz onde. Um texto que passa do fim da primeira linha continua na terceira, aqui e na de verdade: é assim que o chip dela conta."
+  ],
+  "note": "20 x 4 characters (HD44780) behind a PCF8574 at I2C address 0x27: SDA to A4, SCL to A5 (on a Mega, D20 and D21); it pulls both up itself. It works as `lcd`: a byte written to it is the pins of the display, bit 0 RS, 1 RW, 2 E, 3 the backlight, 4 to 7 its data D4 to D7, four bits at a time. The lines begin at 0x00, 0x40, 0x14 and 0x54 of its memory: what runs past the first goes on in the third. In a sketch: LiquidCrystal_I2C lcd(0x27, 20, 4), with lcd.init() and lcd.backlight(). `run` tells what it shows",
+  "facts": ["20 × 4", "I²C 0x27", "5 V", ["42 mA with the backlight", "42 mA com a luz acesa"]],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
+  ],
+  "now": ["lines"],
+  "practice": ["Writes on the first line and on the fourth.", "Escreve na primeira linha e na quarta."],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}],
+    "note": ["No resistors: the module has its own on SDA and SCL.", "Sem resistores: o módulo já tem os dele no SDA e no SCL."]
+  },
+  "goes_with": [
+    {"part": "lcd", "tie": "instead", "why": ["Smaller: two lines of 16", "Menor: duas linhas de 16"]},
+    {"part": "keypad", "tie": "with", "why": ["Types what it shows", "Digita o que ele mostra"]},
+    {"part": "encoder", "tie": "with", "why": ["Moves through a menu on it", "Percorre um menu na tela"]}
+  ]
+}

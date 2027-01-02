@@ -1,0 +1,15 @@
+[package]
+name = "ssd1306"
+description = "A glass of dots that shine, with an SSD1306, on an I²C bus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+protobench-part.workspace = true
+shines.workspace = true
+
+[lints]
+workspace = true

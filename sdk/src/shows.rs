@@ -14,21 +14,24 @@ fn put(to: &mut [u8], at: &mut usize, bytes: &[u8]) {
     *at += bytes.len();
 }
 
-/// `characters`: a glass of two lines of 16 characters, of 5 by 8 dots.
+/// `characters`: a glass of two lines of 16 characters, of 5 by 8 dots, or of
+/// what the `size` in the `part.json` says. `DOTS` is how many words its dots
+/// take, 40 to a character, and `PLACES` how many characters it has: both are
+/// rounded up, to a whole word and to four.
 #[derive(Debug, Clone)]
-pub struct Characters {
-    /// The dots, a bit each: `x + 80 × y`, counting from the lowest bit of the
-    /// first word, is the one `x` from the left and `y` from the top. Set where
-    /// it is dark.
-    pub dots: [u32; 40],
+pub struct Characters<const DOTS: usize = 40, const PLACES: usize = 32> {
+    /// The dots, a bit each: `x + y × 5 × characters in a line`, counting from
+    /// the lowest bit of the first word, is the one `x` from the left and `y`
+    /// from the top. Set where it is dark.
+    pub dots: [u32; DOTS],
     /// The character in each place, line after line, by its code in the
     /// display.
-    pub places: [u8; 32],
+    pub places: [u8; PLACES],
     /// Whether the light behind it is on.
     pub is_lit: bool,
 }
 
-impl Shows for Characters {
+impl<const DOTS: usize, const PLACES: usize> Shows for Characters<DOTS, PLACES> {
     fn write(&self, to: &mut [u8]) {
         let mut at = 0;
         for word in self.dots {
@@ -39,7 +42,8 @@ impl Shows for Characters {
     }
 }
 
-/// `dots`: a glass of 128 by 64 dots that shine.
+/// `dots`: a glass of 128 by 64 dots that shine, or of the first of them that
+/// the `size` in the `part.json` says.
 #[derive(Debug, Clone)]
 pub struct Dots {
     /// The dots, a bit each: `x + 128 × y`, counting from the lowest bit of the
