@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "name": "A light that a clap turns on",
+  "license": "MIT",
+  "firmware": "clap.hex",
+  "parts": [
+    {"id": "U1", "kind": "sound_sensor", "loudness": 40, "trimmer": 80, "legs": ["a4", "a5", "a6"]},
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["c18", "c22"]},
+    {"id": "D1", "kind": "led", "color": "red", "legs": ["d22", "d23"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "b4", "color": "#d83a34"},
+    {"from": "GND", "to": "b5", "color": "#2b2d31"},
+    {"from": "D2", "to": "b6", "color": "#3aa861"},
+    {"from": "D8", "to": "a18", "color": "#3f7fd9"},
+    {"from": "GND", "to": "a23", "color": "#2b2d31"}
+  ]
+}
