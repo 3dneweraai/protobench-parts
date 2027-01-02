@@ -14,14 +14,14 @@
     "Conta pulsos sem programa: uma entrada sobe, a outra desce. Use pra quem entra e quem sai, e encadeie dois pra contar até 255."
   ],
   "how": [
-    "Each rise of UP adds one and each rise of DOWN takes one, with the other high. Q0 to Q3 are the number, worth 1, 2, 4 and 8. After 15 comes 0, and /CO goes low for a moment, for the UP of the next chip. CLR high goes back to 0, and /LOAD low takes the number on D0 to D3.",
-    "Cada subida do UP soma um e cada subida do DOWN tira um, com o outro em alto. Q0 a Q3 são o número, e valem 1, 2, 4 e 8. Depois do 15 vem o 0, e o /CO vai pra baixo um instante, pro UP do próximo chip. CLR em alto volta pro 0, e /LOAD em baixo pega o número em D0 a D3."
+    "Each rise of UP adds one and each rise of DOWN takes one, with the other high. Q0 to Q3 are the number, worth 1, 2, 4 and 8. After 15 comes 0, and CO goes low for a moment, for the UP of the next chip. CLR high goes back to 0, and /LOAD low takes the number on D0 to D3.",
+    "Cada subida do UP soma um e cada subida do DOWN tira um, com o outro em alto. Q0 a Q3 são o número, e valem 1, 2, 4 e 8. Depois do 15 vem o 0, e o CO vai pra baixo um instante, pro UP do próximo chip. CLR em alto volta pro 0, e /LOAD em baixo pega o número em D0 a D3."
   ],
   "here": [
     "Here it always wakes up at 0. A real one wakes up at any number: hold CLR high for a moment.",
     "Aqui ele sempre acorda no 0. Um de verdade acorda em qualquer número: segure o CLR em alto um instante."
   ],
-  "note": "a 74HC193, a counter from 0 to 15: UP and DOWN count as they rise, the other held HIGH. CLR to GND (high is zero), /LOAD to 5V (low takes D0 to D3), D0 to D3 to GND when not used, VCC to 5V, GND to GND. /CO and /BO go to the UP and DOWN of the next. 25 mA an output at most",
+  "note": "a 74HC193, a counter from 0 to 15: UP and DOWN count as they rise, the other held HIGH. CLR to GND (high is zero), /LOAD to 5V (low takes D0 to D3), D0 to D3 to GND when not used, VCC to 5V, GND to GND. CO and BO go to the UP and DOWN of the next. 25 mA an output at most",
   "facts": [
     "74HC193",
     ["4 bits, 0 to 15", "4 bits, 0 a 15"],
@@ -43,6 +43,10 @@
       {"pin": "7", "legs": ["Q3"]},
       {"pin": "5V", "legs": ["VCC", "DOWN", "/LOAD"]},
       {"pin": "GND", "legs": ["GND", "CLR", "D0", "D1", "D2", "D3"]}
+    ],
+    "note": [
+      "CO and BO go to UP and DOWN of the next chip. With one chip they stay free.",
+      "CO e BO vão no UP e no DOWN do próximo chip. Com um chip só, ficam livres."
     ]
   },
   "goes_with": [

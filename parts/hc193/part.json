@@ -4,7 +4,7 @@
   "letter": "U",
   "shopping": {"name": ["Counter 74HC193", "Contador 74HC193"]},
   "shows": ["outputs"],
-  "bits": ["Q0", "Q1", "Q2", "Q3", "/CO", "/BO"],
+  "bits": ["Q0", "Q1", "Q2", "Q3", "CO", "BO"],
   "remembers": true,
   "legs": [
     {"name": "D1", "told": ["pin 1", "pino 1"]},
@@ -18,8 +18,8 @@
     {"name": "D3", "told": ["pin 9", "pino 9"]},
     {"name": "D2", "told": ["pin 10", "pino 10"]},
     {"name": "/LOAD", "told": ["pin 11", "pino 11"]},
-    {"name": "/CO", "pushes": true, "told": ["pin 12", "pino 12"]},
-    {"name": "/BO", "pushes": true, "told": ["pin 13", "pino 13"]},
+    {"name": "CO", "pushes": true, "told": ["pin 12", "pino 12"]},
+    {"name": "BO", "pushes": true, "told": ["pin 13", "pino 13"]},
     {"name": "CLR", "told": ["pin 14", "pino 14"]},
     {"name": "D0", "told": ["pin 15", "pino 15"]},
     {"name": "VCC", "told": ["pin 16", "pino 16"]}
@@ -45,14 +45,14 @@
     {"between": ["VCC", "Q1"], "how": "pushes"},
     {"between": ["VCC", "Q2"], "how": "pushes"},
     {"between": ["VCC", "Q3"], "how": "pushes"},
-    {"between": ["VCC", "/CO"], "how": "pushes"},
-    {"between": ["VCC", "/BO"], "how": "pushes"},
+    {"between": ["VCC", "CO"], "how": "pushes"},
+    {"between": ["VCC", "BO"], "how": "pushes"},
     {"between": ["Q0", "GND"], "how": "pushes"},
     {"between": ["Q1", "GND"], "how": "pushes"},
     {"between": ["Q2", "GND"], "how": "pushes"},
     {"between": ["Q3", "GND"], "how": "pushes"},
-    {"between": ["/CO", "GND"], "how": "pushes"},
-    {"between": ["/BO", "GND"], "how": "pushes"}
+    {"between": ["CO", "GND"], "how": "pushes"},
+    {"between": ["BO", "GND"], "how": "pushes"}
   ],
   "takes_by": 7,
   "limits": {"amperes": 0.025, "volts": 7},

@@ -6,9 +6,9 @@ void setup() {
 }
 
 void loop() {
-  for (int number = 0; number < 10; number++) {
+  for (int n = 0; n < 10; n++) {
     for (int bit = 0; bit < 4; bit++) {
-      digitalWrite(2 + bit, bitRead(number, bit));
+      digitalWrite(2 + bit, bitRead(n, bit));
     }
     delay(700);
   }

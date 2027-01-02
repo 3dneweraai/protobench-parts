@@ -1,4 +1,4 @@
-// Picks each of its eight outputs, one after the other.
+// Each of its eight outputs, one by one.
 void setup() {
   for (int pin = 2; pin <= 4; pin++) {
     pinMode(pin, OUTPUT);

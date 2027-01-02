@@ -4,8 +4,7 @@ const int RESET = 3;
 void setup() {
   pinMode(CLOCK, OUTPUT);
   pinMode(RESET, OUTPUT);
-  // It may wake up at any of them.
-  digitalWrite(RESET, HIGH);
+  digitalWrite(RESET, HIGH);  // To the first
   digitalWrite(RESET, LOW);
 }
 

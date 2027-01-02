@@ -10,8 +10,8 @@
     "Em alto só com as duas entradas em baixo"
   ],
   "what": [
-    "Says that nothing is on: no door open, no button pressed. Two of them crossed make a memory of one bit.",
-    "Diz que nada está ligado: nenhuma porta aberta, nenhum botão apertado. Duas delas cruzadas fazem uma memória de um bit."
+    "Says that nothing is on: no door open, no lid up. Two of them crossed make a memory of one bit.",
+    "Diz que nada está ligado: nenhuma porta aberta, nenhuma tampa levantada. Duas delas cruzadas fazem uma memória de um bit."
   ],
   "how": [
     "It has four gates in it, each with two inputs, A and B, and an output, Y. Y is high only with A and B low. Its outputs come before its inputs, unlike those of the 74HC00. The gates share only the supply. An output gives a few thousandths of an ampere: enough for an LED with its resistor, or for another chip.",
@@ -36,6 +36,10 @@
       {"pin": "4", "legs": ["1Y"]},
       {"pin": "5V", "legs": ["VCC"]},
       {"pin": "GND", "legs": ["GND"]}
+    ],
+    "note": [
+      "2A, 2B, 3A, 3B, 4A and 4B go to GND: an input is never left loose. 2Y, 3Y and 4Y stay free.",
+      "2A, 2B, 3A, 3B, 4A e 4B vão no GND: entrada nunca fica solta. 2Y, 3Y e 4Y ficam livres."
     ]
   },
   "goes_with": [

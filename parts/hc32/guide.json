@@ -10,8 +10,8 @@
     "Em alto com qualquer entrada em alto"
   ],
   "what": [
-    "Lets any of two things do the same: a button here or another over there.",
-    "Deixa qualquer uma de duas coisas fazer o mesmo: um botão aqui ou outro lá longe."
+    "Goes high when any of its two inputs is high. Use it to do the same thing from two places: a button here, and another over there.",
+    "Fica alta quando qualquer uma das duas entradas está alta. Use pra fazer a mesma coisa de dois lugares: um botão aqui e outro lá longe."
   ],
   "how": [
     "It has four gates in it, each with two inputs, A and B, and an output, Y. Y is high with A or B high, or both. The gates share only the supply. An output gives a few thousandths of an ampere: enough for an LED with its resistor, or for another chip.",
@@ -36,6 +36,10 @@
       {"pin": "4", "legs": ["1Y"]},
       {"pin": "5V", "legs": ["VCC"]},
       {"pin": "GND", "legs": ["GND"]}
+    ],
+    "note": [
+      "2A, 2B, 3A, 3B, 4A and 4B go to GND: an input is never left loose. 2Y, 3Y and 4Y stay free.",
+      "2A, 2B, 3A, 3B, 4A e 4B vão no GND: entrada nunca fica solta. 2Y, 3Y e 4Y ficam livres."
     ]
   },
   "goes_with": [

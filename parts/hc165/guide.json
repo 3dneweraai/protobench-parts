@@ -10,8 +10,8 @@
     "Lê 8 entradas usando só 3 pinos"
   ],
   "what": [
-    "The other way around of a 74HC595: eight inputs that the Arduino reads by 3 pins. Use it for many buttons or switches, and chain two for sixteen.",
-    "O contrário de um 74HC595: oito entradas que o Arduino lê por 3 pinos. Use pra muitos botões ou chaves, e encadeie dois pra dezesseis."
+    "Eight inputs that the Arduino reads by 3 pins, one after the other. Use it for many buttons or switches, and chain two for sixteen.",
+    "Oito entradas que o Arduino lê por 3 pinos, uma depois da outra. Use pra muitos botões ou chaves, e encadeie dois pra dezesseis."
   ],
   "how": [
     "A short low on PL takes the eight inputs at once. D7 is on Q7 right away, and each rise of CP brings the next: D6, D5, down to D0. So read first, and pulse CP after. CE goes to GND. Each button needs a resistor: an input with nothing on it says anything.",
@@ -29,7 +29,7 @@
     ["Three pins, for PL, CP and Q7", "Três pinos, pro PL, CP e Q7"],
     ["A resistor for each button", "Um resistor pra cada botão"]
   ],
-  "practice": ["Reads the eight inputs twice a second, and writes them.", "Lê as oito entradas duas vezes por segundo, e escreve."],
+  "practice": ["Reads the eight inputs twice a second, and writes them as one number in binary.", "Lê as oito entradas duas vezes por segundo, e escreve como um número só, em binário."],
   "wiring": {
     "rows": [
       {"pin": "8", "legs": ["PL"]},
@@ -40,8 +40,8 @@
       {"other": ["a button and a 10 kΩ resistor for each", "um botão e um resistor de 10 kΩ pra cada"], "legs": ["D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7"]}
     ],
     "note": [
-      "Each input goes to 5 V by its button, and to GND by its resistor.",
-      "Cada entrada vai no 5 V pelo botão dela, e no GND pelo resistor."
+      "Each input goes to 5 V by its button, and to GND by its resistor. Q7N, the opposite of Q7, stays free.",
+      "Cada entrada vai no 5 V pelo botão dela, e no GND pelo resistor. Q7N, o contrário do Q7, fica livre."
     ]
   },
   "goes_with": [

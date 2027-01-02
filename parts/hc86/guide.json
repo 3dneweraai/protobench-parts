@@ -36,6 +36,10 @@
       {"pin": "4", "legs": ["1Y"]},
       {"pin": "5V", "legs": ["VCC"]},
       {"pin": "GND", "legs": ["GND"]}
+    ],
+    "note": [
+      "2A, 2B, 3A, 3B, 4A and 4B go to GND: an input is never left loose. 2Y, 3Y and 4Y stay free.",
+      "2A, 2B, 3A, 3B, 4A e 4B vão no GND: entrada nunca fica solta. 2Y, 3Y e 4Y ficam livres."
     ]
   },
   "goes_with": [

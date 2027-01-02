@@ -1,6 +1,6 @@
 {
   "value": "74HC193",
-  "reads": ["D1", "DOWN", "UP", "D3", "D2", "/LOAD", "CLR", "D0", "Q0", "Q1", "Q2", "Q3", "/CO", "/BO", "VCC", "GND"],
+  "reads": ["D1", "DOWN", "UP", "D3", "D2", "/LOAD", "CLR", "D0", "Q0", "Q1", "Q2", "Q3", "CO", "BO", "VCC", "GND"],
   "kicad": [
     {"library": "Protobench", "name": "hc193", "footprint": "Package_DIP:DIP-16_W7.62mm"}
   ]
