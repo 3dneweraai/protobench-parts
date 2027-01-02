@@ -10,8 +10,8 @@
     "Pisca e conta tempo, sem programa"
   ],
   "what": [
-    "A timer that needs no program. With two resistors and a capacitor it turns its output on and off for ever; with one resistor, each press of a button gives a pulse of the length you choose. Use it to blink, to beep or to time something without an Arduino.",
-    "Um temporizador que não precisa de programa. Com dois resistores e um capacitor, ele liga e desliga a saída sem parar; com um resistor, cada aperto de botão dá um pulso da duração que você escolher. Use pra piscar, apitar ou cronometrar algo sem Arduino."
+    "A timer that needs no program: it turns its output on and off for ever, or gives one pulse each time a button is pressed. Use it to blink, to beep or to time something without an Arduino.",
+    "Um temporizador que não precisa de programa: liga e desliga a saída sem parar, ou dá um pulso a cada aperto de botão. Use pra piscar, apitar ou cronometrar algo sem Arduino."
   ],
   "how": [
     "It watches a capacitor: with TRIG below a third of the supply OUT goes high, and with THR above two thirds it goes low and DIS empties the capacitor. To blink, R1 goes from VCC to DIS, R2 from DIS to TRIG and THR, and C from there to GND: it turns 1.44 / ((R1 + 2 × R2) × C) times a second. As a timer, R goes from VCC to THR and DIS, and the pulse takes 1.1 × R × C. OUT gives up to 200 mA, some 1.3 V below the supply.",
@@ -47,6 +47,6 @@
     {"part": "electrolytic", "at": {"farads": 1e-05}, "tie": "needs", "why": ["Its charge is what counts the time", "A carga dele é que conta o tempo"]},
     {"part": "resistor", "at": {"ohms": 47000}, "tie": "needs", "why": ["Says how fast the capacitor fills", "Diz em quanto tempo o capacitor enche"]},
     {"part": "led", "tie": "with", "why": ["Shows its output", "Mostra a saída dele"]},
-    {"part": "passive_buzzer", "tie": "with", "why": ["Plays what it turns, with a small capacitor", "Toca o que ele oscila, com um capacitor pequeno"]}
+    {"part": "passive_buzzer", "tie": "with", "why": ["Plays what it gives, with a small capacitor", "Toca o que ele dá, com um capacitor pequeno"]}
   ]
 }

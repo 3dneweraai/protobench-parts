@@ -41,7 +41,7 @@
     ]
   },
   "goes_with": [
-    {"part": "resistor", "at": {"ohms": 1000}, "tie": "needs", "why": ["From the supply to K: it has no limit of its own", "Da alimentação pro K: ele não se limita sozinho"]},
+    {"part": "resistor", "at": {"ohms": 1000}, "tie": "needs", "why": ["From the supply to K: it has no limit itself", "Da alimentação pro K: ele não se limita"]},
     {"part": "lm393", "tie": "with", "why": ["Compares a voltage with its 2.495 V", "Compara uma tensão com os 2,495 V dele"]},
     {"part": "lm317", "tie": "instead", "why": ["Gives up to 1.5 A", "Dá até 1,5 A"]}
   ]
