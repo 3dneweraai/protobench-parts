@@ -164,3 +164,23 @@ fn it_goes_back_to_the_middle_of_a_dot() {
     wires.try_send(true, 0x1f).unwrap();
     assert_eq!(wires.picture(), once);
 }
+
+/// Each moment the bench goes back to keeps what its memory is then. The noise
+/// it wakes with is the most there can be: nearly no byte is a zero.
+#[test]
+fn a_moment_to_go_back_to_weighs_little_more_than_its_dots() {
+    for (id, dots) in [("st7735", 128 * 160)] {
+        let mut tft = Coded::new(id, &[]);
+        let voltage = Some(Volt(5.0));
+        let on = Input::Pin {
+            pin: Tft::VCC,
+            voltage,
+        };
+        tft.apply(Time::ZERO, on).unwrap();
+        let mut kept = Vec::new();
+        tft.snapshot(&mut kept).unwrap();
+        println!("{id}: {} bytes", kept.len());
+        // Two bytes a dot, and which bytes they are.
+        assert!((dots * 2..dots * 2 * 4 / 3).contains(&kept.len()));
+    }
+}
