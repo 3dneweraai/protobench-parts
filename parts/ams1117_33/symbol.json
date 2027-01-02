@@ -1,0 +1,7 @@
+{
+  "value": "AMS1117",
+  "reads": ["IN", "GND", "OUT"],
+  "kicad": [
+    {"library": "Protobench", "name": "ams1117_33", "footprint": "Protobench:ams1117_33"}
+  ]
+}

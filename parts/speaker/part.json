@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "speaker",
+  "letter": "LS",
+  "shopping": {"name": ["Small speaker, 8 Ω, 0.5 W", "Alto-falante pequeno, 8 Ω, 0,5 W"]},
+  "shows": ["sound", "note"],
+  "unsigned": true,
+  "legs": [
+    {"name": "+", "told": ["the side with a + or a dot", "o lado com um + ou um ponto"]},
+    {"name": "-", "told": ["the other side", "o outro lado"]}
+  ],
+  "code": {"interface": 1, "shows": "tone", "hears": [{"step": {"between": ["+", "-"], "volts": 0.02}}]},
+  "branches": [
+    {"between": ["+", "-"], "how": "resists", "ohms": 8, "strong": true}
+  ],
+  "limits": {"amperes": 0.25, "by_heat": true},
+  "deeds": [
+    {"does": "sounds", "needs": ["joined", {"current": {"least": 0.001}}, "does"]}
+  ],
+  "stands": {"holes": {"pair": 4}, "placed": 4, "apart": false},
+  "assembly": [
+    {"note": ["Alone, either way round does.", "Sozinho, tanto faz o lado."]}
+  ]
+}

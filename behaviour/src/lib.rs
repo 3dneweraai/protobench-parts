@@ -91,7 +91,15 @@ impl<T: Default> Seen<T> {
     #[allow(clippy::new_without_default)]
     #[must_use]
     pub fn new() -> Self {
-        Self(Arc::new(Mutex::new(Box::leak(Box::default()))))
+        Self::of(T::default())
+    }
+}
+
+impl<T> Seen<T> {
+    /// One that shows this until its part is made.
+    #[must_use]
+    pub fn of(shown: T) -> Self {
+        Self(Arc::new(Mutex::new(Box::leak(Box::new(shown)))))
     }
 }
 
@@ -288,6 +296,13 @@ pub type Screen = Seen<protobench_parts::Screen>;
 pub type Panel = Seen<protobench_parts::Panel>;
 /// The lights of a strip.
 pub type Pixels = Seen<protobench_parts::Pixels>;
+
+/// The eight lights of a strip, all dark.
+#[must_use]
+pub fn eight_lights() -> Pixels {
+    Seen::of(protobench_parts::Pixels::new(8))
+}
+
 /// What a buzzer is given.
 pub type Tone = Seen<protobench_parts::Tone>;
 
@@ -339,6 +354,18 @@ legs!(
     Buzzer { PLUS = 0, MINUS = 1 }
 );
 legs!(
+    /// An NE555, and the points inside it that its memory hears and drives.
+    Timer { GND = 0, RESET = 3, VCC = 7, OVER = 9, UNDER = 10, ON = 11 }
+);
+legs!(
+    /// A speaker.
+    Speaker { PLUS = 0, MINUS = 1 }
+);
+legs!(
+    /// An electret microphone with a MAX4466.
+    Microphone { OUT = 0, GND = 1, VCC = 2 }
+);
+legs!(
     /// A display of two lines of 16 characters.
     Lcd { GND = 0, VCC = 1, SDA = 2, SCL = 3 }
 );
@@ -351,6 +378,10 @@ legs!(
 legs!(
     /// A display of 128 by 64 dots.
     Oled { GND = 0, VCC = 1, SCL = 2, SDA = 3 }
+);
+legs!(
+    /// A display in colours with an ST7735S.
+    Tft { VCC = 0, GND = 1, CS = 2, RESET = 3, A0 = 4, SDA = 5, SCK = 6, LED = 7 }
 );
 legs!(
     /// A 28BYJ-48 on its ULN2003, with its four inputs.
@@ -381,8 +412,8 @@ legs!(
 mod made {
     use super::{
         Adapter, BareLcd, BipolarStepper, Buzzer, Clock, Coded, Dht, Dial, GearedStepper, Lcd,
-        Motion, Ohm, Oled, Panel, PinId, Pixels, Ranger, Screen, Servo, ShiftRegister, Span,
-        StepDriver, Strip, Thermometer, Tone,
+        Microphone, Motion, Ohm, Oled, Panel, PinId, Pixels, Ranger, Screen, Servo, ShiftRegister,
+        Span, Speaker, StepDriver, Strip, Thermometer, Timer, Tone,
     };
 
     impl GearedStepper {
@@ -538,6 +569,32 @@ mod made {
             let coded = Coded::new("passive_buzzer", &[]);
             tone.follow(coded.works().tone());
             coded
+        }
+    }
+
+    impl Timer {
+        /// One with no power yet.
+        #[must_use]
+        pub fn new() -> Coded {
+            Coded::new("ne555", &[])
+        }
+    }
+
+    impl Speaker {
+        /// One that sounds in `tone`.
+        #[must_use]
+        pub fn new(tone: &Tone) -> Coded {
+            let coded = Coded::new("speaker", &[]);
+            tone.follow(coded.works().tone());
+            coded
+        }
+    }
+
+    impl Microphone {
+        /// One that hears a hum so loud, from 0 to 1.
+        #[must_use]
+        pub fn new(loud: Dial) -> Coded {
+            Coded::new("max4466", &[("loud", loud)])
         }
     }
 

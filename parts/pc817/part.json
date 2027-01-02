@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "pc817",
+  "letter": "U",
+  "shopping": {"name": ["Optocoupler PC817, DIP-4", "Optoacoplador PC817, DIP-4"]},
+  "legs": [
+    {"name": "A", "wants": "+", "told": ["pin 1", "pino 1"]},
+    {"name": "K", "wants": "-", "told": ["pin 2", "pino 2"]},
+    {"name": "E", "wants": "-", "told": ["pin 3", "pino 3"]},
+    {"name": "C", "wants": "+", "told": ["pin 4", "pino 4"]}
+  ],
+  "must_join": [
+    {"all": ["A", "K", "C", "E"]}
+  ],
+  "branches": [
+    {"between": ["A", "K"], "how": "diode", "junction": {"saturation": 2e-15, "emission": 1.5, "ohms": 2}, "strong": true},
+    {"between": ["C", "E"], "how": "channel", "drop": 0.1, "amperes": 0.05, "strong": true, "steered": {"leg": "E", "from": "E", "of": ["light", "K"], "gain": 10, "ohms": 10}}
+  ],
+  "inside": {
+    "points": ["light"],
+    "branches": [
+      {"between": ["A", "light"], "how": "diode", "junction": {"saturation": 2e-17, "emission": 1.5, "ohms": 100}},
+      {"between": ["light", "K"], "how": "resists", "ohms": 100}
+    ]
+  },
+  "limits": {"amperes": 0.05},
+  "deeds": [
+    {"does": "lets-through", "needs": ["joined", {"current": {"least": 0.0001, "onwards": true}}]}
+  ],
+  "words": {"does_it": ["{part} opens with the light of its LED.", "{part} abre com a luz do LED dele."]},
+  "stands": {"holes": "chip", "placed": 0, "front": true},
+  "assembly": ["notch"]
+}

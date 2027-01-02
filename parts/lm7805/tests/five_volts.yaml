@@ -1,0 +1,7 @@
+name: From 12 V it holds its 5 V, and from 6 V it has only 4 to give
+steps:
+  - wait: 300 ms
+  - expect:
+      pin A0: { voltage: 5 V ± 0.02 }
+      R1: { current: 22.7 mA ± 0.5 }
+      pin A1: { voltage: 4 V ± 0.05 }

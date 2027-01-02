@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "lm358",
+  "letter": "U",
+  "shopping": {"name": ["Dual op-amp LM358, DIP-8", "Amplificador operacional duplo LM358, DIP-8"]},
+  "legs": [
+    {"name": "OUT1", "pushes": true, "told": ["pin 1", "pino 1"]},
+    {"name": "IN1-", "told": ["pin 2", "pino 2"]},
+    {"name": "IN1+", "told": ["pin 3", "pino 3"]},
+    {"name": "GND", "told": ["pin 4", "pino 4"]},
+    {"name": "IN2+", "told": ["pin 5", "pino 5"]},
+    {"name": "IN2-", "told": ["pin 6", "pino 6"]},
+    {"name": "OUT2", "pushes": true, "told": ["pin 7", "pino 7"]},
+    {"name": "VCC", "told": ["pin 8", "pino 8"]}
+  ],
+  "must_join": [
+    {"all": ["VCC", "GND"]},
+    {"any": ["OUT1", "OUT2"]},
+    {"when": ["OUT1"], "all": ["IN1+", "IN1-"]},
+    {"when": ["OUT2"], "all": ["IN2+", "IN2-"]}
+  ],
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 7000},
+    {"between": ["VCC", "OUT1"], "how": "pushes", "drop": 1.4, "amperes": 0.04, "steered": {"from": "GND", "of": ["IN1+", "IN1-"], "gain": 100000.0, "hertz": 1000000.0, "slew": 300000.0, "ohms": 50}},
+    {"between": ["OUT1", "GND"], "how": "pushes", "drop": 0.7, "amperes": 0.02},
+    {"between": ["OUT1", "GND"], "how": "pushes", "drop": 0.005, "amperes": 5e-05, "steered": {"from": "GND", "of": ["IN1+", "IN1-"], "gain": 100000.0, "hertz": 1000000.0, "slew": 300000.0, "ohms": 50}},
+    {"between": ["VCC", "OUT2"], "how": "pushes", "drop": 1.4, "amperes": 0.04, "steered": {"from": "GND", "of": ["IN2+", "IN2-"], "gain": 100000.0, "hertz": 1000000.0, "slew": 300000.0, "ohms": 50}},
+    {"between": ["OUT2", "GND"], "how": "pushes", "drop": 0.7, "amperes": 0.02},
+    {"between": ["OUT2", "GND"], "how": "pushes", "drop": 0.005, "amperes": 5e-05, "steered": {"from": "GND", "of": ["IN2+", "IN2-"], "gain": 100000.0, "hertz": 1000000.0, "slew": 300000.0, "ohms": 50}}
+  ],
+  "limits": {"volts": 32},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 3}]}
+  ],
+  "words": {
+    "does_it": [
+      "{part} holds its outputs where its inputs say.",
+      "{part} segura as saídas onde as entradas dizem."
+    ]
+  },
+  "stands": {"holes": "chip", "placed": 0, "front": true},
+  "assembly": ["notch"]
+}

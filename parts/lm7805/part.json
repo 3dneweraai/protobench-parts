@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "lm7805",
+  "letter": "U",
+  "shopping": {"name": ["Voltage regulator L7805, 5 V, TO-220", "Regulador de tensão L7805, 5 V, TO-220"]},
+  "legs": [
+    {"name": "IN", "wants": "+"},
+    {"name": "GND"},
+    {"name": "OUT", "pushes": true}
+  ],
+  "must_join": [
+    {"all": ["IN", "GND", "OUT"]}
+  ],
+  "branches": [
+    {"between": ["IN", "GND"], "how": "supply", "ohms": 2500},
+    {"between": ["IN", "OUT"], "how": "pushes", "drop": 2, "amperes": 1.5, "steered": {"from": "GND", "volts": 5, "ohms": 0.02}}
+  ],
+  "limits": {"amperes": 1.5, "volts": 35, "watts": 1.5},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 7}]}
+  ],
+  "words": {
+    "feed_it": [
+      "{part} wants 7 V or more on its IN: it gives 2 V less than it gets.",
+      "{part} quer 7 V ou mais no IN: ele entrega 2 V a menos do que recebe."
+    ],
+    "does_it": [
+      "{part} holds its OUT, whatever it is fed with.",
+      "{part} segura o OUT, seja qual for a entrada."
+    ]
+  },
+  "stands": {"holes": "row", "placed": 3, "front": true},
+  "assembly": [
+    {"care": ["Count its legs with the writing facing you, and check them on the data sheet of yours: some come in another order.", "Conte as pernas com a escrita virada pra você, e confira na folha de dados do seu: alguns vêm em outra ordem."]}
+  ]
+}

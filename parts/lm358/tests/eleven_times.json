@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "name": "A small voltage, eleven times larger",
+  "license": "MIT",
+  "firmware": "eleven_times.hex",
+  "parts": [
+    {"id": "U1", "kind": "lm358", "legs": ["e10", "e11", "e12", "e13", "f13", "f12", "f11", "f10"]},
+    {"id": "RV1", "kind": "potentiometer", "ohms": 10000, "turn": 0.2, "legs": ["a20", "a21", "a22"]},
+    {"id": "R1", "kind": "resistor", "ohms": 100000, "legs": ["c21", "c12"]},
+    {"id": "R2", "kind": "resistor", "ohms": 11111, "legs": ["b12", "b17"]},
+    {"id": "R3", "kind": "resistor", "ohms": 10000, "legs": ["a10", "a11"]},
+    {"id": "R4", "kind": "resistor", "ohms": 1000, "legs": ["b11", "b6"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "j10", "color": "#d83a34"},
+    {"from": "GND", "to": "a13", "color": "#2b2d31"},
+    {"from": "GND", "to": "a6", "color": "#2b2d31"},
+    {"from": "GND", "to": "a17", "color": "#2b2d31"},
+    {"from": "5V", "to": "b22", "color": "#d83a34"},
+    {"from": "GND", "to": "b20", "color": "#2b2d31"},
+    {"from": "A1", "to": "a12", "color": "#e0a526"},
+    {"from": "A0", "to": "b10", "color": "#3f9d57"},
+    {"from": "j11", "to": "j12", "color": "#3f9d57"},
+    {"from": "GND", "to": "j13", "color": "#2b2d31"}
+  ]
+}

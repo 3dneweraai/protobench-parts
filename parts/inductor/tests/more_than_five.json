@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "name": "More than five volts out of five",
+  "license": "MIT",
+  "firmware": "more_than_five.hex",
+  "parts": [
+    {"id": "L1", "kind": "inductor", "henries": 0.0022, "legs": ["b6", "b8"]},
+    {"id": "Q1", "kind": "transistor", "legs": ["c10", "c11", "c12"]},
+    {"id": "R1", "kind": "resistor", "ohms": 1000, "legs": ["a11", "a16"]},
+    {"id": "D1", "kind": "diode", "legs": ["e10", "e13"]},
+    {"id": "C1", "kind": "electrolytic", "farads": 1e-06, "legs": ["c20", "c21"]},
+    {"id": "R2", "kind": "resistor", "ohms": 470, "legs": ["b20", "b26"]},
+    {"id": "R3", "kind": "resistor", "ohms": 10000, "legs": ["e20", "e25"]},
+    {"id": "R4", "kind": "resistor", "ohms": 10000, "legs": ["d25", "d30"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "a6", "color": "#d83a34"},
+    {"from": "a8", "to": "a10", "color": "#e0a526"},
+    {"from": "GND", "to": "b12", "color": "#2b2d31"},
+    {"from": "D3", "to": "b16", "color": "#3a72c4"},
+    {"from": "d13", "to": "d20", "color": "#d83a34"},
+    {"from": "GND", "to": "a21", "color": "#2b2d31"},
+    {"from": "GND", "to": "a26", "color": "#2b2d31"},
+    {"from": "GND", "to": "a30", "color": "#2b2d31"},
+    {"from": "A0", "to": "c25", "color": "#e0a526"}
+  ]
+}

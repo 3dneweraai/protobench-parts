@@ -45,7 +45,7 @@ mod shows;
 mod time;
 
 pub use bench::{Bench, CLOSED, Leg, OPEN};
-pub use shows::{Asked, Characters, Dots, Hours, Knob, Lights, Shows, Steps, Tone};
+pub use shows::{Asked, Characters, Dots, Hours, Knob, Lights, Looks, Picture, Shows, Steps, Tone};
 pub use time::{Span, Time};
 
 #[doc(hidden)]
@@ -119,6 +119,25 @@ pub trait Part {
 
     /// Who called it on the I²C bus is done with it.
     fn released(&mut self, bench: &mut Bench, at: Time) {
+        let _ = (bench, at);
+    }
+
+    /// Its select went low on the SPI bus: a talk with it begins, and this is
+    /// the word it sends while the first one comes in.
+    fn selected(&mut self, bench: &mut Bench, at: Time) -> u16 {
+        let _ = (bench, at);
+        0xffff
+    }
+
+    /// A word came on the SPI bus. This is the one it sends while the next
+    /// comes in.
+    fn swap(&mut self, bench: &mut Bench, at: Time, word: u16) -> u16 {
+        let _ = (bench, at, word);
+        0xffff
+    }
+
+    /// Its select went high. A word that was cut short is not told.
+    fn deselected(&mut self, bench: &mut Bench, at: Time) {
         let _ = (bench, at);
     }
 
@@ -217,6 +236,21 @@ macro_rules! part {
             #[unsafe(no_mangle)]
             pub extern "C" fn released(at: Time) {
                 running().with(|part, bench| <$part as Part>::released(part, bench, at));
+            }
+            #[unsafe(no_mangle)]
+            pub extern "C" fn selected(at: Time) -> i32 {
+                i32::from(running().with(|part, bench| <$part as Part>::selected(part, bench, at)))
+            }
+            #[unsafe(no_mangle)]
+            pub extern "C" fn swap(at: Time, word: i32) -> i32 {
+                let swap = |part: &mut $part, bench: &mut _| {
+                    <$part as Part>::swap(part, bench, at, word as u16)
+                };
+                i32::from(running().with(swap))
+            }
+            #[unsafe(no_mangle)]
+            pub extern "C" fn deselected(at: Time) {
+                running().with(|part, bench| <$part as Part>::deselected(part, bench, at));
             }
             #[unsafe(no_mangle)]
             pub extern "C" fn pressed(at: Time, key: i32, is_down: i32) {

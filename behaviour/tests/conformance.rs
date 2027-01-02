@@ -2,8 +2,8 @@
 //! time to exactly where it was.
 
 use behaviour::{
-    Adapter, Buzzer, Clock, Coded, Dht, Dial, Lcd, Motion, Oled, Panel, Pixels, Ranger, Screen,
-    Servo, Strip, Thermometer, Tone,
+    Adapter, Buzzer, Clock, Coded, Dht, Dial, Lcd, Motion, Oled, Panel, Ranger, Screen, Servo,
+    Strip, Tft, Thermometer, Tone, eight_lights,
 };
 use protobench_conformance::{Scenario, check};
 use protobench_contracts::{Engine, EngineError, Input, PinId, Span, Time, Volt};
@@ -360,7 +360,7 @@ fn strip() {
     // time is cut up, at each of these moments.
     let moments = [100_000, 300_000, 650_000, 1_000_000].map(ns);
     let seen = |slice: Span| {
-        let pixels = Pixels::new();
+        let pixels = eight_lights();
         let mut strip = Strip::new(&pixels);
         let (mut out, mut now, mut all) = (Vec::new(), Time::ZERO, Vec::new());
         let mut inputs = inputs.iter().peekable();
@@ -382,12 +382,12 @@ fn strip() {
     let first = [0xaa; 3];
     assert_eq!((whole[0].0[0], whole[0].1), (first, 1));
     assert_eq!((whole[1].0[0], whole[1].1), (first, 2));
-    assert_eq!(whole[2], ([[0; 3]; 8], 0));
-    assert_eq!(whole[3], ([[0; 3]; 8], 0));
+    assert_eq!(whole[2], (vec![[0; 3]; 8], 0));
+    assert_eq!(whole[3], (vec![[0; 3]; 8], 0));
     for slice in [Span::from_us(7), Span::from_ns(333)] {
         assert_eq!(seen(slice), whole);
     }
-    let pixels = Pixels::new();
+    let pixels = eight_lights();
     goes_back(|| Box::new(Strip::new(&pixels)), &inputs);
 }
 
@@ -444,4 +444,40 @@ fn infrared() {
     };
     let make = || Box::new(Coded::new("infrared", &[]).holding("infrared", "5")) as Box<_>;
     check(make, &scenario).unwrap();
+}
+
+/// The displays in colours, whose first seven legs are in the same places.
+fn tft(kind: &'static str) {
+    let mut inputs = vec![
+        volts(Tft::CS, at_ms(0), 3.3),
+        volts(Tft::VCC, at_ms(1), 5.0),
+        volts(Tft::RESET, at_ms(2), 3.3),
+    ];
+    // Awake, and a colour in its first dot.
+    let mut at = at_ms(130);
+    for (data, byte) in [(0.0, 0x11), (0.0, 0x2c), (3.3, 0xf8)] {
+        at = at + Span::from_ms(6);
+        inputs.push(volts(Tft::A0, at, data));
+        inputs.push(volts(Tft::CS, at, 0.0));
+        for bit in (0..8).rev() {
+            let high = if byte >> bit & 1 == 1 { 3.3 } else { 0.0 };
+            inputs.push(volts(Tft::SDA, at, high));
+            at = at + Span::from_ns(62);
+            inputs.push(volts(Tft::SCK, at, 3.3));
+            at = at + Span::from_ns(63);
+            inputs.push(volts(Tft::SCK, at, 0.0));
+        }
+        inputs.push(volts(Tft::CS, at, 3.3));
+    }
+    goes_back(|| Box::new(Coded::new(kind, &[])), &inputs);
+}
+
+#[test]
+fn st7735() {
+    tft("st7735");
+}
+
+#[test]
+fn ili9341() {
+    tft("ili9341");
 }

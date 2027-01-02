@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "name": "3.3 V out of the 5 V of the board",
+  "license": "MIT",
+  "firmware": "three_volts.hex",
+  "parts": [
+    {"id": "U1", "kind": "ams1117_33", "legs": ["e10", "e11", "e12"]},
+    {"id": "C1", "kind": "electrolytic", "farads": 1e-05, "legs": ["c11", "c10"]},
+    {"id": "R1", "kind": "resistor", "ohms": 100, "legs": ["b11", "b20"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "a12", "color": "#d83a34"},
+    {"from": "GND", "to": "a10", "color": "#2b2d31"},
+    {"from": "GND", "to": "a20", "color": "#2b2d31"},
+    {"from": "A0", "to": "a11", "color": "#e0a526"}
+  ]
+}

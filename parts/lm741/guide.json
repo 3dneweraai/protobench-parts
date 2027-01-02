@@ -1,0 +1,51 @@
+{
+  "name": {"name": ["Op-amp LM741", "Amplificador operacional LM741"]},
+  "short": "LM741",
+  "tag": "LM741",
+  "tag_by_leg": true,
+  "search": "op amp opamp operational amplifier amplificador operacional lm741 741 ua741 two supplies fonte simetrica textbook livro inverting inversor chip ci analog",
+  "shelf": "chips",
+  "hint": [
+    "The op-amp of the textbooks, for two supplies",
+    "O amplificador operacional dos livros, pra duas fontes"
+  ],
+  "what": [
+    "The amplifier that textbooks draw, made for two supplies, one above ground and one below. Use it to follow a book, and an LM358 for what goes with an Arduino.",
+    "O amplificador que os livros desenham, feito pra duas fontes, uma acima do terra e outra abaixo. Use pra acompanhar um livro, e um LM358 pro que vai com um Arduino."
+  ],
+  "how": [
+    "With 10 kΩ from OUT to IN−, and the signal through 1 kΩ on IN−, OUT is the signal 10 times larger and upside down, with IN+ on ground. It wants 10 to 36 V between V+ and V−, and its output stays 1 V or more away from both: with a single supply it never gets to ground. It gives up to 25 mA and goes at most half a volt in each microsecond.",
+    "Com 10 kΩ do OUT pro IN−, e o sinal por 1 kΩ no IN−, o OUT é o sinal 10 vezes maior e invertido, com o IN+ no terra. Ele quer de 10 a 36 V entre o V+ e o V−, e a saída fica a 1 V ou mais dos dois: com uma fonte só, ela nunca chega ao terra. Dá até 25 mA e anda no máximo meio volt por microssegundo."
+  ],
+  "note": "an LM741, one op-amp, 10 to 36 V between V+ and V-. Pins: 2 IN-, 3 IN+, 4 V-, 6 OUT, 7 V+; 1, 5 and 8 stay free. Its output stays 1 V from V+ and from V-. Two 9 V batteries in a row, their joint on GND, feed it as a book does; 5 V are not enough",
+  "facts": [
+    "LM741",
+    ["1 amplifier", "1 amplificador"],
+    ["10 to 36 V", "10 a 36 V"],
+    ["25 mA at most", "25 mA no máximo"],
+    "1 MHz"
+  ],
+  "needs": [
+    ["10 V or more between V+ and V−", "10 V ou mais entre V+ e V−"],
+    ["Something from OUT back to IN−", "Algo do OUT de volta pro IN−"]
+  ],
+  "practice": ["Prints the voltage that comes out of a follower.", "Escreve a tensão que sai de um seguidor."],
+  "wiring": {
+    "rows": [
+      {"other": ["+ of a 12 V supply", "+ de uma fonte de 12 V"], "legs": ["V+"]},
+      {"pin": "GND", "legs": ["V-"]},
+      {"other": ["Two 10 kΩ in a row from 5V to GND: their middle", "Dois 10 kΩ em série do 5V ao GND: o meio deles"], "legs": ["IN+"]},
+      {"pin": "A0", "legs": ["OUT"]},
+      {"other": ["OUT", "OUT"], "legs": ["IN-"]}
+    ],
+    "note": [
+      "Its output can go up to 11 V, and a pin burns above 5.5 V: here it follows 2.5 V and stays there.",
+      "A saída pode chegar a 11 V, e um pino queima acima de 5,5 V: aqui ela segue 2,5 V e fica ali."
+    ]
+  },
+  "goes_with": [
+    {"part": "lm358", "tie": "instead", "why": ["Works with 5 V, and gets to ground", "Funciona com 5 V, e chega até o terra"]},
+    {"part": "resistor", "at": {"ohms": 10000}, "tie": "with", "why": ["Two of them set the gain", "Dois deles definem o ganho"]},
+    {"part": "supply", "at": {"volts": 12}, "tie": "with", "why": ["Gives it the volts it wants", "Dá os volts que ele quer"]}
+  ]
+}

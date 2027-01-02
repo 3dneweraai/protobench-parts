@@ -1,0 +1,41 @@
+{
+  "name": {"name": ["Speaker, 8 Ω", "Alto-falante, 8 Ω"]},
+  "short": ["Speaker", "Falante"],
+  "tag": ["speaker", "alto-falante"],
+  "search": "speaker loudspeaker alto-falante falante som sound music musica 8 ohm audio cone",
+  "shelf": "shows",
+  "hint": [
+    "Plays what an amplifier gives it",
+    "Toca o que um amplificador dá"
+  ],
+  "what": [
+    "A small loudspeaker, for voice, music and alarms. Use it after an amplifier, such as the LM386: a pin has no strength for it.",
+    "Um alto-falante pequeno, pra voz, música e alarmes. Use depois de um amplificador, como o LM386: um pino não tem força pra ele."
+  ],
+  "how": [
+    "Its coil, of 8 Ω, moves a cone with the voltage: up and down 440 times a second is an A. It takes up to half a watt, some 0.25 A. A voltage that stands still makes no sound and heats the coil, so a capacitor of 220 µF goes before it. Straight on a pin it would ask for 600 mA, where a pin gives 20.",
+    "A bobina dele, de 8 Ω, move um cone com a tensão: pra cima e pra baixo 440 vezes por segundo é um lá. Aguenta até meio watt, uns 0,25 A. Uma tensão parada não faz som e esquenta a bobina, então um capacitor de 220 µF vem antes dele. Direto num pino ele pediria 600 mA, e um pino dá 20."
+  ],
+  "here": [
+    "Here, the loudspeaker at the top turns the sound off.",
+    "Aqui, o alto-falante lá em cima desliga o som."
+  ],
+  "note": "a speaker of 8 ohms and half a watt. Never straight on a pin: after an LM386, with 220 uF in line; or on a pin with 220 ohms in line, and then it is faint. `run` tells the note it sounds at the end of a stretch, in Hz",
+  "facts": [
+    "8 Ω",
+    "0.5 W",
+    ["Any sound", "Qualquer som"],
+    ["Needs an amplifier", "Precisa de amplificador"]
+  ],
+  "needs": [
+    ["An amplifier, and 220 µF in line", "Um amplificador, e 220 µF em série"]
+  ],
+  "now": ["note"],
+  "practice": ["Plays an A, faint, by a resistor of 220 Ω.", "Toca um lá, baixinho, por um resistor de 220 Ω."],
+  "wiring": {"rows": [{"pin": "9", "through": ["220 Ω"], "legs": ["+"]}, {"pin": "GND", "legs": ["-"]}]},
+  "goes_with": [
+    {"part": "lm386", "tie": "needs", "why": ["Gives it the strength a pin has not", "Dá a força que um pino não tem"]},
+    {"part": "electrolytic", "at": {"farads": 0.00022}, "tie": "with", "why": ["Lets by the sound, and not what stands still", "Deixa passar o som, e não a tensão parada"]},
+    {"part": "passive_buzzer", "tie": "instead", "why": ["Plays straight from a pin, with 100 Ω", "Toca direto de um pino, com 100 Ω"]}
+  ]
+}

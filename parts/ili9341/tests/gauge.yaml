@@ -1,0 +1,21 @@
+name: The gauge follows the knob
+always: { problems: none }
+steps:
+  # White until the program wakes it, and then the color it is filled with.
+  - wait: 50 ms
+  - expect:
+      TFT1: { color: white }
+  # Dark is black, with the light on. Half of it is 3960 dots, its frame 484, and the rest is the word.
+  - expect:
+      TFT1: { color: dark, dots: above 4444 }
+    within: 3 s
+  - set: R1
+    turn: 100%
+  - expect:
+      TFT1: { dots: above 8484 }
+    within: 1 s
+  - set: R1
+    turn: 0%
+  - expect:
+      TFT1: { dots: below 1500 }
+    within: 1 s

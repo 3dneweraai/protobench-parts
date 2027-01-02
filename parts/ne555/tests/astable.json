@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "name": "A 555 that turns by itself",
+  "license": "MIT",
+  "firmware": "astable.hex",
+  "parts": [
+    {"id": "U1", "kind": "ne555", "legs": ["e10", "e11", "e12", "e13", "f13", "f12", "f11", "f10"]},
+    {"id": "R1", "kind": "resistor", "ohms": 47000, "legs": ["g11", "g5"]},
+    {"id": "R2", "kind": "resistor", "ohms": 47000, "legs": ["h11", "h16"]},
+    {"id": "C1", "kind": "capacitor", "farads": 1e-08, "legs": ["a11", "a8"]},
+    {"id": "R3", "kind": "resistor", "ohms": 470, "legs": ["c12", "c20"]},
+    {"id": "D1", "kind": "led", "color": "green", "legs": ["d20", "d21"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "j10", "color": "#d83a34"},
+    {"from": "i10", "to": "i5", "color": "#d83a34"},
+    {"from": "GND", "to": "a10", "color": "#2b2d31"},
+    {"from": "b13", "to": "h10", "color": "#d83a34"},
+    {"from": "j16", "to": "g12", "color": "#e0a526"},
+    {"from": "b11", "to": "h12", "color": "#e0a526"},
+    {"from": "b8", "to": "b9", "color": "#2b2d31"},
+    {"from": "a9", "to": "b10", "color": "#2b2d31"},
+    {"from": "GND", "to": "b21", "color": "#2b2d31"},
+    {"from": "D2", "to": "a12", "color": "#3a72c4"},
+    {"from": "A0", "to": "c11", "color": "#e0a526"}
+  ]
+}

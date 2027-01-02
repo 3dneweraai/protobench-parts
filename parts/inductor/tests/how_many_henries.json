@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "name": "A coil that says how many henries it has",
+  "license": "MIT",
+  "firmware": "how_many_henries.hex",
+  "parts": [
+    {"id": "U1", "kind": "lm393", "legs": ["e10", "e11", "e12", "e13", "f13", "f12", "f11", "f10"]},
+    {"id": "R1", "kind": "resistor", "ohms": 10000, "legs": ["b5", "b10"]},
+    {"id": "L1", "kind": "inductor", "henries": 0.01, "legs": ["b20", "b22"]},
+    {"id": "C1", "kind": "capacitor", "farads": 1e-06, "legs": ["e20", "e22"]},
+    {"id": "R2", "kind": "resistor", "ohms": 150, "legs": ["i27", "i22"]},
+    {"id": "D1", "kind": "diode", "legs": ["g22", "g19"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "j10", "color": "#d83a34"},
+    {"from": "GND", "to": "a13", "color": "#2b2d31"},
+    {"from": "5V", "to": "a5", "color": "#d83a34"},
+    {"from": "b11", "to": "b13", "color": "#2b2d31"},
+    {"from": "D11", "to": "a10", "color": "#3a72c4"},
+    {"from": "D8", "to": "j27", "color": "#e0a526"},
+    {"from": "f19", "to": "d12", "color": "#e0a526"},
+    {"from": "a12", "to": "a20", "color": "#e0a526"},
+    {"from": "GND", "to": "a22", "color": "#2b2d31"},
+    {"from": "j11", "to": "j12", "color": "#2b2d31"},
+    {"from": "GND", "to": "j13", "color": "#2b2d31"}
+  ]
+}
