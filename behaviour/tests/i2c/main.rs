@@ -1,6 +1,5 @@
 //! What is on an I²C bus, byte by byte, as a master on it finds each.
 
-mod bmp280;
 mod bus;
 #[path = "../wires/mod.rs"]
 mod wires;
@@ -10,6 +9,7 @@ mod aht20;
 mod at24c256;
 mod bh1750;
 mod bme280;
+mod bmp280;
 mod hmc5883l;
 mod htu21d;
 mod ina219;
