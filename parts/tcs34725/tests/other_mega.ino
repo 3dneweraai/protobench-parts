@@ -15,6 +15,8 @@ void setup() {
 void loop() {
   uint16_t red, green, blue, all;
   eye.getRawData(&red, &green, &blue, &all);
+  // Its sum goes by the counts alone, whatever the gain and the time: with
+  // these two it says about half of what there is.
   Serial.print(eye.calculateLux(red, green, blue));
   // None in a row is every measure: it is told of each, in limits or not.
   Serial.println(digitalRead(2) ? " lux" : " lux, told");
