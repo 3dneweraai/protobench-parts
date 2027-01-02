@@ -1,7 +1,7 @@
 {
   "name": {"name": ["Inductor {henries}", "Indutor {henries}"]},
   "title": ["Inductor", "Indutor"],
-  "short": "{henries}",
+  "short": ["Coil", "Bobina"],
   "tag": "inductor",
   "search": "inductor indutor coil bobina choke henry henries mh uh boost buck step up lc filter filtro tank tanque",
   "shelf": "basics",
@@ -10,8 +10,8 @@
     "Mantém uma corrente passando, como o capacitor mantém uma tensão"
   ],
   "what": [
-    "A wire wound around a core. The current in it takes time to grow and time to stop, and while it stops the coil pushes. Use it to raise or lower a voltage with little loss, to smooth a supply, or with a capacitor to make something that rings at one frequency.",
-    "Um fio enrolado num núcleo. A corrente nele demora pra crescer e pra parar, e enquanto para a bobina empurra. Use pra subir ou baixar uma tensão com pouca perda, pra alisar uma alimentação, ou com um capacitor pra fazer algo que oscila numa frequência."
+    "A wire wound around a core: its current takes time to grow and time to stop, and while it stops the coil pushes. Use it to raise or lower a voltage, to smooth a supply, or to ring with a capacitor.",
+    "Um fio enrolado num núcleo: a corrente demora pra crescer e pra parar, e enquanto para a bobina empurra. Use pra subir ou baixar uma tensão, alisar uma alimentação ou oscilar com um capacitor."
   ],
   "how": [
     "Its current grows by voltage over inductance each second: 5 V on 10 mH is 0.5 A in a millisecond, were it not for the resistance of its wire, here some 2 Ω for each mH. Cut that current at once and the voltage jumps to whatever keeps it going, some hundreds of volts with nothing else: a diode across it, or after it, gives the current a way. Too much current and it also stops being a coil, which is not shown here.",
@@ -43,7 +43,7 @@
   "goes_with": [
     {"part": "capacitor", "at": {"farads": 1e-06}, "tie": "with", "why": ["Together they ring at one frequency", "Juntos oscilam numa frequência"]},
     {"part": "diode", "tie": "needs", "why": ["A way for its current when it is cut", "Um caminho pra corrente quando ela é cortada"]},
-    {"part": "transistor", "tie": "with", "why": ["Cuts its current thousands of times a second", "Corta a corrente dele milhares de vezes por segundo"]},
-    {"part": "lm393", "tie": "with", "why": ["Turns its ringing into something a pin can read", "Transforma a oscilação dele em algo que um pino lê"]}
+    {"part": "transistor", "tie": "with", "why": ["Cuts its current thousands of times a second", "Corta a corrente milhares de vezes por segundo"]},
+    {"part": "lm393", "tie": "with", "why": ["Turns its ringing into what a pin can read", "Faz da oscilação algo que um pino lê"]}
   ]
 }

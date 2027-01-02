@@ -1,5 +1,4 @@
 void setup() { Serial.begin(9600); }
-
 void loop() {
   pinMode(8, OUTPUT);
   digitalWrite(8, HIGH);
