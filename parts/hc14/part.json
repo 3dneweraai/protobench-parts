@@ -30,7 +30,7 @@
     {"when": ["5Y"], "all": ["5A"]},
     {"when": ["6Y"], "all": ["6A"]}
   ],
-  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2}, "after": 1.2e-08, "hears": [
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2}, "after": 1.2e-08, "hair": 0.001, "hears": [
     {"level": {"leg": "1A", "share": [0.32, 0.52]}},
     {"level": {"leg": "2A", "share": [0.32, 0.52]}},
     {"level": {"leg": "3A", "share": [0.32, 0.52]}},

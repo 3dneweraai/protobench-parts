@@ -28,7 +28,7 @@
     {"all": ["VCC", "GND"]},
     {"all": ["CLK", "INH", "RST"]}
   ],
-  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 3}, "after": 2.5e-07, "hears": [
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 3}, "after": 2.5e-07, "hair": 0.001, "hears": [
     {"level": {"leg": "INH", "share": 0.5}},
     {"level": {"leg": "CLK", "share": [0.4, 0.6]}},
     {"level": {"leg": "RST", "share": 0.5}}

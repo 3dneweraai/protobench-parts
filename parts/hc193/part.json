@@ -29,7 +29,7 @@
     {"all": ["DOWN", "UP", "/LOAD", "CLR"]},
     {"when": ["Q0", "Q1", "Q2", "Q3"], "all": ["D0", "D1", "D2", "D3"]}
   ],
-  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2}, "after": 2e-08, "hears": [
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2}, "after": 2e-08, "hair": 0.001, "hears": [
     {"level": {"leg": "D1", "share": 0.5}},
     {"level": {"leg": "DOWN", "share": 0.5}},
     {"level": {"leg": "UP", "share": 0.5}},

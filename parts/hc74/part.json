@@ -27,7 +27,7 @@
     {"when": ["1Q", "1/Q"], "all": ["1CLR", "1D", "1CLK", "1PRE"]},
     {"when": ["2Q", "2/Q"], "all": ["2CLR", "2D", "2CLK", "2PRE"]}
   ],
-  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2}, "after": 1.4e-08, "hears": [
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2}, "after": 1.4e-08, "hair": 0.001, "hears": [
     {"level": {"leg": "1CLR", "share": 0.5}},
     {"level": {"leg": "1D", "share": 0.5}},
     {"level": {"leg": "1CLK", "share": 0.5}},

@@ -27,7 +27,7 @@
     {"all": ["VCC", "GND"]},
     {"all": ["A0", "A1", "A2", "/E1", "/E2", "E3"]}
   ],
-  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2}, "after": 1.2e-08, "hears": [
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2}, "after": 1.2e-08, "hair": 0.001, "hears": [
     {"level": {"leg": "A0", "share": 0.5}},
     {"level": {"leg": "A1", "share": 0.5}},
     {"level": {"leg": "A2", "share": 0.5}},

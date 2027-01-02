@@ -29,7 +29,7 @@
     {"all": ["PL", "CP", "CE", "D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7"]},
     {"any": ["Q7", "/Q7"]}
   ],
-  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2}, "after": 1.6e-08, "hears": [
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2}, "after": 1.6e-08, "hair": 0.001, "hears": [
     {"level": {"leg": "PL", "share": 0.5}},
     {"level": {"leg": "CP", "share": 0.5}},
     {"level": {"leg": "D4", "share": 0.5}},
