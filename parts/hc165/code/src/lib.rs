@@ -42,7 +42,8 @@ impl Chip for Inputs {
 
     fn heard(&mut self, bench: &Bench) {
         let clock = Self::clock(bench);
-        let rose = clock && !std::mem::replace(&mut self.clock, clock);
+        let was = std::mem::replace(&mut self.clock, clock);
+        let rose = clock && !was;
         if !bench.is_high(PL) {
             self.stages = number(bench, &INPUTS);
         } else if rose {

@@ -35,7 +35,8 @@ impl Chip for FlipFlops {
     fn heard(&mut self, bench: &Bench) {
         for n in [0, 1] {
             let clock = bench.is_high(CLOCKS[n]);
-            let rose = clock && !std::mem::replace(&mut self.clocks[n], clock);
+            let was = std::mem::replace(&mut self.clocks[n], clock);
+            let rose = clock && !was;
             if !bench.is_high(CLEARS[n]) {
                 self.holds[n] = false;
             } else if !bench.is_high(PRESETS[n]) {

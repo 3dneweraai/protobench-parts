@@ -50,7 +50,8 @@ impl Chip for Decade {
 
     fn heard(&mut self, bench: &Bench) {
         let clock = Self::clock(bench);
-        let rose = clock && !std::mem::replace(&mut self.clock, clock);
+        let was = std::mem::replace(&mut self.clock, clock);
+        let rose = clock && !was;
         if bench.is_high(RST) {
             self.place = 0;
         } else if rose {
