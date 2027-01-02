@@ -39,8 +39,8 @@
       {"other": ["LED with 330 Ω to GND", "LED com 330 Ω pro GND"], "legs": ["OUT"]}
     ],
     "note": [
-      "It blinks 1.4 times a second. Twice the capacitor, half as fast.",
-      "Pisca 1,4 vez por segundo. Com o dobro do capacitor, metade da velocidade."
+      "It blinks 1.4 times a second. Twice the capacitor, half as fast. CTRL may stay free.",
+      "Pisca 1,4 vez por segundo. Com o dobro do capacitor, metade da velocidade. O CTRL pode ficar livre."
     ]
   },
   "goes_with": [

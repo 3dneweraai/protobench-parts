@@ -39,8 +39,8 @@
       {"other": ["OUT1", "OUT1"], "legs": ["IN1-"]}
     ],
     "note": [
-      "The middle leg of a potentiometer goes on IN1+ too, with its ends on 5V and GND. Turn it: the two voltages are the same up to 3.5 V.",
-      "A perna do meio de um potenciômetro também vai no IN1+, com as pontas no 5V e no GND. Gire: as duas tensões são iguais até 3,5 V."
+      "The middle leg of a potentiometer goes on IN1+ too, with its ends on 5V and GND. Turn it: the two voltages are the same up to 3.5 V. IN2+ and IN2- may stay free.",
+      "A perna do meio de um potenciômetro também vai no IN1+, com as pontas no 5V e no GND. Gire: as duas tensões são iguais até 3,5 V. O IN2+ e o IN2- podem ficar livres."
     ]
   },
   "goes_with": [
