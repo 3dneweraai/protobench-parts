@@ -17,6 +17,7 @@ bridge = { path = "shared/bridge" }
 comparator = { path = "shared/comparator" }
 battery = { path = "shared/battery" }
 checked = { path = "shared/checked" }
+compass = { path = "shared/compass" }
 hours = { path = "shared/hours" }
 rotor = { path = "shared/rotor" }
 weather = { path = "shared/weather" }

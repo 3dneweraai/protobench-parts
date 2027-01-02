@@ -1,0 +1,13 @@
+name: It tells what is red from what is blue
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - expect: { serial: { prints: "red *" } }
+    within: 1 s
+  - set: U1
+    red: 20
+    green: 60
+    blue: 220
+  - expect: { serial: { prints: "blue *" } }
+    within: 1 s

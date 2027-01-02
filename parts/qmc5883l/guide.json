@@ -1,0 +1,46 @@
+{
+  "name": {"name": ["Compass QMC", "Bússola QMC"]},
+  "short": "QMC5883L",
+  "tag": "QMC5883L",
+  "search": "qmc5883l hmc5883l gy-271 gy-273 compass bussola magnetometer magnetometro magnetic magnetico north norte field campo magnet ima azimuth i2c",
+  "shelf": "inputs",
+  "hint": ["Says which way is north", "Mostra pra que lado fica o norte"],
+  "what": [
+    "Feels the magnetic field of the Earth along three directions. From two of them a program works out which way it points, as a compass does. Use it on a robot, or to feel a magnet.",
+    "Sente o campo magnético da Terra em três direções. Com duas delas o programa calcula pra que lado ele aponta, como uma bússola. Use num robô, ou pra perceber um ímã."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x0D. It is what comes on nearly every board sold as an HMC5883L, and it takes a library of its own. It measures up to 200 times a second, up to 2 or 8 gauss, and DRDY goes high when there is a new one.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x0D. É o chip que vem em quase toda placa vendida como HMC5883L, e pede uma biblioteca própria. Mede até 200 vezes por segundo, até 2 ou 8 gauss, e o DRDY vai pra nível alto quando há uma medida nova."
+  ],
+  "here": [
+    "Here, turn it, or type which way it points. It is already calibrated, and a real one has to be.",
+    "Aqui, gire a bússola, ou digite pra que lado aponta. Ela já vem calibrada, coisa que uma de verdade não vem."
+  ],
+  "note": "a QMC5883L on a GY-271, on I2C at 0x0D. SDA to A4, SCL to A5 (on a Mega, D20 and D21); the board pulls both up. It rests until the sketch writes register 9: 0x1D measures 200 times a second up to 8 gauss, 3000 steps a gauss; 0x0D up to 2, 12000 steps. X, Y and Z are registers 0 to 5, low byte first; 6 says 1, a new one, 2, too much, 4, one was lost. Lying flat, the angle from X to Y, atan2(y, x), is which way it points, `heading`, 0 to 360; `microteslas` is the field along the ground, 25, and `upward` the one that goes up, -40 (south of the equator it is above 0). It is exact and needs no calibration, a real one does. It is no HMC5883L: another address and other registers. In a sketch: QMC5883LCompass compass; compass.init(); compass.read(); compass.getX(), getY(), getAzimuth()",
+  "facts": [
+    ["3 directions", "3 direções"],
+    "16 bits",
+    ["200 readings a second", "200 leituras por segundo"],
+    "I²C 0x0D",
+    "3.3–5 V"
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
+  ],
+  "reading": {"says": "{heading}°"},
+  "practice": [
+    "Writes which way it points, in degrees from the north.",
+    "Escreve pra que lado ela aponta, em graus a partir do norte."
+  ],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}],
+    "note": ["No resistors: the board has its own. DRDY may stay loose.", "Sem resistores: a placa já tem os dela. O DRDY pode ficar solto."]
+  },
+  "goes_with": [
+    {"part": "hmc5883l", "tie": "instead", "why": ["The chip it took the place of", "O chip que ele substituiu"]},
+    {"part": "oled", "tie": "with", "why": ["To draw the needle on", "Pra desenhar a agulha"]},
+    {"part": "mpu6050", "tie": "with", "why": ["Tells how far it leans", "Informa o quanto está inclinada"]}
+  ]
+}
