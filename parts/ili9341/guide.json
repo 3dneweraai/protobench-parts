@@ -1,0 +1,61 @@
+{
+  "name": {
+    "name": ["Color TFT display, 2.2 inch", "Display TFT colorido de 2,2 polegadas"]
+  },
+  "short": "TFT 2.2\"",
+  "tag": "ILI9341",
+  "search": "tft lcd color colour display tela colorida colorido ili9341 2.2 2.4 2.8 240x320 320x240 spi grafico graphic pixels imagem image visor msp2202",
+  "shelf": "shows",
+  "hint": [
+    "Shows text, drawings and pictures in color, 240 × 320 dots",
+    "Mostra textos, desenhos e imagens em cores, 240 × 320 pontos"
+  ],
+  "what": [
+    "A color screen of 240 × 320 dots. Use it for a game, a gauge or a picture, when one color is not enough.",
+    "Uma tela colorida de 240 × 320 pontos. Use pra um jogo, um mostrador ou uma imagem, quando uma cor só não basta."
+  ],
+  "how": [
+    "A light behind the glass, turned on by LED, shines through dots that let red, green and blue pass. It is connected by SPI: MOSI and SCK go to D11 and D13 of an Uno or a Nano, and to D51 and D52 of a Mega. CS, DC and RESET go to any three pins, and the program says which. The display keeps the picture itself, so it takes little of the board's memory. Until the program starts it, it is all white. A whole screen takes a moment to paint: change only what moved.",
+    "Uma luz atrás da tela, que o LED acende, passa por pontos que deixam sair vermelho, verde e azul. É ligada por SPI: o MOSI e o SCK vão no D11 e no D13 de um Uno ou de um Nano, e no D51 e no D52 de um Mega. CS, DC e RESET vão em três pinos quaisquer, e o programa diz quais. A própria tela guarda a imagem, então ela gasta pouca memória da placa. Até o programa iniciar, ela fica toda branca. Pintar a tela inteira demora um pouco: mude só o que se mexeu."
+  ],
+  "here": [
+    "Here it takes 5 V on its pins with no harm. A real one works at 3.3 V: 1 kΩ in series with CS, RESET, DC, MOSI and SCK spares it. Its picture may come out upside down there: setRotation(2) turns it. It says nothing on MISO here, and its SD card slot is not here.",
+    "Aqui ela aceita 5 V nos pinos sem estragar. Uma de verdade trabalha em 3,3 V: 1 kΩ em série no CS, RESET, DC, MOSI e SCK poupa a tela. A imagem pode sair de cabeça pra baixo nela: o setRotation(2) vira. Aqui ela não diz nada no MISO, e o encaixe de cartão SD dela não está aqui."
+  ],
+  "note": "240 x 320 dots in color, an ILI9341 on SPI: MOSI (D11, D51 on a Mega), SCK (D13, D52), CS, DC (data or command) and RESET to any pins, LED to 5V or to a pin: high lights it, analogWrite dims it, and with none nothing is seen. MISO may stay loose: it answers nothing. White until a program wakes it; what its memory comes with is noise, so fill it first, which takes about a fifth of a second on an Uno. Takes what Adafruit_ILI9341 sends: windows (0x2A, 0x2B, 0x2C), 16 or 18 bits a dot, the four rotations, inversion, sleep, reset. RESET low or floating, it hears nothing. Showing part of the glass (0x12) and scrolling (0x37) stop the run and say so; its SD slot is not simulated. In a sketch: Adafruit_ILI9341 tft(CS, DC, RESET); tft.begin(); tft.fillScreen(ILI9341_BLACK). Rotation 0 is upright here, its legs at the top. `run` tells the color of most of it and where the rest is; a picture of the bench shows it",
+  "facts": ["240 × 320", ["65,536 colors", "65.536 cores"], "SPI", "3.3–5 V", "ILI9341"],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    [
+      "5 V on LED, or a pin that goes high: with no light nothing is seen",
+      "5 V no LED, ou um pino em nível alto: sem luz não se vê nada"
+    ],
+    [
+      "MOSI and SCK on the pins of SPI: D11 and D13, or D51 and D52 of a Mega",
+      "MOSI e SCK nos pinos do SPI: D11 e D13, ou D51 e D52 de um Mega"
+    ],
+    ["CS, DC and RESET on three pins the program knows of", "CS, DC e RESET em três pinos que o programa conheça"]
+  ],
+  "now": ["picture"],
+  "practice": ["Writes a word on a blue screen.", "Escreve uma palavra numa tela azul."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC", "LED"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"pin": "10", "legs": ["CS"]},
+      {"pin": "8", "legs": ["RESET"]},
+      {"pin": "9", "legs": ["DC"]},
+      {"pin": "11", "legs": ["MOSI"]},
+      {"pin": "13", "legs": ["SCK"]}
+    ],
+    "note": [
+      "With a real one, 1 kΩ in series with each of the five wires of signal spares it.",
+      "Com uma de verdade, 1 kΩ em série em cada um dos cinco fios de sinal poupa a tela."
+    ]
+  },
+  "goes_with": [
+    {"part": "st7735", "tie": "instead", "why": ["Smaller, and quicker to paint", "Menor, e mais rápida de pintar"]},
+    {"part": "encoder", "tie": "with", "why": ["Moves through a menu on it", "Percorre um menu na tela"]},
+    {"part": "mpu6050", "tie": "with", "why": ["Draws how it is tilted", "Desenha como ele está inclinado"]}
+  ]
+}

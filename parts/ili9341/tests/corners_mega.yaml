@@ -1,0 +1,9 @@
+name: Each way up has its own corner, and each color its opposite
+always: { problems: none }
+steps:
+  - expect:
+      TFT1: { color: blue, dots: 3200 }
+    within: 3 s
+  - expect:
+      TFT1: { color: yellow, dots: 3200 }
+    within: 2 s

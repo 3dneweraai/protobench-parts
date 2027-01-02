@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "ili9341",
+  "letter": "TFT",
+  "shopping": {"name": ["2.2 inch color TFT display, 240 × 320, SPI (ILI9341)", "Display TFT colorido de 2,2 polegadas, 240 × 320, SPI (ILI9341)"]},
+  "shows": ["picture"],
+  "legs": [
+    {"name": "VCC"},
+    {"name": "GND"},
+    {"name": "CS"},
+    {"name": "RESET"},
+    {"name": "DC"},
+    {"name": "MOSI"},
+    {"name": "SCK"},
+    {"name": "LED"},
+    {"name": "MISO"}
+  ],
+  "spi": {"sck": "SCK", "mosi": "MOSI", "cs": "CS"},
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2.5}, "passes": true, "shows": {"picture": {"across": 240, "down": 320}}, "hears": [
+    {"level": {"leg": "RESET", "volts": [0.99, 2.31]}},
+    {"level": {"leg": "DC", "volts": [0.99, 2.31]}},
+    {"spi": {"bits": 8, "volts": [0.99, 2.31]}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 60},
+    {"between": ["LED", "GND"], "how": "diode", "junction": {"volts": 0.7, "ohms": 1000}}
+  ],
+  "deeds": [
+    {"does": "shows", "needs": ["joined", {"power": 3}, {"high": "LED"}, {"high": "RESET"}, {"driven": "CS"}, {"driven": "DC"}, {"told": ["SCK", "bits"]}, {"told": ["MOSI", "bits"]}, "does"]}
+  ],
+  "words": {
+    "write_it": ["See that the program names the pins of CS, DC and RESET it is wired to, and starts it with begin().", "Veja se o programa diz os pinos do CS, do DC e do RESET como estão ligados, e inicia com begin()."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["Its glass works at 3.3 V: on a 5 V board, 1 kΩ in series with CS, RESET, DC, MOSI and SCK spares it.", "A tela trabalha em 3,3 V: numa placa de 5 V, 1 kΩ em série no CS, RESET, DC, MOSI e SCK poupa a tela."]}
+  ]
+}

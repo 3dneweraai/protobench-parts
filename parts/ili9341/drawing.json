@@ -1,0 +1,33 @@
+{
+  "cable": {"colors": ["d83a34", "2b2d31", "e0a526", "f08a3c", "b07fd0", "3f7fd9", "3aa861", "f2f4f8", "8a5a3c"], "reach": 36.1, "room": [20.1, 7, 36.1], "turns_back": [0, 3, -31.6]},
+  "body": {"at": [0, 0, -1.3], "half": [20.1, 34.9], "tall": [0, 7.6]},
+  "paints": {
+    "black": {"color": "1d1e20", "rough": 0.55},
+    "steel": {"color": "c9cbcd", "rough": 0.35, "metal": true},
+    "red": {"color": "a3201f", "rough": 0.4},
+    "nylon": {"color": "e8e6df", "rough": 0.5},
+    "glass": {"color": "0a0b0d", "rough": 0.12}
+  },
+  "labels": {
+    "names": {"size": [22.86, 1.6], "ground": "a3201f", "marks": [{"text": {"text": "VCC", "at": [1.27, 0.8], "tall": 0.8, "color": "f4ecec"}}, {"text": {"text": "GND", "at": [3.81, 0.8], "tall": 0.8, "color": "f4ecec"}}, {"text": {"text": "CS", "at": [6.35, 0.8], "tall": 0.8, "color": "f4ecec"}}, {"text": {"text": "RESET", "at": [8.89, 0.8], "tall": 0.8, "color": "f4ecec"}}, {"text": {"text": "DC", "at": [11.43, 0.8], "tall": 0.8, "color": "f4ecec"}}, {"text": {"text": "MOSI", "at": [13.97, 0.8], "tall": 0.8, "color": "f4ecec"}}, {"text": {"text": "SCK", "at": [16.51, 0.8], "tall": 0.8, "color": "f4ecec"}}, {"text": {"text": "LED", "at": [19.05, 0.8], "tall": 0.8, "color": "f4ecec"}}, {"text": {"text": "MISO", "at": [21.59, 0.8], "tall": 0.8, "color": "f4ecec"}}]}
+  },
+  "shapes": [
+    {"block": {"at": [0, 3, -33.4], "half": [11.5, 1.3, 2.5], "paint": "black", "bevel": 0.15}},
+    {"block": {"at": [0, 4.9, 0], "half": [20.05, 0.6, 33.6], "paint": "red", "bevel": 0.1}},
+    {"each": {"at": [[-17.5, 0, -31.1], [17.5, 0, -31.1], [-17.5, 0, 31.1], [17.5, 0, 31.1]], "shapes": [
+      {"post": {"at": [0, 0, 0], "radius": 1.5, "height": 4.3, "paint": "nylon", "bevel": 0.2}},
+      {"post": {"at": [0, 5.5, 0], "radius": 1.9, "height": 0.05, "paint": "steel"}},
+      {"post": {"at": [0, 5.5, 0], "radius": 1.2, "height": 0.08, "paint": "black"}}
+    ]}},
+    {"each": {"at": [[-10.16, 5.5, -32], [-7.62, 5.5, -32], [-5.08, 5.5, -32], [-2.54, 5.5, -32], [0, 5.5, -32], [2.54, 5.5, -32], [5.08, 5.5, -32], [7.62, 5.5, -32], [10.16, 5.5, -32]], "shapes": [
+      {"post": {"at": [0, 0, 0], "radius": 0.7, "height": 0.35, "paint": "steel", "bevel": 0.2}}
+    ]}},
+    {"label": {"at": [-11.43, 5.53, -30.8], "size": [22.86, 1.6], "print": "names", "rough": 0.4}},
+    {"block": {"at": [0, 6.5, 1.5], "half": [19.8, 1, 27.8], "paint": "nylon", "bevel": 0.15}},
+    {"block": {"at": [0, 7.52, -1.5], "half": [17.9, 0.03, 23.6], "paint": "glass"}},
+    {"screen": {"at": [0, 7.58, -1.5], "half": [16.92, 22.56], "shows": "picture", "paint": "glass"}}
+  ],
+  "above": {
+    "case": {"fill": "7c1d1c", "ink": "ffffff", "name": "TFT"}
+  }
+}

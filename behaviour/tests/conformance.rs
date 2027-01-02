@@ -446,8 +446,8 @@ fn infrared() {
     check(make, &scenario).unwrap();
 }
 
-#[test]
-fn st7735() {
+/// The displays in colours, whose first seven legs are in the same places.
+fn tft(kind: &'static str) {
     let mut inputs = vec![
         volts(Tft::CS, at_ms(0), 3.3),
         volts(Tft::VCC, at_ms(1), 5.0),
@@ -455,9 +455,9 @@ fn st7735() {
     ];
     // Awake, and a colour in its first dot.
     let mut at = at_ms(130);
-    for (kind, byte) in [(0.0, 0x11), (0.0, 0x2c), (3.3, 0xf8)] {
+    for (data, byte) in [(0.0, 0x11), (0.0, 0x2c), (3.3, 0xf8)] {
         at = at + Span::from_ms(6);
-        inputs.push(volts(Tft::A0, at, kind));
+        inputs.push(volts(Tft::A0, at, data));
         inputs.push(volts(Tft::CS, at, 0.0));
         for bit in (0..8).rev() {
             let high = if byte >> bit & 1 == 1 { 3.3 } else { 0.0 };
@@ -469,5 +469,15 @@ fn st7735() {
         }
         inputs.push(volts(Tft::CS, at, 3.3));
     }
-    goes_back(|| Box::new(Coded::new("st7735", &[])), &inputs);
+    goes_back(|| Box::new(Coded::new(kind, &[])), &inputs);
+}
+
+#[test]
+fn st7735() {
+    tft("st7735");
+}
+
+#[test]
+fn ili9341() {
+    tft("ili9341");
 }

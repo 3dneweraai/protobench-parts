@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "name": "A gauge on a large display in colours",
+  "license": "MIT",
+  "firmware": "gauge.hex",
+  "parts": [
+    {"id": "R1", "kind": "potentiometer", "ohms": 10000, "turn": 0.5, "legs": ["c3", "c4", "c5"]},
+    {"id": "TFT1", "kind": "ili9341", "legs": ["c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c19"]}
+  ],
+  "wires": [
+    {"from": "A0", "to": "a4", "color": "#e0a526"},
+    {"from": "D10", "to": "a13", "color": "#e0a526"},
+    {"from": "D8", "to": "a14", "color": "#f08a3c"},
+    {"from": "D9", "to": "a15", "color": "#b07fd0"},
+    {"from": "D11", "to": "a16", "color": "#3f7fd9"},
+    {"from": "D13", "to": "a17", "color": "#3aa861"},
+    {"from": "a3", "to": "B-3", "color": "#2b2d31"},
+    {"from": "a5", "to": "B+5", "color": "#d83a34"},
+    {"from": "a11", "to": "B+11", "color": "#d83a34"},
+    {"from": "a12", "to": "B-12", "color": "#2b2d31"},
+    {"from": "a18", "to": "B+18", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "5V", "to": "B+2", "color": "#d83a34"}
+  ]
+}
