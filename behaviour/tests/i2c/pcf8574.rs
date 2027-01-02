@@ -9,7 +9,9 @@ const PINS: [&str; 8] = ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7"];
 
 fn desk() -> Desk {
     let mut desk = Desk::new("pcf8574", "VCC", 5.0, &[]);
-    PINS.into_iter().for_each(|name| desk.put(name, 5.0));
+    for name in PINS {
+        desk.put(name, 5.0);
+    }
     desk.pass(1);
     desk
 }
