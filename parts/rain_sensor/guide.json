@@ -1,0 +1,40 @@
+{
+  "name": {"name": ["Rain sensor", "Sensor de chuva"]},
+  "short": ["Rain", "Chuva"],
+  "tag": ["rain", "chuva"],
+  "tag_by_leg": true,
+  "search": "rain water drop sensor chuva agua gota pingo mh-rd yl-83 yl83 fc-37 fc37 raindrops lm393 varal janela window tempo weather",
+  "shelf": "inputs",
+  "hint": ["Feels the first drops of rain", "Sente os primeiros pingos da chuva"],
+  "what": [
+    "A plate with two combs of metal that the drops join. Use it to shut a window, to take in the washing or to note when it rained.",
+    "Uma placa com dois pentes de metal que os pingos juntam. Use pra fechar uma janela, recolher a roupa do varal ou anotar quando choveu."
+  ],
+  "how": [
+    "Dry, AO is at almost 5 V. Each drop over two teeth lets some current by and AO falls, to some 1.4 V with the plate soaked. DO goes LOW when it is wetter than what the trimmer says, and the second light of the board comes on. Stand the plate at a slant, so that the water runs off and it dries when the rain is over.",
+    "Seca, o AO fica em quase 5 V. Cada pingo em cima de dois dentes deixa passar um pouco de corrente e o AO cai, até uns 1,4 V com a placa encharcada. O DO vai a LOW quando está mais molhada do que o trimpot marca, e a segunda luz da placa acende. Deixe a placa inclinada, pra água escorrer e ela secar quando a chuva passar."
+  ],
+  "here": [
+    "Here, let it rain with the slider above, and turn the trimmer with the other.",
+    "Aqui, faça chover com o controle ali em cima, e gire o trimpot com o outro."
+  ],
+  "note": "a rain plate with an LM393. `water` goes from 0, dry, to 1, soaked: AO falls from VCC to 27 % of it, and is 89 % at 0.1 and 65 % at 0.3. DO is LOW while AO is under `trimmer` × VCC: it rains",
+  "facts": [
+    ["AO falls as it gets wet", "AO cai quando molha"],
+    ["DO: LOW in the rain", "DO: LOW na chuva"],
+    ["Plate of 54 × 40 mm", "Placa de 54 × 40 mm"],
+    ["3.3 or 5 V", "3,3 ou 5 V"]
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["DO on any pin, or AO on an analog one", "DO em qualquer pino, ou AO num analógico"]
+  ],
+  "now": ["lit"],
+  "practice": ["Says when the rain starts and when it stops.", "Diz quando a chuva começa e quando para."],
+  "wiring": {"rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "2", "legs": ["DO"]}]},
+  "goes_with": [
+    {"part": "servo", "tie": "with", "why": ["Shuts the window", "Fecha a janela"]},
+    {"part": "soil_sensor", "tie": "instead", "why": ["Says how wet the soil is", "Diz o quanto a terra está molhada"]},
+    {"part": "water_level", "tie": "instead", "why": ["Says how high the water is", "Diz a que altura a água está"]}
+  ]
+}

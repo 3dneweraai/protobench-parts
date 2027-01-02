@@ -1,0 +1,17 @@
+name: Two millimeters of water are enough to sound it
+always: { dangers: none }
+steps:
+  - expect: { BZ1: silent, serial: { prints: "0" } }
+    within: 500 ms
+  - set: U1
+    level: 5%
+  - expect: { BZ1: sounding }
+    within: 500 ms
+  - set: U1
+    level: 100%
+  - expect: { serial: { prints: "558" }, U1: { current: below 20 mA } }
+    within: 500 ms
+  - set: U1
+    level: 0%
+  - expect: { BZ1: silent }
+    within: 500 ms

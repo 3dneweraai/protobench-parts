@@ -33,6 +33,37 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7d902e3d592a523def97af8f317b08ce16b7ab854c1985a0c671e6f15cebc236"
 
 [[package]]
+name = "battery"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "battery_2aa"
+version = "0.1.0"
+dependencies = [
+ "battery",
+ "protobench-part",
+]
+
+[[package]]
+name = "battery_4aa"
+version = "0.1.0"
+dependencies = [
+ "battery",
+ "protobench-part",
+]
+
+[[package]]
+name = "battery_9v"
+version = "0.1.0"
+dependencies = [
+ "battery",
+ "protobench-part",
+]
+
+[[package]]
 name = "behaviour"
 version = "0.1.0"
 dependencies = [
@@ -100,6 +131,21 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 [[package]]
 name = "checked"
 version = "0.1.0"
+
+[[package]]
+name = "coin_cell"
+version = "0.1.0"
+dependencies = [
+ "battery",
+ "protobench-part",
+]
+
+[[package]]
+name = "comparator"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
 
 [[package]]
 name = "cpufeatures"
@@ -197,6 +243,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "flame_sensor"
+version = "0.1.0"
+dependencies = [
+ "comparator",
+ "protobench-part",
+]
+
+[[package]]
 name = "foldhash"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -224,6 +278,14 @@ dependencies = [
  "futures-task",
  "pin-project-lite",
  "slab",
+]
+
+[[package]]
+name = "gas_sensor"
+version = "0.1.0"
+dependencies = [
+ "comparator",
+ "protobench-part",
 ]
 
 [[package]]
@@ -335,6 +397,14 @@ name = "libm"
 version = "0.2.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
+
+[[package]]
+name = "lipo_cell"
+version = "0.1.0"
+dependencies = [
+ "battery",
+ "protobench-part",
+]
 
 [[package]]
 name = "lm75a"
@@ -533,6 +603,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "rain_sensor"
+version = "0.1.0"
+dependencies = [
+ "comparator",
+ "protobench-part",
+]
+
+[[package]]
 name = "relay"
 version = "0.1.0"
 dependencies = [
@@ -646,7 +724,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
+name = "soil_sensor"
+version = "0.1.0"
+dependencies = [
+ "comparator",
+ "protobench-part",
+]
+
+[[package]]
 name = "solenoid"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "sound_sensor"
 version = "0.1.0"
 dependencies = [
  "protobench-part",

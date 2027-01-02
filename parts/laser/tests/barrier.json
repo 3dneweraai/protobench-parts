@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "name": "A barrier of light that someone goes by",
+  "license": "MIT",
+  "firmware": "barrier.hex",
+  "parts": [
+    {"id": "D1", "kind": "laser", "legs": ["a24", "a25", "a26"]},
+    {"id": "R1", "kind": "light_sensor", "light": 0.9, "legs": ["c5", "c6"]},
+    {"id": "R2", "kind": "resistor", "ohms": 10000, "legs": ["d6", "d10"]}
+  ],
+  "wires": [
+    {"from": "D8", "to": "b24", "color": "#e0a526"},
+    {"from": "GND", "to": "b26", "color": "#2b2d31"},
+    {"from": "5V", "to": "a5", "color": "#d83a34"},
+    {"from": "A0", "to": "a6", "color": "#e0a526"},
+    {"from": "GND", "to": "a10", "color": "#2b2d31"}
+  ]
+}

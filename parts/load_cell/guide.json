@@ -1,6 +1,6 @@
 {
   "name": {"name": ["Load cell", "Célula de carga"]},
-  "short": ["Load cell", "Célula"],
+  "short": ["Load", "Carga"],
   "tag": ["load cell", "célula de carga"],
   "search": "load cell celula de carga scale balanca weight peso strain gauge extensometro hx711 5kg kg bar barra force forca",
   "shelf": "inputs",
