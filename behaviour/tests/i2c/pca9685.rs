@@ -102,8 +102,11 @@ fn its_registers_are_read_back() {
     // At rest in the middle of a pulse, it says that it has where to go on.
     desk.write(&[0, 0x30]);
     assert_eq!(desk.from(0), [0xb0]);
+    // Which is cleared by writing it, and not by leaving it out.
+    desk.write(&[0, 0x30]);
+    assert_eq!(desk.from(0), [0xb0]);
     desk.write(&[0, 0xa0]);
-    assert_eq!(desk.from(0), [0xa0]);
+    assert_eq!(desk.from(0), [0x20]);
 }
 
 #[test]
