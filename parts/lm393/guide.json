@@ -35,7 +35,7 @@
       {"pin": "5V", "legs": ["VCC"]},
       {"pin": "GND", "legs": ["GND"]},
       {"pin": "2", "legs": ["OUT1"]},
-      {"other": ["Two 10 kΩ in a row from 5V to GND: their middle", "Dois 10 kΩ em série do 5V ao GND: o meio deles"], "legs": ["IN1-"]},
+      {"other": ["Middle of two 10 kΩ, 5V to GND", "Meio de dois 10 kΩ, do 5V ao GND"], "legs": ["IN1-"]},
       {"other": ["Middle leg of a potentiometer", "Perna do meio de um potenciômetro"], "legs": ["IN1+"]}
     ],
     "note": [

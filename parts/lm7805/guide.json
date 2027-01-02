@@ -33,7 +33,7 @@
     "rows": [
       {"other": ["+ of a 12 V supply", "+ de uma fonte de 12 V"], "legs": ["IN"]},
       {"pin": "GND", "legs": ["GND"]},
-      {"other": ["10 kΩ to A0, and 10 kΩ from there to GND", "10 kΩ até o A0, e 10 kΩ dali pro GND"], "legs": ["OUT"]}
+      {"other": ["10 kΩ to A0, 10 kΩ more to GND", "10 kΩ pro A0, mais 10 kΩ pro GND"], "legs": ["OUT"]}
     ],
     "note": [
       "The − of the supply goes to GND too. A0 reads 2.5 V, whatever the supply is set to.",
