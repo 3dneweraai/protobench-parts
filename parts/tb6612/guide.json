@@ -47,8 +47,8 @@
       {"other": ["its other wire", "o outro fio dele"], "legs": ["AO2"]}
     ],
     "note": [
-      "The - of the supply goes to GND too.",
-      "O - da fonte também vai no GND."
+      "The - of the supply goes to GND too. Another motor goes to BO1 and BO2.",
+      "O - da fonte também vai no GND. Outro motor vai no BO1 e no BO2."
     ]
   },
   "goes_with": [
