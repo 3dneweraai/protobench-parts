@@ -1,0 +1,14 @@
+name: A small MOSFET pulls a relay and lets it go
+always: { dangers: none }
+steps:
+  - expect: { K1: released, Q1: { current: below 0.1 mA } }
+    for: 300 ms
+  - press: S1
+  - expect: { K1: pulled }
+    within: 50 ms
+  - wait: 50 ms
+  # Some 1.5 Ω: it keeps a tenth of a volt of the five.
+  - expect: { Q1: { voltage: between 50 and 200 mV, current: between 60 and 80 mA } }
+  - release: S1
+  - expect: { K1: released, Q1: { current: below 0.1 mA } }
+    within: 50 ms

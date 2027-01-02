@@ -1,0 +1,50 @@
+{
+  "name": {"name": ["MOSFET IRF520", "MOSFET IRF520"]},
+  "short": "IRF520",
+  "tag": "irf520",
+  "search": "mosfet irf520 irf520n irf530 irf540 irf540n irfz44n irf630 irf640 standard gate padrao canal n channel fet power potencia 10v",
+  "shelf": "basics",
+  "hint": ["Asks for 10 V on its gate: a pin gives half", "Pede 10 V no gate: um pino dá metade"],
+  "what": [
+    "Turns amperes on, but asks for 10 V to do it well, and a pin gives 5. Use it for up to 1 A if it is what you have; to buy one, take an IRLZ44N.",
+    "Liga vários ampères, mas pede 10 V pra fazer isso bem, e um pino dá 5. Use pra até 1 A se é o que você tem; pra comprar, leve um IRLZ44N."
+  ],
+  "how": [
+    "From a pin of 5 V it is on by half: some 0.4 Ω, and never more than 2 A, however much the load asks for. What is left on it becomes heat. From the 3.3 V of an ESP32 almost nothing goes through, and it looks broken. The load goes between its + and D, S goes to GND, and 10 kΩ from G to GND. Its name tells: IRF asks for 10 V, as an IRF540 or an IRFZ44N; IRL, with an L, is fully on with 5.",
+    "Com um pino de 5 V ele liga pela metade: uns 0,4 Ω, e nunca mais de 2 A, por mais que a carga peça. O que sobra nele vira calor. Com os 3,3 V de um ESP32 não passa quase nada, e ele parece queimado. A carga vai entre o + dela e o D, o S vai no GND, e 10 kΩ do G pro GND. O nome avisa: IRF pede 10 V, como um IRF540 ou um IRFZ44N; IRL, com L, liga por inteiro com 5."
+  ],
+  "note": "N-channel MOSFET IRF520, standard gate: made for 10 V. From a 5 V pin some 0.4 Ω and 2 A at most; from a 3.3 V pin almost nothing goes through. Use an IRLZ44N instead. S to GND, the load between + and D, 10 kΩ from G to GND. 2 W with no heat sink, 100 V at most",
+  "facts": [
+    "IRF520",
+    ["Made for 10 V on G", "Feito pra 10 V no G"],
+    ["5 V on G: up to 2 A", "5 V no G: até 2 A"],
+    ["3.3 V on G: almost none", "3,3 V no G: quase nada"],
+    ["2 W with no heat sink", "2 W sem dissipador"]
+  ],
+  "needs": [
+    ["A pin of 5 V: one of 3.3 V does not turn it on", "Um pino de 5 V: um de 3,3 V não liga ele"],
+    ["A resistor of 10 kΩ from G to GND", "Um resistor de 10 kΩ do G pro GND"],
+    ["A diode across a motor or a coil", "Um diodo junto de um motor ou de uma bobina"]
+  ],
+  "now": [
+    {"amps": {"branch": 1, "told": ["Drain", "Dreno"], "brief": "drain"}},
+    {"volts": {"told": ["From D to S: what it keeps", "De D a S: o que fica nele"]}}
+  ],
+  "practice": ["A motor runs for two seconds and stops for two.", "Um motor gira por dois segundos e para por dois."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "through": ["load"], "legs": ["D"]},
+      {"pin": "3", "through": ["220 Ω"], "legs": ["G"]},
+      {"pin": "GND", "legs": ["S"]}
+    ],
+    "note": [
+      "What it controls goes between its + and D. Here, a motor with its diode.",
+      "O que ele controla vai entre o + e o D. Aqui, um motor com o diodo dele."
+    ]
+  },
+  "goes_with": [
+    {"part": "mosfet", "tie": "instead", "why": ["Fully on with the 5 V of a pin", "Liga por inteiro com os 5 V de um pino"]},
+    {"part": "resistor", "at": {"ohms": 10000}, "tie": "needs", "why": ["Holds the gate while the pin does not", "Segura o gate enquanto o pino não segura"]},
+    {"part": "schottky", "tie": "with", "why": ["Across a motor: takes its kick", "Junto de um motor: absorve o tranco"]}
+  ]
+}

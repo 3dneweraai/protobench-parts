@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "name": "A gate that nothing holds",
+  "license": "MIT",
+  "firmware": "loose_gate.hex",
+  "parts": [
+    {"id": "Q1", "kind": "mosfet_irf520", "legs": ["c12", "c13", "c14"]},
+    {"id": "M1", "kind": "motor", "legs": ["a13", "a16"]},
+    {"id": "D1", "kind": "schottky", "legs": ["e13", "e16"]},
+    {"id": "S1", "kind": "button", "legs": ["e28", "f30"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "b14", "color": "#2b2d31"},
+    {"from": "5V", "to": "b16", "color": "#d83a34"},
+    {"from": "D2", "to": "a28", "color": "#3aa861"},
+    {"from": "GND", "to": "j30", "color": "#2b2d31"}
+  ]
+}

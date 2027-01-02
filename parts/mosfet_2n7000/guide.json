@@ -1,0 +1,53 @@
+{
+  "name": {"name": ["Small MOSFET 2N7000", "MOSFET pequeno 2N7000"]},
+  "short": "2N7000",
+  "tag": "2n7000",
+  "search": "mosfet 2n7000 2n7002 bs170 bss138 canal n channel fet small pequeno signal sinal to-92 logic level nivel logico gate",
+  "shelf": "basics",
+  "hint": ["For up to 200 mA, and the pin gives nothing", "Pra até 200 mA, sem puxar nada do pino"],
+  "what": [
+    "Turns a small thing on from a pin that gives it no current: up to 200 mA. Use it for a relay, a buzzer or a few LEDs at once.",
+    "Liga uma coisa pequena com um pino que não gasta corrente nisso: até 200 mA. Use pra um relé, um buzzer ou alguns LEDs de uma vez."
+  ],
+  "how": [
+    "5 V on the gate (G) turn it on from the drain (D) to the source (S), with some 1.5 Ω; the 3.3 V of an ESP32 do too, with some 4 Ω. The load goes between its + and D, and S goes to GND. Put 10 kΩ from G to GND. Its legs are S, G, D, and a BS170 does the same with them the other way around. For a motor or a strip of LEDs, take an IRLZ44N.",
+    "Com 5 V no gate (G) ele conduz do dreno (D) pra fonte (S), com uns 1,5 Ω; com os 3,3 V de um ESP32 também, com uns 4 Ω. A carga vai entre o + dela e o D, e o S vai no GND. Ponha 10 kΩ do G pro GND. As pernas são S, G, D, e um BS170 faz o mesmo com elas na ordem contrária. Pra um motor ou uma fita de LED, use um IRLZ44N."
+  ],
+  "note": "N-channel MOSFET 2N7000, TO-92: on from a pin of 5 V (some 1.5 Ω) or 3.3 V (some 4 Ω). Legs S, G, D with the flat side in front. S to GND, the load between + and D, 10 kΩ from G to GND. 200 mA and 60 V at most",
+  "facts": [
+    "2N7000",
+    ["200 mA at most", "Até 200 mA"],
+    ["On with 5 V or 3.3 V", "Liga com 5 V ou 3,3 V"],
+    ["Legs: S, G, D", "Pernas: S, G, D"],
+    ["60 V at most", "Até 60 V"]
+  ],
+  "needs": [
+    [
+      "A resistor of 10 kΩ from G to GND, which keeps it off while the board starts",
+      "Um resistor de 10 kΩ do G pro GND, que mantém ele desligado enquanto a placa inicia"
+    ],
+    ["A diode across a relay, or any coil", "Um diodo junto de um relé, ou de qualquer bobina"]
+  ],
+  "now": [
+    {"amps": {"branch": 1, "told": ["Drain", "Dreno"], "brief": "drain"}},
+    {"volts": {"told": ["From D to S", "De D a S"]}}
+  ],
+  "practice": ["A relay pulls for one second and lets go for one.", "Um relé puxa por um segundo e solta por um."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "through": ["load"], "legs": ["D"]},
+      {"pin": "3", "through": ["220 Ω"], "legs": ["G"]},
+      {"pin": "GND", "legs": ["S"]}
+    ],
+    "note": [
+      "What it controls goes between its + and D. Here, a relay with its diode.",
+      "O que ele controla vai entre o + e o D. Aqui, um relé com o diodo dele."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 10000}, "tie": "needs", "why": ["Holds the gate while the pin does not", "Segura o gate enquanto o pino não segura"]},
+    {"part": "relay", "tie": "with", "why": ["Its coil takes 70 mA, more than a pin gives", "A bobina puxa 70 mA, mais que um pino dá"]},
+    {"part": "mosfet", "tie": "instead", "why": ["For amperes: a motor, a strip", "Pra vários ampères: motor, fita"]},
+    {"part": "transistor", "tie": "instead", "why": ["Up to 0.6 A, and takes current from the pin", "Até 0,6 A, e puxa corrente do pino"]}
+  ]
+}
