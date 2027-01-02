@@ -38,6 +38,12 @@ const UP: f64 = 12_700.0;
 const DOWN: f64 = 330.0;
 /// What the light behind it has across it when it shines, in volts.
 const SHINES: f64 = 2.5;
+/// Fed before this, 1 ms, it was turned on with its board. The chip
+/// of an Uno, a Nano or a Mega runs nothing for 65 ms from when its power comes,
+/// by its fuses, and the time of the bench begins at the first thing it runs: by
+/// then the display has started. Its usual library counts on it, and writes at
+/// 1 ms.
+const WITH_THE_BOARD: Time = Time::from_ps(1_000_000_000);
 
 /// The display.
 #[derive(Debug)]
@@ -85,10 +91,10 @@ impl Part for Lcd {
     }
 
     fn fed(&mut self, bench: &mut Bench, at: Time, is_fed: bool) {
-        self.display = if is_fed {
-            Hd44780::fed(at)
-        } else {
-            Hd44780::off()
+        self.display = match is_fed {
+            true if at < WITH_THE_BOARD => Hd44780::started(at),
+            true => Hd44780::fed(at),
+            false => Hd44780::off(),
         };
         // A pulse of E is one that rose with the display on: until a program
         // drives it, where it was before is nobody's word.

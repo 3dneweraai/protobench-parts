@@ -29,7 +29,8 @@ impl Alone {
         alone
     }
 
-    /// Fed with 5 V this moment, with E at so many volts before that.
+    /// Fed with 5 V this moment, as the bench is turned on, with E at so many
+    /// volts before that.
     fn turned_on(enable: f64) -> Self {
         let screen = Screen::new();
         let mut alone = Self {
@@ -153,6 +154,20 @@ fn it_shows_what_comes_by_four_lines_and_by_eight() {
         eight.wait(Span::from_us(50));
     }
     assert_eq!(eight.lines(), ["Hi", ""]);
+}
+
+#[test]
+fn it_has_started_when_the_program_of_its_board_does() {
+    let mut lcd = Alone::turned_on(0.0);
+    lcd.pulse(4, 0x3, false).unwrap();
+
+    // Fed later than that, it takes its time.
+    lcd.set(Lcd::VDD, 0.0).unwrap();
+    lcd.wait(Span::from_ms(5));
+    lcd.set(Lcd::VDD, 5.0).unwrap();
+    lcd.wait(Span::from_ms(5));
+    let wrong = lcd.pulse(4, 0x3, false).unwrap_err().to_string();
+    assert!(wrong.contains("starting, which takes 10 ms"), "{wrong}");
 }
 
 #[test]

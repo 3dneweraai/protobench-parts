@@ -126,6 +126,15 @@ impl Hd44780 {
         }
     }
 
+    /// One whose power came long enough ago for it to have started.
+    #[must_use]
+    pub fn started(at: Time) -> Self {
+        Self {
+            busy: (Busy::Starting, at),
+            ..Self::fed(at)
+        }
+    }
+
     /// Whether the light behind the glass is on.
     #[must_use]
     pub fn is_lit(&self) -> bool {
