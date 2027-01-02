@@ -1,0 +1,49 @@
+{
+  "name": {"name": ["Color sensor", "Sensor de cor"]},
+  "short": "TCS34725",
+  "tag": "TCS34725",
+  "search": "tcs34725 tcs3472 tcs3200 apds9960 color colour cor rgb red green blue vermelho verde azul light luz lux i2c",
+  "shelf": "inputs",
+  "hint": [
+    "Says how much red, green and blue something has",
+    "Mostra quanto de vermelho, verde e azul algo tem"
+  ],
+  "what": [
+    "Shines a white light on what is in front of it, and counts how much red, green and blue comes back. Use it to sort sweets by color, follow a line of one color or match a light to a thing.",
+    "Ilumina o que está na frente com uma luz branca e conta quanto de vermelho, de verde e de azul volta. Use pra separar balas por cor, seguir uma linha colorida ou dar a uma luz a cor de um objeto."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x29. The program chooses for how long it counts, 2.4 to 614 ms, and how much it multiplies, 1 to 60 times. The LED is on while the leg LED is loose: on GND it goes out, to measure the light of a place. INT goes low past a limit, and needs INPUT_PULLUP.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x29. O programa escolhe por quanto tempo ele conta, de 2,4 a 614 ms, e quanto multiplica, de 1 a 60 vezes. O LED fica aceso com a perna LED solta: no GND ele apaga, pra medir a luz de um lugar. O INT vai pra nível baixo fora de um limite, e precisa de INPUT_PULLUP."
+  ],
+  "here": [
+    "Here, choose how red, green and blue what is in front of it is, and how much light the room has.",
+    "Aqui, escolha quanto de vermelho, verde e azul tem o que está na frente, e quanta luz há no lugar."
+  ],
+  "note": "a TCS34725 on its board, on I2C at 0x29. SDA to A4, SCL to A5 (on a Mega, D20 and D21); the board pulls both up. Settings: `red`, `green` and `blue` of what is in front, 0 to 255, and `lux` of the room. Each color counts 16 a millisecond at 255 by the LED, times the gain, and 0.00466 for each lux; clear is the sum of the three. It counts up to 1024 in each 2.4 ms, and 65535. It is exact; in a real one each color lets some of the others by, so the numbers of a sketch are to be set again with a real thing. 3V3 gives 3.3 V. Before the first count ends, all read 0. In a sketch: Adafruit_TCS34725 eye(TCS34725_INTEGRATIONTIME_50MS, TCS34725_GAIN_4X); eye.begin(); eye.getRGB(&r, &g, &b), or getRawData(&r, &g, &b, &c)",
+  "facts": [
+    ["Red, green, blue and all", "Vermelho, verde, azul e tudo"],
+    "16 bits",
+    ["Its own white LED", "LED branco próprio"],
+    "I²C 0x29",
+    "3.3–5 V"
+  ],
+  "needs": [
+    ["5 V on VIN, and GND", "5 V no VIN, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
+  ],
+  "reading": {"says": "{red} {green} {blue}"},
+  "practice": [
+    "Writes how red, green and blue it is, each of 255, twice a second.",
+    "Escreve quanto há de vermelho, verde e azul, cada um de 255, duas vezes por segundo."
+  ],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VIN"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}],
+    "note": ["No resistors: the board has its own. 3V3, INT and LED may stay loose.", "Sem resistores: a placa já tem os dela. 3V3, INT e LED podem ficar soltos."]
+  },
+  "goes_with": [
+    {"part": "rgb_led", "tie": "with", "why": ["Shines in the color it sees", "Brilha na cor que ele vê"]},
+    {"part": "servo", "tie": "with", "why": ["Sorts things by color", "Separa coisas por cor"]},
+    {"part": "light_sensor", "tie": "instead", "why": ["Only how much light there is", "Só quanta luz há"]}
+  ]
+}

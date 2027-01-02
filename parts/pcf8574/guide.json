@@ -39,7 +39,7 @@
   ],
   "wiring": {
     "rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND", "A0", "A1", "A2"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}, {"pin": "5V", "through": ["4.7 kΩ"], "legs": ["SCL", "SDA"]}, {"pin": "5V", "through": ["470 Ω", "led"], "legs": ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7"]}],
-    "note": ["A resistor for each of SDA and SCL, and an LED with its own for each pin.", "Um resistor pra cada um, SDA e SCL, e um LED com o seu resistor pra cada pino."]
+    "note": ["A resistor for each of SDA and SCL, and an LED with its own for each pin. INT stays loose.", "Um resistor pra cada um, SDA e SCL, e um LED com o seu resistor pra cada pino. O INT fica solto."]
   },
   "goes_with": [
     {"part": "resistor", "at": {"ohms": 4700}, "tie": "needs", "why": ["Two, from SDA and SCL to 5 V", "Dois, do SDA e do SCL pro 5 V"]},

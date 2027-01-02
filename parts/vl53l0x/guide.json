@@ -1,0 +1,49 @@
+{
+  "name": {"name": ["Laser distance sensor", "Distância a laser"]},
+  "short": "VL53L0X",
+  "tag": "VL53L0X",
+  "search": "vl53l0x vl53l1x vl6180 gy-530 gy-vl53l0xv2 cjvl53l0xv2 tof time of flight tempo de voo laser lidar distance distancia proximity proximidade range i2c",
+  "shelf": "inputs",
+  "hint": [
+    "Says how far something is, by light, up to 2 m",
+    "Informa a que distância algo está, pela luz, até 2 m"
+  ],
+  "what": [
+    "Times a flash of light that no one sees to what is in front and back, and says how far it is in millimeters. It is smaller and sees a narrower spot than one that goes by sound: use it on a robot or to feel a hand.",
+    "Mede o tempo que um flash de luz invisível leva até o que está na frente e de volta, e informa a distância em milímetros. É menor e enxerga um ponto mais estreito que o de ultrassom: use num robô ou pra perceber uma mão."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x29. It measures from 3 cm to 2 m, in some 30 ms. XSHUT on GND turns it off, and loose it is on. GPIO1 goes low when there is a measure, if the program asks for that.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x29. Ele mede de 3 cm a 2 m, em uns 30 ms. O XSHUT no GND desliga o sensor, e solto ele fica ligado. O GPIO1 vai pra nível baixo quando há uma medida, se o programa pedir."
+  ],
+  "here": [
+    "Here, move what is in front of it, or type how far it is.",
+    "Aqui, mova o que está na frente dele, ou digite a distância."
+  ],
+  "note": "a VL53L0X on I2C at 0x29 (a sketch that gives it another address stops the run: that is not simulated, so only one is on the bus). SDA to A4, SCL to A5 (on a Mega, D20 and D21); the board pulls SDA, SCL, XSHUT and GPIO1 up. `millimeters` 0 to 4000, of something white in the dark. It is exact down to 30 mm; a real one is out by 3 to 7 %, more in the sun or off a dark thing. Too far, some 2 m, it says 8190 or 8191, and how it went is not 0 in Adafruit's library (4, out of phase, or 2). It takes as long as its steps add up to, 33 ms as it starts. Its maker tells nobody its registers: this knows those the libraries of Adafruit, Pololu and ST go by. In a sketch: Adafruit_VL53L0X laser; laser.begin(); laser.startRangeContinuous(); if (laser.isRangeComplete()) laser.readRange()",
+  "facts": [
+    ["3 cm to 2 m", "3 cm a 2 m"],
+    ["30 readings a second", "30 leituras por segundo"],
+    ["A cone of 25°", "Um cone de 25°"],
+    "I²C 0x29",
+    "2.6–5.5 V"
+  ],
+  "needs": [
+    ["5 V on VIN, and GND", "5 V no VIN, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
+  ],
+  "reading": {"says": "{millimeters} mm"},
+  "practice": [
+    "Writes how far it is, in millimeters, some 30 times a second.",
+    "Escreve a distância, em milímetros, umas 30 vezes por segundo."
+  ],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VIN"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}],
+    "note": ["No resistors: the board has its own. XSHUT and GPIO1 may stay loose.", "Sem resistores: a placa já tem os dela. XSHUT e GPIO1 podem ficar soltos."]
+  },
+  "goes_with": [
+    {"part": "distance_sensor", "tie": "instead", "why": ["Goes by sound: wider, and up to 4 m", "Usa som: mais aberto, e até 4 m"]},
+    {"part": "buzzer", "tie": "with", "why": ["Beeps faster as it gets near", "Apita mais rápido conforme chega perto"]},
+    {"part": "servo", "tie": "with", "why": ["Turns it, to look all around", "Gira o sensor, pra olhar em volta"]}
+  ]
+}
