@@ -6,8 +6,8 @@
   "shelf": "power",
   "hint": ["3 V for what takes little", "3 V pro que puxa pouco"],
   "what": [
-    "Two AA cells in a holder, one after the other: 3 V, for an LED, a small motor or a module of 3.3 V.",
-    "Duas pilhas AA num suporte, uma depois da outra: 3 V, pra um LED, um motor pequeno ou um módulo de 3,3 V."
+    "Two AA cells in a holder, one after the other, give 3 V. Use them for an LED, a small motor or a module of 3.3 V.",
+    "Duas pilhas AA num suporte, uma depois da outra, dão 3 V. Use pra um LED, um motor pequeno ou um módulo de 3,3 V."
   ],
   "how": [
     "New, they give 3.2 V with nothing on them, and under 2.3 when they are done. That is less than the 5 V of the board: a pin reads it with no resistors in between, and a blue or white LED is dim on it. It is not enough to feed an Uno.",

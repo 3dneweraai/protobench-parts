@@ -26,7 +26,7 @@
     "note": ["No resistors: the module has its own on SDA and SCL.", "Sem resistores: o módulo já tem os dele no SDA e no SCL."]
   },
   "goes_with": [
-    {"part": "oled", "tie": "instead", "why": ["The same dots, smaller, with the more common chip", "Os mesmos pontos, menor, com o chip mais comum"]},
+    {"part": "oled", "tie": "instead", "why": ["The same dots, with the more common chip", "Os mesmos pontos, menor, com o chip mais comum"]},
     {"part": "lcd", "tie": "instead", "why": ["Simpler, text only", "Mais simples, só texto"]},
     {"part": "encoder", "tie": "with", "why": ["Moves through a menu on it", "Percorre um menu na tela"]}
   ]

@@ -1,0 +1,6 @@
+{
+  "value": "VS1838B",
+  "kicad": [
+    {"library": "Interface_Optical", "name": "TSOP382xx", "footprint": "OptoDevice:Vishay_MINICAST-3Pin"}
+  ]
+}

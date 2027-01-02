@@ -4,5 +4,6 @@ void setup() {
 
 void loop() {
   int reading = analogRead(A0);
-  analogWrite(9, map(reading, 0, 1023, 0, 255));
+  int light = map(reading, 0, 1023, 0, 255);
+  analogWrite(9, light);
 }

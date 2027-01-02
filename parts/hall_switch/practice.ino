@@ -1,5 +1,3 @@
-const int SENSOR_PIN = 2;
-
 volatile unsigned long passes = 0;
 
 void count() {
@@ -8,8 +6,9 @@ void count() {
 
 void setup() {
   Serial.begin(9600);
-  pinMode(SENSOR_PIN, INPUT_PULLUP);
-  attachInterrupt(digitalPinToInterrupt(SENSOR_PIN), count, FALLING);
+  pinMode(2, INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(2),
+                  count, FALLING);
 }
 
 void loop() {

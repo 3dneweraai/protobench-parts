@@ -1,28 +1,16 @@
-const int PWMA = 5;
-const int AIN1 = 3;
-const int AIN2 = 4;
-const int STBY = 6;
+bool forwards = true;
 
 void setup() {
-  pinMode(PWMA, OUTPUT);
-  pinMode(AIN1, OUTPUT);
-  pinMode(AIN2, OUTPUT);
-  pinMode(STBY, OUTPUT);
-  digitalWrite(STBY, HIGH);
-}
-
-void turn(bool forwards) {
-  digitalWrite(AIN1, forwards);
-  digitalWrite(AIN2, !forwards);
-  for (int speed = 80; speed < 255; speed += 25) {
-    analogWrite(PWMA, speed);
-    delay(300);
+  for (int pin = 3; pin <= 6; pin++) {
+    pinMode(pin, OUTPUT);
   }
-  analogWrite(PWMA, 0);
-  delay(500);
+  digitalWrite(6, HIGH);  // STBY: awake.
+  analogWrite(5, 150);
 }
 
 void loop() {
-  turn(true);
-  turn(false);
+  digitalWrite(3, forwards);
+  digitalWrite(4, !forwards);
+  forwards = !forwards;
+  delay(2000);
 }
