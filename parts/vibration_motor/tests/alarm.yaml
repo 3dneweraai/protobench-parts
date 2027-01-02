@@ -1,0 +1,14 @@
+name: It shakes twice and rests, and nothing takes more than it stands
+always: { dangers: none }
+steps:
+  - expect: { M1: turning }
+    within: 300 ms
+  - expect: { M1: stopped }
+    within: 500 ms
+  - expect: { M1: turning }
+    within: 500 ms
+  - expect: { serial: { prints: told } }
+    within: 1 s
+  - wait: 200 ms
+  - expect: { M1: stopped }
+    for: 1 s

@@ -1,6 +1,6 @@
 {
   "name": {"name": ["Limit switch", "Chave fim de curso"]},
-  "short": ["Limit switch", "Fim de curso"],
+  "short": ["Limit", "Curso"],
   "tag": ["limit switch", "fim de curso"],
   "tag_by_leg": true,
   "search": "limit switch endstop microswitch micro switch kw12-3 kw12 kw11 chave fim de curso microchave roldana roller lever alavanca entrada input cnc 3d printer impressora",

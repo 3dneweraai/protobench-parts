@@ -1,0 +1,29 @@
+{
+  "cable": {"colors": ["d83a34", "2b2d31"], "reach": 17, "room": [14.5, 17, 18]},
+  "body": {"half": [13.5, 16], "tall": [0, 7]},
+  "paints": {
+    "holder": {"color": "1f2023", "rough": 0.5},
+    "steel": {"color": "cfd2d6", "rough": 0.3},
+    "spring": {"color": "c9cbcd", "rough": 0.35, "metal": true},
+    "red": {"color": "d83a34", "rough": 0.45},
+    "dark": {"color": "2b2d31", "rough": 0.45}
+  },
+  "labels": {
+    "face": {
+      "size": [13, 7],
+      "ground": "cfd2d6",
+      "marks": [{"text": {"text": "+", "at": [6.5, 1.2], "tall": 2.6, "color": "5a5d62"}}, {"text": {"text": "CR2032", "at": [6.5, 3.9], "tall": 2.2, "color": "5a5d62"}}, {"text": {"text": "3V", "at": [6.5, 6.1], "tall": 1.5, "color": "5a5d62"}}]
+    }
+  },
+  "shapes": [
+    {"post": {"at": [0, 0, 0], "radius": 12.6, "height": 2, "paint": "holder", "bevel": 0.3}},
+    {"lathe": {"at": [0, 0, 0], "profile": [[0, 10.9], [0, 12.6], [4.6, 12.6], [4.9, 12.3], [4.9, 10.9], [2, 10.9]], "sides": 48, "paint": "holder"}},
+    {"lathe": {"at": [0, 2, 0], "profile": [[0, 10], [2.7, 10], [3.2, 9.5], [3.2, 0]], "sides": 48, "paint": "steel"}},
+    {"label": {"at": [-6.5, 5.23, -1.5], "size": [13, 7], "print": "face", "rough": 0.3}},
+    {"block": {"at": [0, 2.6, -13], "half": [6, 2.6, 2.4], "paint": "holder", "bevel": 0.4}},
+    {"block": {"at": [0, 5.4, -9.5], "half": [2.2, 0.25, 4.5], "paint": "spring", "bevel": 0.05}},
+    {"tube": {"path": [[-0.699, 3, -17.4], [-1.599, 2.6, -16.3], [-2.5, 2.8, -15.2]], "radius": 0.6, "paint": "red"}},
+    {"tube": {"path": [[0.699, 3, -17.4], [1.599, 2.6, -16.3], [2.5, 2.8, -15.2]], "radius": 0.6, "paint": "dark"}}
+  ],
+  "above": {"case": {"fill": "b9bcc2", "ink": "1d1d1f", "name": "CR2032"}}
+}
