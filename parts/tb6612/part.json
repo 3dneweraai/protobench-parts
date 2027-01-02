@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "id": "tb6612",
+  "letter": "U",
+  "shopping": {"name": ["Motor driver TB6612FNG, on its board", "Driver de motor TB6612FNG, na plaquinha"]},
+  "legs": [
+    {"name": "VM", "heavy": true},
+    {"name": "VCC"},
+    {"name": "GND", "told": ["the GND beside VCC", "o GND do lado do VCC"]},
+    {"name": "AO1", "pushes": true, "heavy": true},
+    {"name": "AO2", "pushes": true, "heavy": true},
+    {"name": "BO2", "pushes": true, "heavy": true},
+    {"name": "BO1", "pushes": true, "heavy": true},
+    {"name": "GND", "told": ["the GND beside BO1", "o GND do lado do BO1"]},
+    {"name": "GND", "told": ["the GND beside PWMB", "o GND do lado do PWMB"]},
+    {"name": "PWMB"},
+    {"name": "BIN2"},
+    {"name": "BIN1"},
+    {"name": "STBY"},
+    {"name": "AIN1"},
+    {"name": "AIN2"},
+    {"name": "PWMA"}
+  ],
+  "must_join": [
+    {"all": ["VM", "VCC", "STBY"]},
+    {"any": [3, 8, 9]},
+    {"when": ["AO1", "AO2"], "all": ["AIN1", "AIN2", "PWMA"]},
+    {"when": ["BO1", "BO2"], "all": ["BIN1", "BIN2", "PWMB"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": 3, "volts": 2.7}, "passes": true, "hears": [
+    {"level": {"leg": "AIN1", "share": [0.3, 0.7]}},
+    {"level": {"leg": "AIN2", "share": [0.3, 0.7]}},
+    {"level": {"leg": "PWMA", "share": [0.3, 0.7]}},
+    {"level": {"leg": "BIN1", "share": [0.3, 0.7]}},
+    {"level": {"leg": "BIN2", "share": [0.3, 0.7]}},
+    {"level": {"leg": "PWMB", "share": [0.3, 0.7]}},
+    {"level": {"leg": "STBY", "share": [0.3, 0.7]}},
+    {"level": {"leg": "VM", "volts": [2.2, 2.5]}}
+  ]},
+  "branches": [
+    {"between": ["VM", 3], "how": "supply", "ohms": 100000, "strong": true},
+    {"between": ["VCC", 3], "how": "supply", "ohms": 4500},
+    {"between": [3, 8], "how": "metal", "strong": true},
+    {"between": [3, 9], "how": "metal", "strong": true},
+    {"between": ["AIN1", 3], "how": "resists", "ohms": 200000},
+    {"between": ["AIN2", 3], "how": "resists", "ohms": 200000},
+    {"between": ["PWMA", 3], "how": "resists", "ohms": 200000},
+    {"between": ["BIN1", 3], "how": "resists", "ohms": 200000},
+    {"between": ["BIN2", 3], "how": "resists", "ohms": 200000},
+    {"between": ["PWMB", 3], "how": "resists", "ohms": 200000},
+    {"between": ["STBY", 3], "how": "resists", "ohms": 200000},
+    {"between": ["VM", "AO1"], "how": "pushes"},
+    {"between": ["VM", "AO2"], "how": "pushes"},
+    {"between": ["VM", "BO1"], "how": "pushes"},
+    {"between": ["VM", "BO2"], "how": "pushes"},
+    {"between": ["AO1", 3], "how": "pushes"},
+    {"between": ["AO2", 3], "how": "pushes"},
+    {"between": ["BO1", 3], "how": "pushes"},
+    {"between": ["BO2", 3], "how": "pushes"}
+  ],
+  "limits": {"amperes": 1.2, "by_heat": true, "volts": 15},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 2.5}, {"high": "VCC"}, {"high": "STBY"}, "does"]}
+  ],
+  "words": {
+    "feed_it": ["It takes two supplies: 5 V or 3.3 V on VCC, for itself, and 4.5 to 13.5 V on VM, for the motors. Both with their - on GND.", "Ele recebe duas alimentações: 5 V ou 3,3 V no VCC, pra ele, e de 4,5 a 13,5 V no VM, pros motores. As duas com o - no GND."],
+    "does_it": ["{part} gives each motor what its inputs say.", "{part} dá a cada motor o que as entradas dizem."],
+    "write_it": ["Put STBY HIGH, then AIN1 HIGH and AIN2 LOW for one way, and say how fast by an analogWrite on PWMA.", "Ponha o STBY em HIGH, depois AIN1 em HIGH e AIN2 em LOW pra um lado, e diga a velocidade com um analogWrite no PWMA."]
+  },
+  "stands": {"holes": {"across": [[0, 1, 2, 3, 4, 5, 6, 7], [7, 6, 5, 4, 3, 2, 1, 0]]}, "placed": 0, "front": true},
+  "assembly": [
+    {"care": ["Read the names under the board: VM goes to the left, in front. Turned around, it burns when the power comes.", "Leia os nomes embaixo da placa: o VM fica à esquerda, na frente. Virada, ela queima quando a energia chega."]},
+    {"note": ["Its two rows of pins are 6 holes apart. If the row in front does not reach, put it in any other hole of the same columns: it is the same point.", "As duas fileiras de pinos ficam a 6 furos uma da outra. Se a da frente não alcançar, ponha em outro furo das mesmas colunas: é o mesmo ponto."]}
+  ]
+}

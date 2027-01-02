@@ -1,0 +1,5 @@
+{
+  "value": "MCP4725",
+  "reads": ["VCC", "SDA", "SCL", "OUT", 1, 5],
+  "kicad": [{"library": "Protobench", "name": "mcp4725", "footprint": "Protobench:mcp4725"}]
+}

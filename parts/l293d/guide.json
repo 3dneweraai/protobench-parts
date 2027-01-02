@@ -1,0 +1,59 @@
+{
+  "name": {"name": ["Motor driver", "Driver de motor"]},
+  "short": "L293D",
+  "tag": "L293D",
+  "tag_by_leg": true,
+  "search": "ponte h h-bridge motor driver dc robo robot carro car wheel roda l293 l298 l9110 tb6612 tt direction sentido speed velocidade pwm chip dip",
+  "shelf": "power",
+  "hint": [
+    "Turns two small motors, either way",
+    "Gira dois motores pequenos, pros dois lados"
+  ],
+  "what": [
+    "A chip that turns two motors forwards and backwards, which a transistor alone cannot, and gives each up to 0.6 A. Use it in a small car or a robot.",
+    "Um chip que gira dois motores pra frente e pra trás, o que um transistor sozinho não faz, e dá até 0,6 A pra cada um. Use num carrinho ou num robô."
+  ],
+  "how": [
+    "A motor goes between two outputs, and each output goes where its input is: with IN1 high and IN2 low it turns one way, and swapped the other. With both the same it stops. EN1 turns that pair on, and an analogWrite on it says how fast. It keeps some 2 V for itself: with 6 V on VMOT a motor gets 4 V, and with 5 V little more than half.",
+    "Um motor vai entre duas saídas, e cada saída vai pra onde está a entrada dela: com IN1 em alto e IN2 em baixo ele gira pra um lado, e trocado, pro outro. Com as duas iguais, para. O EN1 liga esse par, e um analogWrite nele diz a velocidade. Ele fica com uns 2 V pra si: com 6 V no VMOT o motor recebe 4 V, e com 5 V, pouco mais da metade."
+  ],
+  "here": [
+    "Here it does not get hot, and it warns above 0.6 A. A real one this small turns itself off after a while.",
+    "Aqui ele não esquenta, e avisa acima de 0,6 A. Um de verdade, pequeno assim, se desliga depois de um tempo."
+  ],
+  "note": "an L293D, two H-bridges for DC motors of up to 0.6 A. VCC (pin 16) to 5V and VMOT (pin 8) to the motor supply of 4.5 to 36 V, all GND to GND. A `motor` goes between OUT1 and OUT2, driven by IN1 and IN2, and EN1 high turns them on or takes PWM; OUT3, OUT4, IN3, IN4 and EN2 are the second. Each output loses about 1 V on either side, some 2 V in all. An input left loose is high. It has the diodes for the coils inside",
+  "facts": [
+    ["0.6 A for each output", "0,6 A por saída"],
+    ["4.5 to 36 V for the motors", "4,5 a 36 V pros motores"],
+    ["Loses some 2 V", "Perde uns 2 V"],
+    ["3 pins for each motor", "3 pinos por motor"]
+  ],
+  "needs": [
+    ["5 V on pin 16, and the supply of the motors on pin 8", "5 V no pino 16, e a fonte dos motores no pino 8"],
+    ["GND on the four pins in the middle", "GND nos quatro pinos do meio"],
+    ["Two pins for the way, and one with ~ for the speed", "Dois pinos pro sentido, e um com ~ pra velocidade"]
+  ],
+  "practice": ["Turns a motor one way, faster and faster, stops, and then the other way.", "Gira um motor pra um lado, cada vez mais rápido, para, e depois pro outro."],
+  "wiring": {
+    "rows": [
+      {"pin": "~5", "legs": ["EN1"]},
+      {"pin": "3", "legs": ["IN1"]},
+      {"pin": "4", "legs": ["IN2"]},
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"other": ["+ of a 6 V supply", "+ de uma fonte de 6 V"], "legs": ["VMOT"]},
+      {"other": ["one wire of the motor", "um fio do motor"], "legs": ["OUT1"]},
+      {"other": ["its other wire", "o outro fio dele"], "legs": ["OUT2"]}
+    ],
+    "note": [
+      "The - of the supply goes to GND too. A motor that turns the wrong way has its two wires swapped.",
+      "O - da fonte também vai no GND. Se o motor girar ao contrário, troque os dois fios dele."
+    ]
+  },
+  "goes_with": [
+    {"part": "motor", "tie": "needs", "why": ["What it is there to turn", "É ele que o driver gira"]},
+    {"part": "supply", "tie": "needs", "why": ["Feeds the motors, which the board cannot", "Alimenta os motores, o que a placa não consegue"]},
+    {"part": "tb6612", "tie": "instead", "why": ["Small too, and loses next to nothing", "Pequeno também, e quase não perde tensão"]},
+    {"part": "l298n", "tie": "instead", "why": ["For motors of up to 2 A", "Pra motores de até 2 A"]}
+  ]
+}
