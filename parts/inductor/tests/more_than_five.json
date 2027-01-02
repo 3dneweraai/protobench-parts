@@ -8,7 +8,7 @@
     {"id": "Q1", "kind": "transistor", "legs": ["c10", "c11", "c12"]},
     {"id": "R1", "kind": "resistor", "ohms": 1000, "legs": ["a11", "a16"]},
     {"id": "D1", "kind": "diode", "legs": ["e10", "e13"]},
-    {"id": "C1", "kind": "electrolytic", "farads": 4.7e-06, "legs": ["c20", "c21"]},
+    {"id": "C1", "kind": "electrolytic", "farads": 1e-06, "legs": ["c20", "c21"]},
     {"id": "R2", "kind": "resistor", "ohms": 470, "legs": ["b20", "b26"]},
     {"id": "R3", "kind": "resistor", "ohms": 10000, "legs": ["e20", "e25"]},
     {"id": "R4", "kind": "resistor", "ohms": 10000, "legs": ["d25", "d30"]}
