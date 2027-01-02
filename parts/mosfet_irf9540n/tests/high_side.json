@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": "An IRF9540N gives a motor its +",
+  "license": "MIT",
+  "firmware": "high_side.hex",
+  "parts": [
+    {"id": "Q1", "kind": "mosfet_irf9540n", "legs": ["c12", "c13", "c14"]},
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["d12", "d7"]},
+    {"id": "R2", "kind": "resistor", "ohms": 10000, "legs": ["b12", "b14"]},
+    {"id": "M1", "kind": "motor", "legs": ["a19", "a22"]},
+    {"id": "D1", "kind": "schottky", "legs": ["e22", "e19"]},
+    {"id": "S1", "kind": "button", "legs": ["e28", "f30"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "a14", "color": "#d83a34"},
+    {"from": "D3", "to": "a7", "color": "#e0a526"},
+    {"from": "d13", "to": "d19", "color": "#3f7fd9"},
+    {"from": "GND", "to": "d22", "color": "#2b2d31"},
+    {"from": "D2", "to": "a28", "color": "#3aa861"},
+    {"from": "GND", "to": "j30", "color": "#2b2d31"}
+  ]
+}

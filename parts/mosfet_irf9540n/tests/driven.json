@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "name": "An IRF9540N at 12 V, with a 2N7000 on its gate",
+  "license": "MIT",
+  "firmware": "driven.hex",
+  "parts": [
+    {"id": "Q1", "kind": "mosfet_irf9540n", "legs": ["c12", "c13", "c14"]},
+    {"id": "Q2", "kind": "mosfet_2n7000", "legs": ["h11", "h12", "h13"]},
+    {"id": "R2", "kind": "resistor", "ohms": 10000, "legs": ["b12", "b14"]},
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["g12", "g7"]},
+    {"id": "PS1", "kind": "supply", "volts": 12, "legs": ["c16", "a10"]},
+    {"id": "R3", "kind": "resistor", "ohms": 1000, "legs": ["a19", "a23"]},
+    {"id": "S1", "kind": "button", "legs": ["e28", "f30"]}
+  ],
+  "wires": [
+    {"from": "b16", "to": "a14", "color": "#d83a34"},
+    {"from": "D3", "to": "f7", "color": "#e0a526"},
+    {"from": "e12", "to": "f13", "color": "#3f7fd9"},
+    {"from": "GND", "to": "f11", "color": "#2b2d31"},
+    {"from": "d13", "to": "d19", "color": "#3f7fd9"},
+    {"from": "GND", "to": "d23", "color": "#2b2d31"},
+    {"from": "GND", "to": "b10", "color": "#2b2d31"},
+    {"from": "D2", "to": "a28", "color": "#3aa861"},
+    {"from": "GND", "to": "j30", "color": "#2b2d31"}
+  ]
+}

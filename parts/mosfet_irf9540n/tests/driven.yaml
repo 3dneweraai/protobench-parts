@@ -1,0 +1,11 @@
+name: With a 2N7000 on its gate, an IRF9540N turns 12 V on and off
+always: { dangers: none }
+steps:
+  - wait: 300 ms
+  - expect: { pin 3: low, Q1: { current: below 1 mA } }
+  - press: S1
+  - wait: 200 ms
+  - expect: { pin 3: high, Q1: { current: above 11 mA } }
+  - release: S1
+  - wait: 200 ms
+  - expect: { Q1: { current: below 1 mA } }

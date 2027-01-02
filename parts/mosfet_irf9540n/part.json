@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "mosfet_irf9540n",
+  "letter": "Q",
+  "shopping": {"name": ["P-channel MOSFET IRF9540N", "MOSFET canal P IRF9540N"]},
+  "legs": [
+    {"name": "G"},
+    {"name": "D", "wants": "-"},
+    {"name": "S", "wants": "+"}
+  ],
+  "branches": [
+    {"between": ["S", "D"], "how": "channel", "transistor": {"threshold": -3.7, "ohms": 0.17, "at": -5}, "strong": true},
+    {"between": ["S", "G"], "how": "holds", "farads": 1.3e-09},
+    {"between": ["D", "S"], "how": "diode", "junction": {"saturation": 1e-11, "emission": 1.2, "ohms": 0.02}, "strong": true}
+  ],
+  "limits": {"amperes": 23, "by_heat": true, "volts": 100, "watts": 2},
+  "deeds": [
+    {"does": "lets-through", "needs": ["joined", "opens", {"current": {"least": 1e-05, "onwards": true}}]}
+  ],
+  "stands": {"holes": "row", "placed": 4, "front": true},
+  "assembly": [
+    {"care": ["With the print facing you, the legs are G, D and S, and S is the one that goes to the +. Its metal back is joined to D: let it touch nothing.", "Com a escrita de frente pra você, as pernas são G, D e S, e é o S que vai no +. As costas de metal são ligadas no D: não deixe encostar em nada."]}
+  ]
+}

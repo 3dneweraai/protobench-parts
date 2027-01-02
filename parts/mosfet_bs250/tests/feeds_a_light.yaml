@@ -1,0 +1,11 @@
+name: A pin gives and takes the + of an LED by a BS250
+always: { dangers: none }
+steps:
+  - wait: 300 ms
+  - expect: { pin 3: high, LED1: dark }
+  - press: S1
+  - wait: 200 ms
+  - expect: { pin 3: low, LED1: lit, Q1: { current: above 8 mA, voltage: below 0.1 V } }
+  - release: S1
+  - wait: 200 ms
+  - expect: { LED1: dark }

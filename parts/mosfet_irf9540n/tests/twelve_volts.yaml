@@ -1,0 +1,6 @@
+name: With 12 V on its source, the 5 V of a pin do not turn an IRF9540N off
+dangers: allowed
+steps:
+  - wait: 300 ms
+  # The pin is high, which should turn it off: it is still 7 V under 12.
+  - expect: { pin 3: high, Q1: { current: above 11 mA } }

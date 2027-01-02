@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": "A BS250 gives an LED its +",
+  "license": "MIT",
+  "firmware": "feeds_a_light.hex",
+  "parts": [
+    {"id": "Q1", "kind": "mosfet_bs250", "legs": ["c12", "c13", "c14"]},
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["d13", "d7"]},
+    {"id": "R2", "kind": "resistor", "ohms": 10000, "legs": ["b13", "b14"]},
+    {"id": "LED1", "kind": "led", "color": "green", "legs": ["a18", "a19"]},
+    {"id": "R3", "kind": "resistor", "ohms": 220, "legs": ["b19", "b23"]},
+    {"id": "S1", "kind": "button", "legs": ["e28", "f30"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "a14", "color": "#d83a34"},
+    {"from": "D3", "to": "a7", "color": "#e0a526"},
+    {"from": "d12", "to": "d18", "color": "#3f7fd9"},
+    {"from": "GND", "to": "d23", "color": "#2b2d31"},
+    {"from": "D2", "to": "a28", "color": "#3aa861"},
+    {"from": "GND", "to": "j30", "color": "#2b2d31"}
+  ]
+}

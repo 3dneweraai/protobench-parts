@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "mosfet_bs250",
+  "letter": "Q",
+  "shopping": {"name": ["Small P-channel MOSFET BS250", "MOSFET pequeno canal P BS250"]},
+  "legs": [
+    {"name": "D", "wants": "-"},
+    {"name": "G"},
+    {"name": "S", "wants": "+"}
+  ],
+  "branches": [
+    {"between": ["S", "D"], "how": "channel", "transistor": {"threshold": -2.1, "ohms": 5.5, "at": -4.5}, "strong": true},
+    {"between": ["S", "G"], "how": "holds", "farads": 6e-11},
+    {"between": ["D", "S"], "how": "diode", "junction": {"saturation": 1e-13, "emission": 1.1, "ohms": 0.8}, "strong": true}
+  ],
+  "limits": {"amperes": 0.23, "by_heat": true, "volts": 45, "watts": 0.7},
+  "deeds": [
+    {"does": "lets-through", "needs": ["joined", "opens", {"current": {"least": 1e-05, "onwards": true}}]}
+  ],
+  "stands": {"holes": "row", "placed": 4, "front": true},
+  "assembly": [
+    {"care": ["Flat side facing you, the legs are D, G and S, and S is the one that goes to the +: a 2N7000 has them the other way around.", "Com o lado chato de frente pra você, as pernas são D, G e S, e é o S que vai no +: num 2N7000 a ordem é a contrária."]}
+  ]
+}

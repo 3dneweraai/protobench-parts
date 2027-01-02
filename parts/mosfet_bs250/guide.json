@@ -1,0 +1,55 @@
+{
+  "name": {"name": ["Small P MOSFET BS250", "MOSFET P pequeno BS250"]},
+  "short": "BS250",
+  "tag": "bs250",
+  "search": "mosfet bs250 bs250p tp0610 zvp2106 bss84 canal p channel pmos high side lado alto positivo small pequeno to-92",
+  "shelf": "basics",
+  "hint": ["Feeds a sensor only when you ask", "Alimenta um sensor só quando você pede"],
+  "what": [
+    "Gives or takes the + of a small thing, up to 200 mA: a sensor that only needs power now and then, on a project that runs on batteries. A pin in LOW turns it on.",
+    "Dá ou tira o + de uma coisa pequena, até 200 mA: um sensor que só precisa de energia de vez em quando, num projeto a pilha. Um pino em LOW liga ele."
+  ],
+  "how": [
+    "S goes to the 5 V, what it feeds between D and GND, and 10 kΩ from G to S keep it off while the board starts. It has some 5 Ω: at 20 mA a tenth of a volt stays on it, and at 200 mA more than one. From a board of 3.3 V it has twice that. With more than 5 V on S a pin does not turn it off: have a 2N7000 pull its gate down.",
+    "O S vai nos 5 V, o que ele alimenta entre o D e o GND, e 10 kΩ do G pro S mantêm ele desligado enquanto a placa inicia. Ele tem uns 5 Ω: com 20 mA fica um décimo de volt nele, e com 200 mA mais de um. Numa placa de 3,3 V é o dobro disso. Com mais de 5 V no S, um pino não desliga ele: ponha um 2N7000 pra puxar o gate."
+  ],
+  "note": "Small P-channel MOSFET BS250, TO-92, for the + side: S to the 5 V, the load between D and GND, 10 kΩ from G to S. LOW on G turns it on, HIGH turns it off. Legs D, G, S with the flat side in front. Some 5 Ω, 200 mA at most. S must not be over the volts of the pin",
+  "facts": [
+    "BS250",
+    ["S goes to the +", "S vai no +"],
+    ["LOW turns it on", "LOW liga"],
+    ["Some 5 Ω, 200 mA at most", "Uns 5 Ω, até 200 mA"],
+    ["Legs: D, G, S", "Pernas: D, G, S"]
+  ],
+  "needs": [
+    ["A + of the same volts as the pin", "Um + com os mesmos volts do pino"],
+    [
+      "A resistor of 10 kΩ from G to S, which keeps it off while the board starts",
+      "Um resistor de 10 kΩ do G pro S, que mantém ele desligado enquanto a placa inicia"
+    ]
+  ],
+  "now": [
+    {"amps": {"branch": 1, "told": ["Drain", "Dreno"], "brief": "drain"}},
+    {"volts": {"told": ["From D to S: what it keeps", "De D a S: o que fica nele"]}}
+  ],
+  "practice": [
+    "An LED is fed for one second and left with no power for one. LOW is what feeds it.",
+    "Um LED é alimentado por um segundo e fica sem energia por um. É o LOW que alimenta."
+  ],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["S"]},
+      {"pin": "3", "through": ["220 Ω"], "legs": ["G"]},
+      {"pin": "GND", "through": ["load"], "legs": ["D"]}
+    ],
+    "note": [
+      "What it feeds goes between D and GND. Here, an LED with its resistor of 220 Ω.",
+      "O que ele alimenta vai entre o D e o GND. Aqui, um LED com o resistor de 220 Ω dele."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 10000}, "tie": "needs", "why": ["From G to S: off while the board starts", "Do G pro S: desligado até a placa iniciar"]},
+    {"part": "mosfet_irf9540n", "tie": "instead", "why": ["For amperes: a motor, a strip", "Pra vários ampères: motor, fita"]},
+    {"part": "mosfet_2n7000", "tie": "instead", "why": ["Cuts the GND side, and is simpler", "Corta o lado do GND, e é mais simples"]}
+  ]
+}

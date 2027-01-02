@@ -1,0 +1,11 @@
+name: A pin of 5 V turns an IRF9540N on and off on the side of the +
+always: { dangers: none }
+steps:
+  - wait: 300 ms
+  - expect: { pin 3: high, Q1: { current: below 1 mA }, M1: { speed: below 1 % } }
+  - press: S1
+  - wait: 1 s
+  - expect: { pin 3: low, M1: { speed: above 80 % }, Q1: { current: above 60 mA } }
+  - release: S1
+  - wait: 1500 ms
+  - expect: { Q1: { current: below 1 mA }, M1: { speed: below 5 % } }

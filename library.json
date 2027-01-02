@@ -22,6 +22,8 @@
     "mosfet",
     "mosfet_2n7000",
     "mosfet_irf520",
+    "mosfet_irf9540n",
+    "mosfet_bs250",
     "lm358",
     "lm741",
     "lm393",

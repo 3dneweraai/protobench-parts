@@ -1,0 +1,57 @@
+{
+  "name": {"name": ["P MOSFET IRF9540N", "MOSFET P IRF9540N"]},
+  "short": "IRF9540N",
+  "tag": "irf9540n",
+  "search": "mosfet irf9540n irf9540 irf9520 irf9530 irf4905 irf5305 canal p channel pmos high side lado alto positivo power potencia 12v",
+  "shelf": "basics",
+  "hint": ["Cuts the + of a load: a pin LOW turns it on", "Corta o + de uma carga: pino em LOW liga"],
+  "what": [
+    "Cuts the + of what it feeds, and not its ground: up to 2 or 3 A from 5 V. A pin in LOW turns it on and one in HIGH turns it off, the other way around of the usual ones.",
+    "Corta o + do que ele alimenta, e não o GND: até 2 ou 3 A com 5 V. Um pino em LOW liga ele e em HIGH desliga, ao contrário dos mais comuns."
+  ],
+  "how": [
+    "S goes to the +, the load between D and GND, and 10 kΩ from G to S keep it off while the board starts. That serves a load of 5 V. With 12 V on S a pin does not turn it off: its 5 V are still 7 under S, and those 10 kΩ put 12 V on the pin. Then have a 2N7000 or a 2N2222 pull G down, with the 10 kΩ from G to the 12 V. If the load does not mind which side is cut, an IRLZ44N is simpler and better.",
+    "O S vai no +, a carga entre o D e o GND, e 10 kΩ do G pro S mantêm ele desligado enquanto a placa inicia. Isso serve pra uma carga de 5 V. Com 12 V no S, um pino não desliga ele: os 5 V ainda ficam 7 abaixo do S, e esses 10 kΩ põem 12 V no pino. Aí use um 2N7000 ou um 2N2222 pra puxar o G pra baixo, com os 10 kΩ do G pros 12 V. Se tanto faz o lado que corta, um IRLZ44N é mais simples e melhor."
+  ],
+  "note": "P-channel MOSFET IRF9540N, for the + side: S to the +, the load between D and GND, 10 kΩ from G to S. LOW on G turns it on, HIGH turns it off. Only for a + equal to that of the pin: with 12 V on S a 5 V pin cannot turn it off, so pull G down with a 2N7000 or a 2N2222. Some 0.2 Ω with 5 V, 2 W with no heat sink",
+  "facts": [
+    "IRF9540N",
+    ["S goes to the +", "S vai no +"],
+    ["LOW turns it on", "LOW liga"],
+    ["12 V on S: not from a pin", "12 V no S: pino não serve"],
+    ["2 W with no heat sink", "2 W sem dissipador"]
+  ],
+  "needs": [
+    [
+      "A + of the same volts as the pin, or a transistor to pull its gate",
+      "Um + com os mesmos volts do pino, ou um transistor que puxe o gate"
+    ],
+    ["A resistor of 10 kΩ from G to S", "Um resistor de 10 kΩ do G pro S"],
+    ["A diode across a motor or a coil", "Um diodo junto de um motor ou de uma bobina"]
+  ],
+  "now": [
+    {"amps": {"branch": 1, "told": ["Drain", "Dreno"], "brief": "drain"}},
+    {"volts": {"told": ["From D to S: what it keeps", "De D a S: o que fica nele"]}}
+  ],
+  "practice": [
+    "A motor runs for two seconds and stops for two. LOW is what turns it on.",
+    "Um motor gira por dois segundos e para por dois. É o LOW que liga."
+  ],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["S"]},
+      {"pin": "3", "through": ["220 Ω"], "legs": ["G"]},
+      {"pin": "GND", "through": ["load"], "legs": ["D"]}
+    ],
+    "note": [
+      "What it feeds goes between D and GND. Here, a motor with its diode.",
+      "O que ele alimenta vai entre o D e o GND. Aqui, um motor com o diodo dele."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 10000}, "tie": "needs", "why": ["From G to S: off while the board starts", "Do G pro S: desligado até a placa iniciar"]},
+    {"part": "mosfet_2n7000", "tie": "with", "why": ["Pulls its gate down when S is at 12 V", "Puxa o gate quando o S está em 12 V"]},
+    {"part": "mosfet", "tie": "instead", "why": ["Cuts the GND side, simpler and better", "Corta o lado do GND, mais simples e melhor"]},
+    {"part": "mosfet_bs250", "tie": "instead", "why": ["The small one, for up to 200 mA", "O pequeno, pra até 200 mA"]}
+  ]
+}

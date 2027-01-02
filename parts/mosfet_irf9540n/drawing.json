@@ -1,0 +1,30 @@
+{
+  "body": {"half": [5.1, 2.6], "tall": [0, 20.6]},
+  "current": 11.5,
+  "paints": {
+    "lead": {"color": "c9cbcd", "rough": 0.35, "metal": true},
+    "tab": {"color": "b9bcc0", "rough": 0.3, "metal": true},
+    "black": {"color": "222326", "rough": 0.55},
+    "hole": {"color": "3a3c40", "rough": 0.9}
+  },
+  "labels": {
+    "name": {
+      "size": [8.4, 4.4],
+      "ground": "222326",
+      "marks": [{"text": {"text": "IRF9540N", "at": [4.2, 1.5], "tall": 1.5, "color": "a6a8ac"}}, {"text": {"text": "G   D   S", "at": [4.2, 3.5], "tall": 1.1, "color": "a6a8ac"}}]
+    }
+  },
+  "shapes": [
+    {"legs": {"of": [1, 2, 3], "shapes": [{"block": {"at": [0, 1, 0], "half": [0.38, 3, 0.23], "paint": "lead"}}, {"block": {"at": [0, 4, 0], "half": [0.65, 1.2, 0.23], "paint": "lead"}}]}},
+    {"block": {"at": [0, 9.6, 0.2], "half": [5, 4.5, 1.75], "paint": "black", "bevel": 0.25}},
+    {"block": {"at": [0, 12.9, -1.75], "half": [5.05, 7.6, 0.65], "paint": "tab", "bevel": 0.12}},
+    {"lathe": {"at": [0, 17.4, -1.14], "toward": "front", "profile": [[0, 1.85], [0.05, 1.8], [0.05, 0]], "sides": 28, "paint": "hole"}},
+    {"label": {"at": [-4.2, 13, 1.97], "size": [8.4, 4.4], "print": "name", "rough": 0.55, "stands": true}}
+  ],
+  "above": {
+    "marks": [
+      {"box": {"from": [-5.05, -2.4], "to": [5.05, -1.1], "fill": "b9bcc0", "edge": "8b8e92"}},
+      {"box": {"from": [-5, -1.1], "to": [5, 1.95], "fill": "26272b", "edge": "111113"}}
+    ]
+  }
+}
