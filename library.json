@@ -68,6 +68,7 @@
     "laser",
     "seven_segment",
     "lcd",
+    "lcd_parallel",
     "oled",
     "sh1106",
     "ws2812",

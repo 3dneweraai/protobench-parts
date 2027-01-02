@@ -18,6 +18,7 @@ comparator = { path = "shared/comparator" }
 battery = { path = "shared/battery" }
 checked = { path = "shared/checked" }
 compass = { path = "shared/compass" }
+hd44780 = { path = "shared/hd44780" }
 hours = { path = "shared/hours" }
 rotor = { path = "shared/rotor" }
 shines = { path = "shared/shines" }
