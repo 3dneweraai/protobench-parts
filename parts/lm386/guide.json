@@ -14,10 +14,10 @@
     "Pega um som fraco, como o de um microfone ou de um celular, e dá até meio watt pra um alto-falante pequeno. Use num rádio, num interfone ou numa sirene mais alta do que um pino consegue."
   ],
   "how": [
-    "With nothing on pins 1 and 8 it makes the sound 20 times larger, and with 10 µF from 1 to 8, 200 times. OUT rests at half the supply, so 220 µF always go between it and the speaker, or that half goes through the coil and only heats it. It is fed with 4 to 12 V. At 20 times, 0.2 V of sound already fill a supply of 5 V: a potentiometer before +IN is the volume.",
-    "Sem nada nos pinos 1 e 8 ele deixa o som 20 vezes maior, e com 10 µF do 1 pro 8, 200 vezes. O OUT fica em metade da alimentação, então sempre vão 220 µF entre ele e o alto-falante, senão essa metade passa pela bobina e só esquenta. É alimentado com 4 a 12 V. Com 20 vezes, 0,2 V de som já enchem uma alimentação de 5 V: um potenciômetro antes do +IN é o volume."
+    "With nothing on pins 1 and 8 it makes the sound 20 times larger, and with 10 µF from 1 to 8, 200 times. OUT rests at half the supply, so 220 µF always go between it and the speaker, or that half goes through the coil and only heats it. It is fed with 4 to 12 V. At 20 times, 0.2 V of sound already fill a supply of 5 V: a potentiometer before +IN is the volume. Another 10 µF from BYP to GND bring it up slowly, and the speaker does not thump.",
+    "Sem nada nos pinos 1 e 8 ele deixa o som 20 vezes maior, e com 10 µF do 1 pro 8, 200 vezes. O OUT fica em metade da alimentação, então sempre vão 220 µF entre ele e o alto-falante, senão essa metade passa pela bobina e só esquenta. É alimentado com 4 a 12 V. Com 20 vezes, 0,2 V de som já enchem uma alimentação de 5 V: um potenciômetro antes do +IN é o volume. Mais 10 µF do BYP pro GND fazem ele subir devagar, e o alto-falante não dá um estalo."
   ],
-  "note": "an LM386, 4 to 12 V. Pins: 1 GAIN1, 2 -IN, 3 +IN, 4 GND, 5 OUT, 6 VS, 7 BYP, 8 GAIN8. Gain 20, or 200 with 10 uF from 1 (+) to 8. -IN goes to GND. OUT rests at half the supply: 220 uF, its + on OUT, between it and a speaker of 8 ohms. A pin gives far too much for +IN: divide it, 100k and 2.2k",
+  "note": "an LM386, 4 to 12 V. Pins: 1 GAIN1, 2 -IN, 3 +IN, 4 GND, 5 OUT, 6 VS, 7 BYP, 8 GAIN8. Gain 20, or 200 with 10 uF from 1 (+) to 8. -IN goes to GND. OUT rests at half the supply: 220 uF, its + on OUT, between it and a speaker of 8 ohms. 10 uF from BYP (+) to GND keeps the speaker from thumping when it is fed. A pin gives far too much for +IN: divide it, 100k and 2.2k",
   "facts": [
     "LM386",
     ["4 to 12 V", "4 a 12 V"],

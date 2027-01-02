@@ -10,5 +10,5 @@ steps:
   - wait: 200 ms
   - expect:
       pin A0: { voltage: 2.5 V ± 0.05 }
-      serial: { prints: "2.<40 to 55> V" }
+      serial: { prints: "<2.40 to 2.55> V" }
     within: 500 ms
