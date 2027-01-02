@@ -32,7 +32,7 @@
   "wiring": {
     "rows": [
       {"pin": "8", "through": ["150 Ω"], "legs": [1]},
-      {"other": ["IN1+ of an LM393, whose OUT1 goes on pin 11", "IN1+ de um LM393, com o OUT1 dele no pino 11"], "legs": [1]},
+      {"other": ["IN1+ of an LM393; OUT1 to pin 11", "IN1+ de um LM393; OUT1 no pino 11"], "legs": [1]},
       {"pin": "GND", "legs": [2]}
     ],
     "note": [
