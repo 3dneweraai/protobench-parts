@@ -1,18 +1,15 @@
-const int SENSOR_POWER = 7;
-const int SENSOR_PIN = A0;
-
 void setup() {
   Serial.begin(9600);
-  pinMode(SENSOR_POWER, OUTPUT);
+  pinMode(7, OUTPUT);
 }
 
 void loop() {
-  digitalWrite(SENSOR_POWER, HIGH);
+  digitalWrite(7, HIGH);
   delay(10);
-  int level = analogRead(SENSOR_PIN);
-  digitalWrite(SENSOR_POWER, LOW);
+  int level = analogRead(A0);
+  digitalWrite(7, LOW);
 
-  Serial.print(level);
-  Serial.println(level > 100 ? " Water!" : " Dry");
+  if (level > 100) Serial.print("Water! ");
+  Serial.println(level);
   delay(1000);
 }

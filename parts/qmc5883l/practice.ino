@@ -8,7 +8,8 @@ void setup() {
 
 void loop() {
   compass.read();
-  float turn = atan2(compass.getY(), compass.getX());
+  float turn = atan2(compass.getY(),
+                     compass.getX());
   Serial.println(turn * 57.3);
   delay(250);
 }

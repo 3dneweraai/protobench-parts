@@ -7,8 +7,8 @@
   "shelf": "shows",
   "hint": ["A red dot, far away", "Um ponto vermelho, lá longe"],
   "what": [
-    "A red laser on a small board, with its resistor on it. Point it at a light sensor across a doorway and you have a barrier: whoever goes by cuts the beam. Or move it with two servos to draw on a wall.",
-    "Um laser vermelho numa plaquinha, já com o resistor. Aponte pra um sensor de luz do outro lado de uma porta e você tem uma barreira: quem passa corta o feixe. Ou mova com dois servos pra desenhar numa parede."
+    "A red laser on a small board, which a pin lights by itself. Point it at a light sensor across a doorway and you have a barrier: whoever goes by cuts the beam. Or move it with two servos to draw on a wall.",
+    "Um laser vermelho numa plaquinha, que um pino acende sozinho. Aponte pra um sensor de luz do outro lado de uma porta e você tem uma barreira: quem passa corta o feixe. Ou mova com dois servos pra desenhar numa parede."
   ],
   "how": [
     "S to a pin and − to GND: HIGH turns it on. It takes 33 mA from 5 V and some 27 from a pin, more than the 20 mA that is good for a pin and under the 40 mA it stands: for a beam that stays on, put a transistor in between. The pin in the middle has no name, and is left alone: between it and S there is only a resistor of 10 kΩ. At 5 mW it is not a toy: never into an eye, not by a mirror either.",
@@ -34,7 +34,7 @@
       {"pin": "8", "legs": ["S"]},
       {"pin": "GND", "legs": ["-"]}
     ],
-    "note": ["The pin in the middle is left with no wire.", "O pino do meio fica sem fio."]
+    "note": ["The pin in the middle, 5V, is left with no wire.", "O pino do meio, 5V, fica sem fio."]
   },
   "goes_with": [
     {"part": "light_sensor", "tie": "with", "why": ["Tells when something cuts the beam", "Diz quando algo corta o feixe"]},

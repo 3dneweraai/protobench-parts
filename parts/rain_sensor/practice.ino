@@ -1,5 +1,5 @@
 const int RAIN_PIN = 2;
-bool wasRaining = false;
+bool wasWet = false;
 
 void setup() {
   Serial.begin(9600);
@@ -7,8 +7,10 @@ void setup() {
 }
 
 void loop() {
-  bool isRaining = digitalRead(RAIN_PIN) == LOW;
-  if (isRaining != wasRaining) Serial.println(isRaining ? "It rains" : "It stopped");
-  wasRaining = isRaining;
+  bool isWet = digitalRead(RAIN_PIN) == LOW;
+  if (isWet != wasWet) {
+    Serial.println(isWet ? "Rain" : "Dry");
+  }
+  wasWet = isWet;
   delay(100);
 }

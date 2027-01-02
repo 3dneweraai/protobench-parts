@@ -9,8 +9,8 @@
     "Mostra quanto de vermelho, verde e azul algo tem"
   ],
   "what": [
-    "Lights what is in front of it with a white LED, and counts how much red, green and blue comes back. Use it to sort sweets by color, follow a line of one color or match a light to a thing.",
-    "Ilumina o que está na frente com um LED branco e conta quanto de vermelho, de verde e de azul volta. Use pra separar balas por cor, seguir uma linha colorida ou dar a uma luz a cor de um objeto."
+    "Shines a white light on what is in front of it, and counts how much red, green and blue comes back. Use it to sort sweets by color, follow a line of one color or match a light to a thing.",
+    "Ilumina o que está na frente com uma luz branca e conta quanto de vermelho, de verde e de azul volta. Use pra separar balas por cor, seguir uma linha colorida ou dar a uma luz a cor de um objeto."
   ],
   "how": [
     "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x29. The program chooses for how long it counts, 2.4 to 614 ms, and how much it multiplies, 1 to 60 times. The LED is on while the leg LED is loose: on GND it goes out, to measure the light of a place. INT goes low past a limit, and needs INPUT_PULLUP.",

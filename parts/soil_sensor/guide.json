@@ -45,6 +45,6 @@
   "goes_with": [
     {"part": "relay", "tie": "with", "why": ["Turns on the pump that waters", "Liga a bomba que rega"]},
     {"part": "dht11", "tie": "with", "why": ["Says how hot and dry the air is", "Diz o calor e a umidade do ar"]},
-    {"part": "rain_sensor", "tie": "instead", "why": ["Says that it rains, and not that the soil is wet", "Diz que chove, e não que a terra está molhada"]}
+    {"part": "rain_sensor", "tie": "instead", "why": ["Says that it rains, not that the soil is wet", "Diz que chove, e não que a terra está molhada"]}
   ]
 }

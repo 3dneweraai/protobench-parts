@@ -1,12 +1,10 @@
-const int CELL = A0;
-
 void setup() {
   Serial.begin(9600);
 }
 
 void loop() {
-  float volts = analogRead(CELL) * 5.0 / 1023;
-  Serial.print(volts);
-  Serial.println(volts < 3.5 ? " V: charge it" : " V");
+  float volts = analogRead(A0) * 5.0 / 1023;
+  if (volts < 3.5) Serial.print("Charge it ");
+  Serial.println(volts);
   delay(1000);
 }
