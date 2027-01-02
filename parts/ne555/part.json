@@ -21,6 +21,7 @@
     "interface": 1,
     "fed": {"by": "VCC", "against": "GND", "volts": 4},
     "after": 1e-07,
+    "hair": 0.01,
     "hears": [
       {"level": {"leg": "RESET", "volts": 0.7}},
       {"level": {"leg": "over", "share": 0.5}},

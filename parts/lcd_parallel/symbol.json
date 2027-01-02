@@ -1,0 +1,6 @@
+{
+  "value": "LCD 16 × 2",
+  "kicad": [
+    {"library": "Display_Character", "name": "WC1602A", "footprint": "Display:WC1602A"}
+  ]
+}

@@ -1,0 +1,11 @@
+name: It says who it is, and its three directions as it gives them
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "H43" } }
+    within: 1 s
+  - expect: { serial: { prints: "273 -436 0" } }
+    within: 1 s
+  - set: U1
+    microteslas: 1000
+  - expect: { serial: { prints: "-4096 -436 0" } }
+    within: 1 s

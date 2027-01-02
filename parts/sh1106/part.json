@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "sh1106",
+  "letter": "OLED",
+  "shopping": {
+    "name": ["OLED display 1.3\", 128 × 64, I²C (SH1106)", "Display OLED 1,3\", 128 × 64, I²C (SH1106)"]
+  },
+  "shows": ["dots"],
+  "legs": [{"name": "VCC"}, {"name": "GND"}, {"name": "SCL"}, {"name": "SDA"}],
+  "code": {
+    "interface": 1,
+    "told_as": "sh1106",
+    "fed": {"by": "VCC", "against": "GND", "volts": 2.8},
+    "passes": true,
+    "shows": "dots",
+    "hears": [{"i2c": {}}]
+  },
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": "5 / 100e-6"},
+    {"between": ["VCC", "SDA"], "how": "resists", "ohms": 4700},
+    {"between": ["VCC", "SCL"], "how": "resists", "ohms": 4700}
+  ],
+  "limits": {"volts": 6},
+  "i2c": {"address": "0x3C", "sda": "SDA", "scl": "SCL"},
+  "deeds": [{"does": "shows", "needs": ["joined", {"power": 3}, {"bus": ["SDA", "SCL"]}, "does"]}],
+  "words": {
+    "write_it": ["Its address is 0x3C: see that the program uses it, with a library for the SH1106, and sends what it drew with display() or sendBuffer().", "O endereço dele é 0x3C: veja se o programa usa esse, com uma biblioteca pro SH1106, e manda o desenho com display() ou sendBuffer()."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]}
+  ]
+}
