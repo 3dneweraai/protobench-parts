@@ -1,0 +1,46 @@
+{
+  "name": {"name": ["Thermostat sensor", "Sensor termostato"]},
+  "short": "LM75A",
+  "tag": "LM75A",
+  "search": "lm75 lm75a cjmcu-75 thermometer termometro temperature temperatura thermostat termostato overheat superaquecimento alarm alarme i2c",
+  "shelf": "inputs",
+  "hint": [
+    "Temperature, and a pin that warns by itself when it is too much",
+    "Temperatura, e um pino que avisa sozinho quando passa do limite"
+  ],
+  "what": [
+    "Measures how warm it is, and pulls a pin low by itself past a limit. Use it to turn on a fan, or to cut something off before it gets too hot.",
+    "Mede a temperatura e puxa um pino pra nível baixo sozinho quando passa do limite. Use pra ligar um ventilador ou pra desligar algo antes que esquente demais."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x48. It measures ten times a second, in steps of 0.125 °C, and a sketch reads two bytes with no library. OS goes low past 80 °C and lets go below 75, and the program can set both.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x48. Ele mede dez vezes por segundo, em passos de 0,125 °C, e o sketch lê dois bytes sem biblioteca. O OS vai pra nível baixo acima de 80 °C e solta abaixo de 75, e o programa pode mudar os dois."
+  ],
+  "here": ["Here, change the temperature above.", "Aqui, mude a temperatura ali em cima."],
+  "note": "an LM75A on a CJMCU-75, on I2C at 0x48 (the other seven, by solder on the board, are not simulated). SDA to A4, SCL to A5 (on a Mega, D20 and D21); the board pulls SDA, SCL and OS up. Register 0 is the temperature, two bytes, high first, the top 11 bits in steps of 0.125 °C; 1 the configuration; 2 where OS lets go, 75 °C as it starts, and 3 where it tells, 80 °C, both in steps of 0.5. OS is low while it tells. In the configuration, bit 0 rests, bit 1 has OS tell until somebody reads, bit 2 has it tell by being high, bits 3 and 4 how many measures in a row it takes. It measures every 100 ms. `celsius` is -55 to 125. It is exact; a real one is up to 2 °C out. Read it with Wire, as in the first circuit",
+  "facts": [
+    ["-55 to 125 °C", "-55 a 125 °C"],
+    ["Steps of 0.125 °C", "Passos de 0,125 °C"],
+    ["A pin that warns", "Um pino que avisa"],
+    "I²C 0x48",
+    "3–5 V"
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
+  ],
+  "reading": {"says": "{celsius}"},
+  "practice": [
+    "Writes the temperature twice a second, with no library but Wire.",
+    "Escreve a temperatura duas vezes por segundo, só com a Wire."
+  ],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}],
+    "note": ["No resistors: the board has its own. OS goes to a pin only for the warning.", "Sem resistores: a placa já tem os dela. O OS só vai num pino se for usar o aviso."]
+  },
+  "goes_with": [
+    {"part": "relay", "tie": "with", "why": ["Turns a fan on past the limit", "Liga um ventilador acima do limite"]},
+    {"part": "temperature_sensor", "tie": "instead", "why": ["A voltage, on an analog pin", "Uma tensão, num pino analógico"]},
+    {"part": "sht31", "tie": "instead", "why": ["Much more exact, and humidity too", "Muito mais exato, e com umidade"]}
+  ]
+}

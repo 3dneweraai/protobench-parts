@@ -1,0 +1,34 @@
+{
+  "name": {"name": ["Schottky diode", "Diodo Schottky"]},
+  "short": "1N5819",
+  "tag": "Schottky",
+  "search": "schottky 1n5819 1n5817 1n5818 5819 diode diodo low drop baixa queda fast rapido battery bateria solar polarity polaridade",
+  "shelf": "basics",
+  "hint": ["A diode that keeps less than half the voltage", "Um diodo que fica com menos da metade da tensão"],
+  "what": [
+    "A diode that costs little voltage: 0.2 to 0.45 V, where another keeps 0.7 to 0.9. Use it in line with a battery, to join two supplies so that the higher one feeds the circuit, or across a motor whose speed is set by PWM.",
+    "Um diodo que custa pouca tensão: 0,2 a 0,45 V, onde outro fica com 0,7 a 0,9. Use em série com uma bateria, pra juntar duas fontes de modo que a mais alta alimente o circuito, ou em paralelo com um motor com velocidade por PWM."
+  ],
+  "how": [
+    "Current goes in by the end with no band and out by the end with the band, the −. It opens and closes almost at once, and takes 1 A. Backwards it holds up to 40 V, but lets a few millionths of an ampere by, more as it warms: a battery left on it for months loses some charge.",
+    "A corrente entra pela ponta sem faixa e sai pela ponta com a faixa, o −. Ele abre e fecha quase na hora, e aguenta 1 A. Ao contrário ele segura até 40 V, mas deixa passar alguns milionésimos de ampère, mais quando esquenta: uma bateria deixada nele por meses perde um pouco de carga."
+  ],
+  "note": "a 1N5819: 0.2 V at 10 mA, 0.27 at 0.1 A and 0.45 V at 1 A, its most. Its - is the leg by the band. Backwards it lets some 5 µA by",
+  "facts": [
+    "1N5819",
+    ["1 A at most", "Até 1 A"],
+    ["Keeps 0.2 to 0.45 V", "Fica com 0,2 a 0,45 V"],
+    ["Has polarity", "Tem polaridade"]
+  ],
+  "needs": [["The band to the side of GND, where it is in line", "A faixa pro lado do GND, quando está em série"]],
+  "practice": [
+    "Says on the serial monitor how many volts it keeps, from what A0 reads after it.",
+    "Diz no monitor serial com quantos volts ele fica, pelo que o A0 lê depois dele."
+  ],
+  "wiring": {"rows": [{"pin": "5V", "legs": ["+"]}, {"pin": "A0", "legs": ["-"], "to_next": "220 Ω"}, {"pin": "GND"}]},
+  "goes_with": [
+    {"part": "rectifier", "tie": "instead", "why": ["Holds many more volts backwards", "Segura muito mais volts ao contrário"]},
+    {"part": "diode", "tie": "instead", "why": ["For small signals", "Pra sinais pequenos"]},
+    {"part": "supply", "tie": "with", "why": ["Saves the circuit from wires put the wrong way round", "Protege o circuito de fios trocados"]}
+  ]
+}

@@ -1,0 +1,9 @@
+name: It says the air it is in, as it changes
+always: { problems: none, serial: { does not print: "no reading" } }
+steps:
+  - expect: { serial: { prints: ["found", "25.0 C, 50.0 %"] } }
+    within: 1 s
+  - set: U1
+    celsius: -20
+  - expect: { serial: { prints: "-20.0 C, 50.0 %" } }
+    within: 1 s

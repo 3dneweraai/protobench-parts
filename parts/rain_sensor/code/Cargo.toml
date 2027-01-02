@@ -1,0 +1,18 @@
+[package]
+name = "rain_sensor"
+description = "A rain sensor, with its plate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+comparator.workspace = true
+protobench-part.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,46 @@
+{
+  "name": {"name": ["Water level sensor", "Sensor de nível de água"]},
+  "short": ["Water", "Água"],
+  "tag": ["water", "água"],
+  "tag_by_leg": true,
+  "search": "water level depth sensor agua nivel caixa tanque aquario vazamento leak flood enchente k-0135 t1592 deteccao",
+  "shelf": "inputs",
+  "hint": ["Says how high the water is, up to 4 cm", "Diz a que altura a água está, até 4 cm"],
+  "what": [
+    "Ten strips of metal on a board: the deeper it is in the water, the more of them are joined. Use it to say that a tray is filling up or that the floor is wet.",
+    "Dez tiras de metal numa placa: quanto mais fundo na água, mais elas se juntam. Use pra dizer que uma bandeja está enchendo ou que o chão está molhado."
+  ],
+  "how": [
+    "S goes up with the water: 0 V dry, some 0.6 V at 2 mm, 2.1 V at 1 cm, and then ever more slowly, to 2.9 V when all of it is under. So it is good to say that there is water and roughly how much, and bad at measuring millimeters. What is in the water changes it too. The strips rust while there is power on them: feed the + from a pin, and turn it on only to read.",
+    "O S sobe com a água: 0 V seco, uns 0,6 V com 2 mm, 2,1 V com 1 cm, e daí cada vez mais devagar, até 2,9 V todo mergulhado. Por isso ele é bom pra dizer que há água e mais ou menos quanta, e ruim pra medir milímetros. O que está dissolvido na água também muda a leitura. As tiras enferrujam enquanto há tensão nelas: alimente o + por um pino, e só ligue na hora de ler."
+  ],
+  "here": ["Here, make the water rise with the slider above.", "Aqui, faça a água subir com o controle ali em cima."],
+  "note": "a 3-pin water level sensor. `level` is how much of its 40 mm is under water, from 0 to 1. S goes from 0 V dry to some 2.9 V of 5 all under, 2.1 V of it in the first centimeter. It takes 13 mA at most, so a pin can feed its + only while it reads",
+  "facts": [
+    ["40 mm of strips", "40 mm de tiras"],
+    ["S goes up with the water", "S sobe com a água"],
+    ["Rough: not for millimeters", "Aproximado: não mede milímetros"],
+    ["3.3 or 5 V", "3,3 ou 5 V"]
+  ],
+  "needs": [["5 V on +, and GND on −", "5 V no +, e GND no −"], ["S on an analog pin", "S num pino analógico"]],
+  "practice": [
+    "Feeds the sensor only while it reads, and says whether there is water.",
+    "Alimenta o sensor só enquanto lê, e diz se há água."
+  ],
+  "wiring": {
+    "rows": [
+      {"pin": "GND", "legs": ["-"]},
+      {"pin": "7", "legs": ["+"]},
+      {"pin": "A0", "legs": ["S"]}
+    ],
+    "note": [
+      "+ on a pin, so that it is on only while it reads, and lasts longer.",
+      "O + num pino, pra ele só ficar ligado enquanto lê, e durar mais."
+    ]
+  },
+  "goes_with": [
+    {"part": "passive_buzzer", "tie": "with", "why": ["Warns that the floor is wet", "Avisa que o chão está molhado"]},
+    {"part": "distance_sensor", "tie": "instead", "why": ["Measures how full a tank is without touching the water", "Mede o quanto um tanque está cheio sem encostar na água"]},
+    {"part": "rain_sensor", "tie": "instead", "why": ["For drops, and not for depth", "Pra pingos, e não pra altura"]}
+  ]
+}

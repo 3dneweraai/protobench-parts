@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "battery_2aa",
+  "letter": "BT",
+  "shopping": {
+    "name": [
+      "Holder of 2 AA cells with wires, and 2 alkaline AA cells",
+      "Suporte de 2 pilhas AA com fios, e 2 pilhas AA alcalinas"
+    ]
+  },
+  "settings": [
+    {"name": "charge", "from": 0, "to": 1, "rest": 0, "unit": "share", "new": 1, "hand": {"name": ["Charge left", "Carga que resta"], "reach": [0, 1], "step": 0.05}}
+  ],
+  "legs": [
+    {"name": "+", "pushes": true, "told": ["red wire", "fio vermelho"]},
+    {"name": "-", "told": ["black wire", "fio preto"]}
+  ],
+  "code": {"interface": 1, "hair": 0.001, "hears": [{"held": {"leg": "-"}}, {"leaves": {"leg": "-"}}]},
+  "branches": [
+    {"between": ["+", "-"], "how": "supply", "ohms": 1000000},
+    {"between": ["-", "+"], "how": "pushes"}
+  ],
+  "takes_by": 2,
+  "limits": {"amperes": 2.0, "by_heat": true},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"high": "+"}]}
+  ],
+  "words": {"does_it": ["{part} feeds what is on its +.", "{part} alimenta o que está no + dela."]},
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "pin"},
+  "assembly": [
+    {"care": ["Never one wire on the other, not for a moment, and not in a pocket with keys.", "Nunca um fio no outro, nem por um instante, nem no bolso junto com chaves."]},
+    {"note": ["The − of each cell goes on the spring.", "O − de cada pilha vai na mola."]},
+    {"note": ["Its - goes to a GND of the board, or the two do not understand each other.", "O - dela vai num GND da placa, senão as duas não se entendem."]}
+  ]
+}

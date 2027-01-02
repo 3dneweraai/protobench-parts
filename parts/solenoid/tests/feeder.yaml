@@ -1,0 +1,11 @@
+name: A press is one pull, and its coil is not left on
+always: { dangers: none }
+steps:
+  - expect: { L1: released }
+    for: 300 ms
+  - press: S1
+    for: 100 ms
+  - expect: { L1: pulled }
+    within: 100 ms
+  - expect: { L1: released, serial: { prints: fed } }
+    within: 400 ms

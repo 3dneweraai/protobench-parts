@@ -1,0 +1,6 @@
+{
+  "value": "5 kg",
+  "kicad": [
+    {"library": "Protobench", "name": "load_cell", "footprint": "Protobench:load_cell"}
+  ]
+}
