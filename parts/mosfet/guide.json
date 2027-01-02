@@ -6,8 +6,8 @@
   "shelf": "basics",
   "hint": ["Switches amperes, and takes none from the pin", "Liga vários ampères sem puxar nada do pino"],
   "what": [
-    "A switch turned on by a voltage and not by a current: the pin gives it nothing. Use it for what takes amperes, such as a strip of LEDs, a big motor or a heater.",
-    "Uma chave que liga por tensão, e não por corrente: o pino não gasta nada com ela. Use pro que puxa vários ampères, como uma fita de LED, um motor grande ou uma resistência."
+    "It lets a pin turn amperes on: it goes by the voltage of the pin, and takes no current from it. Use it for a strip of LEDs, a big motor or a heater.",
+    "Com ele um pino liga vários ampères: ele vai pela tensão do pino, e não puxa corrente dele. Use pra uma fita de LED, um motor grande ou uma resistência."
   ],
   "how": [
     "With 5 V on the gate (G) it conducts from the drain (D) to the source (S), and is then 0.025 Ω. The load goes between its + and D, and S goes to GND. Put 10 kΩ from G to GND: a gate that nothing holds stays as it was. Take a logic level one, as this IRLZ44N: an IRF520 wants 10 V. Turned around it always conducts, by a diode it has inside.",
