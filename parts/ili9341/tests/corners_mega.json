@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": "The four ways up of a large display, on a Mega",
+  "license": "MIT",
+  "board": "mega",
+  "firmware": "corners_mega.hex",
+  "parts": [
+    {"id": "TFT1", "kind": "ili9341", "legs": ["c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c19"]}
+  ],
+  "wires": [
+    {"from": "D10", "to": "a13", "color": "#e0a526"},
+    {"from": "D8", "to": "a14", "color": "#f08a3c"},
+    {"from": "D9", "to": "a15", "color": "#b07fd0"},
+    {"from": "D51", "to": "a16", "color": "#3f7fd9"},
+    {"from": "D52", "to": "a17", "color": "#3aa861"},
+    {"from": "a11", "to": "B+11", "color": "#d83a34"},
+    {"from": "a12", "to": "B-12", "color": "#2b2d31"},
+    {"from": "a18", "to": "B+18", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "5V", "to": "B+2", "color": "#d83a34"}
+  ]
+}

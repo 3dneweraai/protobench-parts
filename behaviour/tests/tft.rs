@@ -185,4 +185,5 @@ fn weighs_little_more_than(dots: usize, id: &'static str) {
 #[test]
 fn a_moment_to_go_back_to_weighs_little_more_than_its_dots() {
     weighs_little_more_than(128 * 160, "st7735");
+    weighs_little_more_than(240 * 320, "ili9341");
 }

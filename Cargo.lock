@@ -461,6 +461,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "ili9341"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "tft",
+]
+
+[[package]]
 name = "ina219"
 version = "0.1.0"
 dependencies = [

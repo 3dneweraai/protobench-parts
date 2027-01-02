@@ -72,6 +72,7 @@
     "lcd_parallel",
     "oled",
     "st7735",
+    "ili9341",
     "sh1106",
     "ws2812",
     "buzzer",
