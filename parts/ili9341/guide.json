@@ -49,8 +49,8 @@
       {"pin": "13", "legs": ["SCK"]}
     ],
     "note": [
-      "With a real one, 1 kΩ in series with each of the five wires of signal spares it.",
-      "Com uma de verdade, 1 kΩ em série em cada um dos cinco fios de sinal poupa a tela."
+      "MISO may stay free. With a real one, 1 kΩ in series with each of the five wires of signal spares it.",
+      "O MISO pode ficar livre. Com uma de verdade, 1 kΩ em série em cada um dos cinco fios de sinal poupa a tela."
     ]
   },
   "goes_with": [
