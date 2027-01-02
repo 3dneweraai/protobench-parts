@@ -23,7 +23,7 @@
   "note": "an MCP23017 on I2C at 0x20, with A0, A1 and A2 to VSS (the seven others are not simulated). SDA to A4, SCL to A5 (on a Mega, D20 and D21), each with 4.7k to 5 V: the bare chip has none. RESET must be at 5 V; VSS is GND; NC goes nowhere. In the library of Adafruit GPA0 to GPA7 are 0 to 7 and GPB0 to GPB7 are 8 to 15. Registers, A and then B: 0 which are inputs, all of them as it wakes, 2 turned around, 4, 6 and 8 which tell of a change and of what, 0x0A how it works, 0x0C pull-ups of 100k, 0x0E and 0x10 who told and how it was, 0x12 the pins, 0x14 the outputs. INTA and INTB tell of a change until the port is read. Each pin gives or takes 25 mA: an LED needs its resistor. In a sketch: Adafruit_MCP23X17 more; more.begin_I2C(0x20); more.pinMode(0, OUTPUT); more.digitalWrite(0, HIGH); more.digitalRead(8)",
   "facts": [
     ["16 pins", "16 pinos"],
-    ["25 mA each, both ways", "25 mA em cada, nos dois sentidos"],
+    ["25 mA each, both ways", "25 mA cada, nos dois sentidos"],
     ["Tells of a change", "Avisa quando algo muda"],
     "I²C 0x20",
     "1.8–5.5 V"
@@ -39,7 +39,7 @@
   ],
   "wiring": {
     "rows": [{"pin": "5V", "legs": ["VDD", "RESET"]}, {"pin": "GND", "legs": ["VSS", "A0", "A1", "A2"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}, {"pin": "5V", "through": ["4.7 kΩ"], "legs": ["SCL", "SDA"]}, {"pin": "GND", "through": ["470 Ω", "led"], "legs": ["GPA0"]}],
-    "note": ["A resistor for each of SDA and SCL. The button goes from GPB0 to GND. The two NC stay loose.", "Um resistor pra cada um, SDA e SCL. O botão vai do GPB0 ao GND. Os dois NC ficam soltos."]
+    "note": ["A resistor for each of SDA and SCL. The button goes from GPB0 to GND. INTA, INTB and the two NC stay loose.", "Um resistor pra cada um, SDA e SCL. O botão vai do GPB0 ao GND. INTA, INTB e os dois NC ficam soltos."]
   },
   "goes_with": [
     {"part": "resistor", "at": {"ohms": 4700}, "tie": "needs", "why": ["Two, from SDA and SCL to 5 V", "Dois, do SDA e do SCL pro 5 V"]},
