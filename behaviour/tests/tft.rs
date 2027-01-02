@@ -169,7 +169,7 @@ fn it_goes_back_to_the_middle_of_a_dot() {
 /// it wakes with is the most there can be: nearly no byte is a zero.
 #[test]
 fn a_moment_to_go_back_to_weighs_little_more_than_its_dots() {
-    for (id, dots) in [("st7735", 128 * 160)] {
+    for (id, dots) in [("st7735", 128 * 160), ("ili9341", 240 * 320)] {
         let mut tft = Coded::new(id, &[]);
         let voltage = Some(Volt(5.0));
         let on = Input::Pin {
