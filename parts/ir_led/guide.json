@@ -1,0 +1,43 @@
+{
+  "name": {"name": ["Infrared LED", "LED infravermelho"]},
+  "short": ["IR LED", "LED IR"],
+  "tag": "IR",
+  "search": "infrared led infravermelho ir 940nm 940 remote controle remoto emissor emitter transmitter transmissor ky-005 ky005 invisible invisivel luz light tsal6200",
+  "shelf": "shows",
+  "hint": ["A light nobody sees, for a remote control", "Uma luz que ninguém vê, pra um controle remoto"],
+  "what": [
+    "The light at the tip of a remote control. The eye does not see it, but the camera of most phones does, as a faint purple. Use it to turn on a TV or an air conditioner from a program, or to light up something that a sensor has to see in the dark.",
+    "A luz da ponta de um controle remoto. O olho não vê, mas a câmera da maioria dos celulares vê, num roxo fraco. Use pra ligar uma TV ou um ar-condicionado por um programa, ou pra iluminar algo que um sensor precise ver no escuro."
+  ],
+  "how": [
+    "Current goes in by the longer leg and out by the shorter one, as in any LED. It keeps only 1.2 V, less than a red one, so with the same resistor it takes more: with 220 Ω at 5 V, 17 mA. It stands 100 mA, but a pin of the Arduino does not: to reach across a room, put a transistor in between. A remote does not just turn it on: it blinks it 38,000 times a second, which is what the receiver listens for.",
+    "A corrente entra pela perna mais comprida e sai pela mais curta, como em qualquer LED. Ele fica com só 1,2 V, menos que um vermelho, então com o mesmo resistor puxa mais: com 220 Ω em 5 V, 17 mA. Ele aguenta 100 mA, mas um pino do Arduino não: pra alcançar o outro lado da sala, ponha um transistor no meio. Um controle não só acende ele: pisca 38 mil vezes por segundo, que é o que o receptor escuta."
+  ],
+  "here": [
+    "Here nobody sees it either: what it takes, above, tells that it is on.",
+    "Aqui também ninguém vê: a corrente, ali em cima, diz que ele está aceso."
+  ],
+  "note": "an infrared LED of 940 nm: about 1.2 V, 100 mA at most, always with a resistor. Its light is drawn nowhere, for the eye does not see it: read its current to know that it is on. It does not reach another part of the bench",
+  "facts": ["940 nm", ["Invisible", "Invisível"], ["1.2 V", "1,2 V"], ["100 mA at most", "Até 100 mA"]],
+  "needs": [
+    ["A resistor in line, always", "Um resistor em série, sempre"],
+    ["The longer leg, +, on the side of the pin", "A perna mais comprida, +, do lado do pino"]
+  ],
+  "now": ["lit"],
+  "practice": [
+    "Sends a burst at 38 kHz every second, as a remote does. Point the camera of a phone at it.",
+    "Manda uma rajada em 38 kHz a cada segundo, como um controle remoto. Aponte a câmera de um celular pra ele."
+  ],
+  "wiring": {
+    "rows": [
+      {"pin": "~3", "through": ["220 Ω"], "legs": ["+"]},
+      {"pin": "GND", "legs": ["-"]}
+    ],
+    "note": ["The longer leg is the +.", "A perna mais comprida é o +."]
+  },
+  "goes_with": [
+    {"part": "resistor", "tie": "needs", "why": ["In line, so it does not burn out", "Em série, pra ele não queimar"]},
+    {"part": "transistor", "tie": "with", "why": ["Gives it what a pin cannot, and it reaches farther", "Dá o que um pino não dá, e ele alcança mais longe"]},
+    {"part": "led", "tie": "instead", "why": ["A light that is seen", "Uma luz que se vê"]}
+  ]
+}

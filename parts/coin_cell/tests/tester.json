@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": "A tester for a coin cell",
+  "license": "MIT",
+  "firmware": "tester.hex",
+  "parts": [
+    {"id": "BT1", "kind": "coin_cell", "charge": 1, "legs": ["a3", "a4"]}
+  ],
+  "wires": [
+    {"from": "A0", "to": "b3", "color": "#e0a526"},
+    {"from": "GND", "to": "b4", "color": "#2b2d31"}
+  ]
+}

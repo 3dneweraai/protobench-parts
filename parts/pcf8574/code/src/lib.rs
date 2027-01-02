@@ -76,7 +76,9 @@ impl Part for Pcf8574 {
         if is_fed {
             self.drive(bench);
         } else {
-            PINS.into_iter().for_each(|leg| bench.let_go(leg));
+            for leg in PINS {
+                bench.let_go(leg);
+            }
         }
         bench.let_go(INT);
     }
@@ -93,11 +95,12 @@ impl Part for Pcf8574 {
     }
 
     fn take(&mut self, bench: &mut Bench, _: Time, byte: u8) -> bool {
-        // One that goes up is taken to get there.
+        // To be written quiets it, and one that goes up is taken to get there:
+        // it has not yet, and that is no move of it.
         self.seen = pins(bench) | byte & !self.told;
         self.told = byte;
         self.drive(bench);
-        self.ring(bench);
+        bench.let_go(INT);
         true
     }
 

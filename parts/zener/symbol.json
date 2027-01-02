@@ -1,0 +1,14 @@
+{
+  "value": "1N4733A",
+  "lies": {
+    "leads": [2.1, 3.8],
+    "girth": [1, 1],
+    "strokes": [
+      {"shape": {"by": [[2.1, 1], [2.1, -1], [3.8, 0]], "fill": "ink"}},
+      {"wide": [[3.4, 1.0], [3.8, 1], [3.8, -1], [4.2, -1.0]]}
+    ]
+  },
+  "kicad": [
+    {"library": "Device", "name": "D_Zener", "footprint": "Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal", "pins": [["2"], ["1"]]}
+  ]
+}
