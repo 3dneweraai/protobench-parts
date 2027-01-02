@@ -328,6 +328,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "ili9341"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "tft",
+]
+
+[[package]]
 name = "indexmap"
 version = "2.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
