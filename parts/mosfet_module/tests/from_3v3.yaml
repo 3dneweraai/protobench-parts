@@ -1,0 +1,6 @@
+name: From 3.3 V the light of the module is on, and the motor does not turn
+always: { dangers: none }
+steps:
+  - press: S1
+  - wait: 2 s
+  - expect: { U1: { current: above 1 mA }, M1: stopped }

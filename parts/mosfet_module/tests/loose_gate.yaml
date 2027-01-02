@@ -1,0 +1,7 @@
+name: A module with its SIG loose is told of, and nothing turns
+dangers: allowed
+steps:
+  - expect: { problems: { found: "loose-legs:U1" } }
+  - press: S1
+    for: 300 ms
+  - expect: { serial: { prints: "on" }, M1: stopped, U1: { current: below 0.1 mA } }

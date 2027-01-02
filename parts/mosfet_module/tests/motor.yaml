@@ -1,0 +1,14 @@
+name: A pin turns a motor on and off through the module, and its light tells of the pin
+always: { dangers: none }
+steps:
+  # What is told of the module is the current of its light.
+  - expect: { M1: stopped, U1: { current: below 0.1 mA } }
+    for: 300 ms
+  - press: S1
+  - wait: 2 s
+  - expect: { M1: { speed: above 80 % }, U1: { current: above 1 mA } }
+  - release: S1
+  - expect: { U1: { current: below 0.1 mA } }
+    within: 50 ms
+  - expect: { M1: stopped }
+    within: 3 s

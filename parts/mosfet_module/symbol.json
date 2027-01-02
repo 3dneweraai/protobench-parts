@@ -1,0 +1,7 @@
+{
+  "value": "IRF520 MODULE",
+  "reads": ["SIG", "VCC", 3, "V+", "V-", "VIN", 7],
+  "kicad": [
+    {"library": "Protobench", "name": "mosfet_module", "footprint": "Protobench:mosfet_module"}
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": {"name": ["IRF520 module", "Módulo IRF520"]},
+  "short": ["MOS mod.", "Mód. MOS"],
+  "tag": ["irf520 module", "módulo irf520"],
+  "tag_by_leg": true,
+  "search": "mosfet module modulo irf520 hw-042 hcmodu0083 mos driver pwm button fita led strip motor bomba pump 24v borne screw",
+  "shelf": "power",
+  "hint": ["A MOSFET with screws, for a pin of 5 V", "Um MOSFET com bornes, pra um pino de 5 V"],
+  "what": [
+    "Turns something of up to 24 V on from a pin of 5 V, with screws for its wires. Use it for a strip of LEDs or a pump of up to 1 A, and with PWM say how strong.",
+    "Liga uma coisa de até 24 V com um pino de 5 V, com bornes pros fios. Use pra uma fita de LED ou uma bomba de até 1 A, e com PWM diga a força."
+  ],
+  "how": [
+    "The supply of the load goes to VIN and GND, and the load between V+ and V-. SIG HIGH turns it on. The MOSFET on it is an IRF520, made for 10 V: from a pin of 5 V it gives 2 A at most, and from the 3.3 V of an ESP32 almost nothing, though its light comes on. It has no diode for a motor: put one across it.",
+    "A fonte da carga vai no VIN e no GND, e a carga entre o V+ e o V-. SIG em HIGH liga. O MOSFET dele é um IRF520, feito pra 10 V: com um pino de 5 V ele dá 2 A no máximo, e com os 3,3 V de um ESP32 quase nada, mesmo com a luz acesa. Ele não tem diodo pra motor: ponha um junto dele."
+  ],
+  "note": "the red IRF520 module (HW-042). SIG is the gate, with 1 kΩ to GND and a light: HIGH turns the load on. Supply on VIN and GND, load between V+ (joined to VIN) and V- (the drain). VCC joined to nothing. From a 5 V pin some 0.4 Ω and 2 A at most, 1 A without getting hot; does not work from 3.3 V. No flyback diode, and the pin gives 8 mA",
+  "facts": [
+    ["5 V on SIG, not 3.3 V", "5 V no SIG, não 3,3 V"],
+    ["Up to 1 A, cool", "Até 1 A, sem esquentar"],
+    ["Load of up to 24 V", "Carga de até 24 V"],
+    ["Takes 8 mA from the pin", "Puxa 8 mA do pino"]
+  ],
+  "needs": [
+    ["A pin of 5 V for SIG, and GND on GND", "Um pino de 5 V pro SIG, e GND no GND"],
+    ["A supply for the load, on VIN and GND", "Uma fonte pra carga, no VIN e no GND"],
+    ["A diode across a motor or a pump", "Um diodo junto de um motor ou de uma bomba"]
+  ],
+  "now": [
+    "lit",
+    {"amps": {"branch": 2, "told": ["Load", "Carga"], "brief": "load"}}
+  ],
+  "practice": [
+    "A motor gathers speed for 3.5 seconds, and then stops for 2.",
+    "Um motor ganha velocidade por 3,5 segundos, e depois para por 2."
+  ],
+  "wiring": {
+    "rows": [
+      {"pin": "3", "legs": ["SIG"]},
+      {"pin": "GND", "legs": [3]},
+      {"pin": "5V", "legs": ["VIN"]},
+      {"other": ["one wire of the motor", "um fio do motor"], "legs": ["V+"]},
+      {"other": ["the other wire of the motor", "o outro fio do motor"], "legs": ["V-"]}
+    ],
+    "note": [
+      "The motor goes between V+ and V-, with its diode. VCC may stay free.",
+      "O motor vai entre o V+ e o V-, com o diodo dele. O VCC pode ficar livre."
+    ]
+  },
+  "goes_with": [
+    {"part": "schottky", "tie": "needs", "why": ["Across a motor: takes its kick", "Junto de um motor: absorve o tranco"]},
+    {"part": "supply", "tie": "with", "why": ["Feeds the load by VIN and GND", "Alimenta a carga pelo VIN e pelo GND"]},
+    {"part": "mosfet", "tie": "instead", "why": ["Fully on, and from 3.3 V too", "Liga por inteiro, e com 3,3 V também"]},
+    {"part": "relay_module_1", "tie": "instead", "why": ["Keeps the two circuits apart", "Mantém os dois circuitos separados"]}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "mosfet_module",
+  "letter": "U",
+  "shopping": {"name": ["MOSFET module with an IRF520", "Módulo MOSFET com IRF520"]},
+  "legs": [
+    {"name": "SIG"},
+    {"name": "VCC"},
+    {"name": "GND", "told": ["the pin of GND", "o pino do GND"]},
+    {"name": "V+", "heavy": true, "told": ["the screw of V+", "o borne do V+"]},
+    {"name": "V-", "heavy": true, "told": ["the screw of V-", "o borne do V-"]},
+    {"name": "VIN", "heavy": true, "told": ["the screw of VIN", "o borne do VIN"]},
+    {"name": "GND", "heavy": true, "told": ["the screw of GND", "o borne do GND"]}
+  ],
+  "must_join": [
+    {"all": ["SIG", "V-"]},
+    {"any": [3, 7]},
+    {"when": ["V+"], "all": ["VIN"]}
+  ],
+  "branches": [
+    {"between": ["SIG", 7], "how": "light", "junction": {"volts": 22, "ohms": 1000}},
+    {"between": ["V-", 7], "how": "channel", "transistor": {"threshold": 3.4, "ohms": 0.38, "at": 5}, "strong": true},
+    {"between": ["SIG", 7], "how": "holds", "farads": 3.6e-10},
+    {"between": [7, "V-"], "how": "diode", "junction": {"saturation": 1e-11, "emission": 1.2, "ohms": 0.03}, "strong": true},
+    {"between": ["VIN", "V+"], "how": "metal", "strong": true},
+    {"between": [3, 7], "how": "metal", "strong": true},
+    {"between": ["SIG", 7], "how": "resists", "ohms": 1000}
+  ],
+  "limits": {"amperes": 5, "by_heat": true, "volts": 24, "watts": 2},
+  "deeds": [
+    {"does": "lets-through", "needs": ["joined", "opens", {"current": {"least": 1e-05, "onwards": true}}]}
+  ],
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "pin"},
+  "assembly": [
+    {"note": ["Its VCC is joined to nothing: leave it free.", "O VCC dele não é ligado a nada: deixe livre."]},
+    {"care": ["Its light tells of the pin, and not of the load: it may be lit with the load off.", "A luz dele fala do pino, e não da carga: pode estar acesa com a carga desligada."]}
+  ]
+}

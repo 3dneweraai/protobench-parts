@@ -118,6 +118,7 @@
     "fan",
     "solenoid",
     "relay",
+    "mosfet_module",
     "relay_module_1",
     "relay_module_2",
     "relay_module_4",
