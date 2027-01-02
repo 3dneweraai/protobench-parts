@@ -23,6 +23,10 @@ repositório como este, e o Protobench abre a biblioteca pelo nome dele. Veja
 | `code/` | O que ela faz no tempo, em Rust, para a que tem memória ou relógio. A maioria não tem. |
 | `tests/` | Circuitos com a peça, cada um com um sketch de verdade e os [cenários](https://github.com/3dneweraai/protobench/blob/main/docs/scenarios.md) que dizem o que tem que acontecer |
 
+O que se conta de uma peça tem que caber onde aparece: oito letras no `short`,
+230 no `what`, 460 no `how`, 30 num fato, 46 num motivo, e onze linhas de 46
+letras no sketch. O `cargo test --test words` diz o que não cabe.
+
 [Peças como pacotes](https://github.com/3dneweraai/protobench/blob/main/docs/part-packages.pt-BR.md)
 diz por que é assim, e
 [o código de uma peça](https://github.com/3dneweraai/protobench/blob/main/docs/part-code.pt-BR.md)

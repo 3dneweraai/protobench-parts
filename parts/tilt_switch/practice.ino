@@ -6,5 +6,5 @@ void setup() {
 void loop() {
   bool isTilted = digitalRead(2) == HIGH;
   digitalWrite(LED_BUILTIN, isTilted);
-  delay(50);  // Lets the balls stop trembling.
+  delay(50);  // The balls tremble.
 }

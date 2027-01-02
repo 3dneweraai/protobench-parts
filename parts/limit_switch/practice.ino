@@ -8,8 +8,8 @@ void setup() {
 void loop() {
   bool isThere = digitalRead(2) == LOW;
   if (isThere != wasThere) {
-    Serial.println(isThere ? "got there" : "left");
+    Serial.println(isThere ? "hit" : "free");
     wasThere = isThere;
-    delay(20);  // Lets the contacts stop bouncing.
+    delay(20);  // The contacts bounce.
   }
 }

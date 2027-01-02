@@ -33,6 +33,6 @@
   },
   "goes_with": [
     {"part": "supply", "tie": "with", "why": ["Goes right after it", "Vai logo depois dela"]},
-    {"part": "rectifier", "tie": "with", "why": ["Saves the circuit from wires put the wrong way round", "Protege o circuito de fios trocados"]}
+    {"part": "rectifier", "tie": "with", "why": ["Saves the circuit from swapped wires", "Protege o circuito de fios trocados"]}
   ]
 }
