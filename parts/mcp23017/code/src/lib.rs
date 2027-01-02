@@ -206,7 +206,9 @@ impl Part for Mcp23017 {
     fn fed(&mut self, bench: &mut Bench, _: Time, is_fed: bool) {
         self.restart(bench);
         if !is_fed {
-            BELLS.into_iter().for_each(|bell| bench.let_go(bell));
+            for bell in BELLS {
+                bench.let_go(bell);
+            }
         }
     }
 
