@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "hc165",
+  "letter": "U",
+  "shopping": {"name": ["Input shift register 74HC165", "Registrador de entrada 74HC165"]},
+  "shows": ["outputs"],
+  "bits": ["Q7", "Q7N"],
+  "remembers": true,
+  "legs": [
+    {"name": "PL", "told": ["pin 1", "pino 1"]},
+    {"name": "CP", "told": ["pin 2", "pino 2"]},
+    {"name": "D4", "told": ["pin 3", "pino 3"]},
+    {"name": "D5", "told": ["pin 4", "pino 4"]},
+    {"name": "D6", "told": ["pin 5", "pino 5"]},
+    {"name": "D7", "told": ["pin 6", "pino 6"]},
+    {"name": "Q7N", "pushes": true, "told": ["pin 7", "pino 7"]},
+    {"name": "GND", "told": ["pin 8", "pino 8"]},
+    {"name": "Q7", "pushes": true, "told": ["pin 9", "pino 9"]},
+    {"name": "DS", "told": ["pin 10", "pino 10"]},
+    {"name": "D0", "told": ["pin 11", "pino 11"]},
+    {"name": "D1", "told": ["pin 12", "pino 12"]},
+    {"name": "D2", "told": ["pin 13", "pino 13"]},
+    {"name": "D3", "told": ["pin 14", "pino 14"]},
+    {"name": "CE", "told": ["pin 15", "pino 15"]},
+    {"name": "VCC", "told": ["pin 16", "pino 16"]}
+  ],
+  "must_join": [
+    {"all": ["VCC", "GND"]},
+    {"all": ["PL", "CP", "CE", "D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7"]},
+    {"any": ["Q7", "Q7N"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2}, "after": 1.6e-08, "hair": 0.001, "hears": [
+    {"level": {"leg": "PL", "share": 0.5}},
+    {"level": {"leg": "CP", "share": 0.5}},
+    {"level": {"leg": "D4", "share": 0.5}},
+    {"level": {"leg": "D5", "share": 0.5}},
+    {"level": {"leg": "D6", "share": 0.5}},
+    {"level": {"leg": "D7", "share": 0.5}},
+    {"level": {"leg": "DS", "share": 0.5}},
+    {"level": {"leg": "D0", "share": 0.5}},
+    {"level": {"leg": "D1", "share": 0.5}},
+    {"level": {"leg": "D2", "share": 0.5}},
+    {"level": {"leg": "D3", "share": 0.5}},
+    {"level": {"leg": "CE", "share": 0.5}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 100000},
+    {"between": ["VCC", "Q7"], "how": "pushes"},
+    {"between": ["VCC", "Q7N"], "how": "pushes"},
+    {"between": ["Q7", "GND"], "how": "pushes"},
+    {"between": ["Q7N", "GND"], "how": "pushes"}
+  ],
+  "takes_by": 3,
+  "limits": {"amperes": 0.025, "volts": 7},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 2}, {"driven": "PL"}, {"driven": "CP"}, {"low": "CE"}, "does"]}
+  ],
+  "stands": {"holes": "chip", "placed": 0, "front": true},
+  "assembly": [
+    "notch",
+    {"note": ["Inputs of what is not used go to GND: a real one that is left loose goes up and down by itself.", "Entradas do que não for usado vão no GND: uma de verdade, solta, sobe e desce sozinha."]}
+  ]
+}

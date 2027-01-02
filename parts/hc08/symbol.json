@@ -1,0 +1,7 @@
+{
+  "value": "74HC08",
+  "reads": ["1A", "1B", "2A", "2B", "3A", "3B", "4A", "4B", "1Y", "2Y", "3Y", "4Y", "VCC", "GND"],
+  "kicad": [
+    {"library": "Protobench", "name": "hc08", "footprint": "Protobench:hc08"}
+  ]
+}

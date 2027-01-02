@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "name": "A light that one of ten turns on",
+  "license": "MIT",
+  "firmware": "passes_it_on.hex",
+  "parts": [
+    {"id": "U1", "kind": "cd4017", "legs": ["e8", "e9", "e10", "e11", "e12", "e13", "e14", "e15", "f15", "f14", "f13", "f12", "f11", "f10", "f9", "f8"]},
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["b17", "b21"]},
+    {"id": "D1", "kind": "led", "color": "red", "legs": ["b24", "b25"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "B+1", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "B+2", "to": "T+2", "color": "#d83a34"},
+    {"from": "B-2", "to": "T-2", "color": "#2b2d31"},
+    {"from": "j8", "to": "T+8", "color": "#d83a34"},
+    {"from": "a15", "to": "B-15", "color": "#2b2d31"},
+    {"from": "j11", "to": "T-11", "color": "#2b2d31"},
+    {"from": "D2", "to": "i10", "color": "#8a5fc4"},
+    {"from": "D3", "to": "i9", "color": "#f0883a"},
+    {"from": "D4", "to": "b9", "color": "#3f7fd9"},
+    {"from": "D5", "to": "i13", "color": "#3aa861"},
+    {"from": "a10", "to": "a17", "color": "#f0883a"},
+    {"from": "a21", "to": "a24", "color": "#3aa861"},
+    {"from": "a25", "to": "B-25", "color": "#2b2d31"}
+  ]
+}

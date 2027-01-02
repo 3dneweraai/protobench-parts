@@ -1,0 +1,7 @@
+{
+  "value": "CD4017",
+  "reads": ["INH", "CLK", "RST", "Q0", "Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "CO", "VCC", "GND"],
+  "kicad": [
+    {"library": "Protobench", "name": "cd4017", "footprint": "Package_DIP:DIP-16_W7.62mm"}
+  ]
+}

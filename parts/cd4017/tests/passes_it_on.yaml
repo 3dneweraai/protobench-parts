@@ -1,0 +1,9 @@
+name: One output at a time, and the first again after ten
+always: { problems: none }
+steps:
+  - expect: { pin 4: high, pin 5: low, D1: dark }
+    within: 1 s
+  - expect: { pin 4: low, pin 5: high, D1: dark }
+    within: 3 s
+  - expect: { pin 4: low, pin 5: low, D1: lit }
+    within: 400 ms

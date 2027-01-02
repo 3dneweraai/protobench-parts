@@ -1,0 +1,5 @@
+name: It counts to fifteen, and starts again
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: ["1", "2", "3", "14", "15", "0", "1"] } }
+    within: 7 s
