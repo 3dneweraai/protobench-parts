@@ -1,0 +1,18 @@
+[package]
+name = "l298n"
+description = "An L298N on its red board, which drives two motors"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+bridge.workspace = true
+
+[lints]
+workspace = true
