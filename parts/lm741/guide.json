@@ -34,7 +34,7 @@
     "rows": [
       {"other": ["+ of a 12 V supply", "+ de uma fonte de 12 V"], "legs": ["V+"]},
       {"pin": "GND", "legs": ["V-"]},
-      {"other": ["Two 10 kΩ in a row from 5V to GND: their middle", "Dois 10 kΩ em série do 5V ao GND: o meio deles"], "legs": ["IN+"]},
+      {"other": ["Middle of two 10 kΩ, 5V to GND", "Meio de dois 10 kΩ, do 5V ao GND"], "legs": ["IN+"]},
       {"pin": "A0", "legs": ["OUT"]},
       {"other": ["OUT", "OUT"], "legs": ["IN-"]}
     ],
