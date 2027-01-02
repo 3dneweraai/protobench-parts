@@ -9,8 +9,8 @@
     "Informa a que distância algo está, pela luz, até 2 m"
   ],
   "what": [
-    "Times a flash of light that no one sees to what is in front and back, and says how far it is in millimeters. It is smaller and sees a narrower spot than one that goes by sound: use it on a robot, in a tank or to feel a hand.",
-    "Mede o tempo que um flash de luz invisível leva até o que está na frente e de volta, e informa a distância em milímetros. É menor e enxerga um ponto mais estreito que o de ultrassom: use num robô, numa caixa-d'água ou pra perceber uma mão."
+    "Times a flash of light that no one sees to what is in front and back, and says how far it is in millimeters. It is smaller and sees a narrower spot than one that goes by sound: use it on a robot or to feel a hand.",
+    "Mede o tempo que um flash de luz invisível leva até o que está na frente e de volta, e informa a distância em milímetros. É menor e enxerga um ponto mais estreito que o de ultrassom: use num robô ou pra perceber uma mão."
   ],
   "how": [
     "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x29. It measures from 3 cm to 2 m, in some 30 ms. XSHUT on GND turns it off, and loose it is on. GPIO1 goes low when there is a measure, if the program asks for that.",
