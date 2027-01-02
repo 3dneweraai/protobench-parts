@@ -1,0 +1,7 @@
+{
+  "value": "2x RELAY",
+  "reads": ["IN1", "IN2", "NO1", "COM1", "NC1", "NO2", "COM2", "NC2", "VCC", "GND"],
+  "kicad": [
+    {"library": "Protobench", "name": "relay_module_2", "footprint": "Protobench:relay_module_2"}
+  ]
+}

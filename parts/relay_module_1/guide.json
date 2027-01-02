@@ -1,0 +1,51 @@
+{
+  "name": {"name": ["Relay module", "Módulo relé"]},
+  "short": ["1 relay", "1 relé"],
+  "tag": ["relay module", "módulo relé"],
+  "tag_by_leg": true,
+  "search": "relay module modulo rele 1 canais canal channel channels srd optoacoplador optocoupler 5v",
+  "shelf": "power",
+  "hint": [
+    "A relay that a pin moves by itself",
+    "Um relé que um pino move sozinho"
+  ],
+  "what": [
+    "Moves a contact by one pin, with all that takes already on the board. Use it for a lamp of 12 V, a pump or a fan, each on a supply of its own.",
+    "Move um contato com um pino só, e já traz na placa tudo o que isso pede. Use pra uma lâmpada de 12 V, uma bomba ou uma ventoinha, cada uma com a própria fonte."
+  ],
+  "how": [
+    "It works upside down: LOW on IN pulls the relay and lights its red light, and HIGH lets it go. Pulled, COM leaves NC and joins NO. Each relay takes some 70 mA from VCC, and only 2 mA from the pin.",
+    "Ele funciona ao contrário: LOW no IN puxa o relé e acende a luz vermelha dele, e HIGH solta. Puxado, o COM solta do NC e encosta no NO. Cada relé puxa uns 70 mA do VCC, e só 2 mA do pino."
+  ],
+  "note": "active LOW: LOW on IN pulls the relay, HIGH lets it go. Write HIGH before pinMode(OUTPUT), or it clicks as the board starts. VCC to 5V, GND to GND; COM joins NC at rest and NO when pulled. 70 mA each from 5V, 2 mA from the pin; no transistor and no diode needed. At most 30 V here, never mains",
+  "facts": [
+    ["1 relay", "1 relé"],
+    ["LOW pulls", "LOW puxa"],
+    ["70 mA each, from 5 V", "70 mA cada, do 5 V"],
+    ["Contacts: COM, NO, NC", "Contatos: COM, NO, NC"]
+  ],
+  "needs": [
+    ["5 V on VCC and GND on GND", "5 V no VCC e GND no GND"],
+    ["A pin for it", "Um pino pra ele"]
+  ],
+  "now": [{"pull": {"rest": ["at rest: COM on NC", "solto: COM no NC"], "pulled": ["pulled: COM on NO", "acionado: COM no NO"], "brief": ["not pulled: COM is on NC", "pulled: COM is on NO"]}}],
+  "practice": ["Pulls it for a second, and lets it go.", "Puxa ele por um segundo, e solta."],
+  "wiring": {
+    "rows": [
+      {"pin": "4", "legs": ["IN"]},
+      {"pin": "5V", "legs": ["VCC", "COM"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"pin": "GND", "through": ["220 Ω", "led"], "legs": ["NO"]}
+    ],
+    "note": [
+      "COM and NO are the circuit it turns on: here, an LED.",
+      "COM e NO são o circuito que ele liga: aqui, um LED."
+    ]
+  },
+  "goes_with": [
+    {"part": "supply", "tie": "needs", "why": ["Feeds what the relay turns on", "Alimenta o que o relé liga"]},
+    {"part": "relay", "tie": "instead", "why": ["By itself, with a transistor and a diode", "Sozinho, com um transistor e um diodo"]},
+    {"part": "motion_sensor", "tie": "with", "why": ["Says when to turn the lamp on", "Avisa a hora de acender a lâmpada"]},
+    {"part": "transistor", "tie": "instead", "why": ["Silent, for what is small", "Silencioso, pra coisa pequena"]}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": "A light that the last of the relays turns on",
+  "license": "MIT",
+  "firmware": "clicks.hex",
+  "parts": [
+    {"id": "K1", "kind": "relay_module_2", "legs": ["a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "a12"]},
+    {"id": "D1", "kind": "led", "color": "green", "legs": ["h25", "h26"]},
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["g26", "g30"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "5V", "to": "B+1", "color": "#d83a34"},
+    {"from": "b3", "to": "B-3", "color": "#2b2d31"},
+    {"from": "b6", "to": "B+6", "color": "#d83a34"},
+    {"from": "D4", "to": "b4", "color": "#3f7fd9"},
+    {"from": "D5", "to": "b5", "color": "#3aa861"},
+    {"from": "b11", "to": "B+11", "color": "#d83a34"},
+    {"from": "c10", "to": "f25", "color": "#3aa861"},
+    {"from": "B-30", "to": "T-30", "color": "#2b2d31"},
+    {"from": "j30", "to": "T-28", "color": "#2b2d31"}
+  ]
+}

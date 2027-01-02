@@ -1,0 +1,7 @@
+name: LOW pulls a relay, and its contact lights the LED
+always: { problems: none }
+steps:
+  - expect: { pin 5: low, K1: pulled, D1: lit }
+    within: 5 s
+  - expect: { pin 5: high, K1: released, D1: dark }
+    within: 2 s

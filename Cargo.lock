@@ -423,6 +423,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "hc74"
+version = "0.1.0"
+dependencies = [
+ "logic",
+ "protobench-part",
+]
+
+[[package]]
 name = "hc86"
 version = "0.1.0"
 dependencies = [
@@ -827,6 +835,37 @@ dependencies = [
 
 [[package]]
 name = "relay"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "relay_module_1"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "relays",
+]
+
+[[package]]
+name = "relay_module_2"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "relays",
+]
+
+[[package]]
+name = "relay_module_4"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "relays",
+]
+
+[[package]]
+name = "relays"
 version = "0.1.0"
 dependencies = [
  "protobench-part",

@@ -1,0 +1,7 @@
+{
+  "value": "RELAY MODULE",
+  "reads": ["IN", "NO", "COM", "NC", "VCC", "GND"],
+  "kicad": [
+    {"library": "Protobench", "name": "relay_module_1", "footprint": "Protobench:relay_module_1"}
+  ]
+}

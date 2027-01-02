@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "relay_module_4",
+  "letter": "K",
+  "shopping": {"name": ["Module of 4 relays, 5 V", "Módulo de 4 relés, 5 V"]},
+  "shows": ["pull"],
+  "legs": [
+    {"name": "GND"},
+    {"name": "IN1"},
+    {"name": "IN2"},
+    {"name": "IN3"},
+    {"name": "IN4"},
+    {"name": "VCC"},
+    {"name": "NO1", "heavy": true, "told": ["the screw of NO1", "o borne do NO1"]},
+    {"name": "COM1", "heavy": true, "told": ["the screw of COM1", "o borne do COM1"]},
+    {"name": "NC1", "heavy": true, "told": ["the screw of NC1", "o borne do NC1"]},
+    {"name": "NO2", "heavy": true, "told": ["the screw of NO2", "o borne do NO2"]},
+    {"name": "COM2", "heavy": true, "told": ["the screw of COM2", "o borne do COM2"]},
+    {"name": "NC2", "heavy": true, "told": ["the screw of NC2", "o borne do NC2"]},
+    {"name": "NO3", "heavy": true, "told": ["the screw of NO3", "o borne do NO3"]},
+    {"name": "COM3", "heavy": true, "told": ["the screw of COM3", "o borne do COM3"]},
+    {"name": "NC3", "heavy": true, "told": ["the screw of NC3", "o borne do NC3"]},
+    {"name": "NO4", "heavy": true, "told": ["the screw of NO4", "o borne do NO4"]},
+    {"name": "COM4", "heavy": true, "told": ["the screw of COM4", "o borne do COM4"]},
+    {"name": "NC4", "heavy": true, "told": ["the screw of NC4", "o borne do NC4"]}
+  ],
+  "must_join": [
+    {"all": ["VCC", "GND"]},
+    {"any": ["IN1", "IN2", "IN3", "IN4"]},
+    {"when": ["COM1"], "any": ["NO1", "NC1"]},
+    {"when": ["NO1", "NC1"], "all": ["COM1", "IN1"]},
+    {"when": ["COM2"], "any": ["NO2", "NC2"]},
+    {"when": ["NO2", "NC2"], "all": ["COM2", "IN2"]},
+    {"when": ["COM3"], "any": ["NO3", "NC3"]},
+    {"when": ["NO3", "NC3"], "all": ["COM3", "IN3"]},
+    {"when": ["COM4"], "any": ["NO4", "NC4"]},
+    {"when": ["NO4", "NC4"], "all": ["COM4", "IN4"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 3.5}, "passes": true, "hears": [
+    {"level": {"leg": "IN1", "share": [0.24, 0.3]}},
+    {"level": {"leg": "IN2", "share": [0.24, 0.3]}},
+    {"level": {"leg": "IN3", "share": [0.24, 0.3]}},
+    {"level": {"leg": "IN4", "share": [0.24, 0.3]}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 20000, "strong": true},
+    {"between": ["VCC", "IN1"], "how": "light", "junction": {"volts": 22.9, "ohms": 1000}},
+    {"between": ["VCC", "IN2"], "how": "light", "junction": {"volts": 22.9, "ohms": 1000}},
+    {"between": ["VCC", "IN3"], "how": "light", "junction": {"volts": 22.9, "ohms": 1000}},
+    {"between": ["VCC", "IN4"], "how": "light", "junction": {"volts": 22.9, "ohms": 1000}},
+    {"between": ["COM1", "NC1"], "how": "contact", "closed": 1, "strong": true},
+    {"between": ["COM1", "NO1"], "how": "contact", "strong": true},
+    {"between": ["COM2", "NC2"], "how": "contact", "closed": 1, "strong": true},
+    {"between": ["COM2", "NO2"], "how": "contact", "strong": true},
+    {"between": ["COM3", "NC3"], "how": "contact", "closed": 1, "strong": true},
+    {"between": ["COM3", "NO3"], "how": "contact", "strong": true},
+    {"between": ["COM4", "NC4"], "how": "contact", "closed": 1, "strong": true},
+    {"between": ["COM4", "NO4"], "how": "contact", "strong": true}
+  ],
+  "limits": {"volts": 6},
+  "deeds": [
+    {"does": "pulls", "needs": ["joined", {"power": 4.5}, "does"]}
+  ],
+  "words": {
+    "feed_it": ["Take its VCC to 5V and its GND to GND.", "Leve o VCC dele no 5V e o GND no GND."],
+    "does_it": ["{part} pulls a relay when its IN is LOW.", "{part} puxa um relé quando o IN dele está em LOW."],
+    "write_it": ["Write LOW to pull a relay, and HIGH to let it go: it is the other way around of an LED.", "Escreva LOW pra puxar um relé, e HIGH pra soltar: é o contrário de um LED."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "pin", "read": true},
+  "assembly": [
+    {"care": ["Keep this to 30 V or less on the screws. Mains kills: leave that to a closed relay made for it, and to an electrician.", "Fique em 30 V ou menos nos bornes. A rede elétrica mata: deixe isso pra um relé fechado, feito pra ela, e pra quem é eletricista."]}
+  ]
+}
