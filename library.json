@@ -88,6 +88,8 @@
     "solenoid",
     "relay",
     "shift_register",
+    "pcf8574",
+    "mcp23017",
     "mcp4725",
     "led"
   ]
