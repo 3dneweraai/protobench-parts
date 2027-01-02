@@ -1,0 +1,4 @@
+name: Its output rests at the half of its supply
+steps:
+  - wait: 200 ms
+  - expect: { pin A0: { voltage: 2.5 V ± 0.05 } }

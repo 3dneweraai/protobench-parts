@@ -1,0 +1,12 @@
+name: With no pull-up it never goes high, and with that of the pin it does
+steps:
+  # It let go of it, and all there is on the pin is what leaks.
+  - expect: { pin 2: { voltage: below 1 V }, L: dark }
+    within: 300 ms
+  - type: p
+  - expect: { pin 2: high, L: lit }
+    within: 300 ms
+  - set: RV1
+    turn: 20%
+  - expect: { pin 2: low, L: dark }
+    within: 300 ms

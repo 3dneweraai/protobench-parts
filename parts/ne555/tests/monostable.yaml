@@ -1,0 +1,13 @@
+name: Each press gives a second of light
+steps:
+  - wait: 200 ms
+  - expect: { D1: dark }
+  - press: S1
+    for: 50 ms
+  - wait: 50 ms
+  # 1.1 * 91 kOhm * 10 uF: 1.001 s from the press, of which 100 ms went by.
+  - expect: { D1: lit }
+    for: 870 ms
+  - wait: 60 ms
+  - expect: { D1: dark }
+    for: 1 s

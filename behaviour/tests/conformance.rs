@@ -2,8 +2,8 @@
 //! time to exactly where it was.
 
 use behaviour::{
-    Adapter, Buzzer, Clock, Coded, Dht, Dial, Lcd, Motion, Oled, Panel, Pixels, Ranger, Screen,
-    Servo, Strip, Tft, Thermometer, Tone,
+    Adapter, Buzzer, Clock, Coded, Dht, Dial, Lcd, Motion, Oled, Panel, Ranger, Screen, Servo,
+    Strip, Tft, Thermometer, Tone, eight_lights,
 };
 use protobench_conformance::{Scenario, check};
 use protobench_contracts::{Engine, EngineError, Input, PinId, Span, Time, Volt};
@@ -360,7 +360,7 @@ fn strip() {
     // time is cut up, at each of these moments.
     let moments = [100_000, 300_000, 650_000, 1_000_000].map(ns);
     let seen = |slice: Span| {
-        let pixels = Pixels::new();
+        let pixels = eight_lights();
         let mut strip = Strip::new(&pixels);
         let (mut out, mut now, mut all) = (Vec::new(), Time::ZERO, Vec::new());
         let mut inputs = inputs.iter().peekable();
@@ -382,12 +382,12 @@ fn strip() {
     let first = [0xaa; 3];
     assert_eq!((whole[0].0[0], whole[0].1), (first, 1));
     assert_eq!((whole[1].0[0], whole[1].1), (first, 2));
-    assert_eq!(whole[2], ([[0; 3]; 8], 0));
-    assert_eq!(whole[3], ([[0; 3]; 8], 0));
+    assert_eq!(whole[2], (vec![[0; 3]; 8], 0));
+    assert_eq!(whole[3], (vec![[0; 3]; 8], 0));
     for slice in [Span::from_us(7), Span::from_ns(333)] {
         assert_eq!(seen(slice), whole);
     }
-    let pixels = Pixels::new();
+    let pixels = eight_lights();
     goes_back(|| Box::new(Strip::new(&pixels)), &inputs);
 }
 

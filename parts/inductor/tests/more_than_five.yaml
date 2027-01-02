@@ -1,0 +1,8 @@
+name: Cut half of the time, a coil gives twice the volts less those of the diode
+steps:
+  - wait: 200 ms
+  # (5 - 0.1 - 0.2) + (5 - 0.2 - 0.8) is 8.7 V, and half of it on the pin.
+  - expect:
+      pin A0: { voltage: 4.38 V ± 0.15 }
+      serial: { prints: "<8.4 to 9.0> V" }
+    within: 500 ms

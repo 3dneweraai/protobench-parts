@@ -1,6 +1,6 @@
 //! The strip of lights, pulse by pulse.
 
-use behaviour::{Coded, Pixels, Strip};
+use behaviour::{Coded, Pixels, Strip, eight_lights};
 use protobench_contracts::{Engine, Input, PinId, Span, Stop, Time, Volt};
 
 /// A strip that is fed, and the time on its wire.
@@ -12,7 +12,7 @@ struct Desk {
 
 impl Desk {
     fn new() -> Self {
-        let pixels = Pixels::new();
+        let pixels = eight_lights();
         let mut desk = Self {
             strip: Strip::new(&pixels),
             pixels,
@@ -210,7 +210,7 @@ fn it_goes_dark_and_forgets_when_its_supply_goes() {
     desk.rest(100);
     assert_eq!(
         (desk.pixels.colors(), desk.pixels.shows()),
-        ([[0; 3]; 8], 0)
+        (vec![[0; 3]; 8], 0)
     );
     desk.send(&[0, 9, 0]);
     desk.rest(60);

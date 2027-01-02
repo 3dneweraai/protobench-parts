@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "tl431",
+  "letter": "U",
+  "shopping": {"name": ["Voltage reference TL431, TO-92", "Referência de tensão TL431, TO-92"]},
+  "legs": [
+    {"name": "REF"},
+    {"name": "A", "wants": "-"},
+    {"name": "K", "wants": "+"}
+  ],
+  "must_join": [
+    {"all": ["REF", "A", "K"]}
+  ],
+  "branches": [
+    {"between": ["K", "A"], "how": "pushes", "drop": 1.9, "amperes": 0.1, "steered": {"leg": "K", "from": "A", "of": ["A", "REF"], "volts": 2.495, "gain": 10000, "ohms": 0.2}},
+    {"between": ["REF", "A"], "how": "resists", "ohms": 1000000}
+  ],
+  "limits": {"amperes": 0.1},
+  "deeds": [
+    {"does": "lets-through", "needs": ["joined", {"current": {"least": 0.0005, "onwards": true}}]}
+  ],
+  "words": {
+    "does_it": [
+      "{part} takes as much as it needs to hold its REF at 2.5 V.",
+      "{part} puxa o quanto precisar pra segurar o REF em 2,5 V."
+    ]
+  },
+  "stands": {"holes": "row", "placed": 3, "front": true},
+  "assembly": [
+    {"care": ["With the flat side facing you: REF, A, K.", "Com o lado plano virado pra você: REF, A, K."]}
+  ]
+}

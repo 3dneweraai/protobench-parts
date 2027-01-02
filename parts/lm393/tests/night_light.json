@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "name": "A light that comes on in the dark, with no program",
+  "license": "MIT",
+  "firmware": "night_light.hex",
+  "parts": [
+    {"id": "U1", "kind": "lm393", "legs": ["e10", "e11", "e12", "e13", "f13", "f12", "f11", "f10"]},
+    {"id": "R1", "kind": "light_sensor", "light": 0.8, "legs": ["a5", "a12"]},
+    {"id": "R2", "kind": "resistor", "ohms": 10000, "legs": ["b12", "b18"]},
+    {"id": "R3", "kind": "resistor", "ohms": 10000, "legs": ["a3", "a11"]},
+    {"id": "R4", "kind": "resistor", "ohms": 10000, "legs": ["b11", "b19"]},
+    {"id": "R5", "kind": "resistor", "ohms": 470, "legs": ["c3", "c8"]},
+    {"id": "D1", "kind": "led", "color": "red", "legs": ["d8", "d10"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "j10", "color": "#d83a34"},
+    {"from": "GND", "to": "a13", "color": "#2b2d31"},
+    {"from": "5V", "to": "b5", "color": "#d83a34"},
+    {"from": "GND", "to": "a18", "color": "#2b2d31"},
+    {"from": "5V", "to": "b3", "color": "#d83a34"},
+    {"from": "GND", "to": "a19", "color": "#2b2d31"},
+    {"from": "A0", "to": "c12", "color": "#e0a526"},
+    {"from": "A1", "to": "a10", "color": "#3f9d57"},
+    {"from": "j11", "to": "j12", "color": "#3f9d57"},
+    {"from": "GND", "to": "j13", "color": "#2b2d31"}
+  ]
+}

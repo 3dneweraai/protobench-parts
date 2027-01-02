@@ -1,0 +1,13 @@
+name: Ten millivolts for each degree
+steps:
+  - expect:
+      pin A0: { voltage: 0.25 V ± 0.002 }
+      serial: { prints: "<24.4 to 25.1> C" }
+    within: 500 ms
+  - set: U1
+    celsius: 60
+  - wait: 200 ms
+  - expect:
+      pin A0: { voltage: 0.6 V ± 0.002 }
+      serial: { prints: "<59.4 to 60.1> C" }
+    within: 500 ms

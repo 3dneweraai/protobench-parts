@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "tmp36",
+  "letter": "U",
+  "shopping": {"name": ["Temperature sensor TMP36", "Sensor de temperatura TMP36"]},
+  "settings": [
+    {"name": "celsius", "from": -40, "to": 125, "rest": 0, "unit": "celsius", "new": 25, "hand": {"name": ["Temperature", "Temperatura"], "reach": [-10, 60], "step": 0.5}}
+  ],
+  "legs": [
+    {"name": "VCC", "wants": "+"},
+    {"name": "OUT", "pushes": true},
+    {"name": "GND", "wants": "-"}
+  ],
+  "must_join": [
+    {"all": ["VCC", "OUT", "GND"]}
+  ],
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 85000},
+    {"between": ["VCC", "OUT"], "how": "pushes", "drop": 0.5, "amperes": 0.01, "steered": {"from": "GND", "volts": "0.5 + 0.01 * celsius", "ohms": 0.5}},
+    {"between": ["OUT", "GND"], "how": "pushes", "amperes": 5e-05}
+  ],
+  "limits": {"volts": 5.5},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2.7}, {"pin": "OUT"}, {"read": "OUT"}]}
+  ],
+  "stands": {"holes": "row", "placed": 3, "front": true},
+  "assembly": [
+    {"care": ["With the flat side facing you: VCC, OUT, GND. The wrong way round it burns your finger.", "Com o lado plano virado pra você: VCC, OUT, GND. Ao contrário, ele queima o seu dedo."]}
+  ]
+}

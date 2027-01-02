@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "name": "A faint note, straight from a pin",
+  "license": "MIT",
+  "firmware": "by_a_resistor.hex",
+  "parts": [
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["a5", "a10"]},
+    {"id": "SP1", "kind": "speaker", "legs": ["c10", "c14"]}
+  ],
+  "wires": [
+    {"from": "D9", "to": "b5", "color": "#e0a526"},
+    {"from": "GND", "to": "a14", "color": "#2b2d31"}
+  ]
+}

@@ -1,0 +1,7 @@
+name: They hold 2.495 V and 4.99 V, and take what is left
+steps:
+  - wait: 300 ms
+  - expect:
+      pin A0: { voltage: 2.495 V ± 0.005 }
+      U1: { current: 6.5 mA ± 0.1 }
+      pin A1: { voltage: 5.02 V ± 0.03 }

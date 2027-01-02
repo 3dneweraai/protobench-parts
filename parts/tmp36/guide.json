@@ -1,0 +1,48 @@
+{
+  "name": {"name": ["Temperature sensor TMP36", "Sensor de temperatura TMP36"]},
+  "short": "TMP36",
+  "tag": "TMP36",
+  "search": "tmp36 temperature temperatura celsius sensor analog analogico termometro thermometer calor heat below zero abaixo de zero",
+  "shelf": "inputs",
+  "hint": [
+    "Gives 10 mV for each degree, below zero too",
+    "Dá 10 mV por grau, abaixo de zero também"
+  ],
+  "what": [
+    "Tells the temperature as a voltage, 10 mV for each °C, and starts at 0.5 V so that it can go below zero. Use it in a thermometer, a freezer alarm or to turn a fan on.",
+    "Diz a temperatura numa tensão, 10 mV por °C, e começa em 0,5 V pra poder ir abaixo de zero. Use num termômetro, num alarme de freezer ou pra ligar um ventilador."
+  ],
+  "how": [
+    "OUT is at 0.75 V at 25 °C and at 0.5 V at 0 °C: take 0.5 V from what you read, and each 10 mV that is left is a degree. It goes from −40 to 125 °C and is fed with 2.7 to 5.5 V, so it works with boards of 3.3 V. It is within 1 °C at room temperature.",
+    "O OUT fica em 0,75 V a 25 °C e em 0,5 V a 0 °C: tire 0,5 V do que você ler, e cada 10 mV que sobra é um grau. Vai de −40 a 125 °C e é alimentado com 2,7 a 5,5 V, então funciona com placas de 3,3 V. Acerta em 1 °C na temperatura ambiente."
+  ],
+  "here": [
+    "Here, change the temperature above.",
+    "Aqui, mude a temperatura ali em cima."
+  ],
+  "note": "a TMP36: 0.5 V at 0 C and 10 mV for each degree, from -40 to 125 C. Legs, with the flat side facing you: VCC (2.7 to 5.5 V), OUT, GND. In a sketch: (analogRead(A0) * 5.0 / 1023 - 0.5) * 100",
+  "facts": [
+    "TMP36",
+    ["10 mV for each °C", "10 mV por °C"],
+    ["-40 to 125 °C", "-40 a 125 °C"],
+    ["1 analog pin", "1 pino analógico"]
+  ],
+  "needs": [
+    ["2.7 to 5.5 V on VCC", "2,7 a 5,5 V no VCC"]
+  ],
+  "reading": {"says": "{celsius}"},
+  "practice": ["Shows the temperature on the serial monitor, in °C.", "Mostra a temperatura no monitor serial, em °C."],
+  "wiring": {
+    "rows": [
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "A0", "legs": ["OUT"]},
+      {"pin": "GND", "legs": ["GND"]}
+    ],
+    "note": ["The flat side faces you.", "O lado plano fica virado pra você."]
+  },
+  "goes_with": [
+    {"part": "lm35", "tie": "instead", "why": ["No 0.5 V to take away, but only above 2 °C", "Sem 0,5 V pra descontar, mas só acima de 2 °C"]},
+    {"part": "temperature_sensor", "tie": "instead", "why": ["An NTC, which needs a resistor and a formula", "Um NTC, que pede um resistor e uma fórmula"]},
+    {"part": "lcd", "tie": "with", "why": ["Shows the reading", "Mostra a leitura"]}
+  ]
+}
