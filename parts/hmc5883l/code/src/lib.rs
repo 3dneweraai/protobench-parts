@@ -6,8 +6,13 @@
 
 use protobench_part::{Asked, Bench, Leg, Part, Span, Time, part};
 
+const VCC: Leg = Leg(0);
 const GND: Leg = Leg(1);
 const READY_LEG: Leg = Leg(4);
+/// What that one is softly held at inside, by the regulator of the board, and
+/// by how many ohms.
+const LOGIC: f64 = 3.3;
+const SOFT: f64 = 47_000.0;
 
 /// Its registers: how fast, how much, how it measures, six of data, how it is,
 /// and three that say who it is.
@@ -31,6 +36,12 @@ const EVERY: [u64; 7] = [1_333_333, 666_667, 333_333, 133_333, 66_667, 33_333, 1
 const ALONE: u64 = 6_000;
 /// How long its leg is low for after each.
 const LOW: Span = Span::from_us(250);
+
+/// Its leg with nothing to tell: held up by the chip itself.
+fn rest(bench: &mut Bench) {
+    let supply = bench.volts(VCC) - bench.volts(GND);
+    bench.pull_above(READY_LEG, GND, supply.clamp(0.0, LOGIC), SOFT);
+}
 
 /// The compass.
 #[derive(Debug)]
@@ -65,7 +76,7 @@ impl Hmc5883l {
 
     fn begin(&mut self, bench: &mut Bench, at: Time) {
         self.rang = None;
-        bench.let_go(READY_LEG);
+        rest(bench);
         let us = match self.told[usize::from(MODE)] & 3 {
             0 => EVERY.get(usize::from(self.told[0] >> 2 & 7)).copied(),
             1 => Some(ALONE),
@@ -188,7 +199,7 @@ impl Part for Hmc5883l {
                 return self.begin(bench, rang);
             }
             self.rang = None;
-            bench.let_go(READY_LEG);
+            rest(bench);
             return bench.sleep();
         }
         self.measure(bench);

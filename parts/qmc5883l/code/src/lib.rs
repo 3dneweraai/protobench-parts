@@ -7,8 +7,13 @@
 
 use protobench_part::{Asked, Bench, Leg, Part, Span, Time, part};
 
+const VCC: Leg = Leg(0);
 const GND: Leg = Leg(1);
 const READY_LEG: Leg = Leg(4);
+/// What that one is at when it is high, by the regulator of the board, and how
+/// hard it holds, in ohms.
+const LOGIC: f64 = 3.3;
+const OUTPUT: f64 = 40.0;
 
 /// Its registers: six of data, how it is, two of how warm it is, and how it
 /// works.
@@ -71,9 +76,10 @@ impl Qmc5883l {
     /// Its leg is high while there is something to read.
     fn ring(&self, bench: &mut Bench) {
         if self.status & READY != 0 && self.second & IS_MUTE == 0 {
-            bench.let_go(READY_LEG);
+            let supply = bench.volts(VCC) - bench.volts(GND);
+            bench.pull_above(READY_LEG, GND, supply.clamp(0.0, LOGIC), OUTPUT);
         } else {
-            bench.pull(READY_LEG, GND, 40.0);
+            bench.pull(READY_LEG, GND, OUTPUT);
         }
     }
 

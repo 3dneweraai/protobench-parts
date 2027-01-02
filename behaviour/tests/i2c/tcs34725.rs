@@ -39,6 +39,9 @@ fn what_it_counts_is_the_color_of_what_is_in_front() {
     let [all, red, green, blue] = counts(&mut desk);
     assert_eq!([red, green, blue], [3_226, 1_619, 0]);
     assert_eq!(all, red + green + blue);
+    // Asked for two bytes with no word of going on, as the library of Adafruit
+    // does, it gives the two of that count.
+    assert_eq!(u16::from_le_bytes(desk.from(0x96)), red);
     // With its LED out, in the dark, there is nothing.
     desk.put("LED", 0.0);
     desk.pass(60);

@@ -54,6 +54,10 @@ fn it_goes_on_by_itself_at_any_gain() {
     assert_eq!(axes(&mut desk), [0, -92, -4_096]);
 }
 
+fn is_low(drive: Drive) -> bool {
+    matches!(drive, Drive::Source { voltage, .. } if voltage.0 < 1.0)
+}
+
 #[test]
 fn its_leg_tells_of_each() {
     let mut desk = desk();
@@ -64,7 +68,7 @@ fn its_leg_tells_of_each() {
     let fell = desk
         .did
         .iter()
-        .filter(|(_, pin, drive)| *pin == ready && *drive != Drive::HighZ);
+        .filter(|(_, pin, drive)| *pin == ready && is_low(*drive));
     let fell: Vec<Time> = fell.map(|(at, ..)| *at).collect();
     assert_eq!(fell.len(), 7);
     assert_eq!(fell[1] - fell[0], Span::from_us(13_333));

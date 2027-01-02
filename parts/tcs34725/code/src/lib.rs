@@ -167,9 +167,14 @@ impl Tcs34725 {
         }
     }
 
+    /// Goes on to the next one, or stays. A count is two bytes, read as one
+    /// word, so to stay there is to give one of them and then the other: the
+    /// library of Adafruit asks for no more, and gets both.
     fn next(&mut self) {
         if self.goes_on {
             self.pointer = (self.pointer + 1) & 0x1f;
+        } else if (DATA..=0x1b).contains(&self.pointer) {
+            self.pointer ^= 1;
         }
     }
 }

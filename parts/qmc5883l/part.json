@@ -8,7 +8,7 @@
     {"name": "microteslas", "from": 0, "to": 1000, "rest": 25, "new": 25, "decimals": 1, "hand": {"name": ["Field along the ground, in µT", "Campo na horizontal, em µT"], "step": 1, "reach": [0, 100]}},
     {"name": "upward", "from": -1000, "to": 1000, "rest": -40, "new": -40, "decimals": 1, "hand": {"name": ["Field upwards, in µT", "Campo pra cima, em µT"], "step": 1, "reach": [-100, 100]}}
   ],
-  "legs": [{"name": "VCC"}, {"name": "GND"}, {"name": "SCL"}, {"name": "SDA"}, {"name": "DRDY"}],
+  "legs": [{"name": "VCC"}, {"name": "GND"}, {"name": "SCL"}, {"name": "SDA"}, {"name": "DRDY", "pushes": true}],
   "must_join": [{"all": ["VCC", "GND", "SCL", "SDA"]}],
   "code": {
     "interface": 1,

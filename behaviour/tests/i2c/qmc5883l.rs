@@ -23,7 +23,8 @@ fn axes(desk: &mut Desk) -> [i16; 3] {
 }
 
 fn rings(desk: &Desk) -> bool {
-    desk.part.drives(leg("qmc5883l", "DRDY")) == Drive::HighZ
+    let ready = desk.part.drives(leg("qmc5883l", "DRDY"));
+    matches!(ready, Drive::Source { voltage, .. } if voltage.0 > 3.0)
 }
 
 #[test]

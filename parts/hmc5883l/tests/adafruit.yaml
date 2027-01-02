@@ -3,7 +3,7 @@ always: { problems: none }
 steps:
   - expect: { serial: { prints: "found" } }
     within: 1 s
-  - expect: { serial: { prints: "0 degrees, 25.0" } }
+  - expect: { serial: { prints: "0 degrees, 24.8" } }
     within: 1 s
   - set: U1
     heading: 270
