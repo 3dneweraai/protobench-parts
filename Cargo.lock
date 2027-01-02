@@ -130,6 +130,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
 
 [[package]]
+name = "cd4017"
+version = "0.1.0"
+dependencies = [
+ "logic",
+ "protobench-part",
+]
+
+[[package]]
+name = "cd4511"
+version = "0.1.0"
+dependencies = [
+ "logic",
+ "protobench-part",
+]
+
+[[package]]
 name = "cfg-if"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -335,6 +351,86 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
 
 [[package]]
+name = "hc00"
+version = "0.1.0"
+dependencies = [
+ "logic",
+ "protobench-part",
+]
+
+[[package]]
+name = "hc02"
+version = "0.1.0"
+dependencies = [
+ "logic",
+ "protobench-part",
+]
+
+[[package]]
+name = "hc04"
+version = "0.1.0"
+dependencies = [
+ "logic",
+ "protobench-part",
+]
+
+[[package]]
+name = "hc08"
+version = "0.1.0"
+dependencies = [
+ "logic",
+ "protobench-part",
+]
+
+[[package]]
+name = "hc138"
+version = "0.1.0"
+dependencies = [
+ "logic",
+ "protobench-part",
+]
+
+[[package]]
+name = "hc14"
+version = "0.1.0"
+dependencies = [
+ "logic",
+ "protobench-part",
+]
+
+[[package]]
+name = "hc165"
+version = "0.1.0"
+dependencies = [
+ "logic",
+ "protobench-part",
+]
+
+[[package]]
+name = "hc193"
+version = "0.1.0"
+dependencies = [
+ "logic",
+ "protobench-part",
+]
+
+[[package]]
+name = "hc32"
+version = "0.1.0"
+dependencies = [
+ "logic",
+ "protobench-part",
+]
+
+[[package]]
+name = "hc86"
+version = "0.1.0"
+dependencies = [
+ "logic",
+ "protobench-part",
+]
+
+[[package]]
 name = "hd44780"
 version = "0.1.0"
 dependencies = [
@@ -362,6 +458,14 @@ name = "hx711"
 version = "0.1.0"
 dependencies = [
  "protobench-part",
+]
+
+[[package]]
+name = "ili9341"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "tft",
 ]
 
 [[package]]
@@ -466,10 +570,9 @@ dependencies = [
 ]
 
 [[package]]
-name = "max4466"
+name = "logic"
 version = "0.1.0"
 dependencies = [
- "libm",
  "protobench-part",
 ]
 
@@ -509,13 +612,6 @@ dependencies = [
 
 [[package]]
 name = "mpu6050"
-version = "0.1.0"
-dependencies = [
- "protobench-part",
-]
-
-[[package]]
-name = "ne555"
 version = "0.1.0"
 dependencies = [
  "protobench-part",
@@ -575,7 +671,7 @@ dependencies = [
 [[package]]
 name = "protobench-air"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61#fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61"
+source = "git+https://github.com/3dneweraai/protobench?rev=65e78db577ab3ab4031740e58f4695b54a8c0cc8#65e78db577ab3ab4031740e58f4695b54a8c0cc8"
 dependencies = [
  "protobench-contracts",
 ]
@@ -583,7 +679,7 @@ dependencies = [
 [[package]]
 name = "protobench-conformance"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61#fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61"
+source = "git+https://github.com/3dneweraai/protobench?rev=65e78db577ab3ab4031740e58f4695b54a8c0cc8#65e78db577ab3ab4031740e58f4695b54a8c0cc8"
 dependencies = [
  "protobench-contracts",
 ]
@@ -591,12 +687,12 @@ dependencies = [
 [[package]]
 name = "protobench-contracts"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61#fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61"
+source = "git+https://github.com/3dneweraai/protobench?rev=65e78db577ab3ab4031740e58f4695b54a8c0cc8#65e78db577ab3ab4031740e58f4695b54a8c0cc8"
 
 [[package]]
 name = "protobench-core"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61#fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61"
+source = "git+https://github.com/3dneweraai/protobench?rev=65e78db577ab3ab4031740e58f4695b54a8c0cc8#65e78db577ab3ab4031740e58f4695b54a8c0cc8"
 dependencies = [
  "libm",
  "protobench-contracts",
@@ -605,7 +701,7 @@ dependencies = [
 [[package]]
 name = "protobench-engine-avr"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61#fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61"
+source = "git+https://github.com/3dneweraai/protobench?rev=65e78db577ab3ab4031740e58f4695b54a8c0cc8#65e78db577ab3ab4031740e58f4695b54a8c0cc8"
 dependencies = [
  "protobench-contracts",
 ]
@@ -613,7 +709,7 @@ dependencies = [
 [[package]]
 name = "protobench-engine-esp"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61#fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61"
+source = "git+https://github.com/3dneweraai/protobench?rev=65e78db577ab3ab4031740e58f4695b54a8c0cc8#65e78db577ab3ab4031740e58f4695b54a8c0cc8"
 dependencies = [
  "protobench-air",
  "protobench-contracts",
@@ -622,7 +718,7 @@ dependencies = [
 [[package]]
 name = "protobench-instruments"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61#fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61"
+source = "git+https://github.com/3dneweraai/protobench?rev=65e78db577ab3ab4031740e58f4695b54a8c0cc8#65e78db577ab3ab4031740e58f4695b54a8c0cc8"
 dependencies = [
  "libm",
  "protobench-contracts",
@@ -633,7 +729,7 @@ dependencies = [
 [[package]]
 name = "protobench-library"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61#fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61"
+source = "git+https://github.com/3dneweraai/protobench?rev=65e78db577ab3ab4031740e58f4695b54a8c0cc8#65e78db577ab3ab4031740e58f4695b54a8c0cc8"
 dependencies = [
  "libm",
  "serde",
@@ -648,7 +744,7 @@ version = "0.1.0"
 [[package]]
 name = "protobench-parts"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61#fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61"
+source = "git+https://github.com/3dneweraai/protobench?rev=65e78db577ab3ab4031740e58f4695b54a8c0cc8#65e78db577ab3ab4031740e58f4695b54a8c0cc8"
 dependencies = [
  "libm",
  "protobench-contracts",
@@ -659,10 +755,9 @@ dependencies = [
 [[package]]
 name = "protobench-project"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61#fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61"
+source = "git+https://github.com/3dneweraai/protobench?rev=65e78db577ab3ab4031740e58f4695b54a8c0cc8#65e78db577ab3ab4031740e58f4695b54a8c0cc8"
 dependencies = [
  "libm",
- "protobench-air",
  "protobench-contracts",
  "protobench-core",
  "protobench-engine-avr",
@@ -677,7 +772,7 @@ dependencies = [
 [[package]]
 name = "protobench-scenario"
 version = "0.1.0"
-source = "git+https://github.com/3dneweraai/protobench?rev=fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61#fcd4d63dfcf70811cfbbf73cd4f22b8e43b57e61"
+source = "git+https://github.com/3dneweraai/protobench?rev=65e78db577ab3ab4031740e58f4695b54a8c0cc8#65e78db577ab3ab4031740e58f4695b54a8c0cc8"
 dependencies = [
  "protobench-contracts",
  "protobench-core",
@@ -862,17 +957,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "speaker"
-version = "0.1.0"
-dependencies = [
- "protobench-part",
-]
-
-[[package]]
 name = "spin"
 version = "0.9.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3763264f6b73151db08c50ff20d7d8a0b8796e021cdea7ceedad07b80155fa0e"
+
+[[package]]
+name = "st7735"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "tft",
+]
 
 [[package]]
 name = "stepper"
@@ -920,6 +1016,13 @@ dependencies = [
 
 [[package]]
 name = "tcs34725"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "tft"
 version = "0.1.0"
 dependencies = [
  "protobench-part",

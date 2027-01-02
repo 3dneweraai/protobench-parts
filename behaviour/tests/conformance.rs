@@ -3,7 +3,7 @@
 
 use behaviour::{
     Adapter, Buzzer, Clock, Coded, Dht, Dial, Lcd, Motion, Oled, Panel, Pixels, Ranger, Screen,
-    Servo, Strip, Thermometer, Tone,
+    Servo, Strip, Tft, Thermometer, Tone,
 };
 use protobench_conformance::{Scenario, check};
 use protobench_contracts::{Engine, EngineError, Input, PinId, Span, Time, Volt};
@@ -444,4 +444,40 @@ fn infrared() {
     };
     let make = || Box::new(Coded::new("infrared", &[]).holding("infrared", "5")) as Box<_>;
     check(make, &scenario).unwrap();
+}
+
+/// The displays in colours, whose first seven legs are in the same places.
+fn tft(kind: &'static str) {
+    let mut inputs = vec![
+        volts(Tft::CS, at_ms(0), 3.3),
+        volts(Tft::VCC, at_ms(1), 5.0),
+        volts(Tft::RESET, at_ms(2), 3.3),
+    ];
+    // Awake, and a colour in its first dot.
+    let mut at = at_ms(130);
+    for (data, byte) in [(0.0, 0x11), (0.0, 0x2c), (3.3, 0xf8)] {
+        at = at + Span::from_ms(6);
+        inputs.push(volts(Tft::A0, at, data));
+        inputs.push(volts(Tft::CS, at, 0.0));
+        for bit in (0..8).rev() {
+            let high = if byte >> bit & 1 == 1 { 3.3 } else { 0.0 };
+            inputs.push(volts(Tft::SDA, at, high));
+            at = at + Span::from_ns(62);
+            inputs.push(volts(Tft::SCK, at, 3.3));
+            at = at + Span::from_ns(63);
+            inputs.push(volts(Tft::SCK, at, 0.0));
+        }
+        inputs.push(volts(Tft::CS, at, 3.3));
+    }
+    goes_back(|| Box::new(Coded::new(kind, &[])), &inputs);
+}
+
+#[test]
+fn st7735() {
+    tft("st7735");
+}
+
+#[test]
+fn ili9341() {
+    tft("ili9341");
 }

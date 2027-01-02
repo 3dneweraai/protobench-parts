@@ -1,6 +1,6 @@
 //! What a part can ask of the bench and tell it.
 
-use crate::{Part, Shows, Span, Time};
+use crate::{Part, Picture, Shows, Span, Time};
 
 /// A leg of the part, by its place in `part.json`, counted from 0.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -224,6 +224,17 @@ impl Bench {
         self.block.shows = self.block.shows.wrapping_add(1).max(1);
     }
 
+    /// The picture there is to look at from now on. It stays where the part
+    /// keeps it, and is looked at there: every dot that is painted afterwards
+    /// is seen, and to tell the same again changes nothing.
+    pub fn hangs(&mut self, picture: &Picture) {
+        let at = picture.address();
+        if self.block.shown_at != at {
+            self.block.shown_at = at;
+            self.block.shows = self.block.shows.wrapping_add(1).max(1);
+        }
+    }
+
     /// Stops the run and says why: for what the part is asked and this does
     /// not simulate. Better that than something that is not so.
     #[allow(clippy::cast_possible_truncation, clippy::cast_possible_wrap)]
@@ -238,7 +249,7 @@ impl Bench {
 
 /// Where something is in the memory of the module.
 #[allow(clippy::cast_possible_truncation, clippy::cast_possible_wrap)]
-fn address<T>(of: &T) -> i32 {
+pub(crate) fn address<T>(of: &T) -> i32 {
     std::ptr::from_ref(of) as usize as i32
 }
 

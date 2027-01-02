@@ -1,0 +1,6 @@
+{
+  "value": "ILI9341 240 × 320",
+  "kicad": [
+    {"library": "Protobench", "name": "ili9341", "footprint": "Protobench:ili9341"}
+  ]
+}

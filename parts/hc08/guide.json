@@ -1,0 +1,50 @@
+{
+  "name": {"name": ["AND gate", "Porta AND"]},
+  "short": "74HC08",
+  "tag": "74HC08",
+  "tag_by_leg": true,
+  "search": "74hc08 7408 708 74ls08 gate porta logica logic and e chip ci",
+  "shelf": "chips",
+  "hint": [
+    "High only when both inputs are high",
+    "Em alto só com as duas entradas em alto"
+  ],
+  "what": [
+    "Lets something happen only when two things are so at once. Use it for a motor that turns only with the key turned and the door closed.",
+    "Deixa algo acontecer só quando duas coisas valem ao mesmo tempo. Use pra um motor que só gira com a chave virada e a porta fechada."
+  ],
+  "how": [
+    "It has four gates in it, each with two inputs, A and B, and an output, Y. Y is high only with A and B high. The gates share only the supply. An output gives a few thousandths of an ampere: enough for an LED with its resistor, or for another chip.",
+    "Ela tem quatro portas dentro, cada uma com duas entradas, A e B, e uma saída, Y. Y fica em alto só com A e B em alto. As portas só dividem a alimentação. Uma saída dá alguns miliampères: o bastante pra um LED com o resistor dele, ou pra outro chip."
+  ],
+  "note": "a 74HC08, four AND gates: Y is high only with A and B both high. VCC to 5V, GND to GND; the gates are 1A 1B 1Y to 4A 4B 4Y. Tie the inputs of a gate in use, and those of one that is not to GND. 25 mA an output at most",
+  "facts": [
+    "74HC08",
+    ["4 gates of 2 inputs", "4 portas de 2 entradas"],
+    ["25 mA each at most", "Até 25 mA em cada"],
+    ["2 to 6 V", "2 a 6 V"]
+  ],
+  "needs": [
+    ["5 V on VCC and GND on GND", "5 V no VCC e GND no GND"],
+    ["Something on both inputs of each gate in use", "Algo nas duas entradas de cada porta usada"]
+  ],
+  "practice": ["Goes through the four ways its two inputs can be, and writes what comes out of each.", "Passa pelos quatro jeitos das duas entradas, e escreve o que sai em cada um."],
+  "wiring": {
+    "rows": [
+      {"pin": "2", "legs": ["1A"]},
+      {"pin": "3", "legs": ["1B"]},
+      {"pin": "4", "legs": ["1Y"]},
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]}
+    ],
+    "note": [
+      "2A, 2B, 3A, 3B, 4A and 4B go to GND: an input is never left loose. 2Y, 3Y and 4Y stay free.",
+      "2A, 2B, 3A, 3B, 4A e 4B vão no GND: entrada nunca fica solta. 2Y, 3Y e 4Y ficam livres."
+    ]
+  },
+  "goes_with": [
+    {"part": "button", "tie": "with", "why": ["Moves an input by hand", "Mexe numa entrada com a mão"]},
+    {"part": "led", "tie": "with", "why": ["Shows what an output says", "Mostra o que uma saída diz"]},
+    {"part": "capacitor", "tie": "with", "why": ["Next to VCC, cleans its supply", "Perto do VCC, limpa a alimentação"]}
+  ]
+}

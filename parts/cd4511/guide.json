@@ -1,0 +1,54 @@
+{
+  "name": {"name": ["Seven-segment driver", "Decodificador de sete segmentos"]},
+  "short": "CD4511",
+  "tag": "CD4511",
+  "tag_by_leg": true,
+  "search": "cd4511 4511 hcf4511 bcd decoder decodificador 7 seven segment segmentos display digito digit driver chip ci",
+  "shelf": "chips",
+  "hint": [
+    "Writes a digit with only 4 pins",
+    "Escreve um dígito com só 4 pinos"
+  ],
+  "what": [
+    "Takes a number from 0 to 9 on four pins and lights the bars of a digit that draw it. Use it to spare pins, or after a counter with no program.",
+    "Recebe um número de 0 a 9 em quatro pinos e acende as barras do dígito que o desenham. Use pra poupar pinos, ou depois de um contador, sem programa."
+  ],
+  "how": [
+    "A counts 1, B counts 2, C counts 4 and D counts 8. Each output, a to g, goes by a resistor to the bar of that name on a digit of common cathode. Above 9 it goes dark. /LT and /BL go to 5 V, and LE to GND: with LE high it holds the number.",
+    "A vale 1, B vale 2, C vale 4 e D vale 8. Cada saída, de a a g, vai por um resistor na barra de mesmo nome de um dígito de cátodo comum. Acima de 9 ele apaga. /LT e /BL vão no 5 V, e LE no GND: com LE em alto ele segura o número."
+  ],
+  "note": "a CD4511: a number from 0 to 9 on A B C D (A is 1, D is 8) lights a to g, each through a resistor of 220 to 470 ohms, on a common cathode `seven_segment`. /LT and /BL to 5V, LE to GND, VCC to 5V (3 to 15 V), GND to GND. 25 mA an output at most",
+  "facts": [
+    "CD4511",
+    ["0 to 9, by 4 pins", "0 a 9, por 4 pinos"],
+    ["For common cathode", "Pra cátodo comum"],
+    ["3 to 15 V", "3 a 15 V"]
+  ],
+  "needs": [
+    ["5 V on VCC and GND on GND", "5 V no VCC e GND no GND"],
+    ["/LT and /BL on 5 V, LE on GND", "/LT e /BL no 5 V, LE no GND"],
+    ["A resistor for each bar", "Um resistor pra cada barra"]
+  ],
+  "practice": ["Counts from 0 to 9, over and over.", "Conta de 0 a 9, sem parar."],
+  "wiring": {
+    "rows": [
+      {"pin": "2", "legs": ["A"]},
+      {"pin": "3", "legs": ["B"]},
+      {"pin": "4", "legs": ["C"]},
+      {"pin": "5", "legs": ["D"]},
+      {"pin": "5V", "legs": ["VCC", "/LT", "/BL"]},
+      {"pin": "GND", "legs": ["GND", "LE"]},
+      {"other": ["the bar of the same name, by 220 Ω", "a barra de mesmo nome, por 220 Ω"], "legs": ["a", "b", "c", "d", "e", "f", "g"]}
+    ],
+    "note": [
+      "The common leg of the digit goes to GND.",
+      "A perna comum do dígito vai no GND."
+    ]
+  },
+  "goes_with": [
+    {"part": "seven_segment", "tie": "needs", "why": ["The digit it lights", "O dígito que ele acende"]},
+    {"part": "resistor", "tie": "needs", "why": ["One for each bar", "Um pra cada barra"]},
+    {"part": "hc193", "tie": "with", "why": ["Counts for it with no program", "Conta pra ele sem programa"]},
+    {"part": "capacitor", "tie": "with", "why": ["Next to VCC, cleans its supply", "Perto do VCC, limpa a alimentação"]}
+  ]
+}

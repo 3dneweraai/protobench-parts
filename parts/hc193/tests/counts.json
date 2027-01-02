@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "name": "A counter and its pulses",
+  "license": "MIT",
+  "firmware": "counts.hex",
+  "parts": [
+    {"id": "U1", "kind": "hc193", "legs": ["e8", "e9", "e10", "e11", "e12", "e13", "e14", "e15", "f15", "f14", "f13", "f12", "f11", "f10", "f9", "f8"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "B+1", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "B+2", "to": "T+2", "color": "#d83a34"},
+    {"from": "B-2", "to": "T-2", "color": "#2b2d31"},
+    {"from": "j8", "to": "T+8", "color": "#d83a34"},
+    {"from": "a11", "to": "B+11", "color": "#d83a34"},
+    {"from": "j13", "to": "T+13", "color": "#d83a34"},
+    {"from": "a15", "to": "B-15", "color": "#2b2d31"},
+    {"from": "j10", "to": "T-10", "color": "#2b2d31"},
+    {"from": "a8", "to": "B-8", "color": "#2b2d31"},
+    {"from": "j15", "to": "T-15", "color": "#2b2d31"},
+    {"from": "j14", "to": "T-14", "color": "#2b2d31"},
+    {"from": "j9", "to": "T-9", "color": "#2b2d31"},
+    {"from": "D2", "to": "b12", "color": "#8a5fc4"},
+    {"from": "D4", "to": "b10", "color": "#3f7fd9"},
+    {"from": "D5", "to": "b9", "color": "#3aa861"},
+    {"from": "D6", "to": "b13", "color": "#e0a526"},
+    {"from": "D7", "to": "b14", "color": "#8a5fc4"}
+  ]
+}

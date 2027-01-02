@@ -1,0 +1,58 @@
+{
+  "name": {"name": ["Up and down counter", "Contador pra cima e pra baixo"]},
+  "short": "74HC193",
+  "tag": "74HC193",
+  "tag_by_leg": true,
+  "search": "74hc193 74193 74ls193 counter contador binario binary up down sobe desce chip ci",
+  "shelf": "chips",
+  "hint": [
+    "Counts pulses up and down, 0 to 15",
+    "Conta pulsos pra cima e pra baixo, de 0 a 15"
+  ],
+  "what": [
+    "Counts pulses with no program: one input goes up, the other goes down. Use it for who comes in and who goes out, and chain two to count to 255.",
+    "Conta pulsos sem programa: uma entrada sobe, a outra desce. Use pra quem entra e quem sai, e encadeie dois pra contar até 255."
+  ],
+  "how": [
+    "Each rise of UP adds one and each rise of DOWN takes one, with the other high. Q0 to Q3 are the number, worth 1, 2, 4 and 8. After 15 comes 0, and CO goes low for a moment, for the UP of the next chip. CLR high goes back to 0, and /LOAD low takes the number on D0 to D3.",
+    "Cada subida do UP soma um e cada subida do DOWN tira um, com o outro em alto. Q0 a Q3 são o número, e valem 1, 2, 4 e 8. Depois do 15 vem o 0, e o CO vai pra baixo um instante, pro UP do próximo chip. CLR em alto volta pro 0, e /LOAD em baixo pega o número em D0 a D3."
+  ],
+  "here": [
+    "Here it always wakes up at 0. A real one wakes up at any number: hold CLR high for a moment.",
+    "Aqui ele sempre acorda no 0. Um de verdade acorda em qualquer número: segure o CLR em alto um instante."
+  ],
+  "note": "a 74HC193, a counter from 0 to 15: UP and DOWN count as they rise, the other held HIGH. CLR to GND (high is zero), /LOAD to 5V (low takes D0 to D3), D0 to D3 to GND when not used, VCC to 5V, GND to GND. CO and BO go to the UP and DOWN of the next. 25 mA an output at most",
+  "facts": [
+    "74HC193",
+    ["4 bits, 0 to 15", "4 bits, 0 a 15"],
+    ["Up and down", "Sobe e desce"],
+    ["2 to 6 V", "2 a 6 V"]
+  ],
+  "needs": [
+    ["5 V on VCC and GND on GND", "5 V no VCC e GND no GND"],
+    ["CLR on GND, /LOAD on 5 V", "CLR no GND, /LOAD no 5 V"],
+    ["The clock that is not used at 5 V", "O clock que não é usado no 5 V"]
+  ],
+  "practice": ["Counts up, and writes each number.", "Conta pra cima, e escreve cada número."],
+  "wiring": {
+    "rows": [
+      {"pin": "2", "legs": ["UP"]},
+      {"pin": "4", "legs": ["Q0"]},
+      {"pin": "5", "legs": ["Q1"]},
+      {"pin": "6", "legs": ["Q2"]},
+      {"pin": "7", "legs": ["Q3"]},
+      {"pin": "5V", "legs": ["VCC", "DOWN", "/LOAD"]},
+      {"pin": "GND", "legs": ["GND", "CLR", "D0", "D1", "D2", "D3"]}
+    ],
+    "note": [
+      "CO and BO go to UP and DOWN of the next chip. With one chip they stay free.",
+      "CO e BO vão no UP e no DOWN do próximo chip. Com um chip só, ficam livres."
+    ]
+  },
+  "goes_with": [
+    {"part": "cd4511", "tie": "with", "why": ["Writes its number on a display", "Escreve o número dele num display"]},
+    {"part": "hc14", "tie": "with", "why": ["Cleans a button before it counts", "Limpa um botão antes dele contar"]},
+    {"part": "led", "tie": "with", "why": ["Shows what an output says", "Mostra o que uma saída diz"]},
+    {"part": "capacitor", "tie": "with", "why": ["Next to VCC, cleans its supply", "Perto do VCC, limpa a alimentação"]}
+  ]
+}

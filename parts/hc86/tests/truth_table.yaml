@@ -1,0 +1,5 @@
+name: The gate says what its table does
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: ["0 0 -> 0", "1 0 -> 1", "0 1 -> 1", "1 1 -> 0"] } }
+    within: 3 s
