@@ -10,8 +10,8 @@
     "Dá a tensão que dois resistores escolhem"
   ],
   "what": [
-    "A regulator whose voltage you choose, with two resistors or with a resistor and a potentiometer. Use it to build a supply that goes from 1.25 V to some 2 V less than it is fed.",
-    "Um regulador em que você escolhe a tensão, com dois resistores ou com um resistor e um potenciômetro. Use pra montar uma fonte que vai de 1,25 V até uns 2 V a menos do que recebe."
+    "A regulator whose voltage you choose, from 1.25 V to some 2 V less than it is fed. Use it to build a supply, with two resistors for one voltage or a potentiometer for any.",
+    "Um regulador em que você escolhe a tensão, de 1,25 V até uns 2 V a menos do que recebe. Use pra montar uma fonte, com dois resistores pra uma tensão só ou um potenciômetro pra qualquer uma."
   ],
   "how": [
     "It holds OUT 1.25 V above ADJ. With R1 from OUT to ADJ and R2 from ADJ to GND, OUT is 1.25 × (1 + R2 / R1): with 240 Ω and 720 Ω, 5 V. R1 stays at 240 Ω or less, for the real one wants some 5 to 10 mA going out to hold its voltage. What is left over becomes heat, as in a 7805, and with a heat sink it gives up to 1.5 A.",

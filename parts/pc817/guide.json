@@ -10,8 +10,8 @@
     "Passa um sinal por luz, sem fio entre os lados"
   ],
   "what": [
-    "An LED and a transistor that sees it, in one chip: the signal goes across as light, and the two sides need not share even a ground. Use it to hear a 12 or 24 V signal with the Arduino, or to switch a circuit that must stay apart.",
-    "Um LED e um transistor que enxerga ele, num chip só: o sinal passa como luz, e os dois lados não precisam dividir nem o GND. Use pra ler um sinal de 12 ou 24 V com o Arduino, ou pra acionar um circuito que tem que ficar separado."
+    "Carries a signal across as light, inside one chip, so its two sides need not share even a ground. Use it to hear a 12 or 24 V signal with the Arduino, or to switch a circuit that must stay apart.",
+    "Passa um sinal como luz, dentro de um chip só, e por isso os dois lados não precisam dividir nem o GND. Use pra ler um sinal de 12 ou 24 V com o Arduino, ou pra acionar um circuito que tem que ficar separado."
   ],
   "how": [
     "Current from A to K lights it, and about as much may then go from C to E. The LED wants a resistor: from 12 V, 1 kΩ gives it 11 mA. C goes to a pin with a pull-up and E to GND: the pin is low while there is light. It is slow, some 20 kHz, and a real one passes from half to twice the current of its LED. On this bench every voltage is told from the GND of the board, so the − of the other supply goes there too: real ones may stay apart.",
