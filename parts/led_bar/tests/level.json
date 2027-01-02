@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "name": "A knob fills a bar of LEDs",
+  "license": "MIT",
+  "firmware": "level.hex",
+  "parts": [
+    {"id": "D1", "kind": "led_bar", "color": "red", "legs": ["e10", "e11", "e12", "e13", "e14", "e15", "e16", "e17", "e18", "e19", "f19", "f18", "f17", "f16", "f15", "f14", "f13", "f12", "f11", "f10"]},
+    {"id": "R20", "kind": "potentiometer", "ohms": 10000, "turn": 0, "legs": ["b2", "b3", "b4"]},
+    {"id": "R1", "kind": "resistor", "ohms": 330, "legs": ["j10", "T-10"]},
+    {"id": "R2", "kind": "resistor", "ohms": 330, "legs": ["j11", "T-11"]},
+    {"id": "R3", "kind": "resistor", "ohms": 330, "legs": ["j12", "T-12"]},
+    {"id": "R4", "kind": "resistor", "ohms": 330, "legs": ["j13", "T-13"]},
+    {"id": "R5", "kind": "resistor", "ohms": 330, "legs": ["j14", "T-14"]},
+    {"id": "R6", "kind": "resistor", "ohms": 330, "legs": ["j15", "T-15"]},
+    {"id": "R7", "kind": "resistor", "ohms": 330, "legs": ["j16", "T-16"]},
+    {"id": "R8", "kind": "resistor", "ohms": 330, "legs": ["j17", "T-17"]},
+    {"id": "R9", "kind": "resistor", "ohms": 330, "legs": ["j18", "T-18"]},
+    {"id": "R10", "kind": "resistor", "ohms": 330, "legs": ["j19", "T-19"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "B+1", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "a2", "to": "B-2", "color": "#2b2d31"},
+    {"from": "a4", "to": "B+4", "color": "#d83a34"},
+    {"from": "A0", "to": "a3", "color": "#e0a526"},
+    {"from": "B-30", "to": "T-30", "color": "#2b2d31"},
+    {"from": "D2", "to": "a10", "color": "#3aa861"},
+    {"from": "D3", "to": "a11", "color": "#3aa861"},
+    {"from": "D4", "to": "a12", "color": "#3aa861"},
+    {"from": "D5", "to": "a13", "color": "#3aa861"},
+    {"from": "D6", "to": "a14", "color": "#3aa861"},
+    {"from": "D7", "to": "a15", "color": "#3aa861"},
+    {"from": "D8", "to": "a16", "color": "#3aa861"},
+    {"from": "D9", "to": "a17", "color": "#3aa861"},
+    {"from": "D10", "to": "a18", "color": "#3aa861"},
+    {"from": "D11", "to": "a19", "color": "#3aa861"}
+  ]
+}

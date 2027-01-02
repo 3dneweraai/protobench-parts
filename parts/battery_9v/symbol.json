@@ -1,0 +1,19 @@
+{
+  "value": "9 V",
+  "lies": {
+    "leads": [2.1, 3.9],
+    "girth": [1.2, 1],
+    "strokes": [
+      {"wide": [[2.1, 1], [2.1, -1]]},
+      {"wide": [[2.46, 0.5], [2.46, -0.5]]},
+      {"wide": [[2.82, 1], [2.82, -1]]},
+      {"wide": [[3.18, 0.5], [3.18, -0.5]]},
+      {"wide": [[3.54, 1], [3.54, -1]]},
+      {"wide": [[3.9, 0.5], [3.9, -0.5]]},
+      {"plus": [1.3, 0.7]}
+    ]
+  },
+  "kicad": [
+    {"library": "Device", "name": "Battery", "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"}
+  ]
+}

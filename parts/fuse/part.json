@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "fuse",
+  "letter": "F",
+  "shopping": {
+    "name": [
+      "Glass fuse 5 × 20 mm, fast, {amperes}, with its holder",
+      "Fusível de vidro 5 × 20 mm, rápido, {amperes}, com suporte"
+    ]
+  },
+  "alike": true,
+  "unsigned": true,
+  "settings": [
+    {"name": "amperes", "from": 0.1, "to": 10, "unit": "ampere", "new": 0.5, "values": [0.25, 0.5, 1, 2, 5], "typed": true}
+  ],
+  "legs": [
+    {},
+    {}
+  ],
+  "branches": [
+    {"between": [1, 2], "how": "resists", "ohms": "0.12 * pow(amperes, -1.3)", "strong": true}
+  ],
+  "limits": {"amperes": "amperes", "by_heat": true},
+  "deeds": [
+    {"does": "lets-through", "needs": ["joined", {"current": {"least": 1e-05}}]}
+  ],
+  "words": {
+    "replace_it": [
+      "Find what took too much, and only then put another fuse of the same value.",
+      "Ache o que puxou corrente demais, e só depois ponha outro fusível do mesmo valor."
+    ]
+  },
+  "stands": {"holes": {"pair": 9}, "placed": 1},
+  "assembly": [
+    {"note": ["Either way round.", "De qualquer lado."]},
+    {"care": ["Never one of more amperes than the wires and the supply stand.", "Nunca um de mais ampères do que os fios e a fonte aguentam."]}
+  ]
+}

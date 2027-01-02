@@ -1,0 +1,14 @@
+{
+  "value": "vibration",
+  "lies": {
+    "leads": [1.6, 4.4],
+    "girth": [1.6, 1.5],
+    "strokes": [
+      {"circle": {"at": [3, 0], "radius": 1.4, "fill": "body"}},
+      {"letter": {"is": "M", "at": [3, 0]}}
+    ]
+  },
+  "kicad": [
+    {"library": "Motor", "name": "Motor_DC", "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"}
+  ]
+}

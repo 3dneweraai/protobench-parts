@@ -9,7 +9,8 @@
 //! It is a perfect one. A real one is some degrees a second and some
 //! hundredths of a g out while it is still, no two by the same, and trembles
 //! a little, which is why a sketch measures that first. Its filter does not
-//! delay what it feels either. The queue of its samples, the bus it can be a
+//! delay what it feels either, and its gyroscope takes no time to start, which
+//! a real one that wakes for a single sample does not have. The queue of its samples, the bus it can be a
 //! master of, its test of itself and its motion processor, whose program is
 //! the secret of its maker, are not simulated: the run stops there and says
 //! so.
@@ -55,6 +56,9 @@ const RESETS: u8 = 0x80;
 const SLEEPS: u8 = 0x40;
 const CYCLES: u8 = 0x20;
 const NO_TEMP: u8 = 0x08;
+/// From one time it wakes by itself to the next, by the two highest bits of
+/// `PWR_MGMT_2`, in microseconds.
+const NAPS: [u64; 4] = [800_000, 200_000, 50_000, 25_000];
 /// In `INT_PIN_CFG`: low when it says something, only pulled low, until it is
 /// read, and until anything is.
 const LOW: u8 = 0x80;
@@ -120,8 +124,12 @@ impl Mpu6050 {
         self.at(PWR_MGMT_1) & SLEEPS != 0
     }
 
-    /// From one of its samples to the next.
+    /// From one of its samples to the next, in microseconds.
     fn period(&self) -> u64 {
+        // Told to sleep and wake by itself, it takes one each time it wakes.
+        if self.at(PWR_MGMT_1) & CYCLES != 0 {
+            return NAPS[usize::from(self.at(PWR_MGMT_2) >> 6)];
+        }
         // Its gyroscope goes at 8 kHz with no filter, and at 1 kHz with one.
         let us = if matches!(self.at(CONFIG) & 7, 0 | 7) {
             125
@@ -280,9 +288,6 @@ impl Mpu6050 {
             0x6d..=0x74 => "a motion sensor asked for its motion processor",
             INT_ENABLE if byte & !(MOVED | SAMPLED) != 0 => {
                 "a motion sensor asked to tell of more than samples and movement"
-            }
-            PWR_MGMT_1 if byte & (RESETS | CYCLES) == CYCLES => {
-                "a motion sensor asked to sleep and wake by itself"
             }
             _ => {
                 match register {

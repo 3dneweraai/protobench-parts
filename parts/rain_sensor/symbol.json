@@ -1,0 +1,7 @@
+{
+  "value": "rain",
+  "reads": ["VCC", "GND", "DO", "AO"],
+  "kicad": [
+    {"library": "Protobench", "name": "rain_sensor", "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"}
+  ]
+}

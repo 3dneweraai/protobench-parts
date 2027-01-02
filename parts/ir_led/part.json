@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "ir_led",
+  "letter": "D",
+  "shopping": {"name": ["Infrared LED, 5 mm, 940 nm", "LED infravermelho de 5 mm, 940 nm"]},
+  "shows": ["light"],
+  "legs": [
+    {"name": "+", "told": ["long leg", "perna comprida"]},
+    {"name": "-", "told": ["short leg", "perna curta"]}
+  ],
+  "branches": [
+    {"between": ["+", "-"], "how": "light", "junction": {"volts": 1.2, "ohms": 1.8}, "strong": true}
+  ],
+  "reversed": "dark",
+  "limits": {"amperes": 0.1},
+  "words": {
+    "turned": [
+      "{part} is the wrong way round: its long leg goes in {1}.",
+      "{part} está ao contrário: a perna comprida vai em {1}."
+    ],
+    "legs": [["The long leg", "A perna comprida"], ["The short leg", "A perna curta"]]
+  },
+  "deeds": [
+    {"does": "lights", "needs": ["joined", {"current": {"least": 0.0005, "onwards": true}}]},
+    {"does": "blinks", "needs": ["joined", {"current": {"least": 0.0005, "onwards": true}}, "does"]}
+  ],
+  "stands": {"holes": {"pair": 1}, "placed": 3},
+  "assembly": [
+    {"care": ["The wrong way round it does not light, and nobody sees that. The flat side of its rim is the −.", "Ao contrário ele não acende, e ninguém vê isso. O lado chato da borda é o −."]}
+  ]
+}
