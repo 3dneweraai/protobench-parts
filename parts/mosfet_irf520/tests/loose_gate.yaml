@@ -1,0 +1,7 @@
+name: An IRF520 with its gate loose is told of, and nothing turns
+dangers: allowed
+steps:
+  - expect: { problems: { found: "loose-legs:Q1" } }
+  - press: S1
+    for: 300 ms
+  - expect: { serial: { prints: "on" }, M1: stopped, Q1: { current: below 0.1 mA } }

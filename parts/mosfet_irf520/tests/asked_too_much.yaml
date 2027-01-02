@@ -1,0 +1,8 @@
+name: Asked for 2.4 A from a pin of 5 V, an IRF520 gives less and gets too hot
+dangers: allowed
+steps:
+  # An IRLZ44N would keep a twentieth of a volt here.
+  - wait: 100 ms
+  - expect: { Q1: { voltage: above 1 V, current: below 2 A } }
+  - wait: 2 s
+  - expect: { problems: { found: "too-hot:c12+c13+c14" } }

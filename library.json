@@ -20,6 +20,8 @@
     "zener",
     "transistor",
     "mosfet",
+    "mosfet_2n7000",
+    "mosfet_irf520",
     "lm358",
     "lm741",
     "lm393",

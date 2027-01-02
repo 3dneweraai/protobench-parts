@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": "An IRLZ44N and an IRF520 on 3.3 V",
+  "license": "MIT",
+  "firmware": "from_3v3.hex",
+  "parts": [
+    {"id": "Q1", "kind": "mosfet", "legs": ["c12", "c13", "c14"]},
+    {"id": "Q2", "kind": "mosfet_irf520", "legs": ["c22", "c23", "c24"]},
+    {"id": "M1", "kind": "motor", "legs": ["a13", "a16"]},
+    {"id": "M2", "kind": "motor", "legs": ["a23", "a26"]},
+    {"id": "D1", "kind": "schottky", "legs": ["e13", "e16"]},
+    {"id": "D2", "kind": "schottky", "legs": ["e23", "e26"]},
+    {"id": "R1", "kind": "resistor", "ohms": 1000, "legs": ["d12", "d8"]},
+    {"id": "R2", "kind": "resistor", "ohms": 2000, "legs": ["b12", "b5"]},
+    {"id": "S1", "kind": "button", "legs": ["e28", "f30"]}
+  ],
+  "wires": [
+    {"from": "D3", "to": "a8", "color": "#e0a526"},
+    {"from": "GND", "to": "a5", "color": "#2b2d31"},
+    {"from": "e12", "to": "e22", "color": "#e0a526"},
+    {"from": "GND", "to": "b14", "color": "#2b2d31"},
+    {"from": "GND", "to": "b24", "color": "#2b2d31"},
+    {"from": "5V", "to": "b16", "color": "#d83a34"},
+    {"from": "5V", "to": "b26", "color": "#d83a34"},
+    {"from": "D2", "to": "a28", "color": "#3aa861"},
+    {"from": "GND", "to": "j30", "color": "#2b2d31"}
+  ]
+}

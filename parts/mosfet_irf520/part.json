@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "mosfet_irf520",
+  "letter": "Q",
+  "shopping": {"name": ["N-channel MOSFET IRF520", "MOSFET canal N IRF520"]},
+  "legs": [
+    {"name": "G"},
+    {"name": "D", "wants": "+"},
+    {"name": "S", "wants": "-"}
+  ],
+  "branches": [
+    {"between": ["D", "S"], "how": "channel", "transistor": {"threshold": 3.4, "ohms": 0.38, "at": 5}, "strong": true},
+    {"between": ["G", "S"], "how": "holds", "farads": 3.6e-10},
+    {"between": ["S", "D"], "how": "diode", "junction": {"saturation": 1e-11, "emission": 1.2, "ohms": 0.03}, "strong": true}
+  ],
+  "limits": {"amperes": 9.2, "by_heat": true, "volts": 100, "watts": 2},
+  "deeds": [
+    {"does": "lets-through", "needs": ["joined", "opens", {"current": {"least": 1e-05, "onwards": true}}]}
+  ],
+  "stands": {"holes": "row", "placed": 4, "front": true},
+  "assembly": [
+    {"care": ["With the print facing you, the legs are G, D and S. Its metal back is joined to D: let it touch nothing.", "Com a escrita de frente pra você, as pernas são G, D e S. As costas de metal são ligadas no D: não deixe encostar em nada."]}
+  ]
+}

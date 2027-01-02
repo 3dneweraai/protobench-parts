@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": "A 2N7000 and a relay",
+  "license": "MIT",
+  "firmware": "relay.hex",
+  "parts": [
+    {"id": "Q1", "kind": "mosfet_2n7000", "legs": ["c13", "c14", "c15"]},
+    {"id": "K1", "kind": "relay", "legs": ["e15", "e21", "f15", "f18", "f21"]},
+    {"id": "D1", "kind": "schottky", "legs": ["b15", "b21"]},
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["d14", "d9"]},
+    {"id": "R2", "kind": "resistor", "ohms": 10000, "legs": ["b14", "b10"]},
+    {"id": "S1", "kind": "button", "legs": ["e28", "f30"]}
+  ],
+  "wires": [
+    {"from": "D3", "to": "a9", "color": "#e0a526"},
+    {"from": "GND", "to": "a10", "color": "#2b2d31"},
+    {"from": "GND", "to": "a13", "color": "#2b2d31"},
+    {"from": "5V", "to": "a21", "color": "#d83a34"},
+    {"from": "D2", "to": "a28", "color": "#3aa861"},
+    {"from": "GND", "to": "j30", "color": "#2b2d31"}
+  ]
+}
