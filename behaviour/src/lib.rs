@@ -91,7 +91,15 @@ impl<T: Default> Seen<T> {
     #[allow(clippy::new_without_default)]
     #[must_use]
     pub fn new() -> Self {
-        Self(Arc::new(Mutex::new(Box::leak(Box::default()))))
+        Self::of(T::default())
+    }
+}
+
+impl<T> Seen<T> {
+    /// One that shows this until its part is made.
+    #[must_use]
+    pub fn of(shown: T) -> Self {
+        Self(Arc::new(Mutex::new(Box::leak(Box::new(shown)))))
     }
 }
 
@@ -288,6 +296,13 @@ pub type Screen = Seen<protobench_parts::Screen>;
 pub type Panel = Seen<protobench_parts::Panel>;
 /// The lights of a strip.
 pub type Pixels = Seen<protobench_parts::Pixels>;
+
+/// The eight lights of a strip, all dark.
+#[must_use]
+pub fn eight_lights() -> Pixels {
+    Seen::of(protobench_parts::Pixels::new(8))
+}
+
 /// What a buzzer is given.
 pub type Tone = Seen<protobench_parts::Tone>;
 
