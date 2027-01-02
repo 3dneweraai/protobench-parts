@@ -1,0 +1,20 @@
+name: A pin turns three motors on and off
+always: { problems: none }
+steps:
+  - expect: { M1: stopped, Q1: { current: below 0.1 mA } }
+    for: 300 ms
+  - press: S1
+  # As they start they take the most: 0.25 A each.
+  - expect: { Q1: { current: above 600 mA } }
+    within: 20 ms
+  - wait: 2 s
+  # What is left across it: 0.025 Ω and little more.
+  - expect:
+      M1: turning
+      M3: turning
+      Q1: { voltage: below 20 mV, current: between 150 and 300 mA }
+  - release: S1
+  - expect: { Q1: { current: below 0.1 mA } }
+    within: 50 ms
+  - expect: { M1: stopped, M2: stopped, M3: stopped }
+    within: 3 s
