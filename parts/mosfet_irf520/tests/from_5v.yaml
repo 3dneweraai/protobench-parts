@@ -1,0 +1,15 @@
+name: With 5 V on its gate an IRF520 turns three motors, and keeps volts for itself
+always: { dangers: none }
+steps:
+  - expect: { M1: stopped, Q1: { current: below 0.1 mA } }
+    for: 300 ms
+  - press: S1
+  - wait: 2 s
+  # Some 0.4 Ω: an IRLZ44N in its place keeps less than 20 mV.
+  - expect:
+      M1: turning
+      M3: turning
+      Q1: { voltage: between 50 and 150 mV, current: between 150 and 300 mA }
+  - release: S1
+  - expect: { Q1: { current: below 0.1 mA } }
+    within: 50 ms

@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "mosfet_2n7000",
+  "letter": "Q",
+  "shopping": {"name": ["Small N-channel MOSFET 2N7000", "MOSFET pequeno canal N 2N7000"]},
+  "legs": [
+    {"name": "S", "wants": "-"},
+    {"name": "G"},
+    {"name": "D", "wants": "+"}
+  ],
+  "branches": [
+    {"between": ["D", "S"], "how": "channel", "transistor": {"threshold": 2.1, "ohms": 1.8, "at": 4.5}, "strong": true},
+    {"between": ["G", "S"], "how": "holds", "farads": 5e-11},
+    {"between": ["S", "D"], "how": "diode", "junction": {"saturation": 1e-13, "emission": 1.1, "ohms": 0.5}, "strong": true}
+  ],
+  "limits": {"amperes": 0.2, "by_heat": true, "volts": 60, "watts": 0.35},
+  "deeds": [
+    {"does": "lets-through", "needs": ["joined", "opens", {"current": {"least": 1e-05, "onwards": true}}]}
+  ],
+  "stands": {"holes": "row", "placed": 4, "front": true},
+  "assembly": [
+    {"care": ["Flat side facing you, the legs are S, G and D: not the order of the big ones, nor that of a 2N2222.", "Com o lado chato de frente pra você, as pernas são S, G e D: não é a ordem dos grandes, nem a de um 2N2222."]}
+  ]
+}

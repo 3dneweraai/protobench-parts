@@ -1,0 +1,15 @@
+name: With the 3.3 V of an ESP32 an IRLZ44N turns its motor and an IRF520 does not
+always: { dangers: none }
+steps:
+  - expect: { M1: stopped, M2: stopped }
+    for: 300 ms
+  - press: S1
+  - wait: 2 s
+  - expect:
+      M1: turning
+      M2: stopped
+      Q1: { voltage: below 20 mV, current: above 50 mA }
+      Q2: { voltage: above 4 V, current: below 10 mA }
+  - release: S1
+  - expect: { M1: stopped }
+    within: 3 s

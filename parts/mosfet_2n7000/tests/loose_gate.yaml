@@ -1,0 +1,7 @@
+name: A 2N7000 with its gate loose is told of, and the relay stays
+dangers: allowed
+steps:
+  - expect: { problems: { found: "loose-legs:Q1" } }
+  - press: S1
+    for: 300 ms
+  - expect: { serial: { prints: "on" }, K1: released, Q1: { current: below 0.1 mA } }
