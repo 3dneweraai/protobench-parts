@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "ina219",
+  "letter": "U",
+  "shopping": {
+    "name": ["Current and voltage sensor INA219 (CJMCU-219), 26 V, 3.2 A", "Sensor de corrente e tensão INA219 (CJMCU-219), 26 V, 3,2 A"]
+  },
+  "settings": [],
+  "legs": [
+    {"name": "VIN+", "heavy": true},
+    {"name": "VIN-", "heavy": true},
+    {"name": "SDA"},
+    {"name": "SCL"},
+    {"name": "GND"},
+    {"name": "VCC"}
+  ],
+  "must_join": [{"all": ["VIN+", "VIN-", "SDA", "SCL", "GND", "VCC"]}],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VCC", "against": "GND", "volts": 3},
+    "shows": "asked",
+    "hears": [{"i2c": {}}]
+  },
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 5000},
+    {"between": ["VCC", "SCL"], "how": "resists", "ohms": 10000},
+    {"between": ["VCC", "SDA"], "how": "resists", "ohms": 10000},
+    {"between": ["VIN+", "VIN-"], "how": "resists", "ohms": 0.1, "strong": true},
+    {"between": ["VIN-", "GND"], "how": "resists", "ohms": 320000}
+  ],
+  "limits": {"volts": 26},
+  "i2c": {"address": "0x40", "sda": "SDA", "scl": "SCL"},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 3}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x40: see that the program uses it, and reads it, as in getCurrent_mA().", "O endereço dele é 0x40: veja se o programa usa esse e faz a leitura, como em getCurrent_mA()."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["It goes in the way of the current, on the side of the +: the supply on VIN+, and what it feeds on VIN-.", "Ele fica no caminho da corrente, do lado do +: a fonte no VIN+, e o que ela alimenta no VIN-."]},
+    {"care": ["VCC takes 3 to 5.5 V only. The 26 V are for VIN+ and VIN-.", "O VCC aceita só de 3 a 5,5 V. Os 26 V são pro VIN+ e pro VIN-."]}
+  ]
+}

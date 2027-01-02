@@ -1,0 +1,44 @@
+{
+  "along": [1, 8],
+  "middle": [1, 9],
+  "body": {"half": [10.2, 9], "tall": [0, 6.2]},
+  "paints": {
+    "board": {"color": "b3262e", "rough": 0.45},
+    "black": {"color": "1d1e20", "rough": 0.55},
+    "steel": {"color": "c9ccd0", "rough": 0.3, "metal": true},
+    "gold": {"color": "c9a13b", "rough": 0.3, "metal": true},
+    "tan": {"color": "b98f5a", "rough": 0.5}
+  },
+  "labels": {
+    "front": {"size": [20, 1.6], "ground": "b3262e", "marks": [{"text": {"text": "VM", "at": [1.11, 0.8], "tall": 0.85, "color": "ffffff"}}, {"text": {"text": "VCC", "at": [3.65, 0.8], "tall": 0.85, "color": "ffffff"}}, {"text": {"text": "GND", "at": [6.19, 0.8], "tall": 0.85, "color": "ffffff"}}, {"text": {"text": "AO1", "at": [8.73, 0.8], "tall": 0.85, "color": "ffffff"}}, {"text": {"text": "AO2", "at": [11.27, 0.8], "tall": 0.85, "color": "ffffff"}}, {"text": {"text": "BO2", "at": [13.81, 0.8], "tall": 0.85, "color": "ffffff"}}, {"text": {"text": "BO1", "at": [16.35, 0.8], "tall": 0.85, "color": "ffffff"}}, {"text": {"text": "GND", "at": [18.89, 0.8], "tall": 0.85, "color": "ffffff"}}]},
+    "back": {"size": [20, 1.6], "ground": "b3262e", "marks": [{"text": {"text": "PWMA", "at": [1.11, 0.8], "tall": 0.85, "color": "ffffff"}}, {"text": {"text": "AIN2", "at": [3.65, 0.8], "tall": 0.85, "color": "ffffff"}}, {"text": {"text": "AIN1", "at": [6.19, 0.8], "tall": 0.85, "color": "ffffff"}}, {"text": {"text": "STBY", "at": [8.73, 0.8], "tall": 0.85, "color": "ffffff"}}, {"text": {"text": "BIN1", "at": [11.27, 0.8], "tall": 0.85, "color": "ffffff"}}, {"text": {"text": "BIN2", "at": [13.81, 0.8], "tall": 0.85, "color": "ffffff"}}, {"text": {"text": "PWMB", "at": [16.35, 0.8], "tall": 0.85, "color": "ffffff"}}, {"text": {"text": "GND", "at": [18.89, 0.8], "tall": 0.85, "color": "ffffff"}}]},
+    "name": {"size": [5.4, 3.4], "ground": "1d1e20", "marks": [{"text": {"text": "TB6612", "at": [2.7, 1.1], "tall": 0.95, "color": "b9bbbf"}}, {"text": {"text": "FNG", "at": [2.7, 2.4], "tall": 0.8, "color": "b9bbbf"}}, {"disc": {"at": [0.5, 2.9], "radius": 0.25, "color": "3a3b3e"}}]}
+  },
+  "shapes": [
+    {"legs": {"of": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], "shapes": [
+      {"block": {"at": [0, 1.4, 0], "half": [1.2, 1.25, 1.2], "paint": "black", "bevel": 0.15}},
+      {"block": {"at": [0, 1.6, 0], "half": [0.3, 3, 0.3], "paint": "gold", "bevel": 0.05}}
+    ]}},
+    {"block": {"at": [0, 3.4, 0], "half": [10.15, 0.75, 8.9], "paint": "board", "bevel": 0.1}},
+    {"label": {"at": [-10, 4.17, 5], "size": [20, 1.6], "print": "front", "rough": 0.45}},
+    {"label": {"at": [-10, 4.17, -6.6], "size": [20, 1.6], "print": "back", "rough": 0.45}},
+    {"block": {"at": [-0.6, 4.75, -0.4], "half": [3.9, 0.55, 2.8], "paint": "black", "bevel": 0.1}},
+    {"label": {"at": [-3.3, 5.312, -2.1], "size": [5.4, 3.4], "print": "name", "rough": 0.55}},
+    {"each": {"at": [[-4.175, 4.35, -3.6], [-4.175, 4.35, 2.8], [-3.525, 4.35, -3.6], [-3.525, 4.35, 2.8], [-2.875, 4.35, -3.6], [-2.875, 4.35, 2.8], [-2.225, 4.35, -3.6], [-2.225, 4.35, 2.8], [-1.575, 4.35, -3.6], [-1.575, 4.35, 2.8], [-0.925, 4.35, -3.6], [-0.925, 4.35, 2.8], [-0.275, 4.35, -3.6], [-0.275, 4.35, 2.8], [0.375, 4.35, -3.6], [0.375, 4.35, 2.8], [1.025, 4.35, -3.6], [1.025, 4.35, 2.8], [1.675, 4.35, -3.6], [1.675, 4.35, 2.8], [2.325, 4.35, -3.6], [2.325, 4.35, 2.8], [2.975, 4.35, -3.6], [2.975, 4.35, 2.8]], "shapes": [
+      {"block": {"at": [0, 0, 0], "half": [0.11, 0.1, 0.5], "paint": "steel"}}
+    ]}},
+    {"each": {"at": [[6.2, 4.45, 2.2], [6.2, 4.45, -0.2], [6.2, 4.45, -2.6]], "shapes": [
+      {"block": {"at": [0, 0, 0], "half": [0.5, 0.3, 0.4], "paint": "tan"}},
+      {"block": {"at": [0.65, 0, 0], "half": [0.2, 0.32, 0.42], "paint": "steel"}},
+      {"block": {"at": [-0.65, 0, 0], "half": [0.2, 0.32, 0.42], "paint": "steel"}}
+    ]}},
+    {"each": {"at": [[-7.6, 4.45, 1]], "shapes": [
+      {"block": {"at": [0, 0, 0], "half": [1.1, 0.75, 1.7], "paint": "tan", "bevel": 0.1}},
+      {"block": {"at": [0, 0, 1.6], "half": [1.12, 0.77, 0.35], "paint": "steel"}},
+      {"block": {"at": [0, 0, -1.6], "half": [1.12, 0.77, 0.35], "paint": "steel"}}
+    ]}}
+  ],
+  "above": {
+    "case": {"fill": "b3262e", "ink": "ffffff", "name": "TB6612", "grown": 0.4}
+  }
+}
