@@ -1,0 +1,13 @@
+name: It goes on by itself, 860 times a second, and tells of each
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - set: R1
+    turn: 60%
+  - expect: { serial: { prints: "* ms, <2.99 to 3.01>" } }
+    within: 1 s
+  - set: R1
+    turn: 10%
+  - expect: { serial: { prints: "* ms, <0.49 to 0.51>" } }
+    within: 1 s

@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "ads1115",
+  "letter": "U",
+  "shopping": {
+    "name": ["Analog to digital converter ADS1115, 16 bits, 4 inputs", "Conversor analógico-digital ADS1115, 16 bits, 4 entradas"]
+  },
+  "settings": [],
+  "legs": [
+    {"name": "A3"},
+    {"name": "A2"},
+    {"name": "A1"},
+    {"name": "A0"},
+    {"name": "ALRT"},
+    {"name": "ADDR"},
+    {"name": "SDA"},
+    {"name": "SCL"},
+    {"name": "GND"},
+    {"name": "VDD"}
+  ],
+  "must_join": [{"all": ["SDA", "SCL", "GND", "VDD"]}],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VDD", "against": "GND", "volts": 2},
+    "shows": "asked",
+    "hears": [{"i2c": {}}]
+  },
+  "branches": [
+    {"between": ["VDD", "GND"], "how": "supply", "ohms": 30000},
+    {"between": ["VDD", "SCL"], "how": "resists", "ohms": 10000},
+    {"between": ["VDD", "SDA"], "how": "resists", "ohms": 10000},
+    {"between": ["VDD", "ALRT"], "how": "resists", "ohms": 10000},
+    {"between": ["ADDR", "GND"], "how": "resists", "ohms": 10000},
+    {"between": ["A0", "GND"], "how": "resists", "ohms": 10000000},
+    {"between": ["A1", "GND"], "how": "resists", "ohms": 10000000},
+    {"between": ["A2", "GND"], "how": "resists", "ohms": 10000000},
+    {"between": ["A3", "GND"], "how": "resists", "ohms": 10000000}
+  ],
+  "limits": {"volts": 6},
+  "i2c": {"address": "0x48", "sda": "SDA", "scl": "SCL"},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x48: see that the program uses it, and reads one of its inputs, as in readADC_SingleEnded(0).", "O endereço dele é 0x48: veja se o programa usa esse e lê uma das entradas, como em readADC_SingleEnded(0)."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["None of its inputs takes more than its VDD: a higher voltage goes through a divider first.", "Nenhuma entrada dele aguenta mais que o VDD: uma tensão maior passa antes por um divisor."]}
+  ]
+}
