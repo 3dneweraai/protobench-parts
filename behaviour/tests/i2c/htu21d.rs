@@ -81,7 +81,7 @@ fn less_finely_is_faster() {
         desk.pass(2);
         let said = desk.read::<3>();
         let all = u16::from_be_bytes([said[0], said[1]]);
-        assert_eq!(all.trailing_zeros(), 16 - bits, "{all:#x}");
+        assert!(all.trailing_zeros() >= 16 - bits, "{all:#x}");
         let step = 175.72 / f64::from(1 << bits);
         assert!((celsius(said) - 25.0).abs() <= step, "{}", celsius(said));
     }

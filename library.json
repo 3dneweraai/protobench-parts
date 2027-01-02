@@ -53,7 +53,8 @@
     "load_cell",
     "bme280",
     "aht20",
-    "sht31", "htu21d",
+    "sht31",
+    "htu21d",
     "lm75a",
     "bh1750",
     "ads1115",
@@ -92,7 +93,8 @@
     "relay",
     "shift_register",
     "pcf8574",
-    "mcp23017", "at24c256",
+    "mcp23017",
+    "at24c256",
     "mcp4725",
     "led"
   ]
