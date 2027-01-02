@@ -1,0 +1,34 @@
+{
+  "name": {"name": ["Coin cell CR2032", "Bateria de moeda CR2032"]},
+  "short": "CR2032",
+  "tag": "CR2032",
+  "search": "coin cell cr2032 button bateria moeda botao pilha 3v lithium litio relogio watch holder suporte",
+  "shelf": "power",
+  "hint": ["3 V the size of a coin, for very little current", "3 V do tamanho de uma moeda, pra bem pouca corrente"],
+  "what": [
+    "The flat battery of watches and of the clock in a computer. It lasts for years on what takes next to nothing, and for hours on an LED.",
+    "A bateria chata dos relógios de pulso e do relógio do computador. Dura anos no que não puxa quase nada, e horas num LED."
+  ],
+  "how": [
+    "It gives some 3 V almost to the end, and then falls all at once: its voltage tells little of how much is left. What it does not do is give current. It resists 15 Ω when new and 100 when used: an LED is well, and a motor does not even start.",
+    "Ela dá uns 3 V quase até o fim, e aí cai de uma vez: a tensão diz pouco de quanto resta. O que ela não faz é dar corrente. Resiste 15 Ω quando nova e 100 quando usada: um LED vai bem, e um motor nem arranca."
+  ],
+  "here": [
+    "Here the board always runs on its USB cable, and a battery feeds what is around it.",
+    "Aqui a placa sempre funciona pelo cabo USB, e a bateria alimenta o que está em volta."
+  ],
+  "note": "a CR2032 of lithium: 3.2 V new, 2.9 V for most of its life and 2 V used up, by `charge` from 1 to 0, behind 15 to 100 Ω. Good for some 10 mA. The - goes to a GND of the board. It cannot feed the board here",
+  "facts": [
+    "3 V",
+    ["Some 220 mAh", "Uns 220 mAh"],
+    ["20 mm across, 3.2 mm thick", "20 mm de diâmetro, 3,2 mm de altura"],
+    ["Dangerous if swallowed", "Perigosa se engolida"]
+  ],
+  "needs": [["Its − on a GND of the board", "O − dela num GND da placa"]],
+  "practice": ["Says how many volts it has.", "Diz quantos volts ela tem."],
+  "wiring": {"rows": [{"pin": "GND", "legs": ["-"]}, {"pin": "A0", "legs": ["+"]}]},
+  "goes_with": [
+    {"part": "led", "tie": "with", "why": ["A red one lights on it for hours", "Um vermelho acende nela por horas"]},
+    {"part": "battery_2aa", "tie": "instead", "why": ["The same 3 V, with ten times the charge", "Os mesmos 3 V, com dez vezes a carga"]}
+  ]
+}

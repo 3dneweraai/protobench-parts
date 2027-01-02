@@ -1,0 +1,49 @@
+{
+  "name": {"name": ["9 V battery", "Bateria de 9 V"]},
+  "short": "9 V",
+  "tag": ["9 V", "9 V"],
+  "search": "9v battery bateria 9 volts 6lr61 6f22 pp3 alkaline alcalina clip clipe pilha power alimentacao",
+  "shelf": "power",
+  "hint": ["Small and handy, and soon used up", "Pequena e prática, e acaba logo"],
+  "what": [
+    "The square battery of smoke alarms. It suits what takes little, such as a few LEDs or a sensor. It is the wrong one for motors and servos: it holds little charge, and its voltage falls as soon as something pulls at it.",
+    "A bateria quadrada dos detectores de fumaça. Serve pro que puxa pouco, como alguns LEDs ou um sensor. É a errada pra motores e servos: guarda pouca carga, e a tensão cai assim que alguma coisa puxa."
+  ],
+  "how": [
+    "A new one gives 9.6 V with nothing on it, and one that is done gives under 6. Inside it there are six tiny cells in line, which together resist 1.7 Ω when new and some 10 when tired: at half an ampere that is almost 1 V lost, and then 5. On a real Uno it goes to VIN, and never to the 5V. Its 9 V burn a pin: to read it, halve it with two equal resistors.",
+    "Uma nova dá 9,6 V sem nada ligado, e uma no fim dá menos de 6. Por dentro são seis pilhas minúsculas em série, que juntas resistem 1,7 Ω quando novas e uns 10 quando cansadas: com meio ampère isso é quase 1 V perdido, e depois 5. Num Uno de verdade ela vai no VIN, e nunca no 5V. Os 9 V queimam um pino: pra ler ela, divida por dois com dois resistores iguais."
+  ],
+  "here": [
+    "Here the board always runs on its USB cable, and a battery feeds what is around it.",
+    "Aqui a placa sempre funciona pelo cabo USB, e a bateria alimenta o que está em volta."
+  ],
+  "note": "a 9 V alkaline battery: 9.6 V new and 5.4 V used up, by `charge` from 1 to 0, behind 1.7 to 10 Ω. Its - goes to a GND of the board; its + never to a pin nor to 5V. Not for motors or servos. It cannot feed the board here",
+  "facts": [
+    ["9.6 V new, 6 V tired", "9,6 V nova, 6 V cansada"],
+    ["Some 500 mAh", "Uns 500 mAh"],
+    ["1.7 Ω inside", "1,7 Ω por dentro"]
+  ],
+  "needs": [
+    ["Its − on a GND of the board", "O − dela num GND da placa"],
+    ["Two equal resistors to read it by a pin", "Dois resistores iguais pra ler ela num pino"]
+  ],
+  "practice": [
+    "Says how many volts it has, by two resistors of 10 kΩ that halve it.",
+    "Diz quantos volts ela tem, por dois resistores de 10 kΩ que dividem por dois."
+  ],
+  "wiring": {
+    "rows": [
+      {"pin": "GND", "legs": ["-"]},
+      {"pin": "A0", "through": ["10 kΩ"], "legs": ["+"]}
+    ],
+    "note": [
+      "Another resistor of 10 kΩ goes from A0 to GND: the two halve the voltage.",
+      "Outro resistor de 10 kΩ vai do A0 ao GND: os dois dividem a tensão por dois."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "tie": "needs", "why": ["Two of them halve its voltage for a pin", "Dois deles dividem a tensão pra um pino"]},
+    {"part": "battery_4aa", "tie": "instead", "why": ["Turns motors and servos, and lasts", "Gira motores e servos, e dura"]},
+    {"part": "fuse", "tie": "with", "why": ["Goes first, for when two wires touch", "Vai primeiro, pra quando dois fios se tocam"]}
+  ]
+}

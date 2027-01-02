@@ -1,0 +1,17 @@
+name: It sounds for a flame that comes near, and stops when it is out
+always: { dangers: none }
+steps:
+  - expect: { pin 2: high, pin A0: { voltage: above 4.9 V }, BZ1: silent }
+    for: 300 ms
+  - set: U1
+    distance: 80 cm
+  - expect: { pin A0: { voltage: about 4.38 V ± 2% }, pin 2: high }
+    within: 200 ms
+  - set: U1
+    distance: 20 cm
+  - expect: { pin 2: low, BZ1: sounding, serial: { prints: "fire, level 31" } }
+    within: 200 ms
+  - set: U1
+    distance: 300 cm
+  - expect: { pin 2: high, BZ1: silent, serial: { prints: out } }
+    within: 200 ms

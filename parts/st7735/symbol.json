@@ -1,6 +1,6 @@
 {
   "value": "ST7735S 128 × 160",
   "kicad": [
-    {"library": "Protobench", "name": "TFT_1.8in_ST7735S_SPI", "footprint": "Protobench:TFT_1.8in_ST7735S_SPI"}
+    {"library": "Protobench", "name": "st7735", "footprint": "Protobench:st7735"}
   ]
 }

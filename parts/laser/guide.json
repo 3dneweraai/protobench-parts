@@ -1,0 +1,44 @@
+{
+  "name": {"name": ["Laser", "Laser"]},
+  "short": "Laser",
+  "tag": "laser",
+  "tag_by_leg": true,
+  "search": "laser ky-008 ky008 650nm red vermelho ponteiro pointer diode diodo barreira barrier alarm alarme mira luz light",
+  "shelf": "shows",
+  "hint": ["A red dot, far away", "Um ponto vermelho, lá longe"],
+  "what": [
+    "A red laser on a small board, with its resistor on it. Point it at a light sensor across a doorway and you have a barrier: whoever goes by cuts the beam. Or move it with two servos to draw on a wall.",
+    "Um laser vermelho numa plaquinha, já com o resistor. Aponte pra um sensor de luz do outro lado de uma porta e você tem uma barreira: quem passa corta o feixe. Ou mova com dois servos pra desenhar numa parede."
+  ],
+  "how": [
+    "S to a pin and − to GND: HIGH turns it on. It takes 33 mA from 5 V and some 27 from a pin, more than the 20 mA that is good for a pin and under the 40 mA it stands: for a beam that stays on, put a transistor in between. The pin in the middle has no name, and is left alone: between it and S there is only a resistor of 10 kΩ. At 5 mW it is not a toy: never into an eye, not by a mirror either.",
+    "S num pino e − no GND: HIGH acende. Ele puxa 33 mA do 5 V e uns 27 de um pino, mais que os 20 mA que fazem bem a um pino e abaixo dos 40 mA que ele aguenta: pra um feixe sempre aceso, ponha um transistor no meio. O pino do meio não tem nome, e fica sem nada: entre ele e o S só existe um resistor de 10 kΩ. Com 5 mW ele não é brinquedo: nunca num olho, nem por um espelho."
+  ],
+  "here": [
+    "Here it lights its own lens, and its beam reaches no other part: set by hand the light sensor it points at.",
+    "Aqui ele acende a própria lente, e o feixe não alcança outra peça: ajuste à mão o sensor de luz pra onde ele aponta."
+  ],
+  "note": "a KY-008: a laser of 650 nm with its resistor, 33 mA at 5 V from S to -. The leg `5V`, in the middle, has no name on a real one and is left alone: 10 kΩ go from it to S. Its beam reaches no other part of the bench: set the `light` of the sensor yourself",
+  "facts": ["650 nm", "5 mW", ["33 mA at 5 V", "33 mA em 5 V"], ["Never into an eye", "Nunca num olho"]],
+  "needs": [
+    ["S on a digital pin, or on a transistor to stay on", "S num pino digital, ou num transistor pra ficar aceso"],
+    ["− on GND", "− no GND"]
+  ],
+  "now": ["lit"],
+  "practice": [
+    "Flashes for a tenth of a second, once a second.",
+    "Pisca por um décimo de segundo, uma vez por segundo."
+  ],
+  "wiring": {
+    "rows": [
+      {"pin": "8", "legs": ["S"]},
+      {"pin": "GND", "legs": ["-"]}
+    ],
+    "note": ["The pin in the middle is left with no wire.", "O pino do meio fica sem fio."]
+  },
+  "goes_with": [
+    {"part": "light_sensor", "tie": "with", "why": ["Tells when something cuts the beam", "Diz quando algo corta o feixe"]},
+    {"part": "servo", "tie": "with", "why": ["Two of them move the dot around", "Dois deles movem o ponto"]},
+    {"part": "led", "tie": "instead", "why": ["Lights all around, and hurts no eye", "Ilumina em volta, e não machuca o olho"]}
+  ]
+}

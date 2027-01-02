@@ -1,0 +1,13 @@
+name: The higher the knob, the more of them are lit
+always: { dangers: none }
+steps:
+  - expect: { D1: dark }
+    within: 100 ms
+  - set: R20
+    turn: 35%
+  - expect: { pin 2: high, pin 4: high, pin 5: low, pin 11: low, D1: { current: about 26 mA } }
+    within: 300 ms
+  - set: R20
+    turn: 100%
+  - expect: { pin 11: high, D1: { current: about 88 mA } }
+    within: 300 ms

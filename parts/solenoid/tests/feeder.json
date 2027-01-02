@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": "A feeder for a fish tank",
+  "license": "MIT",
+  "firmware": "feeder.hex",
+  "parts": [
+    {"id": "L1", "kind": "solenoid", "legs": ["a11", "a12"]},
+    {"id": "D1", "kind": "rectifier", "legs": ["e12", "e15"]},
+    {"id": "Q1", "kind": "transistor", "legs": ["c12", "c13", "c14"]},
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["d13", "d9"]},
+    {"id": "S1", "kind": "button", "legs": ["e22", "f24"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "b11", "color": "#d83a34"},
+    {"from": "5V", "to": "a15", "color": "#d83a34"},
+    {"from": "GND", "to": "a14", "color": "#2b2d31"},
+    {"from": "D3", "to": "a9", "color": "#e0a526"},
+    {"from": "D2", "to": "a22", "color": "#3aa861"},
+    {"from": "GND", "to": "j24", "color": "#2b2d31"}
+  ]
+}
