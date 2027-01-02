@@ -4,9 +4,9 @@ void setup() {
 
 void loop() {
   int reading = analogRead(A0);
-
-  if (reading < 50) Serial.println("nothing");
-  else if (reading < 600) Serial.println("light touch");
-  else Serial.println("hard");
+  const char *said = "hard";
+  if (reading < 600) said = "light touch";
+  if (reading < 50) said = "nothing";
+  Serial.println(said);
   delay(200);
 }

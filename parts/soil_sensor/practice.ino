@@ -1,19 +1,15 @@
-const int SENSOR_VCC = 7;
-const int SENSOR_PIN = A0;
-const int DRY = 700;
-
 void setup() {
   Serial.begin(9600);
-  pinMode(SENSOR_VCC, OUTPUT);
+  pinMode(7, OUTPUT);
 }
 
 void loop() {
-  digitalWrite(SENSOR_VCC, HIGH);
+  digitalWrite(7, HIGH);
   delay(10);
-  int soil = analogRead(SENSOR_PIN);
-  digitalWrite(SENSOR_VCC, LOW);
+  int soil = analogRead(A0);
+  digitalWrite(7, LOW);
 
-  Serial.print(soil);
-  Serial.println(soil > DRY ? " Water me" : " Fine");
+  if (soil > 700) Serial.print("Water me: ");
+  Serial.println(soil);
   delay(1000);
 }

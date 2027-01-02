@@ -21,7 +21,7 @@
   "facts": [
     "3 V",
     ["Some 220 mAh", "Uns 220 mAh"],
-    ["20 mm across, 3.2 mm thick", "20 mm de diâmetro, 3,2 mm de altura"],
+    ["20 mm across, 3.2 mm thick", "20 mm por 3,2 mm de altura"],
     ["Dangerous if swallowed", "Perigosa se engolida"]
   ],
   "needs": [["Its − on a GND of the board", "O − dela num GND da placa"]],

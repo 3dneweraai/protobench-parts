@@ -7,10 +7,8 @@ void setup() {
 }
 
 void loop() {
-  Serial.print(bme.readTemperature());
-  Serial.print(" C  ");
-  Serial.print(bme.readHumidity());
-  Serial.print(" %  ");
+  Serial.println(bme.readTemperature());
+  Serial.println(bme.readHumidity());
   Serial.println(bme.readPressure() / 100);
   delay(1000);
 }
