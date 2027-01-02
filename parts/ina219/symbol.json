@@ -1,0 +1,4 @@
+{
+  "value": "INA219",
+  "kicad": [{"library": "Protobench", "name": "ina219", "footprint": "Protobench:ina219"}]
+}

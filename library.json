@@ -56,6 +56,8 @@
     "sht31",
     "lm75a",
     "bh1750",
+    "ads1115",
+    "ina219",
     "rgb_led",
     "led_bar",
     "ir_led",
@@ -83,6 +85,7 @@
     "solenoid",
     "relay",
     "shift_register",
+    "mcp4725",
     "led"
   ]
 }

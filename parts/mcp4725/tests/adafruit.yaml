@@ -1,0 +1,11 @@
+name: An analog pin reads what it was told to give
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - expect: { serial: { prints: "1024 is <254 to 258>" }, pin A0: { voltage: 1.25 V } }
+    within: 1 s
+  - expect: { serial: { prints: "3072 is <766 to 770>" } }
+    within: 1 s
+  - expect: { serial: { prints: "4095 is <1021 to 1023>" } }
+    within: 1 s
