@@ -1,6 +1,6 @@
 {
   "name": {"name": ["Slide switch, three legs", "Chave deslizante de três pernas"]},
-  "short": ["Slide switch", "Chave deslizante"],
+  "short": "SS12D00",
   "tag": ["slide switch", "chave deslizante"],
   "tag_by_leg": true,
   "search": "slide switch spdt ss12d00 chave deslizante seletora selector two way duas posicoes three legs tres pernas entrada input",

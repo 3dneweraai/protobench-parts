@@ -1,6 +1,6 @@
 {
   "name": {"name": ["Zener diode 5.1 V", "Diodo Zener de 5,1 V"]},
-  "short": ["Zener 5.1 V", "Zener 5,1 V"],
+  "short": "Zener",
   "tag": "zener",
   "search": "zener diode diodo 1n4733 1n4733a 5.1v 5,1v 5v1 regulator regulador reference referencia protection protecao pino clamp grampo limitador",
   "shelf": "basics",
