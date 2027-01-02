@@ -1,0 +1,7 @@
+{
+  "value": "CD4511",
+  "reads": ["B", "C", "/LT", "/BL", "LE", "D", "A", "a", "b", "c", "d", "e", "f", "g", "VCC", "GND"],
+  "kicad": [
+    {"library": "Protobench", "name": "cd4511", "footprint": "Package_DIP:DIP-16_W7.62mm"}
+  ]
+}

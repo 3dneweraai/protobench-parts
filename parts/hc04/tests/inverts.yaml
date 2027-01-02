@@ -1,0 +1,5 @@
+name: It says the opposite
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: ["0 -> 1", "1 -> 0"] } }
+    within: 3 s

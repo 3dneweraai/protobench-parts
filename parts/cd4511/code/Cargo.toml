@@ -1,0 +1,18 @@
+[package]
+name = "cd4511"
+description = "A CD4511: a number, as the bars of a digit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+logic.workspace = true
+
+[lints]
+workspace = true

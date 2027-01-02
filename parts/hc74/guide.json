@@ -1,0 +1,55 @@
+{
+  "name": {"name": ["Flip-flop", "Flip-flop"]},
+  "short": "74HC74",
+  "tag": "74HC74",
+  "tag_by_leg": true,
+  "search": "74hc74 7474 74ls74 flip-flop flip flop tipo d memoria memory bit latch divide clock toggle chip ci",
+  "shelf": "chips",
+  "hint": [
+    "Remembers one bit, twice over",
+    "Guarda um bit, duas vezes"
+  ],
+  "what": [
+    "Two memories of one bit each, which change only when told to. Use one to make a button turn a light on, and off at the next press, with no program.",
+    "Duas memórias de um bit cada, que só mudam quando mandam. Use uma pra um botão acender uma luz, e apagar no toque seguinte, sem programa."
+  ],
+  "how": [
+    "As CLK goes up, Q takes what is on D, and holds it however D moves. QN is always the opposite. With QN wired back to D, each rise of CLK turns it over. CLR low empties it at once and PRE low fills it: both go to 5 V when not used.",
+    "Quando o CLK sobe, o Q fica com o que está no D, e segura, por mais que o D mude. O QN é sempre o contrário. Com o QN ligado de volta no D, cada subida do CLK inverte ele. CLR em baixo esvazia na hora, e PRE em baixo enche: os dois vão no 5 V quando não são usados."
+  ],
+  "here": [
+    "Here it always wakes up empty. A real one wakes up either way: hold CLR low for a moment if it matters.",
+    "Aqui ele sempre acorda vazio. Um de verdade acorda de qualquer jeito: segure o CLR em baixo um instante se isso importa."
+  ],
+  "note": "a 74HC74, two D flip-flops: as CLK rises Q takes D. VCC to 5V, GND to GND, CLR and PRE to 5V when not used. Q wired to D by QN turns it over at each rise, half the frequency. A button on CLK bounces: put a capacitor and a hc14 before it. 25 mA an output at most",
+  "facts": [
+    "74HC74",
+    ["2 flip-flops", "2 flip-flops"],
+    ["Changes as CLK goes up", "Muda quando o CLK sobe"],
+    ["2 to 6 V", "2 a 6 V"]
+  ],
+  "needs": [
+    ["5 V on VCC and GND on GND", "5 V no VCC e GND no GND"],
+    ["CLR and PRE at 5 V when they are not used", "CLR e PRE no 5 V quando não são usados"]
+  ],
+  "practice": ["Turns it over at each pulse, and writes what it holds.", "Inverte a cada pulso, e escreve o que ele guarda."],
+  "wiring": {
+    "rows": [
+      {"pin": "2", "legs": ["1CLK"]},
+      {"pin": "4", "legs": ["1Q"]},
+      {"pin": "5V", "legs": ["VCC", "1CLR", "1PRE"]},
+      {"pin": "GND", "legs": ["GND"]},
+      {"other": ["1QN, by a wire", "1QN, por um fio"], "legs": ["1D"]}
+    ],
+    "note": [
+      "1QN goes to 1D. 2D, 2CLK, 2CLR and 2PRE go to GND: an input is never left loose. 2Q and 2QN stay free.",
+      "1QN vai no 1D. 2D, 2CLK, 2CLR e 2PRE vão no GND: entrada nunca fica solta. 2Q e 2QN ficam livres."
+    ]
+  },
+  "goes_with": [
+    {"part": "hc14", "tie": "with", "why": ["Cleans what goes in its clock", "Limpa o que entra no clock dele"]},
+    {"part": "button", "tie": "with", "why": ["Moves an input by hand", "Mexe numa entrada com a mão"]},
+    {"part": "led", "tie": "with", "why": ["Shows what an output says", "Mostra o que uma saída diz"]},
+    {"part": "capacitor", "tie": "with", "why": ["Next to VCC, cleans its supply", "Perto do VCC, limpa a alimentação"]}
+  ]
+}

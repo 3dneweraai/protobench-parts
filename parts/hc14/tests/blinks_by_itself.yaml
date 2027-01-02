@@ -1,0 +1,5 @@
+name: A resistor and a capacitor make it blink
+always: { problems: none }
+steps:
+  - expect: { D1: { blinks: about 2.5 Hz } }
+    within: 4 s

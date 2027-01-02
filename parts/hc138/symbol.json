@@ -1,0 +1,7 @@
+{
+  "value": "74HC138",
+  "reads": ["A0", "A1", "A2", "/E1", "/E2", "E3", "Y0", "Y1", "Y2", "Y3", "Y4", "Y5", "Y6", "Y7", "VCC", "GND"],
+  "kicad": [
+    {"library": "Protobench", "name": "hc138", "footprint": "Package_DIP:DIP-16_W7.62mm"}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "name": "The first gate of a 74HC08",
+  "license": "MIT",
+  "firmware": "truth_table.hex",
+  "parts": [
+    {"id": "U1", "kind": "hc08", "legs": ["e8", "e9", "e10", "e11", "e12", "e13", "e14", "f14", "f13", "f12", "f11", "f10", "f9", "f8"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "B+1", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "B+2", "to": "T+2", "color": "#d83a34"},
+    {"from": "B-2", "to": "T-2", "color": "#2b2d31"},
+    {"from": "j8", "to": "T+8", "color": "#d83a34"},
+    {"from": "a14", "to": "B-14", "color": "#2b2d31"},
+    {"from": "a11", "to": "B-11", "color": "#2b2d31"},
+    {"from": "a12", "to": "B-12", "color": "#2b2d31"},
+    {"from": "j13", "to": "T-13", "color": "#2b2d31"},
+    {"from": "j12", "to": "T-12", "color": "#2b2d31"},
+    {"from": "j10", "to": "T-10", "color": "#2b2d31"},
+    {"from": "j9", "to": "T-9", "color": "#2b2d31"},
+    {"from": "D2", "to": "b8", "color": "#8a5fc4"},
+    {"from": "D3", "to": "b9", "color": "#f0883a"},
+    {"from": "D4", "to": "b10", "color": "#3f7fd9"}
+  ]
+}

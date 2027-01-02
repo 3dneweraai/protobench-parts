@@ -1,0 +1,18 @@
+[package]
+name = "hc04"
+description = "A 74HC04: hex inverter"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+logic.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "hc138",
+  "letter": "U",
+  "shopping": {"name": ["Decoder 74HC138", "Decodificador 74HC138"]},
+  "shows": ["outputs"],
+  "bits": ["Y0", "Y1", "Y2", "Y3", "Y4", "Y5", "Y6", "Y7"],
+  "legs": [
+    {"name": "A0", "told": ["pin 1", "pino 1"]},
+    {"name": "A1", "told": ["pin 2", "pino 2"]},
+    {"name": "A2", "told": ["pin 3", "pino 3"]},
+    {"name": "/E1", "told": ["pin 4", "pino 4"]},
+    {"name": "/E2", "told": ["pin 5", "pino 5"]},
+    {"name": "E3", "told": ["pin 6", "pino 6"]},
+    {"name": "Y7", "pushes": true, "told": ["pin 7", "pino 7"]},
+    {"name": "GND", "told": ["pin 8", "pino 8"]},
+    {"name": "Y6", "pushes": true, "told": ["pin 9", "pino 9"]},
+    {"name": "Y5", "pushes": true, "told": ["pin 10", "pino 10"]},
+    {"name": "Y4", "pushes": true, "told": ["pin 11", "pino 11"]},
+    {"name": "Y3", "pushes": true, "told": ["pin 12", "pino 12"]},
+    {"name": "Y2", "pushes": true, "told": ["pin 13", "pino 13"]},
+    {"name": "Y1", "pushes": true, "told": ["pin 14", "pino 14"]},
+    {"name": "Y0", "pushes": true, "told": ["pin 15", "pino 15"]},
+    {"name": "VCC", "told": ["pin 16", "pino 16"]}
+  ],
+  "must_join": [
+    {"all": ["VCC", "GND"]},
+    {"all": ["A0", "A1", "A2", "/E1", "/E2", "E3"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2}, "after": 1.2e-08, "hair": 0.001, "hears": [
+    {"level": {"leg": "A0", "share": 0.5}},
+    {"level": {"leg": "A1", "share": 0.5}},
+    {"level": {"leg": "A2", "share": 0.5}},
+    {"level": {"leg": "/E1", "share": 0.5}},
+    {"level": {"leg": "/E2", "share": 0.5}},
+    {"level": {"leg": "E3", "share": 0.5}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 100000},
+    {"between": ["VCC", "Y0"], "how": "pushes"},
+    {"between": ["VCC", "Y1"], "how": "pushes"},
+    {"between": ["VCC", "Y2"], "how": "pushes"},
+    {"between": ["VCC", "Y3"], "how": "pushes"},
+    {"between": ["VCC", "Y4"], "how": "pushes"},
+    {"between": ["VCC", "Y5"], "how": "pushes"},
+    {"between": ["VCC", "Y6"], "how": "pushes"},
+    {"between": ["VCC", "Y7"], "how": "pushes"},
+    {"between": ["Y0", "GND"], "how": "pushes"},
+    {"between": ["Y1", "GND"], "how": "pushes"},
+    {"between": ["Y2", "GND"], "how": "pushes"},
+    {"between": ["Y3", "GND"], "how": "pushes"},
+    {"between": ["Y4", "GND"], "how": "pushes"},
+    {"between": ["Y5", "GND"], "how": "pushes"},
+    {"between": ["Y6", "GND"], "how": "pushes"},
+    {"between": ["Y7", "GND"], "how": "pushes"}
+  ],
+  "takes_by": 9,
+  "limits": {"amperes": 0.025, "volts": 7},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"power": 2}, {"low": "/E1"}, {"low": "/E2"}, {"high": "E3"}, "does"]}
+  ],
+  "stands": {"holes": "chip", "placed": 0, "front": true},
+  "assembly": [
+    "notch"
+  ]
+}

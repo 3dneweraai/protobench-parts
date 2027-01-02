@@ -20,6 +20,7 @@ checked = { path = "shared/checked" }
 compass = { path = "shared/compass" }
 hd44780 = { path = "shared/hd44780" }
 hours = { path = "shared/hours" }
+logic = { path = "shared/logic" }
 relays = { path = "shared/relays" }
 rotor = { path = "shared/rotor" }
 shines = { path = "shared/shines" }

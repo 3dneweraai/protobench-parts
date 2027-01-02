@@ -1,0 +1,49 @@
+{
+  "name": {"name": ["Schmitt inverter", "Inversor Schmitt"]},
+  "short": "74HC14",
+  "tag": "74HC14",
+  "tag_by_leg": true,
+  "search": "74hc14 7414 74ls14 schmitt trigger inverter inversor debounce oscilador oscillator histerese hysteresis chip ci",
+  "shelf": "chips",
+  "hint": [
+    "Cleans a signal that goes up slowly",
+    "Limpa um sinal que sobe devagar"
+  ],
+  "what": [
+    "Six inverters that turn a slow or a noisy signal into a clean one. Use one after a button with a capacitor, or to make a light blink with no program.",
+    "Seis inversores que fazem de um sinal lento ou sujo um sinal limpo. Use um depois de um botão com capacitor, ou pra piscar uma luz sem programa."
+  ],
+  "how": [
+    "As in any inverter, Y is the opposite of A. But it changes at two places: going up, A has to pass 2.6 V, and coming down, go under 1.6 V. In between it stays as it was. With a resistor from Y to A, and a capacitor from A to GND, it goes up and down by itself.",
+    "Como em qualquer inversor, Y é o contrário de A. Mas ele muda em dois lugares: subindo, o A tem que passar de 2,6 V, e descendo, ir abaixo de 1,6 V. No meio, fica como estava. Com um resistor do Y pro A, e um capacitor do A pro GND, ele sobe e desce sozinho."
+  ],
+  "note": "a 74HC14, six Schmitt inverters 1A 1Y to 6A 6Y: Y goes low once A is over 2.6 V and high once it is under 1.6 V, at 5 V. VCC to 5V, GND to GND; tie the inputs that are not used to GND. An oscillator: a resistor from Y to A and a capacitor from A to GND, some 1.2 / (R C) hertz. 25 mA an output at most",
+  "facts": [
+    "74HC14",
+    ["6 inverters", "6 inversores"],
+    ["Up at 2.6 V, down at 1.6 V", "Sobe em 2,6 V, desce em 1,6 V"],
+    ["2 to 6 V", "2 a 6 V"]
+  ],
+  "needs": [
+    ["5 V on VCC and GND on GND", "5 V no VCC e GND no GND"],
+    ["Something on the input of each in use", "Algo na entrada de cada um usado"]
+  ],
+  "practice": ["Takes its input up and down, and writes what comes out.", "Sobe e desce a entrada, e escreve o que sai."],
+  "wiring": {
+    "rows": [
+      {"pin": "2", "legs": ["1A"]},
+      {"pin": "4", "legs": ["1Y"]},
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND"]}
+    ],
+    "note": [
+      "2A, 3A, 4A, 5A and 6A go to GND: an input is never left loose. 2Y, 3Y, 4Y, 5Y and 6Y stay free.",
+      "2A, 3A, 4A, 5A e 6A vão no GND: entrada nunca fica solta. 2Y, 3Y, 4Y, 5Y e 6Y ficam livres."
+    ]
+  },
+  "goes_with": [
+    {"part": "capacitor", "tie": "with", "why": ["With a resistor, makes it blink by itself", "Com um resistor, faz ele piscar sozinho"]},
+    {"part": "button", "tie": "with", "why": ["Moves an input by hand", "Mexe numa entrada com a mão"]},
+    {"part": "hc04", "tie": "instead", "why": ["For a signal that is clean already", "Pra um sinal que já é limpo"]}
+  ]
+}

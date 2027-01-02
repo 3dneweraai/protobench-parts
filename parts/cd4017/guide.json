@@ -1,0 +1,56 @@
+{
+  "name": {"name": ["Decade counter", "Contador de década"]},
+  "short": "CD4017",
+  "tag": "CD4017",
+  "tag_by_leg": true,
+  "search": "cd4017 4017 hcf4017 contador counter decada decade sequencial sequencer luzes lights chaser corredor chip ci 555",
+  "shelf": "chips",
+  "hint": [
+    "Lights ten outputs, one after the other",
+    "Acende dez saídas, uma depois da outra"
+  ],
+  "what": [
+    "Ten outputs of which only one is on, and each pulse moves on to the next. Use it for lights that run with one pin, or with no program at all.",
+    "Dez saídas em que só uma está ligada, e cada pulso passa pra próxima. Use pra luzes que correm com um pino só, ou sem programa nenhum."
+  ],
+  "how": [
+    "Each rise of CLK takes the high from Q0 to Q1, and so on to Q9 and back to Q0. RST high goes back to Q0: wired to Q4, it makes four lights run. INH high holds it still. At 5 V each output gives some 7 mA, so LEDs do with a small resistor. CO goes up once every ten, for the next chip.",
+    "Cada subida do CLK leva o nível alto do Q0 pro Q1, e assim até o Q9 e de volta pro Q0. RST em alto volta pro Q0: ligado no Q4, faz correr quatro luzes. INH em alto segura ele parado. Com 5 V cada saída dá uns 7 mA, então os LEDs se viram com um resistor pequeno. O CO sobe uma vez a cada dez, pro próximo chip."
+  ],
+  "here": [
+    "Here it always starts at Q0. A real one may start anywhere: pulse RST in setup().",
+    "Aqui ele sempre começa no Q0. Um de verdade pode começar em qualquer uma: dê um pulso no RST no setup()."
+  ],
+  "note": "a CD4017, ten outputs of which one is high; each rise of CLK goes on to the next. INH and RST to GND, VCC to 5V (3 to 15 V), GND to GND. RST high goes back to Q0; RST on the output n makes it count n. Weak outputs, some 400 ohms at 5 V: an LED gets 5 to 7 mA with 220 ohms or less",
+  "facts": [
+    "CD4017",
+    ["10 outputs, one at a time", "10 saídas, uma por vez"],
+    ["3 to 15 V", "3 a 15 V"],
+    ["1 digital pin", "1 pino digital"]
+  ],
+  "needs": [
+    ["5 V on VCC and GND on GND", "5 V no VCC e GND no GND"],
+    ["INH and RST on GND", "INH e RST no GND"],
+    ["Pulses on CLK", "Pulsos no CLK"]
+  ],
+  "practice": ["Passes the light on, ten times a second.", "Passa a luz adiante, dez vezes por segundo."],
+  "wiring": {
+    "rows": [
+      {"pin": "2", "legs": ["CLK"]},
+      {"pin": "3", "legs": ["RST"]},
+      {"pin": "5V", "legs": ["VCC"]},
+      {"pin": "GND", "legs": ["GND", "INH"]},
+      {"pin": "GND", "through": ["220 Ω", "led"], "legs": ["Q0", "Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9"]}
+    ],
+    "note": [
+      "Only one is on at a time, so all the LEDs can share one resistor to GND.",
+      "Só uma acende por vez, então todos os LEDs podem dividir um resistor só até o GND."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "tie": "needs", "why": ["One is enough for all the LEDs", "Um só dá pra todos os LEDs"]},
+    {"part": "led", "tie": "with", "why": ["Ten that run with one pin", "Dez que correm com um pino"]},
+    {"part": "hc14", "tie": "with", "why": ["Gives it pulses with no program", "Dá os pulsos sem programa"]},
+    {"part": "shift_register", "tie": "instead", "why": ["Lights that go each its own way", "Luzes que vão cada uma do seu jeito"]}
+  ]
+}
