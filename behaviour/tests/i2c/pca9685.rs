@@ -21,7 +21,9 @@ fn at_fifty() -> Desk {
 }
 
 /// A step of a round at that speed.
-const STEP: Span = Span::from_ps(40_000 * 122);
+fn steps(many: u64) -> Span {
+    Span::from_ps(many * 40_000 * 122)
+}
 
 fn is_up(drive: Drive) -> bool {
     matches!(drive, Drive::Source { voltage, .. } if voltage.0 > 2.5)
@@ -53,14 +55,14 @@ fn a_pulse_is_as_wide_as_told_and_goes_on_alone() {
         let [up, down] = moves(&desk, leg("pca9685", output));
         assert!(up.len() >= 4, "{output} went up {} times", up.len());
         for pair in up.windows(2) {
-            assert_eq!(pair[1] - pair[0], STEP * 4_096);
+            assert_eq!(pair[1] - pair[0], steps(4_096));
         }
         let end = down.iter().find(|at| **at > up[0]).unwrap();
-        assert_eq!(*end - up[0], STEP * wide);
+        assert_eq!(*end - up[0], steps(wide));
     }
     let [first, last] = ["0", "15"].map(|output| moves(&desk, leg("pca9685", output))[0].clone());
     let apart = last.iter().find(|at| **at > first[0]).unwrap();
-    assert_eq!(*apart - first[0], STEP * 1_000);
+    assert_eq!(*apart - first[0], steps(1_000));
 }
 
 #[test]
@@ -74,7 +76,7 @@ fn one_may_be_always_up_or_go_across_the_end() {
     desk.pass(60);
     let [up, down] = moves(&desk, leg("pca9685", "2"));
     let end = down.iter().find(|at| **at > up[0]).unwrap();
-    assert_eq!(*end - up[0], STEP * 196);
+    assert_eq!(*end - up[0], steps(196));
     assert!(moves(&desk, leg("pca9685", "1")).iter().all(Vec::is_empty));
     // Down for good wins over up for good.
     desk.write(&pulse(1, 0x1000, 0x1000));
