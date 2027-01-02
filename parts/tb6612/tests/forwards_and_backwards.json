@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "name": "A TB6612 and a motor",
+  "license": "MIT",
+  "firmware": "forwards_and_backwards.hex",
+  "parts": [
+    {"id": "U1", "kind": "tb6612", "legs": ["e10", "e11", "e12", "e13", "e14", "e15", "e16", "e17", "g17", "g16", "g15", "g14", "g13", "g12", "g11", "g10"]},
+    {"id": "M1", "kind": "motor", "legs": ["a24", "a25"]},
+    {"id": "PS1", "kind": "supply", "volts": 6, "legs": ["T+28", "T-28"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "5V", "to": "B+1", "color": "#d83a34"},
+    {"from": "B-20", "to": "T-20", "color": "#2b2d31"},
+    {"from": "D5", "to": "h10", "color": "#3aa861"},
+    {"from": "D3", "to": "h12", "color": "#f0883a"},
+    {"from": "D4", "to": "h11", "color": "#3f7fd9"},
+    {"from": "D6", "to": "h13", "color": "#e0a526"},
+    {"from": "a10", "to": "T+10", "color": "#d83a34"},
+    {"from": "a11", "to": "B+11", "color": "#d83a34"},
+    {"from": "a12", "to": "B-12", "color": "#2b2d31"},
+    {"from": "b13", "to": "b24", "color": "#8a5fc4"},
+    {"from": "b14", "to": "b25", "color": "#f0883a"}
+  ]
+}
