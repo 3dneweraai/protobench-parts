@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": "How much is left in a LiPo cell",
+  "license": "MIT",
+  "firmware": "gauge.hex",
+  "parts": [
+    {"id": "BT1", "kind": "lipo_cell", "charge": 1, "legs": ["a3", "a4"]}
+  ],
+  "wires": [
+    {"from": "A0", "to": "b3", "color": "#e0a526"},
+    {"from": "GND", "to": "b4", "color": "#2b2d31"}
+  ]
+}

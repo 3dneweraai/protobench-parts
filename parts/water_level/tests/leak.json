@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "name": "An alarm for a wet floor",
+  "license": "MIT",
+  "firmware": "leak.hex",
+  "parts": [
+    {"id": "U1", "kind": "water_level", "level": 0, "legs": ["a4", "a5", "a6"]},
+    {"id": "R1", "kind": "resistor", "ohms": 150, "legs": ["c18", "c22"]},
+    {"id": "BZ1", "kind": "passive_buzzer", "legs": ["d22", "d25"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "b4", "color": "#2b2d31"},
+    {"from": "D7", "to": "b5", "color": "#d83a34"},
+    {"from": "A0", "to": "b6", "color": "#e0a526"},
+    {"from": "D8", "to": "a18", "color": "#3f7fd9"},
+    {"from": "GND", "to": "a25", "color": "#2b2d31"}
+  ]
+}

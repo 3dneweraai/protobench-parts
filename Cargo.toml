@@ -13,7 +13,10 @@ publish = false
 [workspace.dependencies]
 protobench-part = { path = "sdk" }
 air = { path = "shared/air" }
+comparator = { path = "shared/comparator" }
+battery = { path = "shared/battery" }
 checked = { path = "shared/checked" }
+compass = { path = "shared/compass" }
 hours = { path = "shared/hours" }
 rotor = { path = "shared/rotor" }
 shines = { path = "shared/shines" }

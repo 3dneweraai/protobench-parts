@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "rain_sensor",
+  "letter": "U",
+  "shopping": {"name": ["Rain sensor with its plate (LM393, MH-RD)", "Sensor de chuva com a placa (LM393, MH-RD)"]},
+  "shows": ["light"],
+  "settings": [
+    {"name": "water", "from": 0, "to": 1, "rest": 0, "unit": "share", "new": 0, "hand": {"name": ["Water on the plate", "Água na placa"], "step": 0.01, "when": ["when it rains", "quando chove"]}},
+    {"name": "trimmer", "from": 0, "to": 1, "rest": 0, "unit": "share", "new": 0.7, "hand": {"name": ["Trimmer on the board", "Trimpot da plaquinha"], "step": 0.01}}
+  ],
+  "legs": [
+    {"name": "VCC"},
+    {"name": "GND"},
+    {"name": "DO", "pushes": true},
+    {"name": "AO"}
+  ],
+  "must_join": [
+    {"all": ["VCC", "GND"]},
+    {"any": ["DO", "AO"]}
+  ],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VCC", "against": "GND", "volts": 2.7},
+    "hears": [
+      {"leaves": {"leg": "AO"}},
+      {"leaves": {"leg": "VCC"}}
+    ]
+  },
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 5000},
+    {"between": ["VCC", "GND"], "how": "light", "junction": {"saturation": 2.2e-18, "emission": 2, "ohms": 1000}},
+    {"between": ["VCC", "DO"], "how": "light", "junction": {"saturation": 2.2e-18, "emission": 2, "ohms": 1000}},
+    {"between": ["VCC", "DO"], "how": "resists", "ohms": 10000},
+    {"between": ["VCC", "AO"], "how": "resists", "ohms": 10000},
+    {"between": ["AO", "GND"], "how": "resists", "ohms": "3700 * pow(max(water, 0.005), -1.34)"},
+    {"between": ["DO", "GND"], "how": "pushes"}
+  ],
+  "limits": {"volts": 5.5},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 3}]}
+  ],
+  "words": {
+    "untried": ["No rain fell on {part}.", "Não choveu em {part}."],
+    "try_it": ["Let some water fall on it, and look again.", "Deixe cair um pouco de água nele, e olhe de novo."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket"},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]},
+    {"care": ["Only the plate goes out in the rain. The board stays dry.", "Só a placa vai na chuva. A plaquinha fica no seco."]}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": {"name": ["Fuse of {amperes}", "Fusível de {amperes}"]},
+  "title": ["Fuse", "Fusível"],
+  "short": ["Fuse", "Fusível"],
+  "tag": ["fuse", "fusível"],
+  "search": "fuse fusivel fusible glass vidro 5x20 protection protecao short circuit curto holder suporte porta-fusivel amper",
+  "shelf": "power",
+  "hint": ["Burns before the rest of the circuit does", "Queima antes do resto do circuito"],
+  "what": [
+    "A thin wire that melts when too much current goes through, and so turns everything off. Put it right after a battery or a supply: with a short circuit, it is a fuse that is lost, and not the battery, the wires or the table.",
+    "Um fio fino que derrete quando passa corrente demais, e assim desliga tudo. Ponha logo depois de uma bateria ou de uma fonte: num curto, o que se perde é um fusível, e não a bateria, os fios ou a mesa."
+  ],
+  "how": [
+    "It lets its own value through for ever, and above it the wire warms up: a little over, it takes a while to melt, and with many times over, a few thousandths of a second. Choose it for one and a half times what the circuit takes. It does not save a pin of the Arduino, which burns with much less.",
+    "Ele deixa passar o próprio valor pra sempre, e acima disso o fio esquenta: um pouco acima, demora pra derreter, e com muitas vezes mais, são poucos milésimos de segundo. Escolha um de uma vez e meia o que o circuito puxa. Ele não salva um pino do Arduino, que queima com muito menos."
+  ],
+  "here": [
+    "Here one that took too much smokes and still carries. Turn on `Parts can burn` and it melts and opens, as a real one.",
+    "Aqui um que levou corrente demais solta fumaça e continua conduzindo. Ligue `Peças podem queimar` e ele derrete e abre, como um de verdade."
+  ],
+  "note": "a fast glass fuse in its holder, over 9 holes. `amperes` is what it carries: more than that for a while melts it, and it opens for good. 0.3 Ω at 0.5 A, 0.12 Ω at 1 A. Goes in line, right after the + of a supply",
+  "facts": ["5 × 20 mm", ["0.25 to 5 A", "0,25 a 5 A"], ["Fast", "Rápido"], ["No polarity", "Sem polaridade"]],
+  "needs": [["To be in line with the + of the supply", "Estar em série com o + da fonte"]],
+  "practice": [
+    "Nothing to program: it is there for when something goes wrong.",
+    "Nada pra programar: ele está ali pra quando algo der errado."
+  ],
+  "wiring": {
+    "rows": [
+      {"other": ["+ of the supply", "+ da fonte"], "legs": [1]},
+      {"other": ["what it feeds", "o que ela alimenta"], "legs": [2]}
+    ]
+  },
+  "goes_with": [
+    {"part": "supply", "tie": "with", "why": ["Goes right after it", "Vai logo depois dela"]},
+    {"part": "rectifier", "tie": "with", "why": ["Saves the circuit from wires put the wrong way round", "Protege o circuito de fios trocados"]}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": {"name": ["Gas sensor MQ-2", "Sensor de gás MQ-2"]},
+  "short": ["Gas MQ-2", "Gás MQ-2"],
+  "tag": ["gas", "gás"],
+  "tag_by_leg": true,
+  "search": "gas smoke sensor mq-2 mq2 gas fumaca glp butano propano metano lpg butane methane vazamento leak cozinha alarm alarme mq fc-22",
+  "shelf": "inputs",
+  "hint": ["Smells cooking gas and smoke", "Sente gás de cozinha e fumaça"],
+  "what": [
+    "Smells cooking gas, lighter gas, alcohol and smoke, and says how much there is. It does not tell one from another. Use it for an alarm in a workshop, or to open a window.",
+    "Sente gás de cozinha, gás de isqueiro, álcool e fumaça, e diz quanto há. Ele não distingue um do outro. Use pra um alarme na oficina, ou pra abrir uma janela."
+  ],
+  "how": [
+    "Inside the mesh there is a small oven: it takes 150 mA all the time, and is hot to the touch. That is a lot for the 5V of a board on USB, so count it. AO goes up with the gas: some 0.5 V in clean air, half at 600 parts per million. DO goes LOW when AO passes what the trimmer says. A real one needs a day on when it is new, and a minute each time, before it says anything that holds: until then it reads high. And no alarm of a life depends on it.",
+    "Dentro da tela há um forninho: ele puxa 150 mA o tempo todo, e fica quente ao toque. É bastante pro 5V de uma placa na USB, então conte com isso. O AO sobe com o gás: uns 0,5 V no ar limpo, metade com 600 partes por milhão. O DO vai a LOW quando o AO passa do que o trimpot marca. Um de verdade precisa de um dia ligado quando é novo, e de um minuto a cada vez, antes de dizer algo que valha: até lá ele lê alto. E nenhuma vida pode depender dele."
+  ],
+  "here": [
+    "Here it is warm from the start. Let some gas out with the slider above.",
+    "Aqui ele já começa quente. Solte um pouco de gás com o controle ali em cima."
+  ],
+  "note": "an MQ-2 on its board. `gas` is parts per million of LPG, 0 in clean air. AO goes up with it: 0.46 V at 5 V in clean air, 2.5 V at 574, 3.9 V at 10,000. DO is LOW while AO is over `trimmer` × VCC. Its heater takes 150 mA from 5 V all the time. It is warm from the start here, and takes a minute on a real one",
+  "facts": [
+    ["150 mA, always", "150 mA, sempre"],
+    ["AO goes up with the gas", "AO sobe com o gás"],
+    ["DO: LOW with gas", "DO: LOW com gás"],
+    ["Hot to the touch", "Quente ao toque"]
+  ],
+  "needs": [["5 V on VCC, and GND", "5 V no VCC, e GND"], ["AO on an analog pin", "AO num pino analógico"]],
+  "now": ["lit"],
+  "practice": [
+    "Says how much gas there is, from 0 to 1023, and warns over 400.",
+    "Diz quanto gás há, de 0 a 1023, e avisa acima de 400."
+  ],
+  "wiring": {"rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "A0", "legs": ["AO"]}]},
+  "goes_with": [
+    {"part": "fan", "tie": "with", "why": ["Takes the air out", "Tira o ar dali"]},
+    {"part": "passive_buzzer", "tie": "with", "why": ["Sounds the alarm", "Toca o alarme"]},
+    {"part": "flame_sensor", "tie": "instead", "why": ["Sees the flame, and not the smoke", "Vê a chama, e não a fumaça"]}
+  ]
+}

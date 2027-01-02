@@ -1,0 +1,7 @@
+{
+  "value": "KY-008",
+  "reads": ["S", "5V", "-"],
+  "kicad": [
+    {"library": "Protobench", "name": "laser", "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"}
+  ]
+}

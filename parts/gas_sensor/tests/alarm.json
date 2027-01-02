@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "name": "A gas alarm with its fan",
+  "license": "MIT",
+  "firmware": "alarm.hex",
+  "parts": [
+    {"id": "U1", "kind": "gas_sensor", "gas": 0, "trimmer": 0.4, "legs": ["a4", "a5", "a6", "a7"]},
+    {"id": "R1", "kind": "resistor", "ohms": 220, "legs": ["c18", "c22"]},
+    {"id": "D1", "kind": "led", "color": "red", "legs": ["d22", "d23"]}
+  ],
+  "wires": [
+    {"from": "5V", "to": "b4", "color": "#d83a34"},
+    {"from": "GND", "to": "b5", "color": "#2b2d31"},
+    {"from": "D2", "to": "b6", "color": "#3aa861"},
+    {"from": "A0", "to": "b7", "color": "#e0a526"},
+    {"from": "D7", "to": "a18", "color": "#3f7fd9"},
+    {"from": "GND", "to": "a23", "color": "#2b2d31"}
+  ]
+}

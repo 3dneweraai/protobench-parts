@@ -1,0 +1,12 @@
+name: It is read only when it tells
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - wait: 50 ms
+  - press: S1
+  - expect: { serial: { prints: "1111111" }, D1: lit }
+    within: 100 ms
+  - release: S1
+  - expect: { serial: { prints: "11111110" }, D1: dark }
+    within: 100 ms

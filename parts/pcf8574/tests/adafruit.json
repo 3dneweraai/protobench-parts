@@ -1,0 +1,34 @@
+{
+  "format": 1,
+  "name": "The library of Adafruit lights an LED by a button, both on a PCF8574",
+  "license": "MIT",
+  "firmware": "adafruit.hex",
+  "parts": [
+    {"id": "U1", "kind": "pcf8574", "legs": ["e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11", "f11", "f10", "f9", "f8", "f7", "f6", "f5", "f4"]},
+    {"id": "R1", "kind": "resistor", "ohms": 4700, "legs": ["h6", "h14"]},
+    {"id": "R2", "kind": "resistor", "ohms": 4700, "legs": ["g5", "g15"]},
+    {"id": "R3", "kind": "resistor", "ohms": 470, "legs": ["c14", "c18"]},
+    {"id": "D1", "kind": "led", "color": "red", "legs": ["d18", "d19"]},
+    {"id": "S1", "kind": "button", "legs": ["e22", "f24"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "5V", "to": "B+2", "color": "#d83a34"},
+    {"from": "a4", "to": "B-4", "color": "#2b2d31"},
+    {"from": "a5", "to": "B-5", "color": "#2b2d31"},
+    {"from": "a6", "to": "B-6", "color": "#2b2d31"},
+    {"from": "a11", "to": "B-11", "color": "#2b2d31"},
+    {"from": "j4", "to": "T+4", "color": "#d83a34"},
+    {"from": "A5", "to": "j6", "color": "#3aa861"},
+    {"from": "A4", "to": "j5", "color": "#3f7fd9"},
+    {"from": "D2", "to": "j7", "color": "#e0a526"},
+    {"from": "a19", "to": "a7", "color": "#e0a526"},
+    {"from": "B+29", "to": "T+29", "color": "#d83a34"},
+    {"from": "B-29", "to": "T-29", "color": "#2b2d31"},
+    {"from": "i14", "to": "T+14", "color": "#d83a34"},
+    {"from": "i15", "to": "T+15", "color": "#d83a34"},
+    {"from": "a14", "to": "B+14", "color": "#d83a34"},
+    {"from": "a22", "to": "j8", "color": "#e0a526"},
+    {"from": "j24", "to": "T-24", "color": "#2b2d31"}
+  ]
+}
