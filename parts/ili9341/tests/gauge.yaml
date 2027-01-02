@@ -5,9 +5,9 @@ steps:
   - wait: 50 ms
   - expect:
       TFT1: { color: white }
-  # Half of it is 3960 dots, its frame 484, and the rest is the word.
+  # Dark is black, with the light on. Half of it is 3960 dots, its frame 484, and the rest is the word.
   - expect:
-      TFT1: { color: black, dots: above 4444 }
+      TFT1: { color: dark, dots: above 4444 }
     within: 3 s
   - set: R1
     turn: 100%
