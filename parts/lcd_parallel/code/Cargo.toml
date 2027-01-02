@@ -1,0 +1,18 @@
+[package]
+name = "lcd_parallel"
+description = "A display of two lines of sixteen characters, with all its pins"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hd44780.workspace = true
+protobench-part.workspace = true
+
+[lints]
+workspace = true

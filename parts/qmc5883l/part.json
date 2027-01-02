@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "qmc5883l",
+  "letter": "U",
+  "shopping": {"name": ["Compass QMC5883L (GY-271)", "Bússola QMC5883L (GY-271)"]},
+  "settings": [
+    {"name": "heading", "from": 0, "to": 360, "rest": 0, "new": 0, "hand": {"name": ["Which way it points, in degrees", "Pra onde aponta, em graus"], "step": 5}},
+    {"name": "microteslas", "from": 0, "to": 1000, "rest": 25, "new": 25, "decimals": 1, "hand": {"name": ["Field along the ground, in µT", "Campo na horizontal, em µT"], "step": 1, "reach": [0, 100]}},
+    {"name": "upward", "from": -1000, "to": 1000, "rest": -40, "new": -40, "decimals": 1, "hand": {"name": ["Field upwards, in µT", "Campo pra cima, em µT"], "step": 1, "reach": [-100, 100]}}
+  ],
+  "legs": [{"name": "VCC"}, {"name": "GND"}, {"name": "SCL"}, {"name": "SDA"}, {"name": "DRDY", "pushes": true}],
+  "must_join": [{"all": ["VCC", "GND", "SCL", "SDA"]}],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VCC", "against": "GND", "volts": 2.6},
+    "shows": "asked",
+    "hears": [{"i2c": {}}]
+  },
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 20000},
+    {"between": ["VCC", "SCL"], "how": "resists", "ohms": 4700},
+    {"between": ["VCC", "SDA"], "how": "resists", "ohms": 4700}
+  ],
+  "limits": {"volts": 6},
+  "i2c": {"address": "0x0D", "sda": "SDA", "scl": "SCL"},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2.6}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x0D: see that the program uses it, and the library of a QMC5883L.", "O endereço dele é 0x0D: veja se o programa usa esse, e a biblioteca de um QMC5883L."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["Keep it flat, and away from motors, speakers and magnets.", "Deixe na horizontal e longe de motores, alto-falantes e ímãs."]},
+    {"care": ["Nearly every blue board sold for this has the QMC5883L: if nobody answers at 0x1E, look at 0x0D.", "Quase toda placa azul vendida pra isso tem o QMC5883L: se ninguém responde no 0x1E, procure no 0x0D."]}
+  ]
+}

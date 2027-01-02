@@ -12,6 +12,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "ads1115"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "aht20"
 version = "0.1.0"
 dependencies = [
@@ -109,6 +116,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "bridge"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "rotor",
+]
+
+[[package]]
 name = "bumpalo"
 version = "3.20.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -137,6 +152,13 @@ name = "comparator"
 version = "0.1.0"
 dependencies = [
  "protobench-part",
+]
+
+[[package]]
+name = "compass"
+version = "0.1.0"
+dependencies = [
+ "libm",
 ]
 
 [[package]]
@@ -313,6 +335,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
 
 [[package]]
+name = "hd44780"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "hmc5883l"
+version = "0.1.0"
+dependencies = [
+ "compass",
+ "protobench-part",
+]
+
+[[package]]
 name = "hours"
 version = "0.1.0"
 dependencies = [
@@ -322,6 +359,13 @@ dependencies = [
 
 [[package]]
 name = "hx711"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "ina219"
 version = "0.1.0"
 dependencies = [
  "protobench-part",
@@ -356,9 +400,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "l293d"
+version = "0.1.0"
+dependencies = [
+ "bridge",
+ "protobench-part",
+]
+
+[[package]]
+name = "l298n"
+version = "0.1.0"
+dependencies = [
+ "bridge",
+ "protobench-part",
+]
+
+[[package]]
 name = "lcd"
 version = "0.1.0"
 dependencies = [
+ "hd44780",
+ "protobench-part",
+]
+
+[[package]]
+name = "lcd_parallel"
+version = "0.1.0"
+dependencies = [
+ "hd44780",
  "protobench-part",
 ]
 
@@ -384,6 +453,20 @@ dependencies = [
 
 [[package]]
 name = "lm75a"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "mcp23017"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "mcp4725"
 version = "0.1.0"
 dependencies = [
  "protobench-part",
@@ -433,6 +516,20 @@ dependencies = [
 
 [[package]]
 name = "passive_buzzer"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "pca9685"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "pcf8574"
 version = "0.1.0"
 dependencies = [
  "protobench-part",
@@ -570,6 +667,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "qmc5883l"
+version = "0.1.0"
+dependencies = [
+ "compass",
+ "protobench-part",
+]
+
+[[package]]
 name = "quote"
 version = "1.0.47"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -699,6 +804,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "sh1106"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+ "shines",
+]
+
+[[package]]
 name = "sha2"
 version = "0.10.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -715,6 +828,10 @@ version = "0.1.0"
 dependencies = [
  "protobench-part",
 ]
+
+[[package]]
+name = "shines"
+version = "0.1.0"
 
 [[package]]
 name = "sht31"
@@ -795,6 +912,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "tb6612"
+version = "0.1.0"
+dependencies = [
+ "bridge",
+ "protobench-part",
+]
+
+[[package]]
+name = "tcs34725"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
 name = "thiserror"
 version = "2.0.30"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -844,6 +976,13 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vibration_motor"
+version = "0.1.0"
+dependencies = [
+ "protobench-part",
+]
+
+[[package]]
+name = "vl53l0x"
 version = "0.1.0"
 dependencies = [
  "protobench-part",

@@ -1,0 +1,11 @@
+[package]
+name = "shines"
+description = "The glass of a display whose dots shine, as its chip fills it"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

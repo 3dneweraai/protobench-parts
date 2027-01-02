@@ -315,6 +315,12 @@ legs!(
     Lcd { GND = 0, VCC = 1, SDA = 2, SCL = 3 }
 );
 legs!(
+    /// The same display with its own sixteen pins.
+    BareLcd {
+        VSS = 0, VDD = 1, V0 = 2, RS = 3, RW = 4, E = 5, D0 = 6, A = 14, K = 15
+    }
+);
+legs!(
     /// A display of 128 by 64 dots.
     Oled { GND = 0, VCC = 1, SCL = 2, SDA = 3 }
 );
@@ -346,9 +352,9 @@ legs!(
 #[allow(clippy::new_ret_no_self)]
 mod made {
     use super::{
-        Adapter, BipolarStepper, Buzzer, Clock, Coded, Dht, Dial, GearedStepper, Lcd, Motion, Ohm,
-        Oled, Panel, PinId, Pixels, Ranger, Screen, Servo, ShiftRegister, Span, StepDriver, Strip,
-        Thermometer, Tone,
+        Adapter, BareLcd, BipolarStepper, Buzzer, Clock, Coded, Dht, Dial, GearedStepper, Lcd,
+        Motion, Ohm, Oled, Panel, PinId, Pixels, Ranger, Screen, Servo, ShiftRegister, Span,
+        StepDriver, Strip, Thermometer, Tone,
     };
 
     impl GearedStepper {
@@ -518,6 +524,16 @@ mod made {
         #[must_use]
         pub fn new(screen: &Screen) -> Coded {
             let coded = Coded::new("lcd", &[]);
+            screen.follow(coded.works().screen());
+            coded
+        }
+    }
+
+    impl BareLcd {
+        /// One that shows on `screen`.
+        #[must_use]
+        pub fn new(screen: &Screen) -> Coded {
+            let coded = Coded::new("lcd_parallel", &[]);
             screen.follow(coded.works().screen());
             coded
         }

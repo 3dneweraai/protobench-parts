@@ -1,0 +1,47 @@
+{
+  "name": {"name": ["Analog output", "Saída analógica"]},
+  "short": "MCP4725",
+  "tag": "MCP4725",
+  "search": "mcp4725 dac cjmcu-4725 analog analogica output saida converter conversor voltage tensao wave onda sine seno 12 bit bits i2c",
+  "shelf": "chips",
+  "hint": [
+    "A real voltage from a number, and not pulses",
+    "Uma tensão de verdade a partir de um número, e não pulsos"
+  ],
+  "what": [
+    "Gives the voltage a program asks for, still and clean, which analogWrite does not: that one only turns on and off quickly. Use it to draw waves, set a reference or drive something that wants 0 to 5 V.",
+    "Fornece a tensão que o programa pede, parada e limpa, coisa que o analogWrite não faz: ele só liga e desliga rápido. Use pra desenhar ondas, criar uma referência ou comandar algo que espera de 0 a 5 V."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x60. A number from 0 to 4095 is a voltage from 0 to its supply, in steps of 1.2 mV at 5 V. It keeps one number for when it is turned on, if the program asks it to. OUT gives some 25 mA at most: a motor or a speaker needs something between them.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x60. Um número de 0 a 4095 vira uma tensão de 0 até a alimentação, em passos de 1,2 mV com 5 V. Ele guarda um número pra quando for ligado, se o programa pedir. O OUT fornece no máximo uns 25 mA: motor e alto-falante precisam de algo no meio."
+  ],
+  "here": [
+    "Here, put the multimeter or the oscilloscope on OUT to see it. What it keeps is kept until the run ends.",
+    "Aqui, ponha o multímetro ou o osciloscópio no OUT pra ver. O que ele guarda dura até a simulação acabar."
+  ],
+  "note": "an MCP4725 on I2C at 0x60 (boards of others answer at 0x62 or 0x61, and are not simulated). SDA to A4, SCL to A5 (on a Mega, D20 and D21); the board pulls both up. OUT is VCC x number / 4096. Two bytes set it, the four bits above first: 0000 and the 12 bits. Three bytes, 0x40 and the 12 bits from the top, do the same, and 0x60 keeps it too, for when power comes: that takes 25 ms, in which it takes no order. Two bits rest it, with OUT held to ground by 1, 100 or 500 kOhm. Five bytes are read: how it is, the number and the one it keeps. It starts at half. What it keeps does not go from one run to the next. In a sketch: Adafruit_MCP4725 dac; dac.begin(0x60); dac.setVoltage(2048, false)",
+  "facts": [
+    ["0 V to its supply", "De 0 V até a alimentação"],
+    "12 bits",
+    ["Keeps a number", "Guarda um número"],
+    "I²C 0x60",
+    "2.7–5.5 V"
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
+  ],
+  "practice": [
+    "Raises OUT from 0 to 5 V, over and over: a saw on the oscilloscope.",
+    "Sobe o OUT de 0 a 5 V, sem parar: uma serra no osciloscópio."
+  ],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": [1]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}, {"other": ["What takes the voltage", "O que recebe a tensão"], "legs": ["OUT"]}],
+    "note": ["No resistors: the board has its own.", "Sem resistores: a placa já tem os dela."]
+  },
+  "goes_with": [
+    {"part": "ads1115", "tie": "with", "why": ["Reads back what it gives", "Lê de volta o que ele fornece"]},
+    {"part": "resistor", "tie": "with", "why": ["Before an LED on OUT", "Antes de um LED no OUT"]}
+  ]
+}

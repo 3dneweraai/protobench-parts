@@ -13,12 +13,16 @@ publish = false
 [workspace.dependencies]
 protobench-part = { path = "sdk" }
 air = { path = "shared/air" }
+bridge = { path = "shared/bridge" }
 comparator = { path = "shared/comparator" }
 battery = { path = "shared/battery" }
 checked = { path = "shared/checked" }
+compass = { path = "shared/compass" }
+hd44780 = { path = "shared/hd44780" }
 hours = { path = "shared/hours" }
 relays = { path = "shared/relays" }
 rotor = { path = "shared/rotor" }
+shines = { path = "shared/shines" }
 weather = { path = "shared/weather" }
 libm = "0.2.16"
 protobench-conformance = { git = "https://github.com/3dneweraai/protobench", rev = "7efe59a6de4d760581dec3143ce06a2530cf1b2d" }
