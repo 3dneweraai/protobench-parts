@@ -23,7 +23,7 @@
   "note": "an MCP23017 on I2C at 0x20, with A0, A1 and A2 to VSS (the seven others are not simulated). SDA to A4, SCL to A5 (on a Mega, D20 and D21), each with 4.7k to 5 V: the bare chip has none. RESET must be at 5 V; VSS is GND; NC goes nowhere. In the library of Adafruit GPA0 to GPA7 are 0 to 7 and GPB0 to GPB7 are 8 to 15. Registers, A and then B: 0 which are inputs, all of them as it wakes, 2 turned around, 4, 6 and 8 which tell of a change and of what, 0x0A how it works, 0x0C pull-ups of 100k, 0x0E and 0x10 who told and how it was, 0x12 the pins, 0x14 the outputs. INTA and INTB tell of a change until the port is read. Each pin gives or takes 25 mA: an LED needs its resistor. In a sketch: Adafruit_MCP23X17 more; more.begin_I2C(0x20); more.pinMode(0, OUTPUT); more.digitalWrite(0, HIGH); more.digitalRead(8)",
   "facts": [
     ["16 pins", "16 pinos"],
-    ["25 mA each, both ways", "25 mA em cada, nos dois sentidos"],
+    ["25 mA each, both ways", "25 mA cada, nos dois sentidos"],
     ["Tells of a change", "Avisa quando algo muda"],
     "I²C 0x20",
     "1.8–5.5 V"

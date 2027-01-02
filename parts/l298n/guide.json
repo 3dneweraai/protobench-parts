@@ -10,8 +10,8 @@
     "Gira dois motores de até 2 A, pros dois lados"
   ],
   "what": [
-    "The red board with a big heat sink that turns the wheels of most first robots: two motors, forwards and backwards, up to 2 A each.",
-    "A placa vermelha com o dissipador grande que gira as rodas de quase todo primeiro robô: dois motores, pra frente e pra trás, até 2 A cada um."
+    "The red board with a big heat sink that turns the wheels of most first robots. It drives two motors, forwards and backwards, up to 2 A each.",
+    "A placa vermelha com o dissipador grande que gira as rodas de quase todo primeiro robô. Move dois motores, pra frente e pra trás, até 2 A cada um."
   ],
   "how": [
     "IN1 and IN2 say which way the motor on OUT1 and OUT2 turns: one high, the other low. Both the same, it stops. IN3 and IN4 do that for OUT3 and OUT4. The caps on ENA and ENB leave both on: to say how fast, take them off and give those pins an analogWrite. It keeps some 2 V for itself, and more as more goes through it: 12 V for a 9 V motor is right. The cap by the screws makes 5 V come out of the 5V screw.",
@@ -51,7 +51,7 @@
   },
   "goes_with": [
     {"part": "motor", "tie": "needs", "why": ["What it is there to turn", "É ele que o driver gira"]},
-    {"part": "supply", "tie": "needs", "why": ["Feeds the motors, which the board cannot", "Alimenta os motores, o que a placa não consegue"]},
+    {"part": "supply", "tie": "needs", "why": ["Feeds the motors, which the board cannot", "Alimenta os motores, e a placa não consegue"]},
     {"part": "tb6612", "tie": "instead", "why": ["Small, and loses next to nothing", "Pequeno, e quase não perde tensão"]},
     {"part": "l293d", "tie": "instead", "why": ["A chip, for motors of up to 0.6 A", "Um chip, pra motores de até 0,6 A"]}
   ]
