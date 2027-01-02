@@ -62,11 +62,11 @@ fn it_says_that_there_is_something_to_read() {
     desk.hand("microteslas", 1_000.0);
     desk.pass(6);
     assert_eq!(desk.from(6), [3]);
-    // At rest it says no more.
+    // At rest it says no more, and that the last was too much stays said.
     desk.write(&[9, 0]);
     axes(&mut desk);
     desk.pass(20);
-    assert_eq!(desk.from(6), [0]);
+    assert_eq!(desk.from(6), [2]);
     // Begun again, it is as it was.
     desk.write(&[0x0a, 0x80]);
     assert_eq!(desk.from(9), [0, 0, 0, 0, 0xff]);
