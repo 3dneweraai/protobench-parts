@@ -19,6 +19,7 @@
     "schottky",
     "zener",
     "transistor",
+    "mosfet",
     "lm358",
     "lm741",
     "lm393",
