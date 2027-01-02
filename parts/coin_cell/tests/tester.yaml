@@ -1,0 +1,13 @@
+name: Half of it used, it still reads 2.9 V
+always: { dangers: none }
+steps:
+  - expect: { pin A0: { voltage: about 3.2 V ± 2% }, serial: { prints: "3." } }
+    within: 1 s
+  - set: BT1
+    charge: 50%
+  - expect: { pin A0: { voltage: about 2.9 V ± 2% } }
+    within: 1 s
+  - set: BT1
+    charge: 5%
+  - expect: { pin A0: { voltage: about 2.19 V ± 2% }, serial: { prints: "low" } }
+    within: 1 s

@@ -1,0 +1,27 @@
+{
+  "cable": {"colors": ["d83a34", "2b2d31"], "reach": 33, "room": [18.5, 27, 34]},
+  "body": {"half": [17.2, 27], "tall": [0, 5.4]},
+  "paints": {
+    "foil": {"color": "c3c7cc", "rough": 0.3, "metal": true},
+    "seal": {"color": "aeb2b8", "rough": 0.35, "metal": true},
+    "tape": {"color": "d9992b", "rough": 0.35},
+    "red": {"color": "d83a34", "rough": 0.45},
+    "dark": {"color": "2b2d31", "rough": 0.45}
+  },
+  "labels": {
+    "what": {
+      "size": [24, 14],
+      "ground": "c3c7cc",
+      "marks": [{"text": {"text": "503450", "at": [12, 2.4], "tall": 2.4, "color": "33363b"}}, {"text": {"text": "3.7V 1000mAh", "at": [12, 7], "tall": 2.4, "color": "33363b"}}, {"text": {"text": "Li-Po 3.7Wh", "at": [12, 11.5], "tall": 2, "color": "33363b"}}]
+    }
+  },
+  "shapes": [
+    {"block": {"at": [0, 2.6, 3], "half": [16.6, 2.5, 23.5], "paint": "foil", "bevel": 1.5}},
+    {"each": {"at": [[-16.9, 0, 3], [16.9, 0, 3]], "shapes": [{"block": {"at": [0, 2.4, 0], "half": [0.25, 1.7, 23], "paint": "seal", "bevel": 0.1}}]}},
+    {"block": {"at": [0, 2.5, -22.5], "half": [16.4, 1.9, 3.3], "paint": "tape", "bevel": 0.8}},
+    {"label": {"at": [-12, 5.12, -4], "size": [24, 14], "print": "what", "rough": 0.3}},
+    {"tube": {"path": [[-0.699, 3, -33.4], [-2.349, 2.6, -29.5], [-4, 2.8, -25.6]], "radius": 0.6, "paint": "red"}},
+    {"tube": {"path": [[0.699, 3, -33.4], [2.349, 2.6, -29.5], [4, 2.8, -25.6]], "radius": 0.6, "paint": "dark"}}
+  ],
+  "above": {"case": {"fill": "b9bcc2", "ink": "1d1d1f", "name": "LiPo"}}
+}

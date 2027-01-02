@@ -1,0 +1,30 @@
+{
+  "name": {"name": ["2 AA cells", "2 pilhas AA"]},
+  "short": "2×AA",
+  "tag": "2×AA",
+  "search": "aa battery pilha pilhas bateria 2xaa 2aa holder suporte 3 v 3v alkaline alcalina lr6 1.5v power alimentacao case caixa",
+  "shelf": "power",
+  "hint": ["3 V for what takes little", "3 V pro que puxa pouco"],
+  "what": [
+    "Two AA cells in a holder, one after the other: 3 V, for an LED, a small motor or a module of 3.3 V.",
+    "Duas pilhas AA num suporte, uma depois da outra: 3 V, pra um LED, um motor pequeno ou um módulo de 3,3 V."
+  ],
+  "how": [
+    "New, they give 3.2 V with nothing on them, and under 2.3 when they are done. That is less than the 5 V of the board: a pin reads it with no resistors in between, and a blue or white LED is dim on it. It is not enough to feed an Uno.",
+    "Novas, elas dão 3,2 V sem nada ligado, e menos de 2,3 quando estão no fim. É menos que os 5 V da placa: um pino lê isso sem resistores no meio, e um LED azul ou branco fica fraco com ela. Não dá pra alimentar um Uno."
+  ],
+  "here": [
+    "Here the board always runs on its USB cable, and a battery feeds what is around it.",
+    "Aqui a placa sempre funciona pelo cabo USB, e a bateria alimenta o que está em volta."
+  ],
+  "note": "2 alkaline AA cells in line: 3.2 V new and 1.8 V used up, by `charge` from 1 to 0, behind 0.3 Ω when new and five times that when used up. The - goes to a GND of the board. It cannot feed the board here",
+  "facts": [["3.2 V new", "3,2 V novas"], ["Some 2,500 mAh", "Uns 2.500 mAh"], ["2 cells in line", "2 pilhas em série"]],
+  "needs": [["Its − on a GND of the board", "O − dela num GND da placa"]],
+  "practice": ["Says how many volts the cells have.", "Diz quantos volts as pilhas têm."],
+  "wiring": {"rows": [{"pin": "GND", "legs": ["-"]}, {"pin": "A0", "legs": ["+"]}]},
+  "goes_with": [
+    {"part": "vibration_motor", "tie": "with", "why": ["Is made for these 3 V", "É feito pra esses 3 V"]},
+    {"part": "led", "tie": "with", "why": ["With a resistor of 100 Ω", "Com um resistor de 100 Ω"]},
+    {"part": "battery_4aa", "tie": "instead", "why": ["6 V, for motors and servos", "6 V, pra motores e servos"]}
+  ]
+}
