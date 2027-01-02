@@ -1,0 +1,10 @@
+name: It says how warm it is, below zero too
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "25.00" } }
+    within: 1 s
+  - set: U1
+    celsius: -7.875
+  - wait: 200 ms
+  - expect: { serial: { prints: "-7.88" } }
+    within: 2 s

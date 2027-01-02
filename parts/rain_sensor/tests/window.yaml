@@ -1,0 +1,19 @@
+name: The first drops shut it, and it opens when the plate is dry
+always: { dangers: none }
+steps:
+  - expect: { M1: { angle: about 90° ± 6 }, pin 2: high }
+    within: 1 s
+  - set: U1
+    water: 10%
+  - expect: { pin 2: high }
+    for: 300 ms
+  - set: U1
+    water: 50%
+  - expect: { pin 2: low, serial: { prints: it rains } }
+    within: 200 ms
+  - expect: { M1: { angle: about 26° ± 6 } }
+    within: 1 s
+  - set: U1
+    water: 0%
+  - expect: { serial: { prints: it stopped }, M1: { angle: about 90° ± 6 } }
+    within: 1 s

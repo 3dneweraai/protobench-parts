@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "hx711",
+  "letter": "U",
+  "shopping": {"name": ["Load cell amplifier HX711, on its board", "Amplificador de célula de carga HX711, na plaquinha"]},
+  "legs": [
+    {"name": "GND"},
+    {"name": "DT", "pushes": true},
+    {"name": "SCK"},
+    {"name": "VCC"},
+    {"name": "E+", "pushes": true, "told": ["feeds the cell, its red wire", "alimenta a célula, fio vermelho dela"]},
+    {"name": "E-", "told": ["ground of the cell, its black wire", "terra da célula, fio preto dela"]},
+    {"name": "A-", "told": ["the white wire of the cell", "o fio branco da célula"]},
+    {"name": "A+", "told": ["the green wire of the cell", "o fio verde da célula"]},
+    {"name": "B-"},
+    {"name": "B+"}
+  ],
+  "must_join": [
+    {"all": ["GND", "DT", "SCK", "VCC"]},
+    {"any": ["A+", "B+"]},
+    {"when": ["A+"], "all": ["A-", "E+", "E-"]},
+    {"when": ["B+"], "all": ["B-"]}
+  ],
+  "code": {"interface": 1, "fed": {"by": "VCC", "against": "GND", "volts": 2.6}, "after": 1e-07, "hears": [
+    {"level": {"leg": "SCK", "share": [0.3, 0.7]}}
+  ]},
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 860},
+    {"between": ["E-", "GND"], "how": "metal"}
+  ],
+  "limits": {"volts": 6},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2.6}, {"driven": "SCK"}, {"answers": "DT"}, {"read": "DT"}]}
+  ],
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["Solder the two rows of pins before anything: with the wires only leaning on the holes, the number jumps about.", "Solde as duas fileiras de pinos antes de tudo: com os fios só encostados nos furos, o número fica pulando."]},
+    {"note": ["Some boards print the names of the cell in another order: go by the names.", "Algumas placas imprimem os nomes da célula em outra ordem: vá pelos nomes."]}
+  ]
+}

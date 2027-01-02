@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "aht20",
+  "letter": "U",
+  "shopping": {
+    "name": ["Temperature and humidity sensor AHT20, board with 4 pins", "Sensor de temperatura e umidade AHT20, placa com 4 pinos"]
+  },
+  "settings": [
+    {"name": "celsius", "from": -40, "to": 85, "rest": 25, "unit": "celsius", "new": 25, "decimals": 1, "hand": {"name": ["Temperature", "Temperatura"], "step": 0.5}},
+    {"name": "humidity", "from": 0, "to": 100, "rest": 50, "unit": "percent", "new": 50, "decimals": 1, "hand": {"name": ["Humidity", "Umidade"], "step": 1}}
+  ],
+  "legs": [{"name": "VIN"}, {"name": "GND"}, {"name": "SCL"}, {"name": "SDA"}],
+  "must_join": [{"all": ["VIN", "GND", "SCL", "SDA"]}],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VIN", "against": "GND", "volts": 2.5},
+    "shows": "asked",
+    "hears": [{"i2c": {}}]
+  },
+  "branches": [
+    {"between": ["VIN", "GND"], "how": "supply", "ohms": 5000},
+    {"between": ["VIN", "SCL"], "how": "resists", "ohms": 10000},
+    {"between": ["VIN", "SDA"], "how": "resists", "ohms": 10000}
+  ],
+  "limits": {"volts": 6},
+  "i2c": {"address": "0x38", "sda": "SDA", "scl": "SCL"},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2.5}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x38: see that the program uses its library, tells it to measure and reads it, as with getEvent().", "O endereço dele é 0x38: veja se o programa usa a biblioteca dele, manda medir e faz a leitura, como com getEvent()."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]}
+  ]
+}

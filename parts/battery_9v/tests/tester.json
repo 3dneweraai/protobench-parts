@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": "A tester for a 9 V battery",
+  "license": "MIT",
+  "firmware": "tester.hex",
+  "parts": [
+    {"id": "BT1", "kind": "battery_9v", "charge": 1, "legs": ["a3", "a4"]},
+    {"id": "R1", "kind": "resistor", "ohms": 10000, "legs": ["b3", "b7"]},
+    {"id": "R2", "kind": "resistor", "ohms": 10000, "legs": ["c7", "c11"]}
+  ],
+  "wires": [
+    {"from": "GND", "to": "b4", "color": "#2b2d31"},
+    {"from": "A0", "to": "a7", "color": "#e0a526"},
+    {"from": "GND", "to": "a11", "color": "#2b2d31"}
+  ]
+}

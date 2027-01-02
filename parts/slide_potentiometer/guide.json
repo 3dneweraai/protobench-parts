@@ -1,7 +1,7 @@
 {
   "name": {"name": ["Slide potentiometer {ohms}", "Potenciômetro deslizante {ohms}"]},
   "title": ["Slide potentiometer", "Potenciômetro deslizante"],
-  "short": ["Slider", "Deslizante"],
+  "short": ["Slider", "Desliz."],
   "tag": ["slider", "deslizante"],
   "search": "slide potentiometer slider fader potenciometro deslizante linear mixer mesa de som volume pot analog entrada input",
   "comes_in_ohms": 10000,
