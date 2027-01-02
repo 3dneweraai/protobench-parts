@@ -1,0 +1,49 @@
+{
+  "name": {"name": ["Precise analog inputs", "Entradas analógicas precisas"]},
+  "short": "ADS1115",
+  "tag": "ADS1115",
+  "search": "ads1115 ads1015 adc analog analogica converter conversor 16 bit bits voltage tensao voltimetro voltmeter precision precisao differential diferencial i2c",
+  "shelf": "inputs",
+  "hint": [
+    "Four analog inputs, 64 times finer than those of the board",
+    "Quatro entradas analógicas, 64 vezes mais finas que as da placa"
+  ],
+  "what": [
+    "Reads a voltage to a tenth of a millivolt, on four inputs, or how far one is from another. Use it for a voltmeter, a weak sensor or a board with no analog pins left.",
+    "Lê uma tensão com um décimo de milivolt, em quatro entradas, ou a diferença entre duas. Use num voltímetro, com um sensor fraco ou quando acabam os pinos analógicos."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x48 with ADDR loose or on GND, and 0x49 with it on 5 V. It reads one input at a time, 128 times a second as it starts. Its range is ±6.144 V, and the program can narrow it down to ±0.256 V for a finer reading; whatever the range, no input takes more than the supply.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x48 com o ADDR solto ou no GND, e 0x49 com ele no 5 V. Ele lê uma entrada por vez, 128 vezes por segundo de início. A faixa é ±6,144 V, e o programa pode estreitar até ±0,256 V pra ler mais fino; seja qual for a faixa, nenhuma entrada aguenta mais que a alimentação."
+  ],
+  "here": [
+    "Here it reads what its inputs are at on the bench. A loose one reads 0.",
+    "Aqui ele lê a tensão que as entradas têm na bancada. Uma solta lê 0."
+  ],
+  "note": "an ADS1115 on I2C at 0x48, or at 0x49 with ADDR to 5 V (ADDR to SDA or SCL, for 0x4A and 0x4B, is not simulated). SDA to A4, SCL to A5 (on a Mega, D20 and D21); the board pulls SDA, SCL and ALRT up. Register 0 is the last measure, 16 bits with a sign, 1 what it does, 2 and 3 the limits of ALRT. In register 1: bit 15 measures now, 14 to 12 which input (4 to 7 are A0 to A3 to ground, 0 is A0 less A1), 11 to 9 the range, bit 8 once, 7 to 5 how many a second, 8 to 860. It reads the input as it is when the measure ends; a real one averages, and trembles by a step or two. ALRT tells past a limit, or that a measure is there. A loose input reads 0. In a sketch: Adafruit_ADS1115 ads; ads.begin(); ads.computeVolts(ads.readADC_SingleEnded(0))",
+  "facts": [
+    ["4 inputs", "4 entradas"],
+    "16 bits",
+    ["0.19 mV a step, or finer", "Passo de 0,19 mV, ou menor"],
+    "I²C 0x48, 0x49",
+    "2–5.5 V"
+  ],
+  "needs": [
+    ["5 V on VDD, and GND", "5 V no VDD, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"],
+    ["What to read, on A0 to A3", "O que medir, de A0 a A3"]
+  ],
+  "practice": [
+    "Writes the voltage at A0, in volts. Loose, it is 0: touch it with a wire from 3.3V.",
+    "Escreve a tensão no A0, em volts. Solto, é 0: encoste nele um fio do 3.3V."
+  ],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VDD"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}, {"other": ["What to read", "O que medir"], "legs": ["A0"]}],
+    "note": ["No resistors: the board has its own. ADDR and ALRT may stay loose.", "Sem resistores: a placa já tem os dela. ADDR e ALRT podem ficar soltos."]
+  },
+  "goes_with": [
+    {"part": "potentiometer", "tie": "with", "why": ["Something to read, from 0 to 5 V", "Algo pra ler, de 0 a 5 V"]},
+    {"part": "ina219", "tie": "instead", "why": ["Reads a current, and its volts", "Lê uma corrente, e a tensão dela"]},
+    {"part": "light_sensor", "tie": "with", "why": ["Finer than on a pin of the board", "Mais fino que num pino da placa"]}
+  ]
+}

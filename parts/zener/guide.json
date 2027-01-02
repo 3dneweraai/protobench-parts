@@ -1,0 +1,46 @@
+{
+  "name": {"name": ["Zener diode 5.1 V", "Diodo Zener de 5,1 V"]},
+  "short": "Zener",
+  "tag": "zener",
+  "search": "zener diode diodo 1n4733 1n4733a 5.1v 5,1v 5v1 regulator regulador reference referencia protection protecao pino clamp grampo limitador",
+  "shelf": "basics",
+  "hint": ["Lets no more than 5.1 V by", "Não deixa passar de 5,1 V"],
+  "what": [
+    "A diode that is used the wrong way round: backwards it lets next to nothing by until close to 5.1 V, and from there on it takes all it can. With a resistor before it, it keeps a pin safe from a voltage that is too high.",
+    "Um diodo que se usa ao contrário: de trás pra frente ele quase não deixa passar nada até perto de 5,1 V, e daí em diante puxa tudo o que puder. Com um resistor antes, ele protege um pino de uma tensão alta demais."
+  ],
+  "how": [
+    "Its band goes to the side of the +. Below 4 V it is as if it were not there. Above that, what is too much falls on the resistor, and the Zener stays at about 5 V: 4.7 V at 7 mA, and 5.1 V at 49 mA, which is where it is measured. The resistor is what saves it: with 12 V and 1 kΩ some 7 mA go by, and with no resistor it burns at once, for it stands 1 W, which is 0.19 A. Turned the other way, it is a common diode, of 0.7 V.",
+    "A faixa dele vai pro lado do +. Abaixo de 4 V é como se ele não estivesse ali. Acima disso, o que passa fica no resistor, e o Zener segura perto de 5 V: 4,7 V a 7 mA, e 5,1 V a 49 mA, que é onde ele é medido. É o resistor que salva ele: com 12 V e 1 kΩ passam uns 7 mA, e sem resistor ele queima na hora, porque aguenta 1 W, que são 0,19 A. Virado pro outro lado, é um diodo comum, de 0,7 V."
+  ],
+  "note": "a 1N4733A, a Zener of 5.1 V and 1 W. It is used backwards: its - (the leg by the band) goes to the higher voltage, after a resistor, and its + to GND. Then the - stays at 4.7 V at 7 mA and at 5.1 V at 49 mA, where it is measured. 0.19 A at most. Forwards it is a diode of 0.7 V",
+  "facts": [
+    "1N4733A",
+    ["5.1 V", "5,1 V"],
+    ["1 W: 0.19 A at most", "1 W: até 0,19 A"],
+    ["Goes backwards", "Vai ao contrário"]
+  ],
+  "needs": [
+    ["A resistor before it, always", "Um resistor antes dele, sempre"],
+    ["The band to the side of the +", "A faixa pro lado do +"]
+  ],
+  "practice": [
+    "Reads a battery of 9 V by a resistor of 1 kΩ, and never sees more than 5 V.",
+    "Lê uma bateria de 9 V por um resistor de 1 kΩ, e nunca vê mais que 5 V."
+  ],
+  "wiring": {
+    "rows": [
+      {"pin": "A0", "legs": ["-"]},
+      {"pin": "GND", "legs": ["+"]}
+    ],
+    "note": [
+      "The voltage that may be too high comes to the band through 1 kΩ.",
+      "A tensão que pode passar do limite chega na faixa por um resistor de 1 kΩ."
+    ]
+  },
+  "goes_with": [
+    {"part": "resistor", "tie": "needs", "why": ["In line before it, so that it does not burn", "Em série antes dele, pra ele não queimar"]},
+    {"part": "battery_9v", "tie": "with", "why": ["Its 9 V come to a pin as 5", "Os 9 V dela chegam a um pino como 5"]},
+    {"part": "diode", "tie": "instead", "why": ["To let current one way only", "Pra deixar a corrente passar num sentido só"]}
+  ]
+}

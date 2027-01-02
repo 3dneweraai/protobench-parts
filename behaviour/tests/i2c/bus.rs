@@ -23,6 +23,12 @@ pub(crate) fn leg(id: &str, name: &str) -> PinId {
     PinId(at.try_into().unwrap())
 }
 
+/// The leg that what feeds the part `id` is told from.
+fn ground(id: &str) -> PinId {
+    let fed = package(id).code.as_ref().unwrap().fed.as_ref().unwrap();
+    PinId(fed.against.try_into().unwrap())
+}
+
 /// The two wires, the data first, and the address, as the part says.
 fn wires(id: &str) -> ([PinId; 2], u8) {
     let on_bus = package(id).i2c.as_ref().unwrap();
@@ -169,6 +175,21 @@ impl Desk {
         Ok(!self.bit(false)?)
     }
 
+    /// Calls it, to read from it or to write, and answers whether it is there.
+    pub(crate) fn is_there(&mut self, reads: bool) -> bool {
+        self.begin().unwrap();
+        let is_there = self.send(self.address << 1 | u8::from(reads)).unwrap();
+        if is_there && reads {
+            // One byte, and no more, or it would hold the wire.
+            for _ in 0..8 {
+                self.bit(false).unwrap();
+            }
+            self.bit(false).unwrap();
+        }
+        self.end().unwrap();
+        is_there
+    }
+
     /// Sends it these, and answers how the bench takes it.
     pub(crate) fn tries(&mut self, bytes: &[u8]) -> Result<(), EngineError> {
         self.begin()?;
@@ -238,7 +259,7 @@ pub(crate) fn conforms(
         let voltage = Some(Volt(volts));
         (at, Input::Pin { pin, voltage })
     };
-    let (vcc, gnd) = (leg(id, supply), leg(id, "GND"));
+    let (vcc, gnd) = (leg(id, supply), ground(id));
     let mut inputs = vec![
         volts(gnd, us(5), 0.0),
         volts(vcc, us(10), 5.0),

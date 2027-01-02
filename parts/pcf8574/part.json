@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "pcf8574",
+  "letter": "U",
+  "shopping": {
+    "name": ["I/O expander PCF8574, 8 pins, I²C (DIP-16)", "Expansor de portas PCF8574, 8 pinos, I²C (DIP-16)"]
+  },
+  "legs": [
+    {"name": "A0", "told": ["pin 1", "pino 1"]},
+    {"name": "A1", "told": ["pin 2", "pino 2"]},
+    {"name": "A2", "told": ["pin 3", "pino 3"]},
+    {"name": "P0", "pushes": true, "told": ["pin 4", "pino 4"]},
+    {"name": "P1", "pushes": true, "told": ["pin 5", "pino 5"]},
+    {"name": "P2", "pushes": true, "told": ["pin 6", "pino 6"]},
+    {"name": "P3", "pushes": true, "told": ["pin 7", "pino 7"]},
+    {"name": "GND", "told": ["pin 8", "pino 8"]},
+    {"name": "P4", "pushes": true, "told": ["pin 9", "pino 9"]},
+    {"name": "P5", "pushes": true, "told": ["pin 10", "pino 10"]},
+    {"name": "P6", "pushes": true, "told": ["pin 11", "pino 11"]},
+    {"name": "P7", "pushes": true, "told": ["pin 12", "pino 12"]},
+    {"name": "INT", "pushes": true, "told": ["pin 13", "pino 13"]},
+    {"name": "SCL", "told": ["pin 14", "pino 14"]},
+    {"name": "SDA", "told": ["pin 15", "pino 15"]},
+    {"name": "VCC", "told": ["pin 16", "pino 16"]}
+  ],
+  "must_join": [{"all": ["A0", "A1", "A2", "GND", "SCL", "SDA", "VCC"]}],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VCC", "against": "GND", "volts": 2.5},
+    "shows": "asked",
+    "hears": [{"i2c": {}}, {"level": {"leg": "P0", "share": 0.5}}, {"level": {"leg": "P1", "share": 0.5}}, {"level": {"leg": "P2", "share": 0.5}}, {"level": {"leg": "P3", "share": 0.5}}, {"level": {"leg": "P4", "share": 0.5}}, {"level": {"leg": "P5", "share": 0.5}}, {"level": {"leg": "P6", "share": 0.5}}, {"level": {"leg": "P7", "share": 0.5}}]
+  },
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 50000},
+    {"between": ["VCC", "P0"], "how": "pushes"},
+    {"between": ["VCC", "P1"], "how": "pushes"},
+    {"between": ["VCC", "P2"], "how": "pushes"},
+    {"between": ["VCC", "P3"], "how": "pushes"},
+    {"between": ["VCC", "P4"], "how": "pushes"},
+    {"between": ["VCC", "P5"], "how": "pushes"},
+    {"between": ["VCC", "P6"], "how": "pushes"},
+    {"between": ["VCC", "P7"], "how": "pushes"},
+    {"between": ["VCC", "INT"], "how": "pushes"},
+    {"between": ["P0", "GND"], "how": "pushes"},
+    {"between": ["P1", "GND"], "how": "pushes"},
+    {"between": ["P2", "GND"], "how": "pushes"},
+    {"between": ["P3", "GND"], "how": "pushes"},
+    {"between": ["P4", "GND"], "how": "pushes"},
+    {"between": ["P5", "GND"], "how": "pushes"},
+    {"between": ["P6", "GND"], "how": "pushes"},
+    {"between": ["P7", "GND"], "how": "pushes"},
+    {"between": ["INT", "GND"], "how": "pushes"}
+  ],
+  "limits": {"volts": 6, "amperes": 0.05},
+  "i2c": {"address": "0x20", "sda": "SDA", "scl": "SCL", "adds": {"A0": 1, "A1": 2, "A2": 4}},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2.5}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x20 with A0, A1 and A2 on GND, and another with any of them on 5 V: see that the program uses it, and sends it a byte, one bit for each pin.", "O endereço dele é 0x20 com A0, A1 e A2 no GND, e outro com algum deles no 5 V: veja se o programa usa esse e envia um byte, um bit pra cada pino."]
+  },
+  "stands": {"holes": "chip", "placed": 0, "front": true},
+  "assembly": ["notch"]
+}

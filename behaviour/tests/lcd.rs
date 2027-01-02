@@ -29,7 +29,7 @@ impl Desk {
 
     fn fed_with(script: &Script, volts: f64) -> Self {
         let mut bench = Bench::new();
-        let screen = Screen::new();
+        let screen = Screen::new([16, 2]);
         let lcd = bench.add(Lcd::new(&screen));
         let master = bench.add(Master::new(script));
         let [ground, supply, sda, scl] = ["GND", "5V", "SDA", "SCL"].map(|name| bench.net(name));
@@ -76,7 +76,7 @@ impl Desk {
         Ok(bytes(&levels))
     }
 
-    fn lines(&self) -> [String; 2] {
+    fn lines(&self) -> Vec<String> {
         self.screen.lines()
     }
 

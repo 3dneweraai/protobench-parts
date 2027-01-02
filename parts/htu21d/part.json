@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "htu21d",
+  "letter": "U",
+  "shopping": {
+    "name": ["Temperature and humidity sensor HTU21D (GY-21)", "Sensor de temperatura e umidade HTU21D (GY-21)"]
+  },
+  "settings": [
+    {"name": "celsius", "from": -40, "to": 125, "rest": 25, "unit": "celsius", "new": 25, "decimals": 1, "hand": {"name": ["Temperature", "Temperatura"], "step": 0.5}},
+    {"name": "humidity", "from": 0, "to": 100, "rest": 50, "unit": "percent", "new": 50, "decimals": 1, "hand": {"name": ["Humidity", "Umidade"], "step": 1}}
+  ],
+  "legs": [{"name": "VIN"}, {"name": "GND"}, {"name": "SCL"}, {"name": "SDA"}],
+  "must_join": [{"all": ["VIN", "GND", "SCL", "SDA"]}],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VIN", "against": "GND", "volts": 2.5},
+    "shows": "asked",
+    "hears": [{"i2c": {}}]
+  },
+  "branches": [
+    {"between": ["VIN", "GND"], "how": "supply", "ohms": 5000},
+    {"between": ["VIN", "SCL"], "how": "resists", "ohms": 4700},
+    {"between": ["VIN", "SDA"], "how": "resists", "ohms": 4700}
+  ],
+  "limits": {"volts": 6},
+  "i2c": {"address": "0x40", "sda": "SDA", "scl": "SCL"},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 2.5}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x40: see that the program uses the library of an HTU21D, calls begin() and reads it.", "O endereço dele é 0x40: veja se o programa usa a biblioteca de um HTU21D, chama o begin() e faz a leitura."]
+  },
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
+  "assembly": [
+    {"care": ["Go by the names printed on it: the order changes from one to another.", "Vá pelos nomes impressos nele: a ordem muda de um pra outro."]},
+    {"care": ["The same board is sold with an SHT21 or an SI7021, which are read alike.", "A mesma placa é vendida com um SHT21 ou um SI7021, que são lidos do mesmo jeito."]}
+  ]
+}

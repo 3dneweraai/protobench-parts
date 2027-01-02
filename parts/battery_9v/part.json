@@ -1,0 +1,34 @@
+{
+  "format": 1,
+  "id": "battery_9v",
+  "letter": "BT",
+  "shopping": {
+    "name": [
+      "9 V alkaline battery (6LR61), with a clip with wires",
+      "Bateria alcalina de 9 V (6LR61), com clipe com fios"
+    ]
+  },
+  "settings": [
+    {"name": "charge", "from": 0, "to": 1, "rest": 0, "unit": "share", "new": 1, "hand": {"name": ["Charge left", "Carga que resta"], "reach": [0, 1], "step": 0.05}}
+  ],
+  "legs": [
+    {"name": "+", "pushes": true, "told": ["red wire", "fio vermelho"]},
+    {"name": "-", "told": ["black wire", "fio preto"]}
+  ],
+  "code": {"interface": 1, "hair": 0.001, "hears": [{"held": {"leg": "-"}}, {"leaves": {"leg": "-"}}]},
+  "branches": [
+    {"between": ["+", "-"], "how": "supply", "ohms": 1000000},
+    {"between": ["-", "+"], "how": "pushes"}
+  ],
+  "takes_by": 2,
+  "limits": {"amperes": 1.0, "by_heat": true},
+  "deeds": [
+    {"does": "outputs", "needs": ["joined", {"high": "+"}]}
+  ],
+  "words": {"does_it": ["{part} feeds what is on its +.", "{part} alimenta o que está no + dela."]},
+  "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "pin"},
+  "assembly": [
+    {"care": ["Never one wire on the other, not for a moment, and not in a pocket with keys.", "Nunca um fio no outro, nem por um instante, nem no bolso junto com chaves."]},
+    {"note": ["Its - goes to a GND of the board, or the two do not understand each other.", "O - dela vai num GND da placa, senão as duas não se entendem."]}
+  ]
+}

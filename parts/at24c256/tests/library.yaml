@@ -1,0 +1,13 @@
+name: A text goes in and comes out, and the library finds how big it is
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - expect: { serial: { prints: "It goes over the end of a page, and is read back in one piece." } }
+    within: 1 s
+  - expect: { serial: { prints: "255" } }
+    within: 1 s
+  - expect: { serial: { prints: "42" } }
+    within: 1 s
+  - expect: { serial: { prints: "32768" } }
+    within: 1 s

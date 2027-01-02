@@ -1,0 +1,46 @@
+{
+  "name": {"name": ["Air pressure sensor", "Sensor de pressão do ar"]},
+  "short": "BMP280",
+  "tag": "BMP280",
+  "search": "bmp280 gy-bmp280 gy-bmp280-3.3 bmp180 pressure pressao barometer barometro altitude altimeter altimetro height altura weather clima temperature temperatura 3.3 v i2c",
+  "shelf": "inputs",
+  "hint": ["Air pressure and temperature, from 3.3 V", "Pressão do ar e temperatura, em 3,3 V"],
+  "what": [
+    "Measures how hard the air presses, and how warm it is. Use it to tell how high something is, or whether the weather turns: the pressure falls as it goes up, and before rain.",
+    "Mede a pressão do ar e a temperatura. Use pra saber a altura de algo ou se o tempo vai virar: a pressão cai conforme ele sobe, e também antes da chuva."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. It runs on 3.3 V, and 5 V burns it. Its address is 0x76, and 0x77 with SDO on 3.3 V, so there may be two. CSB stays empty: on GND it changes to SPI, and answers nobody on these wires until it is turned on again. The pressure falls by about 1 hPa for each 8 m up.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. Ele funciona com 3,3 V, e 5 V o queima. O endereço é 0x76, ou 0x77 com o SDO em 3,3 V, então dá pra usar dois. O CSB fica vazio: no GND ele muda pro SPI e não responde mais nesses fios até ser ligado de novo. A pressão cai cerca de 1 hPa a cada 8 m de subida."
+  ],
+  "here": [
+    "Here, change the two above. It is exact: a real one warms itself a little, and is up to a hectopascal out.",
+    "Aqui, mude os dois ali em cima. Ele é exato: um de verdade se aquece um pouco e erra até um hectopascal."
+  ],
+  "note": "a BMP280 on the board of 6 pins with no regulator, on I2C at 0x76, or at 0x77 with SDO to 3V3. VCC to 3V3: more than 4.25 V burns it. SDA to A4, SCL to A5 (on a Mega, D20 and D21); the board pulls both up to its 3.3 V, and CSB too, which stays empty: low, it goes over to SPI, which is not simulated, and answers nobody until its power goes and comes. 0xD0 reads 0x58. It measures only when told: 0xF4 how finely and the mode, 1 once and 3 over and over; 0xF5 the filter and the rest between. From 0xF7, six bytes: pressure and temperature of 20 bits, raw; the sums of the datasheet, with the numbers from 0x88, make them pascals and degrees. Read before it is done it says 0x80000, or what was there before. `celsius` -40 to 85, `hectopascals` 300 to 1100. In a sketch: Adafruit_BMP280 bmp; bmp.begin(0x76), as begin() alone tries 0x77; readTemperature(), readPressure() in pascals, readAltitude(1013.25)",
+  "facts": [
+    "300–1100 hPa",
+    ["-40 to 85 °C", "-40 a 85 °C"],
+    ["About 1 hPa for 8 m", "Cerca de 1 hPa a cada 8 m"],
+    "I²C 0x76, 0x77",
+    ["3.3 V, never 5 V", "3,3 V, nunca 5 V"]
+  ],
+  "needs": [
+    ["3.3 V on VCC, and GND", "3,3 V no VCC, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"]
+  ],
+  "reading": {"says": "{hectopascals} hPa · {celsius}"},
+  "practice": [
+    "Writes the temperature and the pressure, in hPa, once a second.",
+    "Escreve a temperatura e a pressão, em hPa, uma vez por segundo."
+  ],
+  "wiring": {
+    "rows": [{"pin": "3V3", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}],
+    "note": ["CSB and SDO stay empty. No resistors: the board has its own.", "O CSB e o SDO ficam vazios. Sem resistores: a placa já tem os dela."]
+  },
+  "goes_with": [
+    {"part": "oled", "tie": "with", "why": ["Draws it on the same two wires", "Desenha tudo nos mesmos dois fios"]},
+    {"part": "aht20", "tie": "with", "why": ["Adds the humidity; many boards have both", "Traz a umidade; muitas placas têm os dois"]},
+    {"part": "bme280", "tie": "instead", "why": ["Runs on 5 V, and feels the humidity too", "Funciona em 5 V e sente também a umidade"]}
+  ]
+}

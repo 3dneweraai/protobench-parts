@@ -1,0 +1,17 @@
+[package]
+name = "vl53l0x"
+description = "A VL53L0X, how far something is, by light, on an I²C bus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+protobench-part.workspace = true
+
+[lints]
+workspace = true

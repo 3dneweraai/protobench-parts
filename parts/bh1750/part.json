@@ -21,12 +21,12 @@
     {"between": ["ADDR", "GND"], "how": "resists", "ohms": 10000}
   ],
   "limits": {"volts": 6},
-  "i2c": {"address": "0x23", "sda": "SDA", "scl": "SCL"},
+  "i2c": {"address": "0x23", "sda": "SDA", "scl": "SCL", "adds": {"ADDR": 57}},
   "deeds": [
     {"does": "is-heard", "needs": ["joined", {"power": 2.5}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
   ],
   "words": {
-    "write_it": ["Its address is 0x23: see that the program uses it, starts it with begin() and reads it.", "O endereço dele é 0x23: veja se o programa usa esse, liga o sensor com begin() e faz a leitura."]
+    "write_it": ["Its address is 0x23, or 0x5C with ADDR on 5 V: see that the program uses it, starts it with begin() and reads it.", "O endereço dele é 0x23, ou 0x5C com o ADDR no 5 V: veja se o programa usa esse, liga o sensor com begin() e faz a leitura."]
   },
   "stands": {"holes": "row", "apart": true, "placed": 5, "wire_ends_in": "socket", "read": true},
   "assembly": [

@@ -1,0 +1,11 @@
+name: One port goes where the other is
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "0" }, D1: dark }
+    within: 1 s
+  - press: S1
+  - expect: { serial: { prints: "1" }, D1: lit }
+    within: 100 ms
+  - release: S1
+  - expect: { serial: { prints: "0" }, D1: dark }
+    within: 100 ms

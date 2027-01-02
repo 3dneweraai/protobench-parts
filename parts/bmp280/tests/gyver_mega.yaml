@@ -1,0 +1,13 @@
+name: With SDO on 3.3 V it is at 0x77, and measures once each time it is told
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - expect: { serial: { prints: "<24.98 to 25.02> C, <759.9 to 760.1> mmHg" } }
+    within: 1 s
+  - set: U1
+    celsius: -5
+    hectopascals: 700
+  - wait: 300 ms
+  - expect: { serial: { prints: "<-5.02 to -4.98> C, <525 to 525.1> mmHg" } }
+    within: 1 s

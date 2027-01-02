@@ -1,0 +1,49 @@
+{
+  "name": {"name": ["Current meter", "Medidor de corrente"]},
+  "short": "INA219",
+  "tag": "INA219",
+  "search": "ina219 ina226 cjmcu-219 current corrente amperimetro ammeter voltage tensao power potencia watt shunt battery bateria consumption consumo i2c",
+  "shelf": "inputs",
+  "hint": [
+    "Says how much something takes: volts, milliamperes and watts",
+    "Mostra quanto algo consome: volts, miliampères e watts"
+  ],
+  "what": [
+    "Goes in the way of a current and says how much it is, and at how many volts. Use it to see what a motor or a strip of lights takes, or how long a battery will last.",
+    "Fica no caminho de uma corrente e mostra quanto passa, e a quantos volts. Use pra ver quanto um motor ou uma fita de luzes consome, ou quanto vai durar uma bateria."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address is 0x40. The current goes in at VIN+ and out at VIN-, through 0.1 Ω; from the little that is lost there it works out the milliamperes. It goes on the side of the +, up to 26 V and 3.2 A, and its GND is that of the supply.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço é 0x40. A corrente entra no VIN+ e sai no VIN-, passando por 0,1 Ω; do pouco que se perde ali ele calcula os miliampères. Fica do lado do +, até 26 V e 3,2 A, e o GND dele é o mesmo da fonte."
+  ],
+  "here": [
+    "Here it reads the current that goes through it on the bench.",
+    "Aqui ele lê a corrente que passa por ele na bancada."
+  ],
+  "note": "an INA219 on I2C at 0x40 (the other addresses, by solder on the board, are not simulated). SDA to A4, SCL to A5 (on a Mega, D20 and D21); the board pulls both up. VIN+ to the + of the supply, VIN- to what it feeds: 0.1 ohm between them. Its GND and that of the supply are one. Registers of 16 bits, high first: 0 what it does, 0x399F as it starts, 1 the loss, 10 µV a step, 2 the volts at VIN-, 4 mV a step from bit 3 up, 5 the number that it works out 4, the current, and 3, the power, by; until the sketch writes that, both are 0. A measure takes 0.53 ms for each, more with averages. It reads the circuit as it is when a measure ends, without an error. In a sketch: Adafruit_INA219 meter; meter.begin(); meter.getBusVoltage_V(), getCurrent_mA(), getPower_mW()",
+  "facts": [
+    ["0 to 26 V", "0 a 26 V"],
+    ["Up to 3.2 A, each way", "Até 3,2 A, nos dois sentidos"],
+    ["0.1 mA a step", "Passo de 0,1 mA"],
+    "I²C 0x40",
+    "3–5.5 V"
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["SDA and SCL on the pins of I²C: A4 and A5, or 20 and 21 of a Mega", "SDA e SCL nos pinos do I²C: A4 e A5, ou 20 e 21 de um Mega"],
+    ["Something that takes current, after it", "Algo que consuma corrente, depois dele"]
+  ],
+  "practice": [
+    "Writes the volts and the milliamperes that go to what is on VIN-.",
+    "Escreve os volts e os miliampères que vão pro que está no VIN-."
+  ],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VCC", "VIN+"]}, {"pin": "GND", "legs": ["GND"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}, {"other": ["The + of what it feeds", "O + do que ele alimenta"], "legs": ["VIN-"]}],
+    "note": ["No resistors: the board has its own. The same names on the screws are the same points.", "Sem resistores: a placa já tem os dela. Os mesmos nomes nos parafusos são os mesmos pontos."]
+  },
+  "goes_with": [
+    {"part": "supply", "tie": "with", "why": ["To measure what it gives", "Pra medir quanto ela fornece"]},
+    {"part": "motor", "tie": "with", "why": ["To see what it takes as it starts", "Pra ver quanto ele puxa ao arrancar"]},
+    {"part": "ads1115", "tie": "instead", "why": ["Reads only volts, and on four inputs", "Lê só tensão, e em quatro entradas"]}
+  ]
+}

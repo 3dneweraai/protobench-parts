@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "at24c256",
+  "letter": "U",
+  "shopping": {
+    "name": ["EEPROM memory AT24C256, 32 KB, I²C (DIP-8)", "Memória EEPROM AT24C256, 32 KB, I²C (DIP-8)"]
+  },
+  "legs": [
+    {"name": "A0", "told": ["pin 1", "pino 1"]},
+    {"name": "A1", "told": ["pin 2", "pino 2"]},
+    {"name": "A2", "told": ["pin 3", "pino 3"]},
+    {"name": "GND", "told": ["pin 4", "pino 4"]},
+    {"name": "SDA", "told": ["pin 5", "pino 5"]},
+    {"name": "SCL", "told": ["pin 6", "pino 6"]},
+    {"name": "WP", "told": ["pin 7", "pino 7"]},
+    {"name": "VCC", "told": ["pin 8", "pino 8"]}
+  ],
+  "must_join": [{"all": ["GND", "SDA", "SCL", "VCC"]}],
+  "code": {
+    "interface": 1,
+    "fed": {"by": "VCC", "against": "GND", "volts": 1.7},
+    "shows": "asked",
+    "hears": [{"i2c": {}}, {"level": {"leg": "WP", "share": 0.5}}]
+  },
+  "branches": [
+    {"between": ["VCC", "GND"], "how": "supply", "ohms": 5000},
+    {"between": ["A0", "GND"], "how": "resists", "ohms": 200000},
+    {"between": ["A1", "GND"], "how": "resists", "ohms": 200000},
+    {"between": ["A2", "GND"], "how": "resists", "ohms": 200000},
+    {"between": ["WP", "GND"], "how": "resists", "ohms": 200000}
+  ],
+  "limits": {"volts": 6.25},
+  "i2c": {"address": "0x50", "sda": "SDA", "scl": "SCL", "adds": {"A0": 1, "A1": 2, "A2": 4}},
+  "deeds": [
+    {"does": "is-heard", "needs": ["joined", {"power": 1.7}, {"bus": ["SDA", "SCL"]}, {"answers": "SDA"}]}
+  ],
+  "words": {
+    "write_it": ["Its address is 0x50 with A0, A1 and A2 on GND: see that the program uses it, and sends two bytes of the place before the data.", "O endereço dele é 0x50 com A0, A1 e A2 no GND: veja se o programa usa esse e envia dois bytes da posição antes dos dados."]
+  },
+  "stands": {"holes": "chip", "placed": 0, "front": true},
+  "assembly": ["notch"]
+}

@@ -1,0 +1,50 @@
+{
+  "name": {"name": ["8 more pins", "Mais 8 pinos"]},
+  "short": "PCF8574",
+  "tag": "PCF8574",
+  "search": "pcf8574 pcf8574a expander expansor port porta pins pinos gpio io i/o 8 bit bits button botao led relay rele lcd backpack i2c chip",
+  "shelf": "chips",
+  "hint": [
+    "Eight more pins for LEDs, buttons and relays, on two wires",
+    "Mais oito pinos pra LEDs, botões e relés, com dois fios"
+  ],
+  "what": [
+    "Gives a board eight more pins, in or out, and takes only the two of I²C. Use it when the pins run out. It is also what stands behind most text displays with four wires.",
+    "Dá à placa mais oito pinos, de entrada ou saída, e ocupa só os dois do I²C. Use quando os pinos acabam. É também o que fica atrás da maioria dos displays de texto com quatro fios."
+  ],
+  "how": [
+    "It is connected by I²C: SDA on A4 and SCL on A5 of an Uno or a Nano, and on 20 and 21 of a Mega. Its address goes from 0x20, with A0, A1 and A2 on GND, to 0x27, so up to eight share the two wires: on 5 V they add 1, 2 and 4. One byte sets the eight pins. A pin at 0 takes up to 25 mA; at 1 it gives almost nothing, 0.1 mA: put the LED between 5 V and the pin, and light it with a 0. To read a button, write 1 and put it between the pin and GND.",
+    "É ligado por I²C: SDA no A4 e SCL no A5 de um Uno ou de um Nano, e no 20 e no 21 de um Mega. O endereço vai do 0x20, com A0, A1 e A2 no GND, ao 0x27, e até oito dividem os dois fios: no 5 V eles somam 1, 2 e 4. Um byte define os oito pinos. Um pino em 0 recebe até 25 mA; em 1 ele quase não fornece, 0,1 mA: ponha o LED entre o 5 V e o pino e acenda com 0. Pra ler um botão, escreva 1 e ligue ele entre o pino e o GND."
+  ],
+  "here": [
+    "Here its pins are as weak at 1 as those of a real one: an LED from a pin to GND hardly glows.",
+    "Aqui os pinos em 1 são tão fracos quanto os de um de verdade: um LED do pino pro GND mal acende."
+  ],
+  "note": "a PCF8574 on I2C at 0x20 to 0x27: A0 adds 1, A1 2 and A2 4 when at 5 V, and none may be loose (the 0x38 to 0x3F of a PCF8574A are not simulated). SDA to A4, SCL to A5 (on a Mega, D20 and D21), each with 4.7k to 5 V: the bare chip has none. There are no registers: a byte written is the eight pins, P0 the lowest bit, and a byte read is how they are. A 0 pulls low hard, up to 25 mA; a 1 is a weak pull-up of 0.1 mA, and also what makes a pin an input. So an LED goes from 5 V through 470 ohm to the pin and is lit by 0, and a button from the pin to GND. INT is pulled low when a pin that reads moves, until somebody reads or writes, and needs a pull-up. It wakes with all at 1. In a sketch: Wire.beginTransmission(0x20); Wire.write(0xFE); Wire.endTransmission(); Wire.requestFrom(0x20, 1); Wire.read()",
+  "facts": [
+    ["8 pins", "8 pinos"],
+    ["Takes 25 mA each", "Recebe 25 mA em cada"],
+    ["Gives 0.1 mA", "Fornece 0,1 mA"],
+    "I²C 0x20–0x27",
+    "2.5–6 V"
+  ],
+  "needs": [
+    ["5 V on VCC, and GND", "5 V no VCC, e GND"],
+    ["A0, A1 and A2 on GND", "A0, A1 e A2 no GND"],
+    ["SDA and SCL on the pins of I²C, with two resistors of 4.7 kΩ to 5 V", "SDA e SCL nos pinos do I²C, com dois resistores de 4,7 kΩ pro 5 V"]
+  ],
+  "practice": [
+    "Lights one LED at a time. Each goes from 5 V, with its resistor, to a pin from P0 to P7.",
+    "Acende um LED por vez. Cada um vai do 5 V, com o seu resistor, a um pino de P0 a P7."
+  ],
+  "wiring": {
+    "rows": [{"pin": "5V", "legs": ["VCC"]}, {"pin": "GND", "legs": ["GND", "A0", "A1", "A2"]}, {"pin": "SCL", "legs": ["SCL"]}, {"pin": "SDA", "legs": ["SDA"]}, {"pin": "5V", "through": ["4.7 kΩ"], "legs": ["SCL", "SDA"]}, {"pin": "5V", "through": ["470 Ω", "led"], "legs": ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7"]}],
+    "note": ["A resistor for each of SDA and SCL, and an LED with its own for each pin.", "Um resistor pra cada um, SDA e SCL, e um LED com o seu resistor pra cada pino."]
+  },
+  "goes_with": [
+    {"part": "resistor", "at": {"ohms": 4700}, "tie": "needs", "why": ["Two, from SDA and SCL to 5 V", "Dois, do SDA e do SCL pro 5 V"]},
+    {"part": "led", "tie": "with", "why": ["Lights eight with 2 pins", "Acende oito com 2 pinos"]},
+    {"part": "button", "tie": "with", "why": ["Between a pin and GND", "Entre um pino e o GND"]},
+    {"part": "mcp23017", "tie": "instead", "why": ["Sixteen, that give as much as they take", "Dezesseis, que fornecem tanto quanto recebem"]}
+  ]
+}

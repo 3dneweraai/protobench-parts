@@ -178,7 +178,7 @@ fn lcd() {
         length: script.at - Time::ZERO,
         inputs,
     };
-    let screen = Screen::new();
+    let screen = Screen::new([16, 2]);
     check(|| Box::new(Lcd::new(&screen)), &scenario).unwrap();
     assert!(scenario.length > Span::from_ms(900));
     // It ended fed, lit, and as it starts: with nothing on the glass.

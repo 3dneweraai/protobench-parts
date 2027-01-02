@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "name": "On a Mega, another library is told by a leg when an ADS1115 measured",
+  "license": "MIT",
+  "board": "mega",
+  "firmware": "other_mega.hex",
+  "parts": [
+    {"id": "U1", "kind": "ads1115", "legs": ["c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17"]},
+    {"id": "R1", "kind": "potentiometer", "ohms": 10000, "turn": 0.5, "legs": ["c25", "c26", "c27"]}
+  ],
+  "wires": [
+    {"from": "a26", "to": "a8", "color": "#e0a526"},
+    {"from": "D2", "to": "a12", "color": "#e0a526"},
+    {"from": "a13", "to": "B+13", "color": "#d83a34"},
+    {"from": "D20", "to": "a14", "color": "#3f7fd9"},
+    {"from": "D21", "to": "a15", "color": "#3aa861"},
+    {"from": "a16", "to": "B-16", "color": "#2b2d31"},
+    {"from": "a17", "to": "B+17", "color": "#d83a34"},
+    {"from": "GND", "to": "B-1", "color": "#2b2d31"},
+    {"from": "5V", "to": "B+2", "color": "#d83a34"},
+    {"from": "a25", "to": "B-25", "color": "#2b2d31"},
+    {"from": "a27", "to": "B+27", "color": "#d83a34"}
+  ]
+}

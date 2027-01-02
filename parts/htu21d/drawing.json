@@ -1,0 +1,38 @@
+{
+  "cable": {
+    "colors": ["d83a34", "2b2d31", "3aa861", "3f7fd9"],
+    "reach": 15.05,
+    "room": [5.2, 5.2, 15.05],
+    "turns_back": [0, 3.87, -8.55]
+  },
+  "body": {"at": [0, 0, -4.25], "half": [5.2, 10.8], "tall": [0, 5.2]},
+  "paints": {
+    "board": {"color": "45184f", "rough": 0.4},
+    "black": {"color": "1d1e20", "rough": 0.55},
+    "steel": {"color": "c9cbcd", "rough": 0.35, "metal": true},
+    "gold": {"color": "d2a94a", "rough": 0.4, "metal": true},
+    "hole": {"color": "17171a", "rough": 0.9},
+    "tan": {"color": "b08a5e", "rough": 0.6},
+    "white": {"color": "ece9e2", "rough": 0.5}
+  },
+  "labels": {
+    "names": {"size": [10.16, 1.3], "ground": "45184f", "marks": [{"text": {"text": "VIN", "at": [1.27, 0.65], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "GND", "at": [3.81, 0.65], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "SCL", "at": [6.35, 0.65], "tall": 0.95, "color": "f1efe9"}}, {"text": {"text": "SDA", "at": [8.89, 0.65], "tall": 0.95, "color": "f1efe9"}}]},
+    "model": {"size": [6.6, 1.5], "ground": "45184f", "marks": [{"text": {"text": "GY-21", "at": [3.3, 0.75], "tall": 1.25, "color": "f1efe9"}}]}
+  },
+  "shapes": [
+    {"block": {"at": [0, 1.8, 0], "half": [5.2, 0.8, 6.55], "paint": "board", "bevel": 0.1}},
+    {"each": {"at": [[-3.81, 2.6, -5.15], [-1.27, 2.6, -5.15], [1.27, 2.6, -5.15], [3.81, 2.6, -5.15]], "shapes": [{"post": {"at": [0, 0, 0], "radius": 0.95, "height": 0.04, "paint": "gold"}}, {"block": {"at": [0, 0.55, -0.1], "half": [0.32, 0.55, 0.32], "paint": "gold", "bevel": 0.05}}, {"block": {"at": [0, 1.27, -0.9], "half": [0.32, 0.32, 1.1], "paint": "gold", "bevel": 0.05}}]}},
+    {"block": {"at": [0, 3.87, -7.1], "half": [5.08, 1.25, 1.1], "paint": "black", "bevel": 0.1}},
+    {"each": {"at": [[-3.81, 3.87, -11.65], [-1.27, 3.87, -11.65], [1.27, 3.87, -11.65], [3.81, 3.87, -11.65]], "shapes": [{"block": {"at": [0, 0, 0], "half": [1.22, 1.25, 3.4], "paint": "black", "bevel": 0.15}}]}},
+    {"label": {"at": [-5.08, 2.63, -4.05], "size": [10.16, 1.3], "print": "names", "rough": 0.4}},
+    {"label": {"at": [-1.9, 2.63, -1.75], "size": [6.6, 1.5], "print": "model", "rough": 0.4}},
+    {"each": {"at": [[2.7, 2.6, 3.5]], "shapes": [{"post": {"at": [0, 0, 0], "radius": 2.2, "height": 0.04, "paint": "gold"}}, {"post": {"at": [0, 0, 0], "radius": 1.55, "height": 0.06, "paint": "hole"}}]}},
+    {"block": {"at": [-2.4, 3.05, 2.2], "half": [1.5, 0.45, 1.5], "paint": "white", "bevel": 0.1}},
+    {"post": {"at": [-2.4, 3.5, 2.2], "radius": 0.75, "height": 0.03, "paint": "hole"}},
+    {"each": {"at": [[-3.85, 2.6, 4.175], [-2.9, 2.6, 4.175], [-1.95, 2.6, 4.175], [-3.85, 2.6, 6.025], [-1.95, 2.6, 6.025]], "shapes": [{"block": {"at": [0, 0.12, 0], "half": [0.162, 0.12, 0.325], "paint": "steel"}}]}},
+    {"block": {"at": [-2.9, 3.2, 5.1], "half": [1.45, 0.5, 0.65], "paint": "black", "bevel": 0.08}},
+    {"each": {"at": [[0.1, 2.6, 5.6]], "shapes": [{"block": {"at": [0, 0.38, 0], "half": [0.38, 0.38, 0.5], "paint": "tan"}}, {"block": {"at": [0, 0.4, -0.62], "half": [0.4, 0.4, 0.17], "paint": "steel"}}, {"block": {"at": [0, 0.4, 0.62], "half": [0.4, 0.4, 0.17], "paint": "steel"}}]}},
+    {"each": {"at": [[-4.4, 2.6, -0.4], [-3.2, 2.6, -0.4]], "shapes": [{"block": {"at": [0, 0.22, 0], "half": [0.38, 0.22, 0.5], "paint": "black"}}, {"block": {"at": [0, 0.24, -0.62], "half": [0.4, 0.24, 0.17], "paint": "steel"}}, {"block": {"at": [0, 0.24, 0.62], "half": [0.4, 0.24, 0.17], "paint": "steel"}}]}}
+  ],
+  "above": {"case": {"fill": "4b1d57", "ink": "ffffff", "name": "HTU21D"}}
+}

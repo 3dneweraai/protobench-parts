@@ -1,0 +1,13 @@
+name: It says the air it is in, as it changes
+always: { problems: none }
+steps:
+  - expect: { serial: { prints: "found" } }
+    within: 1 s
+  - expect: { serial: { prints: "<24.98 to 25.02> C, <49.95 to 50.05> %" } }
+    within: 1 s
+  - set: U1
+    celsius: -12.5
+    humidity: 91%
+  - wait: 300 ms
+  - expect: { serial: { prints: "<-12.52 to -12.48> C, <90.95 to 91.05> %" } }
+    within: 1 s

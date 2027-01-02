@@ -3,7 +3,7 @@ hp_BH1750 light;
 
 void setup() {
   Serial.begin(115200);
-  Serial.println(light.begin(BH1750_TO_GROUND) ? "found" : "nobody");
+  Serial.println(light.begin(BH1750_TO_VCC) ? "found" : "nobody");
 }
 
 void loop() {
