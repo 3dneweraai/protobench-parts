@@ -42,7 +42,7 @@
   ]},
   "branches": [
     {"between": ["VDD", "VSS"], "how": "supply", "ohms": 2500},
-    {"between": ["A", "K"], "how": "light", "junction": {"volts": 3.0, "ohms": 105}, "strong": true},
+    {"between": ["A", "K"], "how": "light", "junction": {"volts": 5.1, "ohms": 105}, "strong": true},
     {"between": ["VDD", "V0"], "how": "resists", "ohms": 11000},
     {"between": ["VDD", "RS"], "how": "resists", "ohms": 40000},
     {"between": ["VDD", "RW"], "how": "resists", "ohms": 40000},
